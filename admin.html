@@ -1186,7 +1186,7 @@ const SITE_URL = window.location.origin;
 // ════════════════════════════════════════
 // 📷 Cover photo upload ke liye — api.imgbb.com se FREE API key banayein
 // (koi card/billing nahi chahiye) aur neeche paste karein:
-const IMGBB_API_KEY = "14e7ef79f1c68a03b2c93d5ac6f0217f";
+const IMGBB_API_KEY = "PASTE_YOUR_NEW_IMGBB_KEY_HERE";
 // ════════════════════════════════════════
 
 let db=null, auth=null, currentUser=null;
@@ -1389,7 +1389,7 @@ async function loadOverview() {
     const el=document.getElementById('recentSubs');
     if(!recent.length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.25);text-align:center;padding:2rem;">No submissions yet.</p>';return;}
     el.innerHTML=`<table><thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Submitted</th></tr></thead><tbody>
-      ${recent.slice(0,8).map(r=>`<tr><td style="color:#fff;font-weight:500;">${r.name||'Anonymous'}</td><td>${r.testTitle}</td><td>${scorePill(r.pct)}</td><td style="font-family:'JetBrains Mono';font-size:.7rem;">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td></tr>`).join('')}
+      ${recent.slice(0,8).map(r=>`<tr><td style="color:#fff;font-weight:500;">${escHTML(r.name||'Anonymous')}</td><td>${escHTML(r.testTitle)}</td><td>${scorePill(r.pct)}</td><td style="font-family:'JetBrains Mono';font-size:.7rem;">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td></tr>`).join('')}
     </tbody></table>`;
   } catch(e){console.error(e);}
 }
@@ -1936,6 +1936,24 @@ async function saveEditComp(id) {
     gapTime: parseInt(document.getElementById('_ecGap').value)||5
   };
   try {
+    const existingSnap = await db.ref('competitions/'+id).once('value');
+    const existing = existingSnap.val();
+    if(existing && Array.isArray(existing.questions)) {
+      const qCount = existing.questions.length;
+      const cycle = (updates.perQuestionTime + updates.gapTime) * 1000;
+      updates.revealAt = existing.questions.map((_, i) => updates.startTime + i * cycle + updates.perQuestionTime * 1000);
+      if(existing.round2 && existing.round2.enabled && Array.isArray(existing.round2.questions)) {
+        const oldCycle = ((existing.perQuestionTime||10) + (existing.gapTime||5)) * 1000;
+        const oldR1End = (existing.startTime||0) + qCount * oldCycle;
+        const r2GapMs = Math.max(60000, (existing.round2.startTime || (oldR1End + 600000)) - oldR1End);
+        const newR2Start = updates.startTime + qCount * cycle + r2GapMs;
+        const r2PerQ = existing.round2.perQuestionTime || 10;
+        const r2GapQ = existing.round2.gapTime || 5;
+        const r2Cycle = (r2PerQ + r2GapQ) * 1000;
+        updates['round2/startTime'] = newR2Start;
+        updates['round2/revealAt'] = existing.round2.questions.map((_, i) => newR2Start + i * r2Cycle + r2PerQ * 1000);
+      }
+    }
     await db.ref('competitions/'+id).update(updates);
     const ov = document.getElementById('_editCompOverlay');
     if(ov) ov.remove();
@@ -1951,7 +1969,7 @@ async function viewCompResults(id, title) {
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;box-sizing:border-box;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <div style="font-size:.9rem;font-weight:700;color:#fff;">🏆 ${title} — Results</div>
+        <div style="font-size:.9rem;font-weight:700;color:#fff;">🏆 ${escHTML(title)} — Results</div>
         <button onclick="document.getElementById('_compResultsOverlay').remove()" style="background:rgba(255,255,255,.08);border:none;color:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer;">✕</button>
       </div>
       <div id="_compResultsBody"><p style="color:rgba(255,255,255,.4);font-size:.8rem;text-align:center;padding:1.5rem;">Loading...</p></div>
@@ -1968,8 +1986,8 @@ async function viewCompResults(id, title) {
       <div style="display:flex;align-items:center;gap:.7rem;padding:.65rem .5rem;border-bottom:1px solid rgba(255,255,255,.06);${i===0?'background:linear-gradient(90deg,rgba(245,184,0,.14),transparent);border-radius:8px;':''}">
         <div style="font-family:var(--font-d);font-weight:800;color:var(--gold);width:24px;text-align:center;font-size:.85rem;">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
         <div style="flex:1;">
-          <div style="font-size:.85rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${r.name||'Anonymous'}</div>
-          <div style="font-size:.7rem;color:rgba(255,255,255,.4);">${r.phone||''}</div>
+          <div style="font-size:.85rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${escHTML(r.name||'Anonymous')}</div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,.4);">${escHTML(r.phone||'')}</div>
         </div>
         <div style="font-weight:700;color:var(--gold);font-size:.85rem;">${r.score}/${r.total}</div>
         <button onclick="deleteCompResult('${id}','${r.key}','${title.replace(/'/g,"\\'")}')" style="background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);border-radius:6px;padding:.3rem .5rem;font-size:.75rem;cursor:pointer;">🗑️</button>
@@ -1986,7 +2004,7 @@ async function viewCompResults(id, title) {
         <div style="display:flex;align-items:center;gap:.7rem;padding:.65rem .5rem;border-bottom:1px solid rgba(255,255,255,.06);${i===0?'background:linear-gradient(90deg,rgba(245,184,0,.14),transparent);border-radius:8px;':''}">
           <div style="font-family:var(--font-d);font-weight:800;color:var(--gold);width:24px;text-align:center;font-size:.85rem;">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
           <div style="flex:1;">
-            <div style="font-size:.85rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${r.name||'Anonymous'}</div>
+            <div style="font-size:.85rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${escHTML(r.name||'Anonymous')}</div>
           </div>
           <div style="font-weight:700;color:var(--gold);font-size:.85rem;">${r.score}/${r.total}</div>
         </div>`).join('');
@@ -2362,15 +2380,20 @@ async function saveEditTest(id) {
 
 // ── EDIT RESULT (Name + Phone) ──
 function editResult(tid, sid, currentName, currentPhone) {
+  if(currentName === undefined) {
+    const rec = allResults.find(x=>x.tid===tid && x.sid===sid);
+    currentName = rec?.name || '';
+    currentPhone = rec?.phone || '';
+  }
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;min-width:280px;max-width:340px;">
       <div style="font-size:.82rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Student Info</div>
       <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Name</div>
-      <input id="_editName" value="${currentName}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <input id="_editName" value="${escAttr(currentName)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
       <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Phone / WhatsApp</div>
-      <input id="_editPhone" value="${currentPhone}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:1rem;">
+      <input id="_editPhone" value="${escAttr(currentPhone)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:1rem;">
       <div style="display:flex;gap:.5rem;">
         <button onclick="saveEditResult('${tid}','${sid}')" style="flex:1;padding:.55rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.82rem;border:none;cursor:pointer;">Save</button>
         <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:.55rem .8rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:.82rem;border:none;cursor:pointer;">Cancel</button>
@@ -2393,6 +2416,10 @@ async function saveEditResult(tid, sid) {
 
 // ── DELETE INDIVIDUAL RESULT ──
 async function deleteResult(tid, sid, name) {
+  if(name === undefined) {
+    const rec = allResults.find(x=>x.tid===tid && x.sid===sid);
+    name = rec?.name || 'Anonymous';
+  }
   if(!confirm(`"${name}" ka result delete karein? Yeh wapas nahi aayega.`)) return;
   try {
     await db.ref(`results/${tid}/${sid}`).remove();
@@ -2442,7 +2469,7 @@ function renderResultTestCards(tests) {
   wrap.style.display = 'grid';
   const currentFilter = document.getElementById('resFilter').value;
 
-  let html = `<div class="rtc-card rtc-all-card ${currentFilter==='all'?'active':''}" onclick="selectResultTestCard('all')">
+  let html = `<div class="rtc-card rtc-all-card ${currentFilter==='all'?'active':''}" onclick="selectResultTestCard('all', this)">
     <div class="rtc-icon">📋</div>
     <div class="rtc-title" style="-webkit-line-clamp:1;min-height:auto;">All Tests</div>
     <div class="rtc-stats"><span><b>${allResults.length}</b> total submissions</div>
@@ -2452,7 +2479,7 @@ function renderResultTestCards(tests) {
     const s = statsByTid[tid];
     const avgPct = s.count ? Math.round(s.totalPct/s.count) : 0;
     const isActive = currentFilter===tid;
-    return `<div class="rtc-card ${isActive?'active':''}" onclick="selectResultTestCard('${tid}')">
+    return `<div class="rtc-card ${isActive?'active':''}" onclick="selectResultTestCard('${tid}', this)">
       <button class="rtc-pdf-btn" onclick="event.stopPropagation();exportAllResultsPDF('${tid}')" title="Export this test's results">📄</button>
       <div class="rtc-top"><span class="rtc-count">${s.count} submission${s.count!==1?'s':''}</span></div>
       <div class="rtc-title">${s.title||'Untitled Test'}</div>
@@ -2463,10 +2490,10 @@ function renderResultTestCards(tests) {
   wrap.innerHTML = html;
 }
 
-function selectResultTestCard(tid) {
+function selectResultTestCard(tid, el) {
   document.getElementById('resFilter').value = tid;
   document.querySelectorAll('#resTestCards .rtc-card').forEach(c=>c.classList.remove('active'));
-  event.currentTarget.classList.add('active');
+  if(el) el.classList.add('active');
   filterResults();
 }
 
@@ -2487,8 +2514,8 @@ function filterResults() {
   if(!data.length){body.innerHTML='<tr><td colspan="9" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">No results.</td></tr>';return;}
   body.innerHTML=data.map(r=>`
     <tr style="cursor:pointer;" onclick="showResDetail('${r.tid}','${r.sid}')">
-      <td style="color:#fff;font-weight:500;">${r.name||'Anonymous'}${r.tabSwitchCount>0?` <span title="${r.tabSwitchCount} tab switch(es)" style="display:inline-block;background:rgba(239,68,68,.15);color:#EF4444;font-size:.62rem;font-weight:700;padding:.1rem .4rem;border-radius:8px;margin-left:.3rem;">⚠️ ${r.tabSwitchCount}</span>`:''}</td>
-      <td>${r.testTitle}</td>
+      <td style="color:#fff;font-weight:500;">${escHTML(r.name||'Anonymous')}${r.tabSwitchCount>0?` <span title="${r.tabSwitchCount} tab switch(es)" style="display:inline-block;background:rgba(239,68,68,.15);color:#EF4444;font-size:.62rem;font-weight:700;padding:.1rem .4rem;border-radius:8px;margin-left:.3rem;">⚠️ ${r.tabSwitchCount}</span>`:''}</td>
+      <td>${escHTML(r.testTitle)}</td>
       <td>${r.score}/${r.total}</td>
       <td>${scorePill(r.pct)}</td>
       <td><span class="pass-tag ${r.pct>=r.passPercent?'pt-pass':'pt-fail'}">${r.pct>=r.passPercent?'PASS':'FAIL'}</span></td>
@@ -2497,8 +2524,8 @@ function filterResults() {
       <td style="font-family:'JetBrains Mono';font-size:.68rem;color:rgba(255,255,255,.35);">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td>
       <td style="white-space:nowrap;">
         <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showResDetail('${r.tid}','${r.sid}')">Detail</button>
-        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.25);" onclick="event.stopPropagation();editResult('${r.tid}','${r.sid}','${(r.name||'').replace(/'/g,"\\'")}','${(r.phone||'').replace(/'/g,"\\'")}')">✏️</button>
-        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);" onclick="event.stopPropagation();deleteResult('${r.tid}','${r.sid}','${(r.name||'Anonymous').replace(/'/g,"\\'")}')">🗑️</button>
+        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.25);" onclick="event.stopPropagation();editResult('${r.tid}','${r.sid}')">✏️</button>
+        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);" onclick="event.stopPropagation();deleteResult('${r.tid}','${r.sid}')">🗑️</button>
         <button class="btn btn-gold btn-sm" style="padding:.45rem .55rem;" onclick="event.stopPropagation();exportSingleResultPDF('${r.tid}','${r.sid}')" title="PDF">📄</button>
         <button class="btn btn-sm" style="padding:.45rem .55rem;background:#25D366;color:#fff;" onclick="event.stopPropagation();exportAndSendWhatsApp('${r.tid}','${r.sid}')">💬</button>
       </td>
@@ -2513,7 +2540,7 @@ async function showResDetail(tid,sid) {
     currentDetailTid=tid; currentDetailSid=sid;
     document.getElementById('resDetail').innerHTML=`
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
-        <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Student</div><div style="font-weight:600;">${sub.name||'Anonymous'}</div></div>
+        <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Student</div><div style="font-weight:600;">${escHTML(sub.name||'Anonymous')}</div></div>
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Score</div><div style="font-weight:800;font-size:1.2rem;color:var(--gold);">${sub.score}/${sub.total} (${sub.pct}%)</div></div>
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Time</div><div>${sub.timeTaken||'—'}</div></div>
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Status</div><div style="color:${sub.pct>=(test.passPercent||50)?'var(--green)':'var(--red)'};font-weight:700;">${sub.pct>=(test.passPercent||50)?'✅ PASSED':'❌ FAILED'}</div></div>
@@ -2952,7 +2979,7 @@ async function loadLeaderboard() {
     el.innerHTML=`<table><thead><tr><th>#</th><th>Student</th><th>Best Score</th><th>Tests Taken</th><th>Avg Score</th></tr></thead><tbody>
       ${sorted.map((s,i)=>`<tr>
         <td style="font-weight:700;color:${i===0?'var(--gold)':i===1?'#C0C0C0':i===2?'#CD7F32':'rgba(255,255,255,.35)'};">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
-        <td style="color:#fff;font-weight:500;">${s.name}</td>
+        <td style="color:#fff;font-weight:500;">${escHTML(s.name)}</td>
         <td>${scorePill(s.bestPct)}</td>
         <td style="color:rgba(255,255,255,.5);">${s.tests}</td>
         <td>${scorePill(Math.round(s.totalScore/s.tests))}</td>
@@ -3057,9 +3084,13 @@ function safeQHTML(text) {
   s = s.replace(/&lt;(\/?)(b|i|u|mark|sup)&gt;/gi, '<$1$2>');
   return s;
 }
+// Strict plain-text HTML escaper (for untrusted student names, phones, pending MCQs).
+function escHTML(v) {
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 // Safe for HTML attribute values (prevents a " in option text from breaking markup).
 function escAttr(v) {
-  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 // Strip HTML for plain-text contexts like jsPDF.
 function stripTags(v) {
@@ -3140,18 +3171,18 @@ function loadPendingMCQs() {
       <div class="test-item" style="margin-bottom:1rem;flex-direction:column;align-items:flex-start;">
         <div style="width:100%;">
           <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap;">
-            <span style="font-size:.62rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;">${m.subject||'—'}</span>
-            <span style="font-size:.65rem;color:rgba(255,255,255,.3);">By: <b style="color:rgba(255,255,255,.55);">${m.name||'Anonymous'}</b></span>
+            <span style="font-size:.62rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;">${escHTML(m.subject||'—')}</span>
+            <span style="font-size:.65rem;color:rgba(255,255,255,.3);">By: <b style="color:rgba(255,255,255,.55);">${escHTML(m.name||'Anonymous')}</b></span>
           </div>
-          <div style="font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.5rem;line-height:1.5;">${m.question}</div>
+          <div style="font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.5rem;line-height:1.5;">${escHTML(m.question)}</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem .75rem;margin-bottom:.4rem;">
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.6)'};">A.</b> ${m.optA||''}</div>
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.6)'};">B.</b> ${m.optB||''}</div>
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.6)'};">C.</b> ${m.optC||''}</div>
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='D'?'#10B981':'rgba(255,255,255,.6)'};">D.</b> ${m.optD||''}</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.6)'};">A.</b> ${escHTML(m.optA||'')}</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.6)'};">B.</b> ${escHTML(m.optB||'')}</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.6)'};">C.</b> ${escHTML(m.optC||'')}</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='D'?'#10B981':'rgba(255,255,255,.6)'};">D.</b> ${escHTML(m.optD||'')}</div>
           </div>
-          <div style="font-size:.72rem;color:var(--green);margin-bottom:.3rem;">✅ Correct: <b>${m.correct}</b></div>
-          ${m.description?`<div style="font-size:.72rem;color:rgba(255,255,255,.35);background:rgba(255,255,255,.03);border-radius:6px;padding:.4rem .6rem;margin-top:.3rem;">📖 ${m.description}</div>`:''}
+          <div style="font-size:.72rem;color:var(--green);margin-bottom:.3rem;">✅ Correct: <b>${escHTML(m.correct)}</b></div>
+          ${m.description?`<div style="font-size:.72rem;color:rgba(255,255,255,.35);background:rgba(255,255,255,.03);border-radius:6px;padding:.4rem .6rem;margin-top:.3rem;">📖 ${escHTML(m.description)}</div>`:''}
         </div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06);width:100%;">
           <button class="btn btn-green btn-sm" onclick="publishPendingMCQ('${id}')">✅ Publish</button>
@@ -3251,17 +3282,17 @@ function renderManageMCQs(entries) {
     <div class="test-item" style="margin-bottom:.65rem;flex-direction:column;align-items:flex-start;">
       <div style="width:100%;">
         <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;flex-wrap:wrap;">
-          <span style="font-size:.6rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.12rem .45rem;border-radius:4px;">${m.subjectKey||'—'}</span>
-          ${m.addedBy?`<span style="font-size:.62rem;color:rgba(255,255,255,.3);">By: ${m.addedBy}</span>`:''}
+          <span style="font-size:.6rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.12rem .45rem;border-radius:4px;">${escHTML(m.subjectKey||'—')}</span>
+          ${m.addedBy?`<span style="font-size:.62rem;color:rgba(255,255,255,.3);">By: ${escHTML(m.addedBy)}</span>`:''}
         </div>
-        <div style="font-size:.85rem;font-weight:600;color:#fff;line-height:1.5;margin-bottom:.35rem;">${m.question||''}</div>
+        <div style="font-size:.85rem;font-weight:600;color:#fff;line-height:1.5;margin-bottom:.35rem;">${safeQHTML(m.question||'')}</div>
         <div style="font-size:.72rem;color:rgba(255,255,255,.4);">
-          <b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.5)'};">A.</b> ${m.optA||''}
-          &nbsp;|&nbsp;<b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.5)'};">B.</b> ${m.optB||''}
-          &nbsp;|&nbsp;<b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.5)'};">C.</b> ${m.optC||''}
-          &nbsp;|&nbsp;<b style="color:${m.correct==='D'?'#10B981':'rgba(255,255,255,.5)'};">D.</b> ${m.optD||''}
+          <b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.5)'};">A.</b> ${safeQHTML(m.optA||'')}
+          &nbsp;|&nbsp;<b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.5)'};">B.</b> ${safeQHTML(m.optB||'')}
+          &nbsp;|&nbsp;<b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.5)'};">C.</b> ${safeQHTML(m.optC||'')}
+          &nbsp;|&nbsp;<b style="color:${m.correct==='D'?'#10B981':'rgba(255,255,255,.5)'};">D.</b> ${safeQHTML(m.optD||'')}
         </div>
-        ${m.description?`<div style="font-size:.68rem;color:rgba(255,255,255,.3);margin-top:.25rem;">📖 ${m.description}</div>`:''}
+        ${m.description?`<div style="font-size:.68rem;color:rgba(255,255,255,.3);margin-top:.25rem;">📖 ${safeQHTML(m.description)}</div>`:''}
       </div>
       <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.65rem;padding-top:.55rem;border-top:1px solid rgba(255,255,255,.05);width:100%;">
         <button class="btn btn-sm" style="background:rgba(21,101,216,.15);border:1px solid rgba(21,101,216,.3);color:#60A5FA;" onclick="editManagedMCQ('${m.subjectKey}','${m.id}')">✏️ Edit</button>

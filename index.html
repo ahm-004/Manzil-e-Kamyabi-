@@ -958,9 +958,9 @@ body{padding-bottom:70px;}
       <li>
         <a href="#tests">🎯 Tests <span class="arr">▾</span></a>
         <div class="dropdown">
-          <a href="#tests" onclick="setTimeout(()=>switchTest('mock',document.querySelector('.tstab')),200)">⏱️ Mock Tests</a>
-          <a href="#tests" onclick="setTimeout(()=>switchTest('live',document.querySelectorAll('.tstab')[1]),200)">🔴 Live Tests</a>
-          <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('.tstab')[2]),200)">🏆 Competitions</a>
+          <a href="#tests" onclick="setTimeout(()=>switchTest('mock',document.querySelector('#tests .tstab')),200)">⏱️ Mock Tests</a>
+          <a href="#tests" onclick="setTimeout(()=>switchTest('live',document.querySelectorAll('#tests .tstab')[1]),200)">🔴 Live Tests</a>
+          <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200)">🏆 Competitions</a>
         </div>
       </li>
       <li><a href="#progress">📊 Progress</a></li>
@@ -971,7 +971,7 @@ body{padding-bottom:70px;}
   <div class="nav-right">
     <button class="btn-toggle" onclick="openSearchModal()" title="Search">🔍</button>
     <button class="btn-toggle" onclick="toggleThemePanel()" title="Change Theme">🎨</button>
-    <a href="#quiz" class="btn btn-gold btn-sm">Join Now</a>
+    <a href="#tests" class="btn btn-gold btn-sm">Join Now</a>
     <button class="hamburger" id="hbg" onclick="toggleMob()">
       <span></span><span></span><span></span>
     </button>
@@ -1025,10 +1025,10 @@ body{padding-bottom:70px;}
   <a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200);toggleMob()">🏛️ Universities</a>
   <a href="#mcqbank" onclick="toggleMob()">🧠 MCQ Bank</a>
   <span class="mob-section">Tests</span>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('quiz',document.querySelector('.tstab')),200);toggleMob()">🎯 MCQ Practice</a>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('mock',document.querySelectorAll('.tstab')[1]),200);toggleMob()">⏱️ Mock Tests</a>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('live',document.querySelectorAll('.tstab')[2]),200);toggleMob()">🔴 Live Tests</a>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('.tstab')[3]),200);toggleMob()">🏆 Competitions</a>
+  <a href="#mcqbank" onclick="toggleMob()">🎯 MCQ Practice</a>
+  <a href="#tests" onclick="setTimeout(()=>switchTest('mock',document.querySelectorAll('#tests .tstab')[0]),200);toggleMob()">⏱️ Mock Tests</a>
+  <a href="#tests" onclick="setTimeout(()=>switchTest('live',document.querySelectorAll('#tests .tstab')[1]),200);toggleMob()">🔴 Live Tests</a>
+  <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200);toggleMob()">🏆 Competitions</a>
   <span class="mob-section">More</span>
   <a href="#progress" onclick="toggleMob()">📊 Progress & Rankings</a>
   <a href="#create-quiz" onclick="toggleMob()">🛠️ Create Quiz — Rs.200</a>
@@ -1048,7 +1048,7 @@ body{padding-bottom:70px;}
         <p class="hero-desc">Best platform for Entry Test Preparation, Past Papers, MCQs, Mock Tests & University Guidance for QUEST, MUET, MDCAT, IBA and more.</p>
         <div class="hero-btns">
           <a href="#tests" class="btn btn-gold btn-lg">Start Mock Test →</a>
-          <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelector('.tstab:nth-child(4)')),300)" class="btn btn-ghost-white btn-lg">Join Competition</a>
+          <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),300)" class="btn btn-ghost-white btn-lg">Join Competition</a>
           <a href="#resources" class="btn btn-ghost-white btn-lg">Past Papers</a>
         </div>
         <div class="hero-stats">
@@ -1570,9 +1570,9 @@ body{padding-bottom:70px;}
         <a href="#" class="soc" title="Telegram">✈️</a>
       </div>
     </div>
-    <div class="fc"><h4>Past Papers</h4><a href="#papers">QUEST Papers</a><a href="#papers">MUET Papers</a><a href="#papers">MDCAT Papers</a><a href="#papers">IBA Sukkur</a><a href="#papers">ECAT Papers</a></div>
-    <div class="fc"><h4>Preparation</h4><a href="#prep">Engineering</a><a href="#prep">MDCAT</a><a href="#prep">Computer Science</a><a href="#quiz">Mock Tests</a><a href="#competition">Competitions</a></div>
-    <div class="fc"><h4>Quick Links</h4><a href="#university">University Guide</a><a href="#create-quiz">Create Quiz — Rs.200</a><a href="#dashboard">Dashboard</a><a href="https://wa.me/923073179891" target="_blank">WhatsApp Support</a><a href="#contact">Contact Us</a></div>
+    <div class="fc"><h4>Past Papers</h4><a href="#resources">QUEST Papers</a><a href="#resources">MUET Papers</a><a href="#resources">MDCAT Papers</a><a href="#resources">IBA Sukkur</a><a href="#resources">ECAT Papers</a></div>
+    <div class="fc"><h4>Preparation</h4><a href="#mcqbank">Engineering</a><a href="#mcqbank">MDCAT</a><a href="#mcqbank">Computer Science</a><a href="#tests">Mock Tests</a><a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200)">Competitions</a></div>
+    <div class="fc"><h4>Quick Links</h4><a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200)">University Guide</a><a href="#create-quiz">Create Quiz — Rs.200</a><a href="#progress">Dashboard</a><a href="https://wa.me/923073179891" target="_blank">WhatsApp Support</a><a href="#contact">Contact Us</a></div>
   </div>
   <div class="footer-bottom">
     <span>© 2025 Manzil-e-Kamyabi. All Rights Reserved. Admin: Ahmed Jamali</span>
@@ -1837,7 +1837,7 @@ async function renderLB(key){
       const bc = rank===1?'b-gold':rank===2?'b-blue':rank===3?'b-green':'b-blue';
       return `<div class="lb-row">
         <div class="lb-rank ${cls}">${rank<=3?medal:rank}</div>
-        <div><div class="lb-name">${r.name}</div><div class="lb-name lb-sub">${r.sub}</div></div>
+        <div><div class="lb-name">${safeHTML(r.name)}</div><div class="lb-name lb-sub">${safeHTML(r.sub)}</div></div>
         <div class="lb-score-col"><div class="lb-score-num">${r.score}/${r.total}</div><div class="lb-score-pct">${r.pct}%</div></div>
         <div class="lb-badge-col"><span class="badge ${bc}">${badge}</span></div>
       </div>`;
@@ -1860,7 +1860,7 @@ function startQuiz(idx){
   const shuffled = [...bank].sort(()=>Math.random()-.5);
   const qs = shuffled.slice(0, Math.min(qt.qs, shuffled.length));
   quiz = {
-    title:qt.title, questions:qs, current:0,
+    _idx:idx, title:qt.title, questions:qs, current:0,
     answers:new Array(qs.length).fill(null),
     marked:new Array(qs.length).fill(false),
     timeLeft:qt.time*60, neg:qt.neg,
@@ -1876,7 +1876,7 @@ function startQuiz(idx){
   else document.getElementById('qeNeg').innerHTML='';
   renderQuestion();
   startTimer();
-  window.scrollTo({top:document.getElementById('quiz').offsetTop-70,behavior:'smooth'});
+  window.scrollTo({top:document.getElementById('tests').offsetTop-70,behavior:'smooth'});
 }
 
 function renderQuestion(){
@@ -1938,7 +1938,7 @@ function finishQuiz(){
   const es=(elapsed%60).toString().padStart(2,'0');
   let correct=0,wrong=0,skipped=0;
   quiz.questions.forEach((q,i)=>{
-    if(quiz.answers[i]===null) skippedped++;
+    if(quiz.answers[i]===null) skipped++;
     else if(quiz.answers[i]===q.ans) correct++;
     else wrong++;
   });
@@ -1958,14 +1958,14 @@ function finishQuiz(){
   document.getElementById('qrTotal').textContent=`/ ${total}`;
   document.getElementById('qrStatus').textContent=pass?'🎉 Passed!':'😔 Failed';
   document.getElementById('qrStatus').style.color=pass?'var(--green)':'var(--red)';
-  document.getElementById('qrSub').textContent=`${pct}% score — ${pct>=70?'Excellent':'pct>=50'?'Good':'Needs improvement'}`;
+  document.getElementById('qrSub').textContent=`${pct}% score — ${pct>=70?'Excellent':pct>=50?'Good':'Needs improvement'}`;
   document.getElementById('qrCorrect').textContent=correct;
   document.getElementById('qrWrong').textContent=wrong;
   document.getElementById('qrSkipped').textContent=skipped;
   document.getElementById('qrTime').textContent=`${em}:${es}`;
   document.getElementById('reviewList').innerHTML = quiz.questions.map((q,i)=>{
     const ua=quiz.answers[i]; const correct2=ua===q.ans;
-    const skippedped2=ua===null;
+    const skipped2=ua===null;
     return `<div class="rev-item ${skipped2?'':correct2?'correct-bg':'wrong-bg'}">
       <div class="rev-q">Q${i+1}. ${q.q}</div>
       <div class="rev-ans">
@@ -1980,11 +1980,11 @@ function finishQuiz(){
   // Save to Firebase if configured
   if(db && !FB_CONFIG.apiKey.includes('PASTE')){
     db.ref('results/general').push({
-      test:quiz.title, score, total, pct, correct, wrong, skippedped,
+      test:quiz.title, score, total, pct, correct, wrong, skipped,
       timeTaken:`${em}:${es}`, submittedAt:Date.now()
     });
   }
-  window.scrollTo({top:document.getElementById('quiz').offsetTop-70,behavior:'smooth'});
+  window.scrollTo({top:document.getElementById('tests').offsetTop-70,behavior:'smooth'});
 }
 
 function restartQuiz(){ startQuiz(quiz._idx||0); }
@@ -1999,7 +1999,7 @@ function shareWA(){
 }
 function startSubjectPractice(key){
   const idx = QUIZ_TYPES.findIndex(qt=>qt.id===key);
-  if(idx>=0){ document.getElementById('quiz').scrollIntoView({behavior:'smooth'}); setTimeout(()=>startQuiz(idx),600); }
+  if(idx>=0){ document.getElementById('tests').scrollIntoView({behavior:'smooth'}); setTimeout(()=>startQuiz(idx),600); }
 }
 
 // ═══════════════════════════════════════
@@ -2070,7 +2070,7 @@ function toggleThemePanel() {
 // Close theme panel on outside click
 document.addEventListener('click', e => {
   const panel = document.getElementById('themePanel');
-  const btn = document.querySelector('.btn-toggle');
+  const btn = document.querySelector('[onclick="toggleThemePanel()"]');
   if(panel && !panel.contains(e.target) && btn && !btn.contains(e.target)) {
     panel.classList.remove('open');
   }
@@ -2095,7 +2095,13 @@ function showToast(msg){
   t.textContent=msg; t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),3200);
 }
-function sendContact(){ showToast('✅ Message sent! We\'ll reply on WhatsApp soon.'); }
+function sendContact(){
+  const w=document.querySelector('.cf-wrap'); if(!w) return;
+  const name=w.querySelector('input[type=text]').value.trim(), ph=w.querySelector('input[type=tel]').value.trim(), msg=w.querySelector('textarea').value.trim();
+  if(!name||!msg){ showToast('Please enter your name and message.'); return; }
+  const text=`Name: ${name}\n${ph?'WhatsApp: '+ph+'\n':''}Message: ${msg}`;
+  window.open('https://wa.me/923073179891?text='+encodeURIComponent(text),'_blank');
+}
 
 
 // Fade observer
@@ -2147,9 +2153,11 @@ function loadAnnouncements(){
 let _raAllData = [];
 function loadResultsBoard() {
   if(!db) return;
-  db.ref('resultsBoard').orderByChild('date').limitToLast(20).once('value').then(snap=>{
+  db.ref('announcements').orderByChild('createdAt').limitToLast(20).once('value').then(snap=>{
     const data = snap.val()||{};
-    _raAllData = Object.values(data).sort((a,b)=>(b.date||0)-(a.date||0));
+    _raAllData = Object.values(data)
+      .map(a=>({...a, type: a.type || a.tag || 'announce'}))
+      .sort((a,b)=>(b.createdAt||b.date||0)-(a.createdAt||a.date||0));
     filterRA('all', document.querySelector('.ra-filter.active'));
   }).catch(()=>{});
 }
@@ -2157,22 +2165,25 @@ function filterRA(type, btn) {
   if(btn) { document.querySelectorAll('.ra-filter').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
   const grid = document.getElementById('raGrid');
   if(!grid) return;
-  const filtered = type==='all' ? _raAllData : _raAllData.filter(a=>a.type===type);
+  const filtered = type==='all' ? _raAllData : _raAllData.filter(a=> type==='announce' ? ['announce','notice','event'].includes(a.type) : a.type===type);
   if(!filtered.length) { grid.innerHTML='<div class="ra-empty">⏳ No announcements yet. Stay tuned!</div>'; return; }
-  const typeLabels = {result:'📊 Result',exam:'📝 Exam',merit:'🏆 Merit List',announce:'📢 Announcement'};
-  const typeClasses = {result:'ra-type-result',exam:'ra-type-exam',merit:'ra-type-merit',announce:'ra-type-announce'};
-  grid.innerHTML = filtered.map(a=>`
+  const typeLabels = {result:'📊 Result',exam:'📝 Exam',merit:'🏆 Merit List',announce:'📢 Announcement',notice:'📋 Notice',event:'🎯 Event'};
+  const typeClasses = {result:'ra-type-result',exam:'ra-type-exam',merit:'ra-type-merit',announce:'ra-type-announce',notice:'ra-type-announce',event:'ra-type-exam'};
+  grid.innerHTML = filtered.map(a=>{
+    const dateStr = typeof a.date === 'string' && a.date ? a.date : (a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-PK') : (a.date ? new Date(a.date).toLocaleDateString('en-PK') : ''));
+    return `
     <div class="ra-card fade">
       <div class="ra-card-top">
         <span class="ra-type ${typeClasses[a.type]||'ra-type-announce'}">${typeLabels[a.type]||'📢 Notice'}</span>
-        <div class="ra-title">${a.title||''}</div>
-        <div class="ra-desc">${a.detail||''}</div>
+        <div class="ra-title">${safeHTML(a.title||'')}</div>
+        <div class="ra-desc">${safeHTML(a.detail||'')}</div>
       </div>
       <div class="ra-card-bottom">
-        <span class="ra-date">${a.date?new Date(a.date).toLocaleDateString('en-PK'):''}</span>
-        ${a.link?`<a class="ra-link" href="${a.link}" target="_blank">View →</a>`:''}
+        <span class="ra-date">${safeHTML(dateStr)}</span>
+        ${a.link?`<a class="ra-link" href="${a.link}" target="_blank" rel="noopener">View →</a>`:''}
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   setTimeout(observeFade, 100);
 }
 
@@ -2772,7 +2783,7 @@ function switchRes(tab, btn) {
 
 // ══ TEST SUBTABS ══
 function switchTest(tab, btn) {
-  document.querySelectorAll('.tstab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('#tests .tstab').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.test-pane').forEach(p=>p.style.display='none');
   if(btn) btn.classList.add('active');
   document.getElementById('test-'+tab).style.display='block';
