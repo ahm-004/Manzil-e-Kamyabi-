@@ -366,6 +366,21 @@ let currentQIndex = -1;
 let currentPhase = null; // 'waiting' | 'question' | 'gap' | 'ended'
 let tickHandle = null;
 let waitRefStart = null;
+let hasParticipated = false;
+
+function compStateKey(){ return 'comp_' + compId + '_state'; }
+function saveCompState(){
+  if(!compId || !studentKey) return;
+  try {
+    localStorage.setItem(compStateKey(), JSON.stringify({
+      key: studentKey, name: studentName, phone: studentPhone,
+      answers, round2Answers, hasParticipated
+    }));
+  } catch(e){}
+}
+function clearCompState(){
+  try { localStorage.removeItem(compStateKey()); } catch(e){}
+}
 
 function safeHTML(text){
   if(text===undefined||text===null) return '';
@@ -433,9 +448,28 @@ window.addEventListener('DOMContentLoaded', async ()=>{
     const rSnap = await db.ref('compResults/'+compId+'/'+savedKey).once('value');
     if(rSnap.exists()){
       studentKey = savedKey;
+      clearCompState();
       renderFinalResult(rSnap.val());
       return;
     }
+    // Recover mid-competition progress on page refresh
+    try {
+      const rawState = localStorage.getItem(compStateKey());
+      if(rawState){
+        const st = JSON.parse(rawState);
+        if(st && st.key === savedKey && st.name){
+          studentKey = st.key;
+          studentName = st.name;
+          studentPhone = st.phone || '';
+          if(Array.isArray(st.answers) && st.answers.length === answers.length) answers = st.answers;
+          if(Array.isArray(st.round2Answers)) round2Answers = st.round2Answers;
+          hasParticipated = !!st.hasParticipated;
+          waitRefStart = serverNow();
+          startClock();
+          return;
+        }
+      }
+    } catch(e){}
   }
 
   showScreen('nameScreen');
@@ -461,6 +495,7 @@ async function joinCompetition(){
   waitRefStart = serverNow();
   studentKey = key;
   localStorage.setItem('comp_'+compId+'_key', studentKey);
+  saveCompState();
   showScreen('waitingScreen');
   startClock();
 }
@@ -504,7 +539,7 @@ function tick(){
     if(currentPhase !== 'ended'){
       currentPhase = 'ended';
       clearInterval(tickHandle);
-      if(currentQIndex === -1) showLateJoinScreen();
+      if(currentQIndex === -1 && !hasParticipated) showLateJoinScreen();
       else finishCompetition();
     }
     return;
@@ -567,6 +602,8 @@ function updateRing(remainMs, totalMs){
 // QUESTION RENDER
 // ════════════════════════════════════════
 function renderQuestion(idx){
+  hasParticipated = true;
+  saveCompState();
   const q = comp.questions[idx];
   showScreen('questionScreen');
   document.getElementById('qNumLabel').textContent = `Question ${idx+1} of ${comp.questions.length}`;
@@ -579,6 +616,13 @@ function renderQuestion(idx){
       <div class="opt-letter">${letters[i]}</div>
       <div>${safeHTML(opt)}</div>
     </div>`).join('');
+  if(answers[idx] !== null && answers[idx] !== undefined){
+    answeredThisQ = true;
+    document.querySelectorAll('.opt').forEach(o=>o.classList.add('locked'));
+    const selEl = document.getElementById('opt'+answers[idx]);
+    if(selEl) selEl.classList.add('selected');
+    document.getElementById('answeredTag').classList.remove('hidden');
+  }
   renderProgressDots(idx);
 }
 
@@ -596,6 +640,7 @@ function selectAnswer(qIdx, optIdx){
   if(answeredThisQ || qIdx !== currentQIndex) return;
   answeredThisQ = true;
   answers[qIdx] = optIdx;
+  saveCompState();
   document.querySelectorAll('.opt').forEach(o=>o.classList.add('locked'));
   document.getElementById('opt'+optIdx).classList.add('selected');
   document.getElementById('answeredTag').classList.remove('hidden');
@@ -695,6 +740,7 @@ async function finishCompetition(){
   };
   try{
     await db.ref(`compResults/${compId}/${studentKey}`).set(payload);
+    clearCompState();
   }catch(e){ console.error('Submit failed', e); }
   const snap = await db.ref(`compResults/${compId}/${studentKey}`).once('value');
   renderFinalResult(snap.val() || payload);
@@ -857,6 +903,7 @@ function renderRound2Question(idx){
     ? `<span class="spectator-badge">👀 Spectating — Tiebreaker</span>`
     : `<span class="round-badge">🏆 Tiebreaker Round</span>`;
   document.getElementById('qNumLabel').textContent = `Tiebreaker Q${idx+1} of ${comp.round2.questions.length}`;
+  document.getElementById('thQcount').textContent = `R2 Q${idx+1} / ${comp.round2.questions.length}`;
   document.getElementById('qText').textContent = q.text;
   document.getElementById('answeredTag').classList.add('hidden');
   const letters = ['A','B','C','D'];
@@ -873,6 +920,7 @@ function selectRound2Answer(qIdx, optIdx){
   if(round2Mode!=='tied' || round2AnsweredThisQ || qIdx !== round2CurrentQIndex) return;
   round2AnsweredThisQ = true;
   round2Answers[qIdx] = optIdx;
+  saveCompState();
   document.querySelectorAll('.opt').forEach(o=>o.classList.add('locked'));
   document.getElementById('opt'+optIdx).classList.add('selected');
   document.getElementById('answeredTag').classList.remove('hidden');
