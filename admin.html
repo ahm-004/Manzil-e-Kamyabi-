@@ -39,22 +39,22 @@ body{font-family:var(--font-b);background:#060E1A;color:#E2EAF8;min-height:100vh
 .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 20%,rgba(245,184,0,.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(21,101,216,.05) 0%,transparent 60%),#060E1A;}
 .login-box{width:100%;max-width:420px;background:#0F1E35;border:1px solid rgba(245,184,0,.15);border-radius:var(--r2);padding:2.5rem;margin:1rem;}
 .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem;}
-.ll-mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:900;font-size:1rem;color:var(--navy);}
-.login-logo h1{font-family:var(--font-d);font-size:.95rem;font-weight:800;color:#fff;}
+.ll-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:900;font-size:1rem;color:var(--navy);}
+.login-logo h1{font-family:var(--font-d);font-size:1rem;font-weight:800;color:#fff;}
 .login-logo span{font-size:.62rem;color:var(--gold);display:block;}
-.login-box h2{font-family:var(--font-d);font-size:1.3rem;font-weight:800;margin-bottom:.3rem;}
-.login-box p{font-size:.82rem;color:rgba(255,255,255,.45);margin-bottom:1.75rem;}
+.login-box h2{font-family:var(--font-d);font-size:1.125rem;font-weight:800;margin-bottom:.3rem;}
+.login-box p{font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:1.75rem;}
 .f{margin-bottom:1rem;}
-.f label{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-bottom:.4rem;}
-.f input{width:100%;padding:.72rem 1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);color:#fff;font-size:.88rem;font-family:var(--font-b);outline:none;transition:border-color .2s;}
+.f label{display:block;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-bottom:.4rem;}
+.f input{width:100%;padding:.72rem 1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);color:#fff;font-size:0.875rem;font-family:var(--font-b);outline:none;transition:border-color .2s;}
 .f input:focus{border-color:var(--gold);}
 .f input::placeholder{color:rgba(255,255,255,.25);}
-.err{font-size:.78rem;color:var(--red);margin-bottom:.85rem;display:none;}
-.setup-warn{background:rgba(245,184,0,.08);border:1px solid rgba(245,184,0,.2);border-radius:var(--r);padding:.9rem 1rem;font-size:.78rem;color:var(--gold);line-height:1.6;margin-bottom:1.25rem;display:none;}
-.setup-warn b{display:block;font-size:.82rem;margin-bottom:.25rem;}
+.err{font-size:0.78rem;color:var(--red);margin-bottom:.85rem;display:none;}
+.setup-warn{background:rgba(245,184,0,.08);border:1px solid rgba(245,184,0,.2);border-radius:var(--r);padding:.9rem 1rem;font-size:0.78rem;color:var(--gold);line-height:1.6;margin-bottom:1.25rem;display:none;}
+.setup-warn b{display:block;font-size:0.78rem;margin-bottom:.25rem;}
 
 /* ── BUTTONS ── */
-.btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-family:var(--font-b);font-weight:600;border-radius:var(--r);transition:all .2s;font-size:.875rem;}
+.btn{display:inline-flex;align-items:center;gap:6px;border:none;cursor:pointer;font-family:var(--font-b);font-weight:600;border-radius:var(--r);transition:all .2s;font-size:0.875rem;}
 .btn-gold{background:var(--gold);color:var(--navy);padding:.72rem 1.5rem;}
 .btn-gold:hover{background:var(--gold2);}
 .btn-blue{background:var(--blue);color:#fff;padding:.72rem 1.5rem;}
@@ -69,39 +69,39 @@ body{font-family:var(--font-b);background:#060E1A;color:#E2EAF8;min-height:100vh
 /* ── TOGGLE SWITCH ── */
 .switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0;}
 .switch input{opacity:0;width:0;height:0;}
-.switch-track{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-radius:30px;transition:.25s;}
+.switch-track{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);border-radius:20px;transition:.25s;}
 .switch-track::before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s;}
 .switch input:checked + .switch-track{background:var(--gold);border-color:var(--gold);}
 .switch input:checked + .switch-track::before{transform:translateX(20px);background:var(--navy);}
 
-.btn-sm{padding:.42rem .85rem;font-size:.75rem;}
+.btn-sm{padding:.42rem .85rem;font-size:0.78rem;}
 .btn-full{width:100%;justify-content:center;}
 
 /* ── DASHBOARD ── */
 #dashboard{display:none;min-height:100vh;}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;background:rgba(6,14,26,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,184,0,.1);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;}
 .tb-brand{display:flex;align-items:center;gap:9px;}
-.tb-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:900;font-size:.82rem;color:var(--navy);}
-.tb-title{font-family:var(--font-d);font-size:.88rem;font-weight:700;color:#fff;}
+.tb-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:900;font-size:0.78rem;color:var(--navy);}
+.tb-title{font-family:var(--font-d);font-size:0.875rem;font-weight:700;color:#fff;}
 .tb-title span{color:var(--gold);}
 .tb-right{display:flex;align-items:center;gap:.6rem;}
-.tb-user{font-size:.75rem;color:rgba(255,255,255,.45);}
+.tb-user{font-size:0.78rem;color:rgba(255,255,255,.45);}
 .layout{display:flex;padding-top:60px;min-height:100vh;}
 .sidebar{width:220px;flex-shrink:0;background:#0A1628;border-right:1px solid rgba(255,255,255,.06);padding:1.25rem 0;position:fixed;top:60px;bottom:0;left:0;overflow-y:auto;}
 .sb-section{padding:0 .9rem;margin-bottom:1.25rem;}
 .sb-label{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.25);padding:0 .5rem;margin-bottom:.4rem;}
-.nav-btn{display:flex;align-items:center;gap:9px;padding:.58rem .75rem;border-radius:8px;font-size:.8rem;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:var(--font-b);}
+.nav-btn{display:flex;align-items:center;gap:9px;padding:.58rem .75rem;border-radius:8px;font-size:0.78rem;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:var(--font-b);}
 .nav-btn:hover{background:rgba(255,255,255,.05);color:#fff;}
 .nav-btn.active{background:rgba(245,184,0,.1);color:var(--gold);}
-.nav-btn .ni{font-size:.95rem;width:18px;text-align:center;}
+.nav-btn .ni{font-size:1rem;width:18px;text-align:center;}
 .main{margin-left:220px;flex:1;padding:2rem;}
 
 /* ── TABS ── */
 .tab-pane{display:none;}
 .tab-pane.active{display:block;}
 .page-head{margin-bottom:1.75rem;}
-.page-head h1{font-family:var(--font-d);font-size:1.35rem;font-weight:800;margin-bottom:.25rem;}
-.page-head p{font-size:.8rem;color:rgba(255,255,255,.4);}
+.page-head h1{font-family:var(--font-d);font-size:1.5rem;font-weight:800;margin-bottom:.25rem;}
+.page-head p{font-size:0.78rem;color:rgba(255,255,255,.4);}
 
 /* ── CARDS ── */
 .card{background:#0F1E35;border:1px solid rgba(255,255,255,.07);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.25rem;}
@@ -112,7 +112,7 @@ body{font-family:var(--font-b);background:#060E1A;color:#E2EAF8;min-height:100vh
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
 .fi{margin-bottom:.9rem;}
 .fi label{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-bottom:.38rem;}
-.fi input,.fi select,.fi textarea{width:100%;padding:.62rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:.85rem;font-family:var(--font-b);outline:none;transition:border-color .2s;resize:vertical;}
+.fi input,.fi select,.fi textarea{width:100%;padding:.62rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:0.875rem;font-family:var(--font-b);outline:none;transition:border-color .2s;resize:vertical;}
 .fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--gold);}
 .fi input::placeholder,.fi textarea::placeholder{color:rgba(255,255,255,.2);}
 .fi select option{background:#0F1E35;}
@@ -126,15 +126,15 @@ body{font-family:var(--font-b);background:#060E1A;color:#E2EAF8;min-height:100vh
 .qt-mcq{background:rgba(21,101,216,.15);color:#60A5FA;}
 .qt-tf{background:rgba(16,185,129,.15);color:var(--green);}
 .qt-short{background:rgba(139,92,246,.15);color:#A78BFA;}
-.q-del{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.25);font-size:.95rem;transition:color .2s;padding:3px;}
+.q-del{background:none;border:none;cursor:pointer;color:rgba(255,255,255,.25);font-size:1rem;transition:color .2s;padding:3px;}
 .q-del:hover{color:var(--red);}
 .opt-row{display:flex;align-items:center;gap:.55rem;margin-bottom:.45rem;}
-.opt-row input[type=text]{flex:1;padding:.48rem .75rem;background:#060E1A;border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:.82rem;font-family:var(--font-b);outline:none;transition:border-color .2s;}
+.opt-row input[type=text]{flex:1;padding:.48rem .75rem;background:#060E1A;border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:0.78rem;font-family:var(--font-b);outline:none;transition:border-color .2s;}
 .opt-row input[type=text]:focus{border-color:var(--gold);}
 .opt-row input[type=text]::placeholder{color:rgba(255,255,255,.2);}
 .opt-radio{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;flex-shrink:0;}
 .opt-lbl{font-size:.68rem;color:rgba(255,255,255,.35);white-space:nowrap;}
-.add-opt{background:none;border:1px dashed rgba(255,255,255,.12);color:rgba(255,255,255,.3);border-radius:6px;padding:.3rem .7rem;font-size:.72rem;cursor:pointer;font-family:var(--font-b);transition:all .2s;margin-top:.2rem;}
+.add-opt{background:none;border:1px dashed rgba(255,255,255,.12);color:rgba(255,255,255,.3);border-radius:8px;padding:.3rem .7rem;font-size:0.78rem;cursor:pointer;font-family:var(--font-b);transition:all .2s;margin-top:.2rem;}
 .add-opt:hover{border-color:var(--gold);color:var(--gold);}
 .q-actions{display:flex;gap:.5rem;flex-wrap:wrap;}
 
@@ -142,13 +142,13 @@ body{font-family:var(--font-b);background:#060E1A;color:#E2EAF8;min-height:100vh
 .test-list{display:flex;flex-direction:column;gap:.65rem;}
 .test-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:1.1rem 1.35rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.85rem;transition:border-color .2s;}
 .test-item:hover{border-color:rgba(245,184,0,.2);}
-.ti-info h3{font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
+.ti-info h3{font-size:0.875rem;font-weight:600;color:#fff;margin-bottom:.2rem;}
 .ti-meta{display:flex;gap:.85rem;flex-wrap:wrap;}
 .ti-tag{font-family:var(--font-m);font-size:.65rem;color:rgba(255,255,255,.35);}
 .ti-actions{display:flex;gap:.45rem;align-items:center;}
 .link-row{margin-top:.65rem;display:flex;align-items:center;gap:.5rem;background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:.45rem .75rem;}
-.link-text{font-family:var(--font-m);font-size:.7rem;color:var(--gold);flex:1;word-break:break-all;}
-.copy-btn{background:rgba(245,184,0,.1);border:none;color:var(--gold);border-radius:6px;padding:.25rem .55rem;font-size:.65rem;cursor:pointer;font-family:var(--font-b);font-weight:600;white-space:nowrap;transition:background .2s;}
+.link-text{font-family:var(--font-m);font-size:0.78rem;color:var(--gold);flex:1;word-break:break-all;}
+.copy-btn{background:rgba(245,184,0,.1);border:none;color:var(--gold);border-radius:8px;padding:.25rem .55rem;font-size:.65rem;cursor:pointer;font-family:var(--font-b);font-weight:600;white-space:nowrap;transition:background .2s;}
 .copy-btn:hover{background:rgba(245,184,0,.2);}
 
 /* ── RESULTS TABLE ── */
@@ -156,31 +156,31 @@ body{font-family:var(--font-b);background:#060E1A;color:#E2EAF8;min-height:100vh
 
 /* ── PER-TEST RESULT CARDS ── */
 .rtc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.85rem;margin-bottom:1.5rem;}
-.rtc-card{background:rgba(255,255,255,.035);border:1.5px solid rgba(255,255,255,.08);border-radius:14px;padding:1.1rem;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
+.rtc-card{background:rgba(255,255,255,.035);border:1.5px solid rgba(255,255,255,.08);border-radius:12px;padding:1.1rem;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;}
 .rtc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,184,0,.06),transparent 60%);opacity:0;transition:opacity .22s;}
 .rtc-card:hover{border-color:rgba(245,184,0,.35);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.35);}
 .rtc-card:hover::before{opacity:1;}
 .rtc-card.active{border-color:var(--gold);background:rgba(245,184,0,.07);box-shadow:0 0 0 1px var(--gold),0 10px 28px rgba(245,184,0,.12);}
 .rtc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;}
-.rtc-count{font-family:var(--font-m);font-size:.68rem;font-weight:700;color:var(--gold);background:rgba(245,184,0,.12);padding:.2rem .55rem;border-radius:6px;}
-.rtc-title{font-family:var(--font-d);font-size:.88rem;font-weight:700;color:#fff;margin-bottom:.45rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;}
-.rtc-stats{display:flex;gap:.9rem;font-size:.7rem;color:rgba(255,255,255,.4);}
+.rtc-count{font-family:var(--font-m);font-size:.68rem;font-weight:700;color:var(--gold);background:rgba(245,184,0,.12);padding:.2rem .55rem;border-radius:8px;}
+.rtc-title{font-family:var(--font-d);font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:.45rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em;}
+.rtc-stats{display:flex;gap:.9rem;font-size:0.78rem;color:rgba(255,255,255,.4);}
 .rtc-stats b{color:rgba(255,255,255,.75);font-family:var(--font-m);}
-.rtc-pdf-btn{position:absolute;top:.8rem;right:.8rem;width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.78rem;cursor:pointer;transition:all .2s;}
+.rtc-pdf-btn{position:absolute;top:.8rem;right:.8rem;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:0.78rem;cursor:pointer;transition:all .2s;}
 .rtc-pdf-btn:hover{background:var(--gold);border-color:var(--gold);}
 .rtc-all-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,rgba(245,184,0,.08),rgba(245,184,0,.02));border:1.5px dashed rgba(245,184,0,.3);}
-.rtc-all-card .rtc-icon{font-size:1.4rem;margin-bottom:.35rem;}
-.res-search{padding:.48rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:.82rem;font-family:var(--font-b);outline:none;width:210px;transition:border-color .2s;}
+.rtc-all-card .rtc-icon{font-size:1.5rem;margin-bottom:.35rem;}
+.res-search{padding:.48rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:0.78rem;font-family:var(--font-b);outline:none;width:210px;transition:border-color .2s;}
 .res-search:focus{border-color:var(--gold);}
 .res-search::placeholder{color:rgba(255,255,255,.2);}
-.res-filter{padding:.48rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:.82rem;font-family:var(--font-b);outline:none;}
+.res-filter{padding:.48rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-size:0.78rem;font-family:var(--font-b);outline:none;}
 .res-filter option{background:#0F1E35;}
-table{width:100%;border-collapse:collapse;font-size:.8rem;}
+table{width:100%;border-collapse:collapse;font-size:0.78rem;}
 th{text-align:left;padding:.6rem .9rem;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.06);}
 td{padding:.7rem .9rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(255,255,255,.6);}
 tr:last-child td{border-bottom:none;}
 tr:hover td{background:rgba(255,255,255,.015);color:rgba(255,255,255,.85);}
-.score-pill{display:inline-flex;align-items:center;padding:.2rem .6rem;border-radius:20px;font-size:.72rem;font-weight:700;font-family:var(--font-m);}
+.score-pill{display:inline-flex;align-items:center;padding:.2rem .6rem;border-radius:20px;font-size:0.78rem;font-weight:700;font-family:var(--font-m);}
 .sp-high{background:rgba(16,185,129,.12);color:var(--green);}
 .sp-mid{background:rgba(245,184,0,.12);color:var(--gold);}
 .sp-low{background:rgba(239,68,68,.12);color:var(--red);}
@@ -192,21 +192,21 @@ tr:hover td{background:rgba(255,255,255,.015);color:rgba(255,255,255,.85);}
 .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
 .stat-box{background:#0F1E35;border:1px solid rgba(255,255,255,.07);border-radius:var(--r2);padding:1.1rem 1.35rem;}
 .sb-label2{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.35);margin-bottom:.45rem;}
-.sb-val{font-family:var(--font-d);font-size:1.7rem;font-weight:800;color:var(--gold);}
+.sb-val{font-family:var(--font-d);font-size:1.5rem;font-weight:800;color:var(--gold);}
 .sb-sub{font-size:.68rem;color:rgba(255,255,255,.25);margin-top:.15rem;}
 
 /* ── PAPERS ADMIN ── */
 .papers-list{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem;}
 .paper-row{display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);gap:.75rem;flex-wrap:wrap;}
-.pr-info h4{font-size:.82rem;font-weight:600;color:#fff;margin-bottom:.15rem;}
-.pr-info .pr-meta{font-size:.7rem;color:rgba(255,255,255,.35);}
+.pr-info h4{font-size:0.78rem;font-weight:600;color:#fff;margin-bottom:.15rem;}
+.pr-info .pr-meta{font-size:0.78rem;color:rgba(255,255,255,.35);}
 .pr-actions{display:flex;gap:.4rem;}
 
 /* ── ANNOUNCEMENTS ── */
 .ann-list{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.25rem;}
 .ann-row{display:flex;align-items:flex-start;justify-content:space-between;padding:.85rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);gap:.75rem;}
-.ann-info h4{font-size:.82rem;font-weight:600;color:#fff;margin-bottom:.15rem;}
-.ann-info p{font-size:.73rem;color:rgba(255,255,255,.4);}
+.ann-info h4{font-size:0.78rem;font-weight:600;color:#fff;margin-bottom:.15rem;}
+.ann-info p{font-size:0.78rem;color:rgba(255,255,255,.4);}
 .ann-tag{font-size:.62rem;font-weight:700;padding:.15rem .45rem;border-radius:4px;margin-right:.4rem;}
 .at-exam{background:rgba(245,184,0,.12);color:var(--gold);}
 .at-event{background:rgba(16,185,129,.12);color:var(--green);}
@@ -214,12 +214,12 @@ tr:hover td{background:rgba(255,255,255,.015);color:rgba(255,255,255,.85);}
 
 /* ── SETUP GUIDE ── */
 .setup-step{display:flex;gap:.9rem;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:1.1rem;margin-bottom:.75rem;}
-.ss-num{width:30px;height:30px;border-radius:50%;flex-shrink:0;background:rgba(245,184,0,.12);border:1px solid rgba(245,184,0,.25);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:var(--gold);}
-.ss-body h4{font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.25rem;}
-.ss-body p{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.6;}
-.code-box{background:#060E1A;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.85rem 1rem;margin-top:.6rem;font-family:var(--font-m);font-size:.72rem;color:rgba(255,255,255,.55);white-space:pre-wrap;word-break:break-all;line-height:1.8;}
-code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;border-radius:3px;font-family:var(--font-m);font-size:.75rem;}
-.step-success{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.18);border-radius:var(--r);padding:1rem 1.1rem;margin-top:.5rem;font-size:.8rem;color:var(--green);}
+.ss-num{width:30px;height:30px;border-radius:50%;flex-shrink:0;background:rgba(245,184,0,.12);border:1px solid rgba(245,184,0,.25);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:800;color:var(--gold);}
+.ss-body h4{font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:.25rem;}
+.ss-body p{font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.6;}
+.code-box{background:#060E1A;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.85rem 1rem;margin-top:.6rem;font-family:var(--font-m);font-size:0.78rem;color:rgba(255,255,255,.55);white-space:pre-wrap;word-break:break-all;line-height:1.8;}
+code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;border-radius:3px;font-family:var(--font-m);font-size:0.78rem;}
+.step-success{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.18);border-radius:var(--r);padding:1rem 1.1rem;margin-top:.5rem;font-size:0.78rem;color:var(--green);}
 
 /* ── MODAL ── */
 .modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
@@ -227,11 +227,11 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
 .modal{background:#0F1E35;border:1px solid rgba(245,184,0,.15);border-radius:var(--r2);width:100%;max-width:620px;max-height:88vh;overflow-y:auto;padding:2rem;margin:1rem;}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.35rem;}
 .modal-head h2{font-family:var(--font-d);font-size:1rem;font-weight:800;color:#fff;}
-.modal-close{background:none;border:none;font-size:1.2rem;cursor:pointer;color:rgba(255,255,255,.35);transition:color .2s;}
+.modal-close{background:none;border:none;font-size:1.125rem;cursor:pointer;color:rgba(255,255,255,.35);transition:color .2s;}
 .modal-close:hover{color:#fff;}
 
 /* ── TOAST ── */
-.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#0F1E35;border:1px solid rgba(245,184,0,.25);color:#fff;padding:.8rem 1.2rem;border-radius:10px;font-size:.82rem;max-width:310px;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;background:#0F1E35;border:1px solid rgba(245,184,0,.25);color:#fff;padding:.8rem 1.2rem;border-radius:12px;font-size:0.78rem;max-width:310px;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;}
 .toast.show{transform:translateY(0);opacity:1;}
 .toast.success{border-color:rgba(16,185,129,.35);}
 .toast.error{border-color:rgba(239,68,68,.35);}
@@ -248,7 +248,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
 .mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:#0A1628;border-top:1px solid rgba(245,184,0,.15);padding:.4rem .5rem;gap:.25rem;}
 .mn-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.4rem .2rem;border:none;background:none;cursor:pointer;border-radius:8px;transition:all .2s;font-family:'Inter',sans-serif;}
 .mn-btn span{font-size:.58rem;font-weight:600;color:rgba(255,255,255,.45);}
-.mn-btn .ni,.mn-btn > :first-child{font-size:1.1rem;}
+.mn-btn .ni,.mn-btn > :first-child{font-size:1.125rem;}
 .mn-btn.active{background:rgba(245,184,0,.12);}
 .mn-btn.active span{color:var(--gold);}
 @media(max-width:768px){
@@ -261,14 +261,15 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
   .tb-user{display:none;}
 }
 
-.math-btn{padding:.25rem .5rem;border-radius:6px;border:1px solid rgba(245,184,0,.2);background:rgba(245,184,0,.06);color:var(--gold);font-size:.75rem;cursor:pointer;font-family:"Courier New",monospace;transition:all .15s;margin:.15rem;}
+.math-btn{padding:.25rem .5rem;border-radius:8px;border:1px solid rgba(245,184,0,.2);background:rgba(245,184,0,.06);color:var(--gold);font-size:0.78rem;cursor:pointer;font-family:"Courier New",monospace;transition:all .15s;margin:.15rem;}
 .math-btn:hover{background:rgba(245,184,0,.15);}
-.fmt-btn{padding:.25rem .6rem;border-radius:6px;border:1px solid rgba(21,101,216,.25);background:rgba(21,101,216,.08);color:#5B9BFF;font-size:.75rem;cursor:pointer;font-family:var(--font-b);transition:all .15s;margin:.15rem;}
+.fmt-btn{padding:.25rem .6rem;border-radius:8px;border:1px solid rgba(21,101,216,.25);background:rgba(21,101,216,.08);color:#5B9BFF;font-size:0.78rem;cursor:pointer;font-family:var(--font-b);transition:all .15s;margin:.15rem;}
 .fmt-btn:hover{background:rgba(21,101,216,.2);}
 .fmt-btn.fb{font-weight:800;}
 .fmt-btn.fi{font-style:italic;}
 .fmt-btn.fu{text-decoration:underline;}
 .fmt-btn.fm{background:rgba(245,184,0,.12);border-color:rgba(245,184,0,.3);color:var(--gold);}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #F5B800;outline-offset:2px;}
 </style>
 </head>
 <body>
@@ -295,7 +296,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
     <div class="f"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"></div>
     <p class="err" id="loginErr">❌ Galat email ya password.</p>
     <button class="btn btn-gold btn-full" onclick="doLogin()" style="padding:.8rem;">Login →</button>
-    <p style="font-size:.72rem;color:rgba(255,255,255,.25);text-align:center;margin-top:1rem;">First time? Firebase setup ke liye login ke baad Setup Guide dekhein.</p>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;margin-top:1rem;">First time? Firebase setup ke liye login ke baad Setup Guide dekhein.</p>
   </div>
 </div>
 
@@ -315,16 +316,16 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
 
   <!-- MOBILE BOTTOM NAV -->
   <div class="mob-nav">
-    <button class="mn-btn active" onclick="showTabMob('overview',this)"><span style="font-size:1.1rem;">📊</span><span>Overview</span></button>
-    <button class="mn-btn" onclick="showTabMob('create',this)"><span style="font-size:1.1rem;">✏️</span><span>Create</span></button>
-    <button class="mn-btn" onclick="showTabMob('tests',this)"><span style="font-size:1.1rem;">📋</span><span>Tests</span></button>
-    <button class="mn-btn" onclick="showTabMob('results',this)"><span style="font-size:1.1rem;">🏆</span><span>Results</span></button>
-    <button class="mn-btn" onclick="showTabMob('papers',this)"><span style="font-size:1.1rem;">📄</span><span>Papers</span></button>
-    <button class="mn-btn" onclick="showTabMob('announce',this)"><span style="font-size:1.1rem;">📢</span><span>Notice</span></button>
-    <button class="mn-btn" onclick="showTabMob('livetest',this)"><span style="font-size:1.1rem;">🔴</span><span>Live</span></button>
-    <button class="mn-btn" onclick="showTabMob('competitions',this)"><span style="font-size:1.1rem;">🏆</span><span>Compete</span></button>
-    <button class="mn-btn" onclick="showTabMob('content',this)"><span style="font-size:1.1rem;">📝</span><span>Content</span></button>
-    <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span style="font-size:1.1rem;">🧠</span><span>MCQs</span></button>
+    <button class="mn-btn active" onclick="showTabMob('overview',this)"><span style="font-size:1.125rem;">📊</span><span>Overview</span></button>
+    <button class="mn-btn" onclick="showTabMob('create',this)"><span style="font-size:1.125rem;">✏️</span><span>Create</span></button>
+    <button class="mn-btn" onclick="showTabMob('tests',this)"><span style="font-size:1.125rem;">📋</span><span>Tests</span></button>
+    <button class="mn-btn" onclick="showTabMob('results',this)"><span style="font-size:1.125rem;">🏆</span><span>Results</span></button>
+    <button class="mn-btn" onclick="showTabMob('papers',this)"><span style="font-size:1.125rem;">📄</span><span>Papers</span></button>
+    <button class="mn-btn" onclick="showTabMob('announce',this)"><span style="font-size:1.125rem;">📢</span><span>Notice</span></button>
+    <button class="mn-btn" onclick="showTabMob('livetest',this)"><span style="font-size:1.125rem;">🔴</span><span>Live</span></button>
+    <button class="mn-btn" onclick="showTabMob('competitions',this)"><span style="font-size:1.125rem;">🏆</span><span>Compete</span></button>
+    <button class="mn-btn" onclick="showTabMob('content',this)"><span style="font-size:1.125rem;">📝</span><span>Content</span></button>
+    <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span style="font-size:1.125rem;">🧠</span><span>MCQs</span></button>
   </div>
 
   <div class="layout">
@@ -370,7 +371,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
         </div>
         <div class="card">
           <div class="card-title">Recent Submissions</div>
-          <div id="recentSubs"><p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">No submissions yet.</p></div>
+          <div id="recentSubs"><p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">No submissions yet.</p></div>
         </div>
       </div>
 
@@ -410,7 +411,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
               <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">📷 Phone se Upload Karein
                 <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this,'testCoverUrl','testCoverPreview','testCoverStatus')">
               </label>
-              <span id="testCoverStatus" style="font-size:.72rem;color:rgba(255,255,255,.4);"></span>
+              <span id="testCoverStatus" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
             </div>
             <img id="testCoverPreview" style="display:none;width:100%;height:110px;object-fit:cover;border-radius:8px;margin-top:.5rem;">
           </div>
@@ -418,8 +419,8 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           <div style="border-top:1px solid rgba(255,255,255,.08);margin:1.25rem 0;padding-top:1.1rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;">
               <div>
-                <div style="font-size:.85rem;font-weight:700;color:#fff;">🔒 One Attempt Per Student</div>
-                <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:.15rem;">On = har student sirf 1 dafa test de sakega. Off = jitni baar chahe de sakta hai.</div>
+                <div style="font-size:0.875rem;font-weight:700;color:#fff;">🔒 One Attempt Per Student</div>
+                <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-top:.15rem;">On = har student sirf 1 dafa test de sakega. Off = jitni baar chahe de sakta hai.</div>
               </div>
               <label class="switch">
                 <input type="checkbox" id="testOneTime" checked>
@@ -428,10 +429,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
             </div>
 
 
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.65rem .8rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.65rem .8rem;">
               <div>
-                <div style="font-size:.82rem;font-weight:700;color:#fff;">🔀 Shuffle Questions</div>
-                <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-top:.15rem;">Har student ko questions ka alag random order milega</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#fff;">🔀 Shuffle Questions</div>
+                <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-top:.15rem;">Har student ko questions ka alag random order milega</div>
               </div>
               <label class="switch">
                 <input type="checkbox" id="testShuffleQ">
@@ -439,10 +440,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
               </label>
             </div>
 
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.65rem .8rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.65rem .8rem;">
               <div>
-                <div style="font-size:.82rem;font-weight:700;color:#fff;">🔀 Shuffle Options</div>
-                <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-top:.15rem;">Har student ko A/B/C/D options ka alag order milega (correct answer same rahega)</div>
+                <div style="font-size:0.78rem;font-weight:700;color:#fff;">🔀 Shuffle Options</div>
+                <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-top:.15rem;">Har student ko A/B/C/D options ka alag order milega (correct answer same rahega)</div>
               </div>
               <label class="switch">
                 <input type="checkbox" id="testShuffleOpt">
@@ -481,10 +482,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           </div>
           <div id="bulkSection" style="display:none;background:rgba(245,184,0,.05);border:1px solid rgba(245,184,0,.15);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
-              <h4 style="font-size:.85rem;font-weight:700;color:var(--gold);">📋 Bulk MCQ Paste — 200 tak ek saath!</h4>
+              <h4 style="font-size:0.875rem;font-weight:700;color:var(--gold);">📋 Bulk MCQ Paste — 200 tak ek saath!</h4>
               <button onclick="toggleBulk()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:1rem;">✕</button>
             </div>
-            <div style="background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.9;">
+            <div style="background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.9;">
               <b style="color:var(--gold);display:block;margin-bottom:.4rem;">📌 Yeh format use karo — * correct answer par lagao:</b>
               Q: What is powerhouse of cell?<br>
               A. Nucleus<br>
@@ -505,16 +506,16 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
             <div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.75rem;">
               <button class="btn btn-gold" onclick="parseBulk()">⚡ Add All Questions</button>
               <button class="btn btn-outline btn-sm" onclick="document.getElementById('bulkText').value='';document.getElementById('bulkCount').textContent=''">Clear</button>
-              <span id="bulkCount" style="font-size:.75rem;color:rgba(255,255,255,.4);"></span>
+              <span id="bulkCount" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
             </div>
-            <div id="bulkError" style="font-size:.75rem;color:var(--red);margin-top:.5rem;display:none;"></div>
+            <div id="bulkError" style="font-size:0.78rem;color:var(--red);margin-top:.5rem;display:none;"></div>
           </div>
           <div class="q-list" id="qList">
-            <p id="qEmpty" style="font-size:.8rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se manually add karein ya Bulk Paste use karein.</p>
+            <p id="qEmpty" style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se manually add karein ya Bulk Paste use karein.</p>
           </div>
-          <div id="qCount" style="font-size:.75rem;color:rgba(255,255,255,.35);text-align:right;margin-top:.5rem;"></div>
+          <div id="qCount" style="font-size:0.78rem;color:rgba(255,255,255,.35);text-align:right;margin-top:.5rem;"></div>
         </div>
-        <button class="btn btn-gold btn-full" onclick="saveTest()" style="padding:.88rem;font-size:.95rem;">💾 Test Save Karein & Link Generate Karein</button>
+        <button class="btn btn-gold btn-full" onclick="saveTest()" style="padding:.88rem;font-size:1rem;">💾 Test Save Karein & Link Generate Karein</button>
       </div>
 
       <!-- ── MY TESTS ── -->
@@ -524,7 +525,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           <p>Banaye hue tests manage karein aur links share karein</p>
         </div>
         <div class="test-list" id="testsList">
-          <p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Abhi koi test nahi. Create Test se banayein.</p>
+          <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Abhi koi test nahi. Create Test se banayein.</p>
         </div>
       </div>
 
@@ -583,7 +584,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
         <div class="card">
           <div class="card-title">All Past Papers</div>
           <div class="papers-list" id="papersList">
-            <p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No papers added yet.</p>
+            <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No papers added yet.</p>
           </div>
         </div>
       </div>
@@ -616,7 +617,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
         <div class="card">
           <div class="card-title">All Announcements</div>
           <div class="ann-list" id="annList">
-            <p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No announcements yet.</p>
+            <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No announcements yet.</p>
           </div>
         </div>
       </div>
@@ -637,13 +638,13 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           <div class="fi"><label>Test Link (test.html?id=... ya koi aur link)</label><input type="url" id="ltLink" placeholder="https://..."></div>
           <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="addLiveTest()">🔴 Go Live</button>
-            <span style="font-size:.75rem;color:rgba(255,255,255,.35);">Publish hote hi website par popup show hoga!</span>
+            <span style="font-size:0.78rem;color:rgba(255,255,255,.35);">Publish hote hi website par popup show hoga!</span>
           </div>
         </div>
         <div class="card">
           <div class="card-title">Active Live Tests</div>
           <div id="liveTestAdminList">
-            <p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi live test nahi abhi.</p>
+            <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi live test nahi abhi.</p>
           </div>
         </div>
       </div>
@@ -668,12 +669,12 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
                 <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">📷 Phone se Upload Karein
                   <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this,'compCoverUrl','compCoverPreview','compCoverStatus')">
                 </label>
-                <span id="compCoverStatus" style="font-size:.72rem;color:rgba(255,255,255,.4);"></span>
+                <span id="compCoverStatus" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
               </div>
               <img id="compCoverPreview" style="display:none;width:100%;height:110px;object-fit:cover;border-radius:8px;margin-top:.5rem;">
             </div>
             <div class="fi"><label>Theme</label>
-              <select id="compTheme" style="width:100%;padding:.65rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.85rem;font-family:var(--font-b);">
+              <select id="compTheme" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
                 <option value="default">Default (Navy &amp; Gold)</option>
                 <option value="eid">Special — White &amp; Green (Eid etc.)</option>
               </select>
@@ -689,10 +690,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           </div>
           <div id="compBulkSection" style="display:none;background:rgba(245,184,0,.05);border:1px solid rgba(245,184,0,.15);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
-              <h4 style="font-size:.85rem;font-weight:700;color:var(--gold);">📋 Bulk MCQ Paste — jitni marzi ek saath!</h4>
+              <h4 style="font-size:0.875rem;font-weight:700;color:var(--gold);">📋 Bulk MCQ Paste — jitni marzi ek saath!</h4>
               <button onclick="toggleCompBulk()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:1rem;">✕</button>
             </div>
-            <div style="background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.9;">
+            <div style="background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.9;">
               <b style="color:var(--gold);display:block;margin-bottom:.4rem;">📌 Yeh format use karo — * correct answer par lagao (har question ki 4 options honi chahiye):</b>
               Q: What is powerhouse of cell?<br>
               A. Nucleus<br>
@@ -713,9 +714,9 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
             <div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.75rem;">
               <button class="btn btn-gold" onclick="parseCompBulk()">⚡ Add All Questions</button>
               <button class="btn btn-outline btn-sm" onclick="document.getElementById('compBulkText').value='';document.getElementById('compBulkCount').textContent=''">Clear</button>
-              <span id="compBulkCount" style="font-size:.75rem;color:rgba(255,255,255,.4);"></span>
+              <span id="compBulkCount" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
             </div>
-            <div id="compBulkError" style="font-size:.75rem;color:var(--red);margin-top:.5rem;display:none;"></div>
+            <div id="compBulkError" style="font-size:0.78rem;color:var(--red);margin-top:.5rem;display:none;"></div>
           </div>
           <div id="compQContainer"></div>
           <button class="btn btn-outline btn-sm" onclick="addCompQ()" style="margin-bottom:1rem;">➕ Add Question</button>
@@ -723,10 +724,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           <div style="border-top:1px solid rgba(255,255,255,.08);margin:1.5rem 0 1.25rem;padding-top:1.25rem;">
             <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer;margin-bottom:1rem;">
               <input type="checkbox" id="compR2Enable" onchange="toggleRound2Section()" style="width:18px;height:18px;accent-color:var(--gold);">
-              <span style="font-weight:700;font-size:.9rem;color:#fff;">🏆 Tiebreaker Round Enable karein</span>
+              <span style="font-weight:700;font-size:0.875rem;color:#fff;">🏆 Tiebreaker Round Enable karein</span>
             </label>
             <div id="round2Section" style="display:none;background:rgba(245,184,0,.04);border:1px solid rgba(245,184,0,.15);border-radius:12px;padding:1.25rem;">
-              <p style="font-size:.75rem;color:rgba(255,255,255,.45);margin-bottom:1rem;">Agar #1 position pe 2+ log tie ho jayein, to unke liye ye chota Round 2 automatically activate hoga — winner isi se decide hoga.</p>
+              <p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:1rem;">Agar #1 position pe 2+ log tie ho jayein, to unke liye ye chota Round 2 automatically activate hoga — winner isi se decide hoga.</p>
               <div class="fi"><label>Round 1 khatam hone ke kitne minute baad Round 2 start ho?</label><input type="number" id="compR2Gap" min="1" max="120" value="10"></div>
               <div class="form-row">
                 <div class="fi"><label>Time Per Question (seconds)</label><input type="number" id="compR2PerQ" min="3" max="120" value="10"></div>
@@ -740,10 +741,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
               </div>
               <div id="comp2BulkSection" style="display:none;background:rgba(245,184,0,.05);border:1px solid rgba(245,184,0,.15);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem;">
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;">
-                  <h4 style="font-size:.85rem;font-weight:700;color:var(--gold);">📋 Bulk MCQ Paste — jitni marzi ek saath!</h4>
+                  <h4 style="font-size:0.875rem;font-weight:700;color:var(--gold);">📋 Bulk MCQ Paste — jitni marzi ek saath!</h4>
                   <button onclick="toggleComp2Bulk()" style="background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:1rem;">✕</button>
                 </div>
-                <div style="background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.9;">
+                <div style="background:#060E1A;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.9;">
                   <b style="color:var(--gold);display:block;margin-bottom:.4rem;">📌 Yeh format use karo — * correct answer par lagao (har question ki 4 options honi chahiye):</b>
                   Q: What is powerhouse of cell?<br>
                   A. Nucleus<br>
@@ -764,9 +765,9 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
                 <div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.75rem;">
                   <button class="btn btn-gold" onclick="parseComp2Bulk()">⚡ Add All Questions</button>
                   <button class="btn btn-outline btn-sm" onclick="document.getElementById('comp2BulkText').value='';document.getElementById('comp2BulkCount').textContent=''">Clear</button>
-                  <span id="comp2BulkCount" style="font-size:.75rem;color:rgba(255,255,255,.4);"></span>
+                  <span id="comp2BulkCount" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
                 </div>
-                <div id="comp2BulkError" style="font-size:.75rem;color:var(--red);margin-top:.5rem;display:none;"></div>
+                <div id="comp2BulkError" style="font-size:0.78rem;color:var(--red);margin-top:.5rem;display:none;"></div>
               </div>
               <div id="comp2QContainer"></div>
               <button class="btn btn-outline btn-sm" onclick="addComp2Q()">➕ Add Round 2 Question</button>
@@ -779,7 +780,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
         </div>
         <div class="card">
           <div class="card-title">My Competitions</div>
-          <div id="compAdminList"><p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Loading...</p></div>
+          <div id="compAdminList"><p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Loading...</p></div>
         </div>
       </div>
 
@@ -808,7 +809,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
             <select id="testiRating"><option value="5">⭐⭐⭐⭐⭐ (5)</option><option value="4">⭐⭐⭐⭐ (4)</option><option value="3">⭐⭐⭐ (3)</option></select>
           </div>
           <button class="btn btn-gold" onclick="addTestimonial()" style="margin-bottom:1.25rem;">➕ Add Testimonial</button>
-          <div id="testiList"><p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Loading...</p></div>
+          <div id="testiList"><p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Loading...</p></div>
         </div>
 
         <div class="card">
@@ -816,7 +817,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           <div class="fi"><label>Question</label><input type="text" id="faqQ" placeholder="e.g. Test kitni baar de sakte hain?"></div>
           <div class="fi"><label>Answer</label><textarea id="faqA" rows="2" placeholder="Jawab likhein..."></textarea></div>
           <button id="faqAddBtn" class="btn btn-gold" onclick="addFAQ()" style="margin-bottom:1.25rem;">➕ Add FAQ</button>
-          <div id="faqList"><p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Loading...</p></div>
+          <div id="faqList"><p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Loading...</p></div>
         </div>
       </div>
 <!-- <button class="nav-btn" onclick="showTab('mcqadmin',this)"><span class="ni">🧠</span> MCQ Bank</button> -->
@@ -831,7 +832,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
   <!-- Sub tabs -->
   <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;">
     <button class="btn btn-navy btn-sm active" id="mcqAdminTab-add" onclick="switchMCQAdmin('add',this)">➕ Add MCQ</button>
-    <button class="btn btn-outline btn-sm" id="mcqAdminTab-pending" onclick="switchMCQAdmin('pending',this)">⏳ Pending <span id="pendingCount" style="background:#EF4444;color:#fff;padding:.1rem .4rem;border-radius:10px;font-size:.65rem;margin-left:.3rem;"></span></button>
+    <button class="btn btn-outline btn-sm" id="mcqAdminTab-pending" onclick="switchMCQAdmin('pending',this)">⏳ Pending <span id="pendingCount" style="background:#EF4444;color:#fff;padding:.1rem .4rem;border-radius:12px;font-size:.65rem;margin-left:.3rem;"></span></button>
     <button class="btn btn-outline btn-sm" id="mcqAdminTab-manage" onclick="switchMCQAdmin('manage',this)">📋 Manage MCQs</button>
     <button class="btn btn-outline btn-sm" id="mcqAdminTab-bulk" onclick="switchMCQAdmin('bulk',this)">📥 Bulk Import</button>
   </div>
@@ -843,7 +844,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
       <div class="form-row">
         <div class="fi">
           <label>Subject *</label>
-          <select id="aSubject" style="width:100%;padding:.65rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.85rem;font-family:var(--font-b);">
+          <select id="aSubject" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
             <option value="">-- Subject --</option>
             <option value="physics">⚛️ Physics</option>
             <option value="chemistry">🧪 Chemistry</option>
@@ -856,7 +857,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
         </div>
       </div>
       <div class="fi" style="margin-bottom:.85rem;">
-        <label>Question * <span style="font-size:.7rem;color:rgba(255,255,255,.3);font-weight:400;">(Math symbols use kar sakte hain)</span></label>
+        <label>Question * <span style="font-size:0.78rem;color:rgba(255,255,255,.3);font-weight:400;">(Math symbols use kar sakte hain)</span></label>
         <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.4rem;">
           <button class="math-btn" onclick="adminInsert('aQuestion','²')">x²</button>
           <button class="math-btn" onclick="adminInsert('aQuestion','³')">x³</button>
@@ -889,7 +890,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
       <div class="form-row">
         <div class="fi">
           <label>Correct Answer *</label>
-          <select id="aCorrect" style="width:100%;padding:.65rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.85rem;font-family:var(--font-b);">
+          <select id="aCorrect" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
             <option value="A">A</option>
             <option value="B">B</option>
             <option value="C">C</option>
@@ -897,12 +898,12 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           </select>
         </div>
         <div class="fi">
-          <label>Description <span style="font-size:.7rem;color:rgba(255,255,255,.3);">(optional)</span></label>
+          <label>Description <span style="font-size:0.78rem;color:rgba(255,255,255,.3);">(optional)</span></label>
           <input type="text" id="aDesc" placeholder="Explanation (optional)">
         </div>
       </div>
       <button class="btn btn-gold" onclick="addMCQAdmin()">➕ Add MCQ</button>
-      <div id="addMCQMsg" style="margin-top:.75rem;font-size:.8rem;"></div>
+      <div id="addMCQMsg" style="margin-top:.75rem;font-size:0.78rem;"></div>
     </div>
   </div>
 
@@ -911,7 +912,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
     <div class="card">
       <div class="card-title">⏳ User Submissions — Pending Approval</div>
       <div id="pendingList">
-        <p style="font-size:.8rem;color:rgba(255,255,255,.3);">Loading...</p>
+        <p style="font-size:0.78rem;color:rgba(255,255,255,.3);">Loading...</p>
       </div>
     </div>
   </div>
@@ -921,10 +922,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
     <div class="card">
       <div class="card-title">
         📋 MCQs Manage Karein
-        <span id="manageCountLabel" style="font-size:.7rem;color:rgba(255,255,255,.3);font-weight:400;"></span>
+        <span id="manageCountLabel" style="font-size:0.78rem;color:rgba(255,255,255,.3);font-weight:400;"></span>
       </div>
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem;">
-        <select id="manageSubjectFilter" onchange="loadManageMCQs()" style="flex:1;min-width:160px;padding:.6rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.82rem;font-family:var(--font-b);">
+        <select id="manageSubjectFilter" onchange="loadManageMCQs()" style="flex:1;min-width:160px;padding:.6rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.78rem;font-family:var(--font-b);">
           <option value="">All Subjects</option>
           <option value="physics">⚛️ Physics</option>
           <option value="chemistry">🧪 Chemistry</option>
@@ -934,7 +935,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
           <option value="logical">🧠 Logical Reasoning</option>
           <option value="general">🌍 General Knowledge</option>
         </select>
-        <input type="text" id="manageSearchBox" placeholder="🔍 Question ya word search karein..." oninput="searchManageMCQs()" style="flex:2;min-width:200px;padding:.6rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;font-family:var(--font-b);outline:none;">
+        <input type="text" id="manageSearchBox" placeholder="🔍 Question ya word search karein..." oninput="searchManageMCQs()" style="flex:2;min-width:200px;padding:.6rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;font-family:var(--font-b);outline:none;">
       </div>
       <div id="manageMCQList"></div>
     </div>
@@ -944,10 +945,10 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
   <div id="mcqAdmin-bulk" style="display:none;">
     <div class="card">
       <div class="card-title">📥 Bulk Import MCQs</div>
-      <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:1rem;">Neeche format mein MCQs paste karein — ek saath kaafi MCQs add ho jayenge.</p>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:1rem;">Neeche format mein MCQs paste karein — ek saath kaafi MCQs add ho jayenge.</p>
       <div class="fi" style="margin-bottom:.75rem;">
         <label>Subject *</label>
-        <select id="bulkSubject" style="width:100%;padding:.65rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.85rem;font-family:var(--font-b);">
+        <select id="bulkSubject" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
           <option value="">-- Subject --</option>
           <option value="physics">Physics</option>
           <option value="chemistry">Chemistry</option>
@@ -964,7 +965,7 @@ code{background:rgba(245,184,0,.1);color:var(--gold);padding:.05rem .35rem;borde
 Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
       </div>
       <button class="btn btn-gold" onclick="bulkImportMCQs()" id="bulkImportBtn">📥 Import All</button>
-      <div id="bulkMsg" style="margin-top:.75rem;font-size:.8rem;"></div>
+      <div id="bulkMsg" style="margin-top:.75rem;font-size:0.78rem;"></div>
     </div>
   </div>
 
@@ -980,7 +981,7 @@ Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
         <div class="card">
           <div class="card-title">Top 10 Students (All Tests)</div>
           <div id="lbAdmin">
-            <p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi submissions nahi abhi tak.</p>
+            <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi submissions nahi abhi tak.</p>
           </div>
         </div>
       </div>
@@ -1152,11 +1153,11 @@ const firebaseConfig = {
       <h2>🎉 Test Successfully Created!</h2>
       <button class="modal-close" onclick="document.getElementById('linkModal').classList.remove('open')">✕</button>
     </div>
-    <p style="font-size:.82rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;">Yeh link students ko share karein. Woh seedha is link se test de saken ge.</p>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;">Yeh link students ko share karein. Woh seedha is link se test de saken ge.</p>
     <div class="fi"><label>Student Test Link</label>
       <div class="link-row"><span class="link-text" id="genLink"></span><button class="copy-btn" onclick="copyLink()">Copy</button></div>
     </div>
-    <p style="font-size:.72rem;color:rgba(255,255,255,.25);margin-top:.65rem;">⚠️ Pehle Netlify par deploy karein, phir yeh link kaam karega. Setup Guide dekhein.</p>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,.25);margin-top:.65rem;">⚠️ Pehle Netlify par deploy karein, phir yeh link kaam karega. Setup Guide dekhein.</p>
     <div style="display:flex;gap:.65rem;margin-top:1.25rem;">
       <button class="btn btn-gold btn-sm" onclick="copyLink()">Copy Link</button>
       <button class="btn btn-outline btn-sm" onclick="shareWA()">💬 WhatsApp Share</button>
@@ -1337,7 +1338,7 @@ function parseBulk() {
     const id='q_'+Date.now()+'_'+idx;
     const el=document.createElement('div');
     el.className='q-item'; el.id=id; el.dataset.type='mcq';
-    el.innerHTML=`<div class="q-item-head"><span class="q-badge">Q${qCount}</span><div style="display:flex;align-items:center;gap:.5rem;"><span class="q-type-tag qt-mcq">MCQ</span><input type="number" style="width:65px;padding:.28rem .5rem;font-size:.75rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:#fff;outline:none;" value="1" min="1" data-marks><button class="q-del" onclick="this.closest('.q-item').remove();updateQCount()">🗑</button></div></div><div class="fi"><label>Question</label><div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.4rem;"><button class="fmt-btn fb" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'b')" title="Bold">B</button><button class="fmt-btn fi" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'i')" title="Italic">I</button><button class="fmt-btn fu" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'u')" title="Underline">U</button><button class="fmt-btn fm" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'mark')" title="Highlight">✨</button></div><textarea rows="2" data-qtext style="resize:vertical;">${qText}</textarea></div><div class="opts-wrap"><label style="font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);display:block;margin-bottom:.4rem;">Options — Correct ◉</label>${options.map((opt,i)=>`<div class="opt-row"><input type="radio" name="cor_${id}" value="${i}" class="opt-radio" ${i===correctIdx?'checked':''}><span class="opt-lbl">${String.fromCharCode(65+i)}.</span><input type="text" value="${opt}" data-opt="${i}"></div>`).join('')}</div>`;
+    el.innerHTML=`<div class="q-item-head"><span class="q-badge">Q${qCount}</span><div style="display:flex;align-items:center;gap:.5rem;"><span class="q-type-tag qt-mcq">MCQ</span><input type="number" style="width:65px;padding:.28rem .5rem;font-size:0.78rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;outline:none;" value="1" min="1" data-marks><button class="q-del" onclick="this.closest('.q-item').remove();updateQCount()">🗑</button></div></div><div class="fi"><label>Question</label><div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.4rem;"><button class="fmt-btn fb" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'b')" title="Bold">B</button><button class="fmt-btn fi" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'i')" title="Italic">I</button><button class="fmt-btn fu" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'u')" title="Underline">U</button><button class="fmt-btn fm" onclick="wrapSelText(this.closest('.fi').querySelector('[data-qtext]'),'mark')" title="Highlight">✨</button></div><textarea rows="2" data-qtext style="resize:vertical;">${qText}</textarea></div><div class="opts-wrap"><label style="font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);display:block;margin-bottom:.4rem;">Options — Correct ◉</label>${options.map((opt,i)=>`<div class="opt-row"><input type="radio" name="cor_${id}" value="${i}" class="opt-radio" ${i===correctIdx?'checked':''}><span class="opt-lbl">${String.fromCharCode(65+i)}.</span><input type="text" value="${opt}" data-opt="${i}"></div>`).join('')}</div>`;
     document.getElementById('qList').appendChild(el);
     added++;
   });
@@ -1359,7 +1360,7 @@ function updateQCount(){
   if(el) el.textContent=count>0?`Total: ${count} questions`:'';
   if(count===0){
     const ql=document.getElementById('qList');
-    if(!document.getElementById('qEmpty')) ql.innerHTML='<p id="qEmpty" style="font-size:.8rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi.</p>';
+    if(!document.getElementById('qEmpty')) ql.innerHTML='<p id="qEmpty" style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi.</p>';
   }
 }
 
@@ -1387,9 +1388,9 @@ async function loadOverview() {
     document.getElementById('st-papers').textContent=Object.keys(papers).length;
     recent.sort((a,b)=>(b.submittedAt||0)-(a.submittedAt||0));
     const el=document.getElementById('recentSubs');
-    if(!recent.length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.25);text-align:center;padding:2rem;">No submissions yet.</p>';return;}
+    if(!recent.length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:2rem;">No submissions yet.</p>';return;}
     el.innerHTML=`<table><thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Submitted</th></tr></thead><tbody>
-      ${recent.slice(0,8).map(r=>`<tr><td style="color:#fff;font-weight:500;">${escHTML(r.name||'Anonymous')}</td><td>${escHTML(r.testTitle)}</td><td>${scorePill(r.pct)}</td><td style="font-family:'JetBrains Mono';font-size:.7rem;">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td></tr>`).join('')}
+      ${recent.slice(0,8).map(r=>`<tr><td style="color:#fff;font-weight:500;">${escHTML(r.name||'Anonymous')}</td><td>${escHTML(r.testTitle)}</td><td>${scorePill(r.pct)}</td><td style="font-family:'JetBrains Mono';font-size:0.78rem;">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td></tr>`).join('')}
     </tbody></table>`;
   } catch(e){console.error(e);}
 }
@@ -1408,7 +1409,7 @@ function addQ(type) {
       <span class="q-badge">Q${qCount}</span>
       <div style="display:flex;align-items:center;gap:.5rem;">
         <span class="q-type-tag ${typeClass}">${typeLabel}</span>
-        <input type="number" style="width:65px;padding:.28rem .5rem;font-size:.75rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:6px;color:#fff;outline:none;" placeholder="Marks" value="1" min="1" data-marks>
+        <input type="number" style="width:65px;padding:.28rem .5rem;font-size:0.78rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;outline:none;" placeholder="Marks" value="1" min="1" data-marks>
         <button class="q-del" onclick="document.getElementById('${id}').remove()">🗑</button>
       </div>
     </div>
@@ -1432,8 +1433,8 @@ function addQ(type) {
     </div>`;
   } else if(type==='tf'){
     inner+=`<div style="display:flex;gap:1rem;margin-top:.25rem;">
-      <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(255,255,255,.6);cursor:pointer;"><input type="radio" name="cor_${id}" value="true" class="opt-radio" checked> True</label>
-      <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:rgba(255,255,255,.6);cursor:pointer;"><input type="radio" name="cor_${id}" value="false" class="opt-radio"> False</label>
+      <label style="display:flex;align-items:center;gap:.5rem;font-size:0.875rem;color:rgba(255,255,255,.6);cursor:pointer;"><input type="radio" name="cor_${id}" value="true" class="opt-radio" checked> True</label>
+      <label style="display:flex;align-items:center;gap:.5rem;font-size:0.875rem;color:rgba(255,255,255,.6);cursor:pointer;"><input type="radio" name="cor_${id}" value="false" class="opt-radio"> False</label>
     </div>`;
   } else {
     inner+=`<div class="fi"><label>Model Answer (admin reference ke liye)</label><input type="text" placeholder="Expected answer..." data-answer></div>`;
@@ -1510,7 +1511,7 @@ function resetCreateForm(){
   document.getElementById('testOneTime').checked=true;
   document.getElementById('testShuffleQ').checked=false;
   document.getElementById('testShuffleOpt').checked=false;
-  document.getElementById('qList').innerHTML='<p id="qEmpty" style="font-size:.8rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se add karein.</p>';
+  document.getElementById('qList').innerHTML='<p id="qEmpty" style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se add karein.</p>';
   qCount=0;
 }
 
@@ -1521,7 +1522,7 @@ async function loadTests() {
     const snap=await db.ref('tests').orderByChild('createdBy').equalTo(currentUser.email).once('value');
     const tests=snap.val()||{};
     const el=document.getElementById('testsList');
-    if(!Object.keys(tests).length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi test nahi. Create Test se banayein.</p>';return;}
+    if(!Object.keys(tests).length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi test nahi. Create Test se banayein.</p>';return;}
     el.innerHTML=Object.entries(tests).sort((a,b)=>b[1].createdAt-a[1].createdAt).map(([id,t])=>{
       const link=`${SITE_URL}/test.html?id=${id}`;
       const isPaused = t.paused===true;
@@ -1555,7 +1556,7 @@ async function loadTests() {
 }
 
 async function deleteTest(id) {
-  if(!confirm('Is test ko aur iske sare results ko delete karein?')) return;
+  if(!(await uiConfirm('Is test ko aur iske sare results ko delete karein?'))) return;
   try {
     await Promise.all([db.ref('tests/'+id).remove(), db.ref('results/'+id).remove()]);
     loadTests(); loadOverview();
@@ -1819,7 +1820,7 @@ async function loadCompetitions() {
   try {
     const snap = await db.ref('competitions').orderByChild('createdBy').equalTo(currentUser.email).once('value');
     const comps = snap.val()||{};
-    if(!Object.keys(comps).length){ el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi competition nahi. Upar se banayein.</p>'; return; }
+    if(!Object.keys(comps).length){ el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi competition nahi. Upar se banayein.</p>'; return; }
     el.innerHTML = Object.entries(comps).sort((a,b)=>b[1].createdAt-a[1].createdAt).map(([id,c])=>{
       const link = `${SITE_URL}/competition.html?id=${id}`;
       const qCount = c.questions?.length||0;
@@ -1851,11 +1852,11 @@ async function loadCompetitions() {
         </div>
       </div>`;
     }).join('');
-  } catch(e){ console.error(e); el.innerHTML='<p style="color:#EF4444;font-size:.8rem;text-align:center;padding:1.5rem;">Load error: '+e.message+'</p>'; }
+  } catch(e){ console.error(e); el.innerHTML='<p style="color:#EF4444;font-size:0.78rem;text-align:center;padding:1.5rem;">Load error: '+e.message+'</p>'; }
 }
 
 async function deleteCompetition(id) {
-  if(!confirm('Is competition ko aur iske sare results ko delete karein?')) return;
+  if(!(await uiConfirm('Is competition ko aur iske sare results ko delete karein?'))) return;
   try {
     await Promise.all([
       db.ref('competitions/'+id).remove(),
@@ -1879,43 +1880,43 @@ async function editCompPrompt(id) {
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;';
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-sizing:border-box;">
-      <div style="font-size:.9rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Competition</div>
+      <div style="font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Competition</div>
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Title</div>
-      <input id="_ecTitle" value="${esc(c.title)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <input id="_ecTitle" value="${esc(c.title)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Description</div>
-      <textarea id="_ecDesc" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(c.description)}</textarea>
+      <textarea id="_ecDesc" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(c.description)}</textarea>
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Message for Late Joiners (optional)</div>
-      <textarea id="_ecEndedMsg" rows="2" placeholder="e.g. This competition has already ended. Thanks for your interest!" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(c.endedMessage)}</textarea>
+      <textarea id="_ecEndedMsg" rows="2" placeholder="e.g. This competition has already ended. Thanks for your interest!" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(c.endedMessage)}</textarea>
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Cover Image URL (optional)</div>
-      <input id="_ecCover" value="${esc(c.coverImage)}" placeholder="https://... (image link)" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;">
+      <input id="_ecCover" value="${esc(c.coverImage)}" placeholder="https://... (image link)" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;">
       <div style="display:flex;align-items:center;gap:.6rem;margin:.5rem 0 .75rem;flex-wrap:wrap;">
         <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">📷 Phone se Upload Karein
           <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this,'_ecCover','_ecCoverPreview','_ecCoverStatus')">
         </label>
-        <span id="_ecCoverStatus" style="font-size:.72rem;color:rgba(255,255,255,.4);"></span>
+        <span id="_ecCoverStatus" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
       </div>
       <img id="_ecCoverPreview" src="${esc(c.coverImage)}" style="display:${c.coverImage?'block':'none'};width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:.75rem;">
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Theme</div>
-      <select id="_ecTheme" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <select id="_ecTheme" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
         <option value="default" ${c.theme!=='eid'?'selected':''}>Default (Navy &amp; Gold)</option>
         <option value="eid" ${c.theme==='eid'?'selected':''}>Special — White &amp; Green (Eid etc.)</option>
       </select>
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Start Date &amp; Time</div>
-      <input id="_ecStart" type="datetime-local" value="${startLocal}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <input id="_ecStart" type="datetime-local" value="${startLocal}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
       <div style="display:flex;gap:.6rem;margin-bottom:1rem;">
         <div style="flex:1;">
           <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Sec/Question</div>
-          <input id="_ecPerQ" type="number" min="3" max="120" value="${c.perQuestionTime||10}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;">
+          <input id="_ecPerQ" type="number" min="3" max="120" value="${c.perQuestionTime||10}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;">
         </div>
         <div style="flex:1;">
           <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Gap (sec)</div>
-          <input id="_ecGap" type="number" min="1" max="60" value="${c.gapTime||5}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;">
+          <input id="_ecGap" type="number" min="1" max="60" value="${c.gapTime||5}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;">
         </div>
       </div>
-      <p style="font-size:.72rem;color:rgba(255,255,255,.35);margin-bottom:1rem;">ℹ️ Questions edit karne ke liye filhal ye competition delete karke nayi banayein.</p>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,.35);margin-bottom:1rem;">ℹ️ Questions edit karne ke liye filhal ye competition delete karke nayi banayein.</p>
       <div style="display:flex;gap:.5rem;">
-        <button onclick="saveEditComp('${id}')" style="flex:1;padding:.6rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.85rem;border:none;cursor:pointer;">💾 Save Changes</button>
-        <button onclick="document.getElementById('_editCompOverlay').remove()" style="padding:.6rem .9rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:.85rem;border:none;cursor:pointer;">Cancel</button>
+        <button onclick="saveEditComp('${id}')" style="flex:1;padding:.6rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:0.875rem;border:none;cursor:pointer;">💾 Save Changes</button>
+        <button onclick="document.getElementById('_editCompOverlay').remove()" style="padding:.6rem .9rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:0.875rem;border:none;cursor:pointer;">Cancel</button>
       </div>
     </div>`;
   document.body.appendChild(overlay);
@@ -1969,10 +1970,10 @@ async function viewCompResults(id, title) {
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;box-sizing:border-box;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <div style="font-size:.9rem;font-weight:700;color:#fff;">🏆 ${escHTML(title)} — Results</div>
-        <button onclick="document.getElementById('_compResultsOverlay').remove()" style="background:rgba(255,255,255,.08);border:none;color:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer;">✕</button>
+        <div style="font-size:0.875rem;font-weight:700;color:#fff;">🏆 ${escHTML(title)} — Results</div>
+        <button onclick="document.getElementById('_compResultsOverlay').remove()" style="background:rgba(255,255,255,.08);border:none;color:#fff;width:26px;height:26px;border-radius:8px;cursor:pointer;">✕</button>
       </div>
-      <div id="_compResultsBody"><p style="color:rgba(255,255,255,.4);font-size:.8rem;text-align:center;padding:1.5rem;">Loading...</p></div>
+      <div id="_compResultsBody"><p style="color:rgba(255,255,255,.4);font-size:0.78rem;text-align:center;padding:1.5rem;">Loading...</p></div>
     </div>`;
   document.body.appendChild(overlay);
   try {
@@ -1981,16 +1982,16 @@ async function viewCompResults(id, title) {
     const rows = Object.keys(data).map(k=>({...data[k], key:k}));
     rows.sort((a,b)=> b.score-a.score || (a.submittedAt||0)-(b.submittedAt||0));
     const body = document.getElementById('_compResultsBody');
-    if(!rows.length){ body.innerHTML = '<p style="color:rgba(255,255,255,.4);font-size:.8rem;text-align:center;padding:1.5rem;">Abhi koi result nahi hai.</p>'; return; }
+    if(!rows.length){ body.innerHTML = '<p style="color:rgba(255,255,255,.4);font-size:0.78rem;text-align:center;padding:1.5rem;">Abhi koi result nahi hai.</p>'; return; }
     let html = rows.map((r,i)=>`
       <div style="display:flex;align-items:center;gap:.7rem;padding:.65rem .5rem;border-bottom:1px solid rgba(255,255,255,.06);${i===0?'background:linear-gradient(90deg,rgba(245,184,0,.14),transparent);border-radius:8px;':''}">
-        <div style="font-family:var(--font-d);font-weight:800;color:var(--gold);width:24px;text-align:center;font-size:.85rem;">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+        <div style="font-family:var(--font-d);font-weight:800;color:var(--gold);width:24px;text-align:center;font-size:0.875rem;">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
         <div style="flex:1;">
-          <div style="font-size:.85rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${escHTML(r.name||'Anonymous')}</div>
-          <div style="font-size:.7rem;color:rgba(255,255,255,.4);">${escHTML(r.phone||'')}</div>
+          <div style="font-size:0.875rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${escHTML(r.name||'Anonymous')}</div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,.4);">${escHTML(r.phone||'')}</div>
         </div>
-        <div style="font-weight:700;color:var(--gold);font-size:.85rem;">${r.score}/${r.total}</div>
-        <button onclick="deleteCompResult('${id}','${r.key}','${title.replace(/'/g,"\\'")}')" style="background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);border-radius:6px;padding:.3rem .5rem;font-size:.75rem;cursor:pointer;">🗑️</button>
+        <div style="font-weight:700;color:var(--gold);font-size:0.875rem;">${r.score}/${r.total}</div>
+        <button onclick="deleteCompResult('${id}','${r.key}','${title.replace(/'/g,"\\'")}')" style="background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:.3rem .5rem;font-size:0.78rem;cursor:pointer;">🗑️</button>
       </div>`).join('');
 
     // Round 2 (Tiebreaker) results, if any
@@ -1999,24 +2000,24 @@ async function viewCompResults(id, title) {
     if(data2){
       const rows2 = Object.keys(data2).map(k=>({...data2[k], key:k}));
       rows2.sort((a,b)=> b.score-a.score || (a.submittedAt||0)-(b.submittedAt||0));
-      html += `<div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:1.25rem 0 .6rem;">🏆 Tiebreaker Round 2</div>`;
+      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);margin:1.25rem 0 .6rem;">🏆 Tiebreaker Round 2</div>`;
       html += rows2.map((r,i)=>`
         <div style="display:flex;align-items:center;gap:.7rem;padding:.65rem .5rem;border-bottom:1px solid rgba(255,255,255,.06);${i===0?'background:linear-gradient(90deg,rgba(245,184,0,.14),transparent);border-radius:8px;':''}">
-          <div style="font-family:var(--font-d);font-weight:800;color:var(--gold);width:24px;text-align:center;font-size:.85rem;">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+          <div style="font-family:var(--font-d);font-weight:800;color:var(--gold);width:24px;text-align:center;font-size:0.875rem;">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
           <div style="flex:1;">
-            <div style="font-size:.85rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${escHTML(r.name||'Anonymous')}</div>
+            <div style="font-size:0.875rem;font-weight:${i===0?'800':'600'};color:${i===0?'var(--gold)':'#fff'};">${escHTML(r.name||'Anonymous')}</div>
           </div>
-          <div style="font-weight:700;color:var(--gold);font-size:.85rem;">${r.score}/${r.total}</div>
+          <div style="font-weight:700;color:var(--gold);font-size:0.875rem;">${r.score}/${r.total}</div>
         </div>`).join('');
     }
     body.innerHTML = html;
   } catch(e){
-    document.getElementById('_compResultsBody').innerHTML = '<p style="color:#EF4444;font-size:.8rem;text-align:center;padding:1.5rem;">Load error.</p>';
+    document.getElementById('_compResultsBody').innerHTML = '<p style="color:#EF4444;font-size:0.78rem;text-align:center;padding:1.5rem;">Load error.</p>';
   }
 }
 
 async function deleteCompResult(compId, key, title) {
-  if(!confirm('Ye result delete karein?')) return;
+  if(!(await uiConfirm('Ye result delete karein?'))) return;
   try {
     await db.ref(`compResults/${compId}/${key}`).remove();
     showToast('Result delete ho gaya.','success');
@@ -2052,7 +2053,7 @@ async function saveAboutContent() {
 }
 
 async function clearAboutContent() {
-  if(!confirm('About section website se hata dein? (Text delete ho jayega, dobara likhna paray ga)')) return;
+  if(!(await uiConfirm('About section website se hata dein? (Text delete ho jayega, dobara likhna paray ga)'))) return;
   try {
     await db.ref('siteContent/about').remove();
     document.getElementById('aboutTitle').value='';
@@ -2084,23 +2085,23 @@ async function loadTestimonialsAdmin() {
     const snap = await db.ref('testimonials').once('value');
     const data = snap.val()||{};
     const rows = Object.entries(data).sort((a,b)=>b[1].createdAt-a[1].createdAt);
-    if(!rows.length){ el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi testimonial nahi. Upar se add karein.</p>'; return; }
+    if(!rows.length){ el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi testimonial nahi. Upar se add karein.</p>'; return; }
     el.innerHTML = rows.map(([id,t])=>`
-      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.9rem 1rem;margin-bottom:.6rem;">
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;">
           <div>
-            <div style="font-weight:700;font-size:.85rem;color:#fff;">${t.name} <span style="color:var(--gold);font-size:.75rem;">${'⭐'.repeat(t.rating||5)}</span></div>
-            <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-bottom:.4rem;">${t.role||''}</div>
-            <div style="font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.5;">"${t.text}"</div>
+            <div style="font-weight:700;font-size:0.875rem;color:#fff;">${t.name} <span style="color:var(--gold);font-size:0.78rem;">${'⭐'.repeat(t.rating||5)}</span></div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:.4rem;">${t.role||''}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.65);line-height:1.5;">"${t.text}"</div>
           </div>
           <button class="btn btn-red btn-sm" onclick="deleteTestimonial('${id}')">🗑️</button>
         </div>
       </div>`).join('');
-  } catch(e){ el.innerHTML='<p style="color:#EF4444;font-size:.8rem;text-align:center;padding:1.5rem;">Load error.</p>'; }
+  } catch(e){ el.innerHTML='<p style="color:#EF4444;font-size:0.78rem;text-align:center;padding:1.5rem;">Load error.</p>'; }
 }
 
 async function deleteTestimonial(id) {
-  if(!confirm('Ye testimonial delete karein?')) return;
+  if(!(await uiConfirm('Ye testimonial delete karein?'))) return;
   try {
     await db.ref('testimonials/'+id).remove();
     showToast('Testimonial delete ho gaya.','success');
@@ -2159,13 +2160,13 @@ async function loadFAQsAdmin() {
     const data = snap.val()||{};
     FAQ_CACHE = data;
     const rows = Object.entries(data).sort((a,b)=>a[1].createdAt-b[1].createdAt);
-    if(!rows.length){ el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi FAQ nahi. Upar se add karein.</p>'; return; }
+    if(!rows.length){ el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi FAQ nahi. Upar se add karein.</p>'; return; }
     el.innerHTML = rows.map(([id,f])=>`
-      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.9rem 1rem;margin-bottom:.6rem;">
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem;">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;">
           <div>
-            <div style="font-weight:700;font-size:.85rem;color:#fff;margin-bottom:.3rem;">❓ ${f.question}</div>
-            <div style="font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.5;">${f.answer}</div>
+            <div style="font-weight:700;font-size:0.875rem;color:#fff;margin-bottom:.3rem;">❓ ${f.question}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.6);line-height:1.5;">${f.answer}</div>
           </div>
           <div style="display:flex;gap:.4rem;flex-shrink:0;">
             <button class="btn btn-sm" style="background:rgba(21,101,216,.15);color:#60A5FA;border:1px solid rgba(21,101,216,.3);" onclick="editFAQPrompt('${id}')">✏️</button>
@@ -2173,11 +2174,11 @@ async function loadFAQsAdmin() {
           </div>
         </div>
       </div>`).join('');
-  } catch(e){ el.innerHTML='<p style="color:#EF4444;font-size:.8rem;text-align:center;padding:1.5rem;">Load error.</p>'; }
+  } catch(e){ el.innerHTML='<p style="color:#EF4444;font-size:0.78rem;text-align:center;padding:1.5rem;">Load error.</p>'; }
 }
 
 async function deleteFAQ(id) {
-  if(!confirm('Ye FAQ delete karein?')) return;
+  if(!(await uiConfirm('Ye FAQ delete karein?'))) return;
   try {
     await db.ref('faqs/'+id).remove();
     if(editingFaqId===id) cancelFAQEdit();
@@ -2208,13 +2209,13 @@ async function setDeadlinePrompt(id) {
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;min-width:280px;max-width:340px;">
-      <div style="font-size:.8rem;font-weight:700;color:#fff;margin-bottom:.3rem;">📅 Set/Change Deadline</div>
+      <div style="font-size:0.78rem;font-weight:700;color:#fff;margin-bottom:.3rem;">📅 Set/Change Deadline</div>
       <div style="font-size:.68rem;color:rgba(255,255,255,.35);margin-bottom:.9rem;">Current: ${currentStr}</div>
-      <input type="datetime-local" id="_dlInput" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <input type="datetime-local" id="_dlInput" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;box-sizing:border-box;margin-bottom:.75rem;">
       <div style="display:flex;gap:.5rem;">
-        <button onclick="applyDeadline('${id}')" style="flex:1;padding:.55rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.8rem;border:none;cursor:pointer;">Set Deadline</button>
-        <button onclick="applyDeadline('${id}',true)" style="flex:1;padding:.55rem;border-radius:8px;background:rgba(239,68,68,.15);color:#EF4444;font-weight:700;font-size:.8rem;border:1px solid rgba(239,68,68,.3);cursor:pointer;">Remove</button>
-        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:.55rem .8rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:.8rem;border:none;cursor:pointer;">Cancel</button>
+        <button onclick="applyDeadline('${id}')" style="flex:1;padding:.55rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:0.78rem;border:none;cursor:pointer;">Set Deadline</button>
+        <button onclick="applyDeadline('${id}',true)" style="flex:1;padding:.55rem;border-radius:8px;background:rgba(239,68,68,.15);color:#EF4444;font-weight:700;font-size:0.78rem;border:1px solid rgba(239,68,68,.3);cursor:pointer;">Remove</button>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:.55rem .8rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:0.78rem;border:none;cursor:pointer;">Cancel</button>
       </div>
     </div>`;
   document.body.appendChild(overlay);
@@ -2254,27 +2255,27 @@ async function editTestPrompt(id) {
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;';
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-sizing:border-box;">
-      <div style="font-size:.9rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Test</div>
+      <div style="font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Test</div>
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Test Title</div>
-      <input id="_etTitle" value="${esc(t.title)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <input id="_etTitle" value="${esc(t.title)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Subject / Category</div>
-      <input id="_etSubject" value="${esc(t.subject)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <input id="_etSubject" value="${esc(t.subject)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
 
       <div style="display:flex;gap:.6rem;margin-bottom:.75rem;">
         <div style="flex:1;">
           <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Time Limit (min)</div>
-          <input id="_etTime" type="number" min="1" max="180" value="${t.timeLimit||30}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;">
+          <input id="_etTime" type="number" min="1" max="180" value="${t.timeLimit||30}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;">
         </div>
         <div style="flex:1;">
           <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Pass %</div>
-          <input id="_etPass" type="number" min="0" max="100" value="${t.passPercent||50}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;">
+          <input id="_etPass" type="number" min="0" max="100" value="${t.passPercent||50}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;">
         </div>
       </div>
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Negative Marking</div>
-      <select id="_etNeg" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <select id="_etNeg" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
         <option value="0" ${(!t.negMarking)?'selected':''}>No Negative Marking</option>
         <option value="0.25" ${t.negMarking==0.25?'selected':''}>-0.25 per wrong</option>
         <option value="0.5" ${t.negMarking==0.5?'selected':''}>-0.5 per wrong</option>
@@ -2282,24 +2283,24 @@ async function editTestPrompt(id) {
       </select>
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Cover Image URL (optional)</div>
-      <input id="_etCover" value="${esc(t.coverImage)}" placeholder="https://... (image link)" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;">
+      <input id="_etCover" value="${esc(t.coverImage)}" placeholder="https://... (image link)" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;">
       <div style="display:flex;align-items:center;gap:.6rem;margin:.5rem 0 .75rem;flex-wrap:wrap;">
         <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;">📷 Phone se Upload Karein
           <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this,'_etCover','_etCoverPreview','_etCoverStatus')">
         </label>
-        <span id="_etCoverStatus" style="font-size:.72rem;color:rgba(255,255,255,.4);"></span>
+        <span id="_etCoverStatus" style="font-size:0.78rem;color:rgba(255,255,255,.4);"></span>
       </div>
       <img id="_etCoverPreview" src="${esc(t.coverImage)}" style="display:${t.coverImage?'block':'none'};width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:.75rem;">
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Show on Leaderboard</div>
-      <select id="_etShowLB" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <select id="_etShowLB" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
         <option value="yes" ${t.showOnLeaderboard!==false?'selected':''}>Yes — Include results</option>
         <option value="no" ${t.showOnLeaderboard===false?'selected':''}>No — Hide from leaderboard</option>
       </select>
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.65rem .8rem;">
         <div>
-          <div style="font-size:.8rem;font-weight:600;color:#fff;">Allow Only Once</div>
+          <div style="font-size:0.78rem;font-weight:600;color:#fff;">Allow Only Once</div>
           <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.1rem;">Off karke sab students ko dubara test dene dein</div>
         </div>
         <label class="switch">
@@ -2309,9 +2310,9 @@ async function editTestPrompt(id) {
       </div>
 
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.65rem .8rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.65rem .8rem;">
         <div>
-          <div style="font-size:.8rem;font-weight:700;color:#fff;">🔀 Shuffle Questions</div>
+          <div style="font-size:0.78rem;font-weight:700;color:#fff;">🔀 Shuffle Questions</div>
           <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.1rem;">Har student ko alag random order</div>
         </div>
         <label class="switch">
@@ -2320,9 +2321,9 @@ async function editTestPrompt(id) {
         </label>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.65rem .8rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.65rem .8rem;">
         <div>
-          <div style="font-size:.8rem;font-weight:700;color:#fff;">🔀 Shuffle Options A/B/C/D</div>
+          <div style="font-size:0.78rem;font-weight:700;color:#fff;">🔀 Shuffle Options A/B/C/D</div>
           <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.1rem;">Options ka order random (correct answer same)</div>
         </div>
         <label class="switch">
@@ -2331,20 +2332,20 @@ async function editTestPrompt(id) {
         </label>
       </div>
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Instructions</div>
-      <textarea id="_etInstr" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(t.instructions)}</textarea>
+      <textarea id="_etInstr" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(t.instructions)}</textarea>
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">✅ Message After Submission</div>
-      <textarea id="_etMsgSubmit" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(t.msgSubmit)}</textarea>
+      <textarea id="_etMsgSubmit" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(t.msgSubmit)}</textarea>
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">⏰ Message After Deadline</div>
-      <textarea id="_etMsgDeadline" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(t.msgDeadline)}</textarea>
+      <textarea id="_etMsgDeadline" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;resize:vertical;">${esc(t.msgDeadline)}</textarea>
 
       <div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-bottom:.3rem;">⏸ Message When Paused</div>
-      <textarea id="_etMsgPaused" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:1rem;resize:vertical;">${esc(t.msgPaused)}</textarea>
+      <textarea id="_etMsgPaused" rows="2" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:1rem;resize:vertical;">${esc(t.msgPaused)}</textarea>
 
       <div style="display:flex;gap:.5rem;">
-        <button onclick="saveEditTest('${id}')" style="flex:1;padding:.6rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.85rem;border:none;cursor:pointer;">💾 Save Changes</button>
-        <button onclick="document.getElementById('_editTestOverlay').remove()" style="padding:.6rem .9rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:.85rem;border:none;cursor:pointer;">Cancel</button>
+        <button onclick="saveEditTest('${id}')" style="flex:1;padding:.6rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:0.875rem;border:none;cursor:pointer;">💾 Save Changes</button>
+        <button onclick="document.getElementById('_editTestOverlay').remove()" style="padding:.6rem .9rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:0.875rem;border:none;cursor:pointer;">Cancel</button>
       </div>
     </div>`;
   document.body.appendChild(overlay);
@@ -2389,14 +2390,14 @@ function editResult(tid, sid, currentName, currentPhone) {
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;';
   overlay.innerHTML = `
     <div style="background:#0F1E35;border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1.5rem;min-width:280px;max-width:340px;">
-      <div style="font-size:.82rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Student Info</div>
-      <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Name</div>
-      <input id="_editName" value="${escAttr(currentName)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:.75rem;">
-      <div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Phone / WhatsApp</div>
-      <input id="_editPhone" value="${escAttr(currentPhone)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;box-sizing:border-box;margin-bottom:1rem;">
+      <div style="font-size:0.78rem;font-weight:700;color:#fff;margin-bottom:1rem;">✏️ Edit Student Info</div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Name</div>
+      <input id="_editName" value="${escAttr(currentName)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:.75rem;">
+      <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:.3rem;">Phone / WhatsApp</div>
+      <input id="_editPhone" value="${escAttr(currentPhone)}" style="width:100%;padding:.55rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;box-sizing:border-box;margin-bottom:1rem;">
       <div style="display:flex;gap:.5rem;">
-        <button onclick="saveEditResult('${tid}','${sid}')" style="flex:1;padding:.55rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:.82rem;border:none;cursor:pointer;">Save</button>
-        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:.55rem .8rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:.82rem;border:none;cursor:pointer;">Cancel</button>
+        <button onclick="saveEditResult('${tid}','${sid}')" style="flex:1;padding:.55rem;border-radius:8px;background:var(--gold);color:var(--navy);font-weight:700;font-size:0.78rem;border:none;cursor:pointer;">Save</button>
+        <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:.55rem .8rem;border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);font-size:0.78rem;border:none;cursor:pointer;">Cancel</button>
       </div>
     </div>`;
   document.body.appendChild(overlay);
@@ -2420,7 +2421,7 @@ async function deleteResult(tid, sid, name) {
     const rec = allResults.find(x=>x.tid===tid && x.sid===sid);
     name = rec?.name || 'Anonymous';
   }
-  if(!confirm(`"${name}" ka result delete karein? Yeh wapas nahi aayega.`)) return;
+  if(!(await uiConfirm(`"${name}" ka result delete karein? Yeh wapas nahi aayega.`))) return;
   try {
     await db.ref(`results/${tid}/${sid}`).remove();
     showToast('✅ Result delete ho gaya.','success');
@@ -2519,8 +2520,8 @@ function filterResults() {
       <td>${r.score}/${r.total}</td>
       <td>${scorePill(r.pct)}</td>
       <td><span class="pass-tag ${r.pct>=r.passPercent?'pt-pass':'pt-fail'}">${r.pct>=r.passPercent?'PASS':'FAIL'}</span></td>
-      <td style="font-family:'JetBrains Mono';font-size:.72rem;">${r.timeTaken||'—'}</td>
-      <td>${r.tabSwitchCount>0?`<span style="color:#F97316;font-weight:700;font-size:.75rem;" title="${r.tabSwitchCount} tab switches logged">⚠️ ${r.tabSwitchCount}x</span>`:`<span style="color:rgba(255,255,255,.2);font-size:.75rem;">—</span>`}</td>
+      <td style="font-family:'JetBrains Mono';font-size:0.78rem;">${r.timeTaken||'—'}</td>
+      <td>${r.tabSwitchCount>0?`<span style="color:#F97316;font-weight:700;font-size:0.78rem;" title="${r.tabSwitchCount} tab switches logged">⚠️ ${r.tabSwitchCount}x</span>`:`<span style="color:rgba(255,255,255,.2);font-size:0.78rem;">—</span>`}</td>
       <td style="font-family:'JetBrains Mono';font-size:.68rem;color:rgba(255,255,255,.35);">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td>
       <td style="white-space:nowrap;">
         <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showResDetail('${r.tid}','${r.sid}')">Detail</button>
@@ -2541,7 +2542,7 @@ async function showResDetail(tid,sid) {
     document.getElementById('resDetail').innerHTML=`
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Student</div><div style="font-weight:600;">${escHTML(sub.name||'Anonymous')}</div></div>
-        <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Score</div><div style="font-weight:800;font-size:1.2rem;color:var(--gold);">${sub.score}/${sub.total} (${sub.pct}%)</div></div>
+        <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Score</div><div style="font-weight:800;font-size:1.125rem;color:var(--gold);">${sub.score}/${sub.total} (${sub.pct}%)</div></div>
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Time</div><div>${sub.timeTaken||'—'}</div></div>
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Status</div><div style="color:${sub.pct>=(test.passPercent||50)?'var(--green)':'var(--red)'};font-weight:700;">${sub.pct>=(test.passPercent||50)?'✅ PASSED':'❌ FAILED'}</div></div>
         <div><div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem;">Tab Switches</div><div style="font-weight:700;color:${sub.tabSwitchCount>0?'#F97316':'rgba(255,255,255,.4)'};">${sub.tabSwitchCount>0?`⚠️ ${sub.tabSwitchCount}x detected`:'None'}</div></div>
@@ -2550,11 +2551,11 @@ async function showResDetail(tid,sid) {
       ${(test.questions||[]).map((q,i)=>{
         const ans=sub.answers?.[i]; const isCorrect=q.type==='mcq'?ans===q.correct:q.type==='tf'?String(ans)===String(q.correct):null;
         return `<div style="background:${isCorrect===null?'rgba(255,255,255,.02)':isCorrect?'rgba(16,185,129,.04)':'rgba(239,68,68,.04)'};border:1px solid ${isCorrect===null?'rgba(255,255,255,.06)':isCorrect?'rgba(16,185,129,.15)':'rgba(239,68,68,.15)'};border-radius:8px;padding:.9rem;margin-bottom:.55rem;">
-          <div style="font-size:.78rem;color:rgba(255,255,255,.55);margin-bottom:.3rem;">Q${i+1}. ${safeQHTML(q.text)}</div>
-          ${q.type==='mcq'?`<div style="font-size:.78rem;">Diya: <b style="color:#fff;">${safeQHTML(q.options?.[ans]??'Skipped')}</b> | Sahi: <b style="color:var(--green);">${safeQHTML(q.options?.[q.correct])}</b></div>`:''}
-          ${q.type==='tf'?`<div style="font-size:.78rem;">Diya: <b style="color:#fff;">${ans===undefined?'Skipped':ans}</b> | Sahi: <b style="color:var(--green);">${q.correct}</b></div>`:''}
-          ${q.type==='short'?`<div style="font-size:.78rem;">Answer: <b style="color:#fff;">${safeQHTML(ans)||'Skipped'}</b></div>`:''}
-          ${isCorrect!==null?`<div style="font-size:.7rem;margin-top:.3rem;color:${isCorrect?'var(--green)':'var(--red)'};">${isCorrect?`✓ Correct (+${q.marks} marks)`:`✗ Wrong (0 marks)`}</div>`:'<div style="font-size:.7rem;margin-top:.3rem;color:rgba(255,255,255,.3);">Manual check required</div>'}
+          <div style="font-size:0.78rem;color:rgba(255,255,255,.55);margin-bottom:.3rem;">Q${i+1}. ${safeQHTML(q.text)}</div>
+          ${q.type==='mcq'?`<div style="font-size:0.78rem;">Diya: <b style="color:#fff;">${safeQHTML(q.options?.[ans]??'Skipped')}</b> | Sahi: <b style="color:var(--green);">${safeQHTML(q.options?.[q.correct])}</b></div>`:''}
+          ${q.type==='tf'?`<div style="font-size:0.78rem;">Diya: <b style="color:#fff;">${ans===undefined?'Skipped':ans}</b> | Sahi: <b style="color:var(--green);">${q.correct}</b></div>`:''}
+          ${q.type==='short'?`<div style="font-size:0.78rem;">Answer: <b style="color:#fff;">${safeQHTML(ans)||'Skipped'}</b></div>`:''}
+          ${isCorrect!==null?`<div style="font-size:0.78rem;margin-top:.3rem;color:${isCorrect?'var(--green)':'var(--red)'};">${isCorrect?`✓ Correct (+${q.marks} marks)`:`✗ Wrong (0 marks)`}</div>`:'<div style="font-size:0.78rem;margin-top:.3rem;color:rgba(255,255,255,.3);">Manual check required</div>'}
         </div>`;
       }).join('')}`;
     document.getElementById('resModal').classList.add('open');
@@ -2887,7 +2888,7 @@ async function loadPapers() {
     const papers=snap.val()||{};
     const el=document.getElementById('papersList');
     document.getElementById('st-papers').textContent=Object.keys(papers).length;
-    if(!Object.keys(papers).length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No papers added yet.</p>';return;}
+    if(!Object.keys(papers).length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No papers added yet.</p>';return;}
     el.innerHTML=Object.entries(papers).reverse().map(([id,p])=>`
       <div class="paper-row">
         <div class="pr-info">
@@ -2895,7 +2896,7 @@ async function loadPapers() {
           <div class="pr-meta">${p.uni||''} ${p.year?'· '+p.year:''} · ${p.type}</div>
         </div>
         <div class="pr-actions">
-          ${p.link?`<a href="${p.link}" target="_blank" class="btn btn-green btn-sm">View</a>`:'<span style="font-size:.72rem;color:rgba(255,255,255,.25);">No link</span>'}
+          ${p.link?`<a href="${p.link}" target="_blank" class="btn btn-green btn-sm">View</a>`:'<span style="font-size:0.78rem;color:rgba(255,255,255,.25);">No link</span>'}
           <button class="btn btn-red btn-sm" onclick="delPaper('${id}')">Delete</button>
         </div>
       </div>`).join('');
@@ -2903,7 +2904,7 @@ async function loadPapers() {
 }
 
 async function delPaper(id){
-  if(!confirm('Delete this paper?')) return;
+  if(!(await uiConfirm('Delete this paper?'))) return;
   await db.ref('papers/'+id).remove();
   loadPapers();
   showToast('Paper delete ho gaya.','success');
@@ -2934,7 +2935,7 @@ async function loadAnnouncements() {
     const snap=await db.ref('announcements').once('value');
     const anns=snap.val()||{};
     const el=document.getElementById('annList');
-    if(!Object.keys(anns).length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No announcements yet.</p>';return;}
+    if(!Object.keys(anns).length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No announcements yet.</p>';return;}
     const tagCls={exam:'at-exam',event:'at-event',notice:'at-notice',result:'at-exam'};
     el.innerHTML=Object.entries(anns).sort((a,b)=>b[1].createdAt-a[1].createdAt).map(([id,a])=>`
       <div class="ann-row">
@@ -2948,7 +2949,7 @@ async function loadAnnouncements() {
 }
 
 async function delAnn(id){
-  if(!confirm('Delete this announcement?')) return;
+  if(!(await uiConfirm('Delete this announcement?'))) return;
   await db.ref('announcements/'+id).remove();
   loadAnnouncements();
   showToast('Deleted.','success');
@@ -2975,7 +2976,7 @@ async function loadLeaderboard() {
     });
     const sorted=Object.values(students).sort((a,b)=>b.bestPct-a.bestPct).slice(0,10);
     const el=document.getElementById('lbAdmin');
-    if(!sorted.length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">No submissions yet.</p>';return;}
+    if(!sorted.length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">No submissions yet.</p>';return;}
     el.innerHTML=`<table><thead><tr><th>#</th><th>Student</th><th>Best Score</th><th>Tests Taken</th><th>Avg Score</th></tr></thead><tbody>
       ${sorted.map((s,i)=>`<tr>
         <td style="font-weight:700;color:${i===0?'var(--gold)':i===1?'#C0C0C0':i===2?'#CD7F32':'rgba(255,255,255,.35)'};">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
@@ -3027,7 +3028,7 @@ async function loadLiveTests() {
     const el=document.getElementById('liveTestAdminList');
     if(!el) return;
     const entries=Object.entries(tests).sort((a,b)=>b[1].createdAt-a[1].createdAt);
-    if(!entries.length){el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi live test nahi.</p>';return;}
+    if(!entries.length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">Koi live test nahi.</p>';return;}
     el.innerHTML=entries.map(([id,t])=>`
       <div class="test-item">
         <div class="ti-info">
@@ -3056,7 +3057,7 @@ async function toggleLiveTest(id, active) {
 }
 
 async function delLiveTest(id) {
-  if(!confirm('Delete this live test?')) return;
+  if(!(await uiConfirm('Delete this live test?'))) return;
   await db.ref('liveTests/'+id).remove();
   loadLiveTests();
   showToast('Deleted.','success');
@@ -3085,6 +3086,19 @@ function safeQHTML(text) {
   return s;
 }
 // Strict plain-text HTML escaper (for untrusted student names, phones, pending MCQs).
+function uiConfirm(msg){
+  return new Promise(function(resolve){
+    var o=document.createElement('div');
+    o.setAttribute('style','position:fixed;inset:0;z-index:99999;background:rgba(3,10,22,.72);display:flex;align-items:center;justify-content:center;padding:1rem;');
+    o.innerHTML=`<div role="alertdialog" aria-modal="true" aria-labelledby="uic-msg" style="background:#0B1829;border:1px solid rgba(245,184,0,.35);border-radius:16px;max-width:380px;width:100%;padding:1.4rem 1.25rem 1.1rem;box-shadow:0 20px 60px rgba(0,0,0,.5);"><div style="color:#F5B800;font-weight:700;font-size:1rem;margin-bottom:.6rem;">Please confirm</div><div id="uic-msg" style="color:#E2EAF8;font-size:.875rem;line-height:1.6;margin-bottom:1.2rem;word-break:break-word;"></div><div style="display:flex;gap:.6rem;justify-content:flex-end;"><button type="button" data-r="0" style="background:transparent;border:1px solid rgba(255,255,255,.25);color:#E2EAF8;BTN">Cancel</button><button type="button" data-r="1" style="background:#DC2626;border:1px solid #DC2626;color:#fff;BTN">Confirm</button></div></div>`.replace(/BTN/g,'padding:.55rem 1.05rem;border-radius:12px;font-weight:600;font-size:.875rem;cursor:pointer;font-family:inherit;');
+    o.querySelector('#uic-msg').textContent=msg;
+    function key(e){if(e.key==='Escape')done(false);}
+    function done(v){document.removeEventListener('keydown',key);o.remove();resolve(v);}
+    o.addEventListener('click',function(e){var b=e.target.closest('button[data-r]'); if(b) done(b.dataset.r==='1'); else if(e.target===o) done(false);});
+    document.addEventListener('keydown',key); document.body.appendChild(o);
+    o.querySelector('button[data-r="1"]').focus();
+  });
+}
 function escHTML(v) {
   return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
@@ -3164,7 +3178,7 @@ function loadPendingMCQs() {
     const countEl = document.getElementById('pendingCount');
     if(countEl) countEl.textContent = entries.length||'';
     if(!entries.length){
-      el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">✅ Koi pending MCQ nahi — sab clear hai!</p>';
+      el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">✅ Koi pending MCQ nahi — sab clear hai!</p>';
       return;
     }
     el.innerHTML = entries.map(([id,m])=>`
@@ -3174,15 +3188,15 @@ function loadPendingMCQs() {
             <span style="font-size:.62rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;">${escHTML(m.subject||'—')}</span>
             <span style="font-size:.65rem;color:rgba(255,255,255,.3);">By: <b style="color:rgba(255,255,255,.55);">${escHTML(m.name||'Anonymous')}</b></span>
           </div>
-          <div style="font-size:.88rem;font-weight:600;color:#fff;margin-bottom:.5rem;line-height:1.5;">${escHTML(m.question)}</div>
+          <div style="font-size:0.875rem;font-weight:600;color:#fff;margin-bottom:.5rem;line-height:1.5;">${escHTML(m.question)}</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.3rem .75rem;margin-bottom:.4rem;">
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.6)'};">A.</b> ${escHTML(m.optA||'')}</div>
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.6)'};">B.</b> ${escHTML(m.optB||'')}</div>
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.6)'};">C.</b> ${escHTML(m.optC||'')}</div>
-            <div style="font-size:.75rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='D'?'#10B981':'rgba(255,255,255,.6)'};">D.</b> ${escHTML(m.optD||'')}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.6)'};">A.</b> ${escHTML(m.optA||'')}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.6)'};">B.</b> ${escHTML(m.optB||'')}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.6)'};">C.</b> ${escHTML(m.optC||'')}</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,.45);"><b style="color:${m.correct==='D'?'#10B981':'rgba(255,255,255,.6)'};">D.</b> ${escHTML(m.optD||'')}</div>
           </div>
-          <div style="font-size:.72rem;color:var(--green);margin-bottom:.3rem;">✅ Correct: <b>${escHTML(m.correct)}</b></div>
-          ${m.description?`<div style="font-size:.72rem;color:rgba(255,255,255,.35);background:rgba(255,255,255,.03);border-radius:6px;padding:.4rem .6rem;margin-top:.3rem;">📖 ${escHTML(m.description)}</div>`:''}
+          <div style="font-size:0.78rem;color:var(--green);margin-bottom:.3rem;">✅ Correct: <b>${escHTML(m.correct)}</b></div>
+          ${m.description?`<div style="font-size:0.78rem;color:rgba(255,255,255,.35);background:rgba(255,255,255,.03);border-radius:8px;padding:.4rem .6rem;margin-top:.3rem;">📖 ${escHTML(m.description)}</div>`:''}
         </div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06);width:100%;">
           <button class="btn btn-green btn-sm" onclick="publishPendingMCQ('${id}')">✅ Publish</button>
@@ -3224,7 +3238,7 @@ function editPendingMCQ(pendingId) {
 }
 
 async function rejectMCQ(pendingId) {
-  if(!confirm('Yeh MCQ delete ho jayega — confirm?')) return;
+  if(!(await uiConfirm('Yeh MCQ delete ho jayega — confirm?'))) return;
   await db.ref('mcqPending/'+pendingId).remove();
   loadPendingMCQs();
   showToast('MCQ delete ho gaya.','success');
@@ -3239,7 +3253,7 @@ function loadManageMCQs() {
   if(!db) return;
   const subject = document.getElementById('manageSubjectFilter').value;
   const el = document.getElementById('manageMCQList');
-  el.innerHTML = '<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">⏳ Loading...</p>';
+  el.innerHTML = '<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">⏳ Loading...</p>';
   const ref = subject ? db.ref('mcqBank/'+subject) : db.ref('mcqBank');
   ref.once('value').then(snap=>{
     const data = snap.val()||{};
@@ -3275,7 +3289,7 @@ function searchManageMCQs() {
 function renderManageMCQs(entries) {
   const el = document.getElementById('manageMCQList');
   if(!entries.length){
-    el.innerHTML='<p style="font-size:.8rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi MCQ nahi mila.</p>';
+    el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi MCQ nahi mila.</p>';
     return;
   }
   el.innerHTML = entries.map((m,i)=>`
@@ -3285,8 +3299,8 @@ function renderManageMCQs(entries) {
           <span style="font-size:.6rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.12rem .45rem;border-radius:4px;">${escHTML(m.subjectKey||'—')}</span>
           ${m.addedBy?`<span style="font-size:.62rem;color:rgba(255,255,255,.3);">By: ${escHTML(m.addedBy)}</span>`:''}
         </div>
-        <div style="font-size:.85rem;font-weight:600;color:#fff;line-height:1.5;margin-bottom:.35rem;">${safeQHTML(m.question||'')}</div>
-        <div style="font-size:.72rem;color:rgba(255,255,255,.4);">
+        <div style="font-size:0.875rem;font-weight:600;color:#fff;line-height:1.5;margin-bottom:.35rem;">${safeQHTML(m.question||'')}</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,.4);">
           <b style="color:${m.correct==='A'?'#10B981':'rgba(255,255,255,.5)'};">A.</b> ${safeQHTML(m.optA||'')}
           &nbsp;|&nbsp;<b style="color:${m.correct==='B'?'#10B981':'rgba(255,255,255,.5)'};">B.</b> ${safeQHTML(m.optB||'')}
           &nbsp;|&nbsp;<b style="color:${m.correct==='C'?'#10B981':'rgba(255,255,255,.5)'};">C.</b> ${safeQHTML(m.optC||'')}
@@ -3309,7 +3323,7 @@ function editManagedMCQ(subject, id) {
 }
 
 async function deleteMCQ(subject, id) {
-  if(!confirm('Yeh MCQ permanently delete ho jayega?')) return;
+  if(!(await uiConfirm('Yeh MCQ permanently delete ho jayega?'))) return;
   await db.ref('mcqBank/'+subject+'/'+id).remove();
   _allManagedMCQs = _allManagedMCQs.filter(m=>!(m.id===id && m.subjectKey===subject));
   document.getElementById('manageCountLabel').textContent = _allManagedMCQs.length + ' MCQs';
@@ -3318,7 +3332,7 @@ async function deleteMCQ(subject, id) {
 }
 
 async function unpublishMCQ(subject, id) {
-  if(!confirm('MCQ unpublish karein? Students ko nahi dikhega jab tak dobara publish na karein.')) return;
+  if(!(await uiConfirm('MCQ unpublish karein? Students ko nahi dikhega jab tak dobara publish na karein.'))) return;
   await db.ref('mcqBank/'+subject+'/'+id+'/approved').set(false);
   showToast('MCQ unpublish ho gaya.','success');
   loadManageMCQs();
@@ -3506,7 +3520,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click
 
     <div class="fi">
       <label>Subject *</label>
-      <select id="editMCQSubject" style="width:100%;padding:.65rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.85rem;font-family:var(--font-b);">
+      <select id="editMCQSubject" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
         <option value="physics">⚛️ Physics</option>
         <option value="chemistry">🧪 Chemistry</option>
         <option value="mathematics">📐 Mathematics</option>
@@ -3541,26 +3555,26 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click
         <button class="fmt-btn fu" onclick="wrapSelText('editMCQQuestion','u')" title="Underline">U</button>
         <button class="fmt-btn fm" onclick="wrapSelText('editMCQQuestion','mark')" title="Highlight">✨ Highlight</button>
       </div>
-      <textarea id="editMCQQuestion" rows="3" style="width:100%;padding:.65rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.85rem;font-family:var(--font-b);resize:vertical;outline:none;" placeholder="Question..."></textarea>
+      <textarea id="editMCQQuestion" rows="3" style="width:100%;padding:.65rem .9rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.875rem;font-family:var(--font-b);resize:vertical;outline:none;" placeholder="Question..."></textarea>
     </div>
 
     <!-- Options with inline math toolbars -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.75rem;">
       <div class="fi">
         <label>Option A *</label>
-        <input type="text" id="editMCQOptA" placeholder="Option A" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;font-family:var(--font-b);">
+        <input type="text" id="editMCQOptA" placeholder="Option A" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;font-family:var(--font-b);">
       </div>
       <div class="fi">
         <label>Option B *</label>
-        <input type="text" id="editMCQOptB" placeholder="Option B" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;font-family:var(--font-b);">
+        <input type="text" id="editMCQOptB" placeholder="Option B" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;font-family:var(--font-b);">
       </div>
       <div class="fi">
         <label>Option C *</label>
-        <input type="text" id="editMCQOptC" placeholder="Option C" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;font-family:var(--font-b);">
+        <input type="text" id="editMCQOptC" placeholder="Option C" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;font-family:var(--font-b);">
       </div>
       <div class="fi">
         <label>Option D *</label>
-        <input type="text" id="editMCQOptD" placeholder="Option D" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;font-family:var(--font-b);">
+        <input type="text" id="editMCQOptD" placeholder="Option D" style="width:100%;padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;font-family:var(--font-b);">
       </div>
     </div>
 
@@ -3585,7 +3599,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click
     <div class="form-row">
       <div class="fi">
         <label>Correct Answer *</label>
-        <select id="editMCQCorrect" style="width:100%;padding:.65rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:.85rem;font-family:var(--font-b);">
+        <select id="editMCQCorrect" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
           <option value="A">A</option>
           <option value="B">B</option>
           <option value="C">C</option>
@@ -3594,11 +3608,11 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click
       </div>
       <div class="fi">
         <label>Description / Explanation</label>
-        <input type="text" id="editMCQDesc" placeholder="Explanation (optional)" style="width:100%;padding:.62rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.05);color:#fff;font-size:.82rem;font-family:var(--font-b);">
+        <input type="text" id="editMCQDesc" placeholder="Explanation (optional)" style="width:100%;padding:.62rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.05);color:#fff;font-size:0.78rem;font-family:var(--font-b);">
       </div>
     </div>
 
-    <div id="editMCQMsg" style="font-size:.8rem;margin-bottom:.75rem;"></div>
+    <div id="editMCQMsg" style="font-size:0.78rem;margin-bottom:.75rem;"></div>
     <div style="display:flex;gap:.65rem;">
       <button class="btn btn-gold" onclick="saveEditedMCQ()" style="flex:1;justify-content:center;">💾 Save &amp; Publish</button>
       <button class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
