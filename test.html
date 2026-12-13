@@ -3,6 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Manzil-e-Kamyabi online test — attempt MCQs and see your result instantly.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0B1829">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Manzil-e-Kamyabi">
+<meta property="og:title" content="Manzil-e-Kamyabi">
+<meta property="og:description" content="Manzil-e-Kamyabi online test — attempt MCQs and see your result instantly.">
+<meta property="og:image" content="https://manzil-e-kamyabi.vercel.app/images/logo.png">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+
 <title>Manzil-e-Kamyabi — Online Test</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -283,6 +296,248 @@ body{font-family:var(--font-b);background:var(--off);color:var(--navy);min-heigh
 @keyframes bounceIn { 0%{transform:scale(.5);opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
 
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #F5B800;outline-offset:2px;}
+
+/* Audit fixes: accessibility + mobile polish */
+:focus-visible{outline:3px solid #F5B800;outline-offset:2px}
+img{max-width:100%}
+@media (max-width:640px){body{overflow-x:hidden}button,a{touch-action:manipulation}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="mk-design-refresh">
+/* Manzil-e-Kamyabi design refresh: richer navy/gold, consistent across pages */
+:root{--navy:#081426;--navy2:#10233f;--navy3:#1b3560;--gold:#f5b800;--gold2:#ffd95e;--gold3:#c99200;--r:14px;--r2:20px;--shadow:0 4px 24px rgba(8,20,38,.10);--shadow2:0 14px 44px rgba(8,20,38,.18)}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
+body{line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video,iframe{max-width:100%}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+::selection{background:var(--gold);color:#081426}
+.btn,button.btn,a.btn{border-radius:999px!important;font-weight:700;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn:hover,a.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3))!important;color:#081426!important;box-shadow:0 8px 24px rgba(245,184,0,.35)}
+.btn-navy{background:linear-gradient(135deg,var(--navy3),var(--navy))!important;color:#fff!important;box-shadow:0 8px 24px rgba(8,20,38,.28)}
+.card,.mk-card,.paper-card,.sub-card,.uni-card,.ra-card,.mcq-card,.qt-card,.live-test-card,.subj-card{border-radius:var(--r2)!important;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.mk-card:hover,.paper-card:hover,.sub-card:hover,.uni-card:hover,.ra-card:hover,.qt-card:hover,.live-test-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.mk-price{font-size:2rem;font-weight:900;color:var(--navy)}
+input,select,textarea{border-radius:12px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(245,184,0,.55);outline-offset:1px}
+:focus-visible{outline:3px solid rgba(245,184,0,.7);outline-offset:2px}
+@media(max-width:640px){body{font-size:15px}h1{font-size:clamp(1.7rem,8vw,2.4rem)!important}h2{font-size:clamp(1.35rem,6vw,1.8rem)!important}.btn,a.btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style id="claude-dark-restore">
+/* Original Claude premium dark navy + bright gold palette restored; features unchanged */
+:root{--navy:#081426;--navy2:#10233f;--navy3:#1b3560;--gold:#F5B800;--gold2:#FFD040;--gold3:#C99200;--blue:#2979F5;--blue2:#5B9BFF;--off:#0D1D36;--sky:#10233f;--border:rgba(245,184,0,.22);--text:#EAF1FF;--muted:#A9BCD8;--r:14px;--r2:20px;--shadow:0 10px 34px rgba(0,0,0,.35);--shadow2:0 18px 48px rgba(0,0,0,.45)}
+html{background:#060E1A}
+body,body[class]{background:linear-gradient(180deg,#060E1A 0%,#0B1829 45%,#081426 100%)!important;color:#EAF1FF!important}
+h1,h2,h3,h4,h5{color:#FFFFFF!important}
+p,li,label{color:#C7D5EC}
+a{color:#FFD040}
+section,.sec-white,.sec-off,.hero,.mk-sec,.mk-sec.alt{background:linear-gradient(135deg,#0B1829,#122240)!important;color:#EAF1FF!important}
+section p,section li,.hero p{color:#C7D5EC!important}
+header,.navbar,#navbar,.topbar,.top-header,.site-header,.sidebar,footer,.footer,.bottom-nav{background:#081426!important;border-color:rgba(245,184,0,.45)!important;color:#fff!important}
+header a,.navbar a,#navbar a,.topbar a,footer a,.footer a{color:#EAF1FF!important}
+header a:hover,.navbar a:hover,#navbar a:hover,footer a:hover{color:#F5B800!important}
+#navbar .nav-title h1,.nav-title h1,.h-title,.th-title,.tb-title{color:#FFFFFF!important}
+.card,.mk-card,.alt .mk-card,.paper-card,.sub-card,.uni-card,.ra-card,.hc,.subj-card,.test-card,.comp-card,.mcq-card,.dash-wrapper,.qr-box,.empty-state,.fb-item,.stat-card,.panel,.box,.tile,.qe-body,.modal-box,.modal-content{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;background-color:#10233f!important;border:1px solid rgba(245,184,0,.22)!important;color:#EAF1FF!important;box-shadow:var(--shadow)!important}
+.card p,.mk-card p,.paper-card p,.sub-card p,.uni-card p,.hc-sub,.es-sub{color:#A9BCD8!important}
+.hc-title,.mk-head,.ra-title,.es-title,.mk-price{color:#F5B800!important}
+.hc-tag{background:rgba(245,184,0,.14)!important;color:#FFD040!important;border:1px solid rgba(245,184,0,.4)!important}
+.btn-gold{background:linear-gradient(135deg,#FFD040,#F5B800 55%,#C99200)!important;color:#081426!important;border:none!important;box-shadow:0 8px 24px rgba(245,184,0,.35)!important}
+.btn-navy,.btn-primary{background:linear-gradient(135deg,#1B3560,#0B1829)!important;color:#fff!important;border:1px solid rgba(245,184,0,.4)!important}
+.btn-outline{background:transparent!important;color:#FFD040!important;border:1px solid #F5B800!important}
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{background:#0F1E35!important;color:#EAF1FF!important;border:1px solid rgba(245,184,0,.35)!important}
+input::placeholder,textarea::placeholder{color:#8DA0BC!important}
+table{background:#0D1D36!important;color:#EAF1FF!important}
+th{background:#10233f!important;color:#FFD040!important}
+td{color:#EAF1FF!important;border-color:rgba(255,255,255,.1)!important}
+tr:nth-child(even) td{background:rgba(255,255,255,.04)!important}
+.lb-row,.leader-row,.rank-row{background:rgba(255,255,255,.05)!important;color:#EAF1FF!important;border-color:rgba(245,184,0,.2)!important}
+.mcq-opt,.opt,.option,.quiz-opt,.answer-opt,.qe-opt{background:#10233f!important;color:#EAF1FF!important;border:1px solid rgba(245,184,0,.3)!important}
+.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct{background:rgba(16,185,129,.18)!important;color:#A7F3D0!important;border-color:#10B981!important}
+.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong{background:rgba(239,68,68,.16)!important;color:#FECACA!important;border-color:#EF4444!important}
+.eyebrow{color:#F5B800!important}
+.gold-bar{background:linear-gradient(90deg,#F5B800,#FFD040)!important}
+.rtab{background:#10233f!important;color:#C7D5EC!important;border-color:rgba(245,184,0,.3)!important}
+::-webkit-scrollbar-thumb{background:#1B3560}
+</style>
+
+<style id="unified-boxes-fix3">
+/* Ahmed fix 3: one attractive professional box/button system on every page.
+   Primary = gold gradient + navy text. Secondary = navy gradient + gold border + white text.
+   Semantic danger/success/WhatsApp colours are kept for clarity, same shape/glow. */
+:root{--mk-gold-grad:linear-gradient(135deg,#FFE27A 0%,#FFD040 28%,#F5B800 62%,#C99200 100%);--mk-navy-grad:linear-gradient(135deg,#1B3560 0%,#10233F 55%,#0B1829 100%);--mk-card-grad:linear-gradient(160deg,#162C4F 0%,#10233F 52%,#0B1829 100%);--mk-gold-border:rgba(245,184,0,.55);--mk-card-border:rgba(245,184,0,.34);--mk-glow:0 10px 28px rgba(245,184,0,.38),inset 0 1px 0 rgba(255,255,255,.55);--mk-card-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)}
+/* ---- Cards / boxes: identical navy gradient, gold-tinted border, radius, shadow ---- */
+.card,.mk-card,.alt .mk-card,.paper-card,.sub-card,.uni-card,.ra-card,.hc,.subj-card,.test-card,.comp-card,.mcq-card,.mcq-quiz-card,.qt-card,.live-test-card,.py-card,.testi-card,.skel-card,.qr-card,.quiz-result-card,.stat-card,.stat-box,.panel,.box,.tile,.qe-body,.dash-wrapper,.qr-box,.ds-box,.price-box,.empty-state,.faq-item,.ci-item,.dt-item,.hs-item,.login-box,.code-box,.test-item,.rtc-card,.cover-card,.cover-image-box,.name-box,.nav-panel,.q-card,.result-card,.sw-card,.timer-panel,.rev-item,.modal-box,.modal-content{background:var(--mk-card-grad)!important;border:1.5px solid var(--mk-card-border)!important;border-radius:20px!important;color:#EAF1FF!important;box-shadow:var(--mk-card-shadow)!important}
+.card:hover,.mk-card:hover,.paper-card:hover,.sub-card:hover,.uni-card:hover,.ra-card:hover,.hc:hover,.subj-card:hover,.test-card:hover,.comp-card:hover,.mcq-card:hover,.qt-card:hover,.live-test-card:hover,.stat-card:hover,.stat-box:hover,.test-item:hover{border-color:rgba(245,184,0,.65)!important;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 22px rgba(245,184,0,.20),inset 0 1px 0 rgba(255,255,255,.10)!important}
+.mk-card{display:flex;flex-direction:column}
+.mk-card .btn{margin-top:auto;width:100%;justify-content:center;text-align:center;padding:.82rem 1.25rem!important}
+#premium .mk-card[style]{border:2px solid #F5B800!important;box-shadow:0 16px 42px rgba(0,0,0,.45),0 0 26px rgba(245,184,0,.28),inset 0 1px 0 rgba(255,255,255,.10)!important}
+/* ---- Button shape shared by every button type ---- */
+.btn,a.btn,button.btn,.paper-btn,.dl-btn,.pg-btn,.prev-btn,.q-flag-btn,.review-toggle-btn,.submit-btn-panel,.copy-btn,.math-btn,.fmt-btn,.rtc-pdf-btn,.btn-toggle,.tstab,.rtab,.ra-filter,.mcq-mode-btn{border-radius:999px!important;font-weight:800!important;letter-spacing:.01em;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease!important}
+.btn:hover,a.btn:hover,button.btn:hover,.paper-btn:hover,.pg-btn:hover:not(:disabled),.prev-btn:hover,.review-toggle-btn:hover,.submit-btn-panel:hover{transform:translateY(-2px)}
+.btn:active,a.btn:active,button.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled,button.btn:disabled,.btn-gold:disabled{opacity:.5!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
+.btn:focus-visible,a.btn:focus-visible,button:focus-visible{outline:3px solid rgba(255,224,122,.85)!important;outline-offset:2px}
+/* ---- Primary: gold gradient, navy text, pill, glow (incl. all Premium/Service card buttons) ---- */
+.btn-gold,.btn-primary,.submit-btn-panel,#premium .btn,.mk-card .btn,.tstab.active,.rtab.active,.ra-filter.active,.mcq-mode-btn.active{background:var(--mk-gold-grad)!important;color:#081426!important;border:1.5px solid #FFE27A!important;box-shadow:var(--mk-glow)!important}
+.btn-gold:hover,.btn-primary:hover,.submit-btn-panel:hover,#premium .btn:hover,.mk-card .btn:hover{box-shadow:0 0 24px rgba(245,184,0,.62),0 14px 34px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.65)!important;color:#081426!important}
+.btn-gold svg,.btn-primary svg,#premium .btn svg,.mk-card .btn svg{stroke:#081426!important;color:#081426!important}
+/* ---- Secondary: navy gradient, gold border, white text (blue/ghost/outline unified here) ---- */
+.btn-navy,.btn-blue,.btn-outline,.btn-ghost-white,.paper-btn,.dl-btn,.pg-btn,.prev-btn,.q-flag-btn,.review-toggle-btn,.copy-btn,.math-btn,.fmt-btn,.rtc-pdf-btn,.btn-toggle,.tstab:not(.active),.rtab:not(.active),.ra-filter:not(.active),.mcq-mode-btn:not(.active),.btn:not(.btn-gold):not(.btn-primary):not(.btn-red):not(.btn-green):not(.btn-wa):not([style*="239,68,68"]):not([style*="16,185,129"]):not([style*="25D366"]){background:var(--mk-navy-grad)!important;color:#FFFFFF!important;border:1.5px solid var(--mk-gold-border)!important;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important}
+.btn-navy:hover,.btn-blue:hover,.btn-outline:hover,.btn-ghost-white:hover,.paper-btn:hover,.pg-btn:hover:not(:disabled),.prev-btn:hover,.review-toggle-btn:hover,.copy-btn:hover,.math-btn:hover,.fmt-btn:hover,.btn-toggle:hover,.tstab:not(.active):hover,.rtab:not(.active):hover,.ra-filter:not(.active):hover{background:linear-gradient(135deg,#24477C 0%,#162C4F 55%,#0B1829 100%)!important;border-color:#FFD040!important;color:#FFFFFF!important;box-shadow:0 0 20px rgba(245,184,0,.42),0 12px 28px rgba(0,0,0,.38)!important}
+.btn-navy svg,.btn-blue svg,.btn-outline svg,.btn-ghost-white svg{stroke:#FFD040!important;color:#FFD040!important}
+/* Premium buttons must all read as the same primary gold, whatever class they carry */
+#premium .btn-navy,#premium .btn-blue,#premium .btn-outline{background:var(--mk-gold-grad)!important;color:#081426!important;border-color:#FFE27A!important}
+/* ---- Semantic actions keep meaning, same pill/glow language ---- */
+.btn-red{background:linear-gradient(135deg,rgba(239,68,68,.28),rgba(127,29,29,.45))!important;color:#FECACA!important;border:1.5px solid rgba(248,113,113,.65)!important;box-shadow:0 8px 22px rgba(239,68,68,.22)!important}
+.btn-green{background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(6,78,59,.45))!important;color:#A7F3D0!important;border:1.5px solid rgba(52,211,153,.65)!important;box-shadow:0 8px 22px rgba(16,185,129,.22)!important}
+.btn-wa{background:linear-gradient(135deg,#2EE06F,#25D366 55%,#128C4B)!important;color:#FFFFFF!important;border:1.5px solid rgba(167,243,208,.75)!important;box-shadow:0 8px 24px rgba(37,211,102,.32)!important}
+/* ---- Admin/sidebar navigation: same navy + gold language ---- */
+.nav-btn,.mn-btn{border-radius:14px!important;color:#C7D5EC!important}
+.nav-btn:hover,.mn-btn:hover{background:rgba(245,184,0,.12)!important;color:#FFFFFF!important}
+.nav-btn.active,.mn-btn.active{background:linear-gradient(135deg,rgba(245,184,0,.30),rgba(245,184,0,.12))!important;color:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.55)!important}
+.mn-btn.active span{color:#FFD040!important}
+/* ---- Quiz options, inputs, tables in the same system ---- */
+.mcq-opt,.opt,.option,.quiz-opt,.answer-opt,.qe-opt{background:var(--mk-navy-grad)!important;color:#EAF1FF!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+.mcq-opt:hover,.opt:hover,.option:hover,.quiz-opt:hover,.answer-opt:hover,.qe-opt:hover{border-color:#FFD040!important;box-shadow:0 0 16px rgba(245,184,0,.30)!important}
+.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct{background:linear-gradient(135deg,rgba(16,185,129,.32),rgba(6,78,59,.5))!important;color:#D1FAE5!important;border-color:#34D399!important}
+.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong{background:linear-gradient(135deg,rgba(239,68,68,.30),rgba(127,29,29,.5))!important;color:#FEE2E2!important;border-color:#F87171!important}
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{background:#0F1E35!important;color:#EAF1FF!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:14px!important}
+input:not([type="checkbox"]):not([type="radio"]):focus,textarea:focus,select:focus{border-color:#FFD040!important;outline:3px solid rgba(245,184,0,.28)!important;outline-offset:1px}
+th{background:#10233F!important;color:#FFD040!important}
+@media(max-width:640px){.btn,a.btn,button.btn{min-height:44px}.mk-card{border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.btn,a.btn,button.btn,.card,.mk-card{transition:none!important}.btn:hover,a.btn:hover{transform:none!important}}
+</style>
+<style id="no-copy-protection">
+/* Ahmed: website wording should not be copyable like plain text.
+   Form fields stay fully selectable/editable so search, login, submit and admin paste keep working. */
+html,body,body *:not(input):not(textarea):not(select):not([contenteditable="true"]):not([contenteditable=""]){
+  -webkit-user-select:none!important;
+  -moz-user-select:none!important;
+  -ms-user-select:none!important;
+  user-select:none!important;
+  -webkit-touch-callout:none!important;
+}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{
+  -webkit-user-select:text!important;
+  -moz-user-select:text!important;
+  -ms-user-select:text!important;
+  user-select:text!important;
+  -webkit-touch-callout:default!important;
+}
+img{-webkit-user-drag:none;user-drag:none}
+</style>
+
+<style id="all-panels-polish-final">
+:root{--mk-gold-grad:linear-gradient(135deg,#FFE27A 0%,#FFD040 30%,#F5B800 62%,#C99200 100%);--mk-navy-grad:linear-gradient(135deg,#1B3560 0%,#10233F 55%,#0B1829 100%);--mk-panel-grad:linear-gradient(155deg,rgba(245,184,0,.13),rgba(255,255,255,.035) 42%,rgba(11,24,41,.28)),linear-gradient(160deg,#162C4F,#10233F 55%,#0B1829)}
+body{background:radial-gradient(760px 420px at 100% 0%,rgba(245,184,0,.10),transparent 62%),radial-gradient(680px 420px at 0% 100%,rgba(41,121,245,.13),transparent 62%),linear-gradient(135deg,#060E1C,#0B1829 52%,#122240)!important;color:#EAF1FF!important;overflow-x:hidden!important}
+.bg-grid{display:none!important}
+/* Header mobile fit: title shrinks, controls stay visible */
+.header,.top-header,.topbar{max-width:100vw!important;box-sizing:border-box!important;overflow:hidden!important}
+.h-brand,.th-brand,.tb-brand{min-width:0!important;flex:1 1 auto!important}
+.h-title,.th-title,.tb-title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#fff!important}
+.h-right,.tb-right,.th-qcount{flex-shrink:0!important}
+@media(max-width:640px){.h-logo,.th-logo,.tb-mark{width:34px!important;height:34px!important;flex-shrink:0}.h-title,.th-title,.tb-title{font-size:.82rem!important}.h-qcount,.th-qcount,.tb-user{font-size:.68rem!important;padding:.35rem .55rem!important}}
+@media(max-width:380px){.h-title,.th-title,.tb-title{font-size:.72rem!important}.tb-user{display:none!important}}
+/* Pill buttons/tabs, one colour system */
+.btn,.nav-btn,.mn-btn,.math-btn,.fmt-btn,.copy-btn,.q-flag-btn,.prev-btn,.nav-jump,.mob-nav-toggle{border-radius:999px!important;font-weight:800!important;transition:transform .18s,box-shadow .18s,border-color .18s!important}
+.btn-gold,.btn-primary,.submit-btn,.nav-btn.active,.mn-btn.active{background:var(--mk-gold-grad)!important;color:#000!important;border:1.5px solid #FFE27A!important;box-shadow:0 10px 26px rgba(245,184,0,.42),inset 0 1px 0 rgba(255,255,255,.65)!important}
+.btn:not(.btn-gold):not(.btn-primary):not(.btn-red):not(.btn-green),.nav-btn:not(.active),.mn-btn:not(.active),.math-btn,.fmt-btn,.copy-btn{background:var(--mk-navy-grad)!important;color:#fff!important;border:1.5px solid rgba(245,184,0,.68)!important;box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14)!important}
+.btn:hover,.nav-btn:hover,.mn-btn:hover{transform:translateY(-2px);border-color:#FFD040!important;box-shadow:0 0 20px rgba(245,184,0,.45),0 12px 28px rgba(0,0,0,.38)!important}
+/* Icon contrast: gold circle black bold, navy/black circle yellow bold */
+.btn svg,.nav-btn svg,.mn-btn svg,.ni svg{stroke-width:2.7!important}
+.btn:not(.btn-gold):not(.btn-primary) svg,.nav-btn:not(.active) svg,.mn-btn:not(.active) svg{color:#FFD040!important;stroke:#FFD040!important}
+.btn-gold svg,.btn-primary svg,.nav-btn.active svg,.mn-btn.active svg{color:#000!important;stroke:#000!important}
+.ni{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#000!important;flex-shrink:0;box-shadow:0 6px 16px rgba(245,184,0,.45)}
+.ni svg{stroke:#000!important;color:#000!important}
+.nav-btn.active .ni,.mn-btn.active .ni{background:#000!important;box-shadow:inset 0 0 0 2px #F5B800}
+.nav-btn.active .ni svg,.mn-btn.active .ni svg{stroke:#FFD040!important;color:#FFD040!important}
+/* Designed cards / plain text areas */
+.card,.stat-box,.login-box,.name-box,.cover-card,.q-card,.nav-panel,.timer-panel,.modal,.test-item,.rtc-card,.setup-step,.q-item,.link-row,.code-box,.instructions,.resume-banner,.live-scoreboard,.lb-row,.live-player-row{position:relative!important;overflow:hidden!important;background:var(--mk-panel-grad)!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:22px!important;color:#EAF1FF!important;box-shadow:0 16px 42px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.card:before,.stat-box:before,.login-box:before,.name-box:before,.cover-card:before,.q-card:before,.test-item:before,.rtc-card:before,.setup-step:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#FFE27A,#F5B800 55%,#C99200);box-shadow:2px 0 15px rgba(245,184,0,.52);pointer-events:none;z-index:0}
+.card:hover,.test-item:hover,.rtc-card:hover{transform:translateY(-3px);border-color:rgba(245,184,0,.78)!important;box-shadow:0 20px 48px rgba(0,0,0,.48),0 0 26px rgba(245,184,0,.28)!important}
+.card-title,.page-head h1,.page-head h2,.cover-title,.test-name,.q-text,.lb-heading{color:#fff!important;font-weight:900!important}
+.card-title{display:flex;align-items:center;gap:.65rem}
+.card-title:before{content:"◆";width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#000;font-weight:900;box-shadow:0 7px 18px rgba(245,184,0,.45);flex-shrink:0}
+.page-head{position:relative;padding:1.2rem 1.2rem 1.05rem 1.45rem;border:1.5px solid rgba(245,184,0,.34);border-radius:24px;background:linear-gradient(155deg,rgba(245,184,0,.12),rgba(255,255,255,.035) 45%,rgba(11,24,41,.30));box-shadow:0 18px 44px rgba(0,0,0,.34);overflow:hidden;margin-bottom:1.2rem}
+.page-head:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#FFE27A,#C99200)}
+/* Stats professional */
+.stats-row{gap:1rem!important}
+.stat-box{padding:1.35rem .8rem 1.2rem!important;text-align:center}
+.sb-val,.tp-stat-val,.rcb-num,.rs-score{color:#FFD040!important;font-weight:900!important}
+.sb-label2,.tp-stat-lbl,.rcb-lbl{color:#D7E3F5!important;font-weight:900!important;letter-spacing:.08em!important}
+@media(max-width:640px){.stats-row{grid-template-columns:1fr 1fr!important}}
+/* Options / letters / badges */
+.opt-letter,.q-num-badge,.q-badge,.ti-tag,.badge-pill,.round-badge,.spectator-badge,.answered-tag,.ss-num,.lb-rank{border-radius:999px!important;font-weight:900!important}
+.opt-letter,.ss-num{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;border:1.5px solid #FFE27A!important;box-shadow:0 6px 16px rgba(245,184,0,.42)!important}
+.q-opt,.opt{border:1.5px solid rgba(245,184,0,.38)!important;border-radius:18px!important;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important;color:#EAF1FF!important}
+.q-opt:hover,.opt:hover{border-color:#FFD040!important;box-shadow:0 0 18px rgba(245,184,0,.35)!important}
+.correct-ans{border-color:rgba(52,211,153,.7)!important}.wrong-ans{border-color:rgba(248,113,113,.7)!important}
+.lb-rank{background:#000!important;color:#FFD040!important;border:2px solid #F5B800!important;width:42px;height:42px;display:flex!important;align-items:center;justify-content:center}
+.lb-row.first .lb-rank{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important}
+.badge-pill,.q-badge,.ti-tag{background:rgba(245,184,0,.16)!important;border:1.5px solid rgba(245,184,0,.55)!important;color:#FFD040!important}
+/* Icons in circles */
+.cover-icon,.nb-icon,.e-icon,.err-icon,.gap-icon,.ll-mark,.tb-mark,.h-logo,.th-logo{border-radius:50%!important}
+.cover-icon,.nb-icon,.e-icon,.err-icon,.gap-icon{display:inline-flex!important;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;font-weight:900!important;box-shadow:0 9px 24px rgba(245,184,0,.48)!important}
+.cover-icon svg,.nb-icon svg,.e-icon svg,.err-icon svg,.gap-icon svg{stroke:#000!important;color:#000!important;stroke-width:2.6!important}
+/* Inputs readable, selectable (no-copy exception already present) */
+input,textarea,select{border:1.5px solid rgba(245,184,0,.5)!important;border-radius:14px!important;background:#0F1E35!important;color:#fff!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(245,184,0,.65)!important;border-color:#FFD040!important}
+label{color:#FFD040!important;font-weight:800}
+table th{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;font-weight:900!important}
+.q-progress-bar,.progress-track{height:12px!important;background:#071222!important;border:1px solid rgba(245,184,0,.38)!important;border-radius:999px!important;overflow:hidden!important}
+.q-progress-fill{height:100%!important;border-radius:999px!important;background:linear-gradient(90deg,#C99200,#FFD040,#FFE27A)!important;box-shadow:0 0 14px rgba(245,184,0,.55)}
+.solution-btn{background:var(--mk-gold-grad)!important;color:#000!important;border:1.5px solid #FFE27A!important;border-radius:999px!important;font-weight:900!important;box-shadow:0 12px 30px rgba(245,184,0,.42)!important}
+@media(max-width:640px){.card,.q-card,.cover-card{border-radius:18px!important}.btn{min-height:44px}}
+</style>
+
+<style id="responsive-consistency">
+/* Responsive consistency: mobile, tablet, laptop, desktop */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-size:16px;line-height:1.6;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,a.btn,.btn{min-height:44px}
+input,select,textarea{max-width:100%;font-size:16px}
+table{width:100%;border-collapse:collapse}
+h1{font-size:clamp(1.65rem,3.2vw,2.75rem);line-height:1.15}
+h2{font-size:clamp(1.35rem,2.4vw,2.1rem);line-height:1.22}
+h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
+@media(max-width:900px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}}
+@media(max-width:430px){body{font-size:15px}button,a.btn,.btn{min-height:46px}}
+</style>
+
+<style id="responsive-test">
+.header{padding-left:clamp(14px,2.5vw,32px);padding-right:clamp(14px,2.5vw,32px)}
+.quiz-layout{width:min(1240px,100%);grid-template-columns:240px minmax(0,1fr) 220px;gap:20px;padding:24px clamp(16px,2.5vw,32px)}
+.result-wrap,.cover-screen-wrap{width:min(760px,100%);margin-left:auto;margin-right:auto}
+@media(min-width:1024px) and (max-width:1366px){.quiz-layout{grid-template-columns:205px minmax(0,1fr) 195px;gap:16px}}
+@media(max-width:1023px){.quiz-layout{grid-template-columns:minmax(0,1fr);width:min(780px,100%)}.nav-panel,.timer-panel{position:static}.mob-nav-toggle{display:block}}
+@media(min-width:1024px){.mob-nav-toggle,.mob-nav-grid{display:none!important}}
+@media(max-width:640px){.quiz-layout{padding:16px 12px 92px}.q-card{padding:20px 16px!important}.q-foot{align-items:stretch}.q-nav-btns{width:100%}.q-nav-btns button{flex:1}.result-card{padding:28px 18px!important}}
+@media(max-width:430px){.h-title{font-size:.78rem}.q-opt{padding:14px 12px}.score-circle{width:112px;height:112px}}
+</style>
+<style id="mk-clarity">
+/* Clarity: heading above every button group; yellow only selected/primary/numbers */
+.mk-group-head{max-width:760px;margin:0 auto .8rem;text-align:center}
+.mk-group-head h3{margin:0;color:#fff;font-size:1.12rem;font-weight:900;letter-spacing:.01em}
+.mk-group-head p{margin:.3rem 0 0;color:rgba(255,255,255,.62);font-size:.84rem;line-height:1.5}
+.mk-group-label{display:block;text-align:center;color:#C7D5EC;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 auto .65rem}
+/* Table/header bars are information, not buttons: light navy, white text, no glow */
+.lb-head,.rank-row.header,table th,thead th{background:linear-gradient(135deg,#1B3358,#132845)!important;color:#EAF1FF!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;font-weight:800!important}
+.lb-head{border-radius:12px!important}
+/* Inactive tabs navy with yellow icon; only selected tab yellow */
+.tstab:not(.active) svg.ic,.rtab:not(.active) svg.ic,.ra-filter:not(.active) svg.ic,.mcq-mode-btn:not(.active) svg.ic,.fb-item .icon{background:#081426!important;color:#FFD040!important;stroke:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.65)!important}
+.tstab:not(.active),.rtab:not(.active),.ra-filter:not(.active),.lb-tab:not(.active),.dt-item:not(.active),.mcq-mode-btn:not(.active),.nav-btn:not(.active),.mn-btn:not(.active){border-color:rgba(255,255,255,.22)!important;box-shadow:0 6px 18px rgba(0,0,0,.3)!important}
+#premium .btn-navy{background:linear-gradient(135deg,#1B3358,#0B1829)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.28)!important;box-shadow:0 8px 22px rgba(0,0,0,.32)!important}
+.ds-box:before{background:#081426!important;color:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.65)!important}
+.mk-empty-note{text-align:center;color:rgba(255,255,255,.68);font-size:.88rem;line-height:1.6;margin:.2rem auto 1.1rem;max-width:520px}
+.mk-empty-note .btn{margin-top:.7rem}
+.lb-tabs,.dash-top{margin-top:.2rem}
+@media(max-width:640px){.mk-group-head h3{font-size:1.02rem}.lb-tab,.dt-item{flex:1 1 46%}}
 </style>
 </head>
 <body>
@@ -299,7 +554,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
-<div class="net-status" id="netStatus">📡 Connection lost — reconnecting...</div>
+<div class="net-status" id="netStatus"> Connection lost — reconnecting...</div>
 
 <!-- LOADING -->
 <div class="screen active" id="loadingScreen">
@@ -315,7 +570,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="e-icon">❌</div>
     <h2>Test Not Found</h2>
     <p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p>
-    <a href="https://wa.me/923073179891" style="color:var(--blue);font-size:0.875rem;font-weight:600;">💬 WhatsApp: 03073179891</a>
+    <a href="https://wa.me/923073179891" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03073179891</a>
   </div>
 </div>
 
@@ -333,8 +588,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="cover-subtitle">✅ SUBMITTED SUCCESSFULLY!<br>Your response has been recorded.</div>
       <div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
-🏆 Best of luck!</div>
-      <div class="cover-contact">— <b>Ahmed Jamali</b><br>📱 03073179891</div>
+ Best of luck!</div>
+      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03073179891</div>
     </div>
   </div>
 </div>
@@ -354,7 +609,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
 
 Check the WhatsApp group for the next test announcement.</div>
-      <div class="cover-contact">— <b>Ahmed Jamali</b><br>📱 03073179891</div>
+      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03073179891</div>
     </div>
   </div>
 </div>
@@ -368,13 +623,13 @@ Check the WhatsApp group for the next test announcement.</div>
         <div class="img-glow"></div>
         <div class="cover-image-box" id="coverImgPaused"></div>
       </div>
-      <div class="cover-icon">⏸️</div>
+      <div class="cover-icon">⏸</div>
       <div class="cover-title">Test is Paused</div>
       <div class="cover-subtitle">The admin has paused this test temporarily.</div>
       <div class="cover-msg" id="pausedMsg">Please wait — the test will resume automatically.
 
 Do not close this page.</div>
-      <div class="cover-contact">— <b>Ahmed Jamali</b><br>📱 03073179891</div>
+      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03073179891</div>
     </div>
   </div>
 </div>
@@ -388,7 +643,7 @@ Do not close this page.</div>
         <div class="img-glow"></div>
         <div id="testCoverImg" class="cover-image-box"></div>
       </div>
-      <div class="nb-icon">📝</div>
+      <div class="nb-icon"></div>
       <h1 id="testTitle">Test</h1>
       <div class="test-name" id="testSubject"></div>
       <div class="test-meta" id="testMeta"></div>
@@ -413,7 +668,7 @@ Do not close this page.</div>
   <!-- Mobile top bar -->
   <div class="mob-bar">
     <div style="display:flex;align-items:center;gap:.65rem;">
-      <button class="mob-nav-toggle" onclick="toggleMobNav()">📋 <span id="mobNavLabel">Questions</span></button>
+      <button class="mob-nav-toggle" onclick="toggleMobNav()"> <span id="mobNavLabel">Questions</span></button>
       <span class="mob-q-info" id="mobQInfo">Q 1 / 10</span>
     </div>
     <div class="mob-timer" id="mobTimerBar">30:00</div>
@@ -466,10 +721,10 @@ Do not close this page.</div>
         <div class="q-text" id="qText"></div>
         <div id="qBody"></div>
         <div class="q-foot">
-          <span class="neg-warn" id="negWarn" style="display:none;">⚠️ Negative marking active</span>
+          <span class="neg-warn" id="negWarn" style="display:none;">⚠ Negative marking active</span>
           <div class="q-nav-btns">
-            <button class="prev-btn" onclick="prevQ()" id="prevBtn">← Prev</button>
-            <button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next →</button>
+            <button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous Question</button>
+            <button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next Question →</button>
           </div>
         </div>
       </div>
@@ -499,7 +754,7 @@ Do not close this page.</div>
         <div class="img-glow"></div>
         <div id="resultCoverImg" class="cover-image-box"></div>
       </div>
-      <div class="rc-emoji" id="rcEmoji">🎓</div>
+      <div class="rc-emoji" id="rcEmoji"></div>
       <div class="rc-name" id="rcName"></div>
       <div class="score-circle" id="scoreCircle">
         <div class="sc-num" id="scNum"></div>
@@ -514,12 +769,12 @@ Do not close this page.</div>
         <div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div>
       </div>
       <div id="rcCustomMsg" style="display:none;background:rgba(21,101,216,.06);border:1px solid rgba(21,101,216,.18);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:var(--navy);line-height:1.7;text-align:left;white-space:pre-wrap;"></div>
-      <button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()">📋 Show Answer Review</button>
+      <button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()"> Show Answer Review</button>
       <div class="review-section" id="reviewSection"></div>
       <div class="result-btns">
         <button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button>
-        <button class="btn btn-wa btn-sm" onclick="shareWA()">💬 Share Result</button>
-        <button class="btn btn-gold btn-sm" onclick="downloadResultPDF()">⬇️ Download PDF</button>
+        <button class="btn btn-wa btn-sm" onclick="shareWA()"> Share Result</button>
+        <button class="btn btn-gold btn-sm" onclick="downloadResultPDF()">⬇ Download PDF</button>
       </div>
     </div>
   </div>
@@ -596,7 +851,7 @@ function offerResume(){
   const total = testData.questions.length;
   const answeredCount = saved.answers.filter(a=>a!==null&&a!==undefined&&a!=='').length;
   banner.style.display = 'flex';
-  banner.innerHTML = `<span>🔖 <b>Unfinished attempt found</b> — ${safeQHTML(saved.studentName||'Student')}, Q${saved.currentQ+1}/${total}, ${answeredCount} answered.</span>
+  banner.innerHTML = `<span> <b>Unfinished attempt found</b> — ${safeQHTML(saved.studentName||'Student')}, Q${saved.currentQ+1}/${total}, ${answeredCount} answered.</span>
     <span style="display:flex;gap:.5rem;">
       <button onclick="resumeProgress()">Resume Test</button>
       <button style="background:var(--muted);" onclick="discardResume()">Start Fresh</button>
@@ -734,13 +989,13 @@ function showNameScreen() {
     `⏱ ${testData.timeLimit || 30} min`,
     `✅ Pass: ${testData.passPercent || 50}%`,
     ...(testData.negMarking > 0 ? [`➖ -${testData.negMarking} Negative`] : []),
-    ...(testData.deadline ? [`📅 Deadline: ${new Date(testData.deadline).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}`] : [])
+    ...(testData.deadline ? [` Deadline: ${new Date(testData.deadline).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}`] : [])
   ];
   document.getElementById('testMeta').innerHTML = meta.map(m => `<span class="tm-tag">${m}</span>`).join('');
   if (testData.instructions) {
     const el = document.getElementById('testInstr');
     el.style.display = 'block';
-    el.innerHTML = `<b>📋 Instructions:</b> ${safeQHTML(testData.instructions).replace(/\n/g,'<br>')}`;
+    el.innerHTML = `<b> Instructions:</b> ${safeQHTML(testData.instructions).replace(/\n/g,'<br>')}`;
   }
   showScreen('nameScreen');
   offerResume();
@@ -986,13 +1241,13 @@ function renderQ() {
   // Flag button
   const fb = document.getElementById('flagBtn');
   fb.className = 'q-flag-btn' + (flagged[currentQ] ? ' flagged' : '');
-  fb.innerHTML = `<span class="flag-icon">${flagged[currentQ]?'🚩':'⚑'}</span> ${flagged[currentQ]?'Flagged':'Flag'}`;
+  fb.innerHTML = `<span class="flag-icon">${flagged[currentQ]?'':'⚑'}</span> ${flagged[currentQ]?'Flagged':'Flag'}`;
 
   document.getElementById('qText').innerHTML = safeQHTML(q.text);
 
   // Neg marking
   const nw = document.getElementById('negWarn');
-  if(testData.negMarking > 0) { nw.style.display='flex'; nw.textContent=`⚠️ Wrong = -${testData.negMarking} marks`; }
+  if(testData.negMarking > 0) { nw.style.display='flex'; nw.textContent=`⚠ Wrong = -${testData.negMarking} marks`; }
   else nw.style.display='none';
 
   // Prev / Next buttons — unanswered mode aware
@@ -1069,7 +1324,7 @@ function selectTF(v)  { answers[currentQ]=v; renderQ(); }
 function toggleFlag() {
   flagged[currentQ] = !flagged[currentQ];
   renderQ();
-  showToast(flagged[currentQ] ? '🚩 Question flagged' : '⚑ Flag removed');
+  showToast(flagged[currentQ] ? ' Question flagged' : '⚑ Flag removed');
 }
 
 function prevQ() {
@@ -1175,7 +1430,7 @@ document.addEventListener('contextmenu', (e) => {
 document.addEventListener('copy', (e) => {
   if(isQuizLive() && !e.target.closest('.q-short')){
     e.preventDefault();
-    showToast('📵 Copy disabled during the test');
+    showToast(' Copy disabled during the test');
   }
 });
 document.addEventListener('selectstart', (e) => {
@@ -1243,8 +1498,10 @@ async function submitTest() {
   const pct = Math.round((score/total)*100);
   const pass = pct>=(testData.passPercent||50);
 
+  // Public result: name/score only. Phone goes to privatePhones (admin-only
+  // read in Firebase rules) so it never appears in public ranking data.
   const resultPayload = {
-    name:studentName, phone:studentPhone,
+    name:studentName,
     score, total, pct, correct, wrong, skipped,
     timeTaken:`${em}:${es}`,
     passPercent:testData.passPercent||50,
@@ -1257,7 +1514,7 @@ async function submitTest() {
   const key = studentKey || hashKey((studentName+'|'+studentPhone).toLowerCase().replace(/\s+/g,''));
 
   // Retry up to 3 times on network failure so a result is never silently lost
-  let saved = false, lastErr = null;
+  let saved = false, lastErr = null, privateKey = null;
   for (let attempt=0; attempt<3 && !saved; attempt++) {
     try {
       if (oneTime) {
@@ -1272,11 +1529,15 @@ async function submitTest() {
           // Someone already submitted with this key
           localStorage.setItem('mek_submitted_'+testId,'1');
           showToast('This test was already submitted.');
+        } else {
+          privateKey = key;
         }
         submissionId = key;
       } else {
-        const ref = await db.ref(`results/${testId}`).push(resultPayload);
+        const ref = db.ref(`results/${testId}`).push();
+        await ref.set(resultPayload);
         submissionId = ref.key;
+        privateKey = ref.key;
       }
       saved = true;
       localStorage.setItem('mek_submitted_'+testId,'1');
@@ -1288,8 +1549,17 @@ async function submitTest() {
     }
   }
 
+  // Save phone privately (admin-only). Failure here must not lose the result.
+  if (saved && privateKey && studentPhone) {
+    try {
+      await db.ref(`privatePhones/${testId}/${privateKey}`).set({
+        phone: studentPhone, name: studentName, submittedAt: Date.now()
+      });
+    } catch(e) { console.error('Private phone save failed', e); }
+  }
+
   if (!saved) {
-    showToast('⚠️ Could not save your result. Check your internet and try again.');
+    showToast('⚠ Could not save your result. Check your internet and try again.');
     document.querySelectorAll('.submit-btn-panel, #nextBtn').forEach(b=>{ if(b) b.disabled = false; });
     isSubmitting = false;
     return;
@@ -1307,14 +1577,14 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
   lastResultData = { score,total,pct,pass,correct,wrong,skipped,time };
   reviewShown = false;
   document.getElementById('reviewSection').innerHTML = '';
-  document.getElementById('rcEmoji').textContent = pct>=80?'🏆':pct>=50?'🎓':'📚';
+  document.getElementById('rcEmoji').textContent = pct>=80?'':pct>=50?'':'';
   document.getElementById('rcName').textContent = studentName + "'s Result";
   const color = pct>=70?'var(--green)':pct>=40?'var(--gold)':'var(--red)';
   document.getElementById('scoreCircle').style.borderColor = color;
   document.getElementById('scNum').textContent = score;
   document.getElementById('scNum').style.color = color;
   document.getElementById('scDen').textContent = `/ ${total}`;
-  document.getElementById('rcStatus').textContent = pass?'🎉 Passed!':'😔 Failed';
+  document.getElementById('rcStatus').textContent = pass?' Passed!':' Failed';
   document.getElementById('rcStatus').style.color = pass?'var(--green)':'var(--red)';
   document.getElementById('rcPct').textContent = `${pct}% — ${pct>=80?'Excellent!':pct>=60?'Good work!':pct>=50?'Just passed!':'Better luck next time!'}`;
   document.getElementById('rcCorrect').textContent = correct;
@@ -1334,7 +1604,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
   if (tryAgainBtn) tryAgainBtn.style.display = (testData.oneTimeOnly !== false) ? 'none' : 'inline-flex';
 
   const reviewBtn = document.getElementById('reviewToggleBtn');
-  if(reviewBtn) reviewBtn.textContent = '📋 Show Answer Review';
+  if(reviewBtn) reviewBtn.textContent = ' Show Answer Review';
   if(testData.showAnswer){
     lastReviewHTML = `<div class="rev-title">Answer Review</div>` +
       testData.questions.map((q,i)=>{
@@ -1370,7 +1640,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
         return `<div class="rev-item ${cls}">
           <div class="rev-q">Q${i+1}. ${safeQHTML(q.text)}</div>
           <div class="rev-a">${ansText}</div>
-          ${q.exp?`<div class="rev-exp">💡 ${safeQHTML(q.exp)}</div>`:''}
+          ${q.exp?`<div class="rev-exp"> ${safeQHTML(q.exp)}</div>`:''}
         </div>`;
       }).join('');
     if(reviewBtn) reviewBtn.style.display = 'block';
@@ -1389,16 +1659,16 @@ function toggleReview() {
   reviewShown = !reviewShown;
   if(reviewShown){
     sec.innerHTML = lastReviewHTML;
-    btn.textContent = '🙈 Hide Answer Review';
+    btn.textContent = ' Hide Answer Review';
     sec.scrollIntoView({behavior:'smooth', block:'nearest'});
   } else {
     sec.innerHTML = '';
-    btn.textContent = '📋 Show Answer Review';
+    btn.textContent = ' Show Answer Review';
   }
 }
 
 function shareWA() {
-  const txt = encodeURIComponent(`🎓 Manzil-e-Kamyabi Test Result\n👤 ${studentName}\n📝 ${testData.title}\n🏆 ${document.getElementById('scNum').textContent}/${document.getElementById('scDen').textContent.replace('/ ','')}\n📊 ${document.getElementById('rcPct').textContent}\n\nTake the test: ${window.location.href}`);
+  const txt = encodeURIComponent(` Manzil-e-Kamyabi Test Result\n ${studentName}\n ${testData.title}\n ${document.getElementById('scNum').textContent}/${document.getElementById('scDen').textContent.replace('/ ','')}\n ${document.getElementById('rcPct').textContent}\n\nTake the test: ${window.location.href}`);
   window.open(`https://wa.me/?text=${txt}`,'_blank');
 }
 
@@ -1631,7 +1901,7 @@ function launchConfetti(){
 <!-- Submit warning modal (unanswered questions) -->
 <div class="sw-overlay" id="swOverlay">
   <div class="sw-card">
-    <div class="sw-icon">⚠️</div>
+    <div class="sw-icon">⚠</div>
     <div class="sw-title">Unanswered Questions</div>
     <div class="sw-body" id="swBody">You have <b id="swCount">0</b> unanswered question(s). Submit anyway?</div>
     <div class="sw-qlist" id="swQList"></div>
@@ -1644,5 +1914,17 @@ function launchConfetti(){
 </div>
 
 
+<!-- AdSense slot hidden until approval --><script id="no-copy-protection-js">
+(function(){
+  function isEditable(el){
+    return !!(el && el.closest && el.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]'));
+  }
+  ['contextmenu','copy','cut','selectstart','dragstart'].forEach(function(evt){
+    document.addEventListener(evt,function(e){
+      if(!isEditable(e.target)) e.preventDefault();
+    },true);
+  });
+})();
+</script>
 </body>
 </html>

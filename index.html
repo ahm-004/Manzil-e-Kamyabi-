@@ -4,104 +4,24 @@
 <script>document.documentElement.classList.add("vw-pending");</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Manzil-e-Kamyabi — Pakistan entry test preparation: past papers, MCQs, mock tests, live competitions, rankings and university guidance for QUEST, Mehran, MDCAT and IBA.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0B1829">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Manzil-e-Kamyabi">
+<meta property="og:title" content="Manzil-e-Kamyabi">
+<meta property="og:description" content="Manzil-e-Kamyabi — Pakistan entry test preparation: past papers, MCQs, mock tests, live competitions, rankings and university guidance for QUEST, Mehran, MDCAT and IBA.">
+<meta property="og:image" content="https://manzil-e-kamyabi.vercel.app/images/logo.png">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+
 <title>Manzil-e-Kamyabi | Your Journey to Success Starts Here</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <style>
-/* ══════════════════════════════════════
-   DESIGN TOKENS
-══════════════════════════════════════ */
-:root {
-  --navy:    #0B1829;
-  --navy2:   #122240;
-  --navy3:   #1A3158;
-  --gold:    #F5B800;
-  --gold2:   #FFD040;
-  --gold3:   #C99200;
-  --blue:    #1565D8;
-  --blue2:   #2979F5;
-  --sky:     #EBF2FF;
-  --green:   #10B981;
-  --red:     #EF4444;
-  --purple:  #8B5CF6;
-  --white:   #FFFFFF;
-  --off:     #F5F7FA;
-  --border:  #E4E9F2;
-  --text:    #0B1829;
-  --muted:   #64748B;
-  --muted2:  #94A3B8;
-  --r:       12px;
-  --r2:      18px;
-  --shadow:  0 2px 16px rgba(11,24,41,0.08);
-  --shadow2: 0 8px 40px rgba(11,24,41,0.14);
-  --font-d:  'Poppins', sans-serif;
-  --font-b:  'Inter', sans-serif;
-}
-/* ══════════════════════════════════════
-   7 PROFESSIONAL THEMES
-══════════════════════════════════════ */
-
-/* THEME 1: Dark Navy (default dark) */
-body.theme-dark {
-  --white:#0B1829; --off:#0F1E35; --border:#1A3158;
-  --text:#E2EAF8; --muted:#7A93B8; --sky:#0F1E35;
-  background:#070E1A; color:#E2EAF8;
-}
-body.theme-dark .sec-white{background:#070E1A!important;}
-body.theme-dark .sec-off{background:#060E1A!important;}
-body.theme-dark section{background:#070E1A!important;}
-body.theme-dark .navbar{background:rgba(7,14,26,.97)!important;}
-body.theme-dark h1,body.theme-dark h2,body.theme-dark h3,body.theme-dark h4{color:#E2EAF8!important;}
-body.theme-dark p{color:#8BA4C4!important;}
-body.theme-dark .card,body.theme-dark .paper-card,body.theme-dark .sub-card,body.theme-dark .uni-card,body.theme-dark .ra-card{background:#0F1E35!important;border-color:#1A3158!important;}
-body.theme-dark .paper-card h3,body.theme-dark .uni-card h3,body.theme-dark .sub-card h3,body.theme-dark .ra-title{color:#E2EAF8!important;}
-body.theme-dark .tstab{color:#7A93B8!important;}
-body.theme-dark .tstab.active{background:rgba(245,184,0,.15)!important;color:var(--gold)!important;}
-body.theme-dark .rtab{background:#0F1E35!important;border-color:#1A3158!important;color:#7A93B8!important;}
-body.theme-dark .rtab.active{background:var(--navy)!important;color:#fff!important;border-color:var(--navy)!important;}
-body.theme-dark input,body.theme-dark textarea,body.theme-dark select{background:#0F1E35!important;border-color:#1A3158!important;color:#E2EAF8!important;}
-body.theme-dark .cf-field label{color:#7A93B8!important;}
-body.theme-dark .dash-wrapper{background:#0F1E35!important;border-color:#1A3158!important;}
-body.theme-dark .ds-box{background:#122240!important;}
-body.theme-dark .qe-body{background:#0F1E35!important;border-color:#1A3158!important;}
-body.theme-dark .qe-opt{background:#0B1829!important;border-color:#1A3158!important;color:#E2EAF8!important;}
-body.theme-dark .qr-card{background:#0F1E35!important;border-color:#1A3158!important;}
-body.theme-dark .qr-box{background:#122240!important;}
-body.theme-dark .modal{background:#0F1E35!important;}
-body.theme-dark .mcq-card{background:#0F1E35!important;border-color:#1A3158!important;}
-body.theme-dark .mcq-q{color:#E2EAF8!important;}
-body.theme-dark .mcq-opt{background:rgba(255,255,255,.03)!important;border-color:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.7)!important;}
-body.theme-dark .pb-track{background:#1A3158!important;}
-body.theme-dark .prog-section h4{color:#8BA4C4!important;}
-body.theme-dark .pb-label{color:#7A93B8!important;}
-body.theme-dark .ra-filter{border-color:#1A3158!important;color:#7A93B8!important;}
-body.theme-dark .ra-filter.active,body.theme-dark .ra-filter:hover{background:#1A3158!important;color:#E2EAF8!important;}
-
-/* THEME 2: Emerald Green */
-
-/* THEME 3: Royal Purple */
-
-/* THEME 4: Ocean Blue */
-
-/* THEME 5: Crimson Red */
-
-/* THEME 6: Midnight Dark */
-
-/* THEME 7: Saffron Gold (Light) */
-
-/* ── THEME SWITCHER PANEL ── */
-.theme-panel{position:fixed;top:70px;right:1rem;z-index:2000;background:rgba(11,24,41,.98);border:1px solid rgba(245,184,0,.2);border-radius:16px;padding:1rem;box-shadow:0 16px 48px rgba(0,0,0,.5);display:none;min-width:220px;}
-.theme-panel.open{display:block;}
-.theme-panel h4{font-family:var(--font-d);font-size:0.78rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.65rem;}
-.theme-option{display:flex;align-items:center;gap:.6rem;padding:.5rem .65rem;border-radius:12px;cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:background .15s;}
-.theme-option:hover{background:rgba(255,255,255,.06);}
-.theme-option.active{background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.2);}
-.theme-option span{font-size:0.78rem;font-weight:600;color:rgba(255,255,255,.75);}
-.theme-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.2);}
-.theme-option.active .theme-dot{border-color:var(--gold);}
-.theme-option.active span{color:#fff!important;}
 
 
 /* ══════════════════════════════════════
@@ -124,12 +44,6 @@ body.theme-dark .ra-filter.active,body.theme-dark .ra-filter:hover{background:#1
 .mcq-ans-label{font-size:0.78rem;font-weight:600;color:var(--green);}
 .mcq-exp{font-size:0.78rem;color:var(--muted);margin-top:.3rem;line-height:1.55;}
 
-/* Dark theme MCQ */
-body.theme-dark .mcq-card{background:#0F1E35!important;border-color:#1A3158!important;}
-body.theme-dark .mcq-q{color:#E2EAF8!important;}
-body.theme-dark .mcq-opt{background:#0B1829!important;border-color:#1A3158!important;color:#E2EAF8!important;}
-body.theme-dark .mcq-opt:hover{background:#0F1E35!important;border-color:var(--blue)!important;}
-body.theme-dark .mcq-opt-letter{background:#1A3158!important;border-color:#243B5E!important;}
 
 
 /* ══════════════════════════════════════
@@ -378,7 +292,6 @@ img{max-width:100%;}
 .modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
 .modal-overlay.open{display:flex;}
 .modal{background:var(--white);border-radius:var(--r2);width:100%;max-width:680px;max-height:88vh;overflow-y:auto;padding:2rem;margin:1rem;box-shadow:0 24px 80px rgba(0,0,0,.35);}
-body.dark .modal{background:#0F1E35;}
 .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
 .modal-head h2{font-family:var(--font-d);font-size:1.125rem;font-weight:800;color:var(--text);}
 .modal-close{background:none;border:none;font-size:1.125rem;cursor:pointer;color:var(--muted);transition:color .2s;}
@@ -399,10 +312,8 @@ body.dark .modal{background:#0F1E35;}
    ENTRY TEST PREP
 ══════════════════════════════════════ */
 .prep-tabs{display:flex;gap:.4rem;background:var(--off);padding:.4rem;border-radius:12px;margin-bottom:1.75rem;overflow-x:auto;}
-body.dark .prep-tabs{background:#0F1E35;}
 .ptab{padding:.6rem 1.1rem;border-radius:8px;font-size:0.78rem;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .2s;white-space:nowrap;font-family:var(--font-b);}
 .ptab.active{background:var(--navy);color:#fff;}
-body.dark .ptab.active{background:var(--blue);}
 .prep-pane{display:none;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;}
 .prep-pane.active{display:grid;}
 .sub-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;text-align:center;cursor:pointer;transition:all .25s;}
@@ -454,23 +365,17 @@ body.dark .ptab.active{background:var(--blue);}
 .qe-timer.urgent{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3);color:var(--red);animation:tick .5s infinite alternate;}
 @keyframes tick{0%{opacity:1}100%{opacity:.5}}
 .qe-body{background:var(--white);border:1px solid var(--border);border-radius:0 0 var(--r2) var(--r2);padding:1.75rem;}
-body.dark .qe-body{background:#0F1E35;border-color:#1A3158;}
 .qe-progress-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:1.25rem;}
-body.dark .qe-progress-bar{background:#1A3158;}
 .qe-progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:3px;transition:width .4s;}
 .qe-qnum{font-size:0.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.75rem;}
 .qe-qtext{font-size:1rem;font-weight:600;color:var(--text);line-height:1.55;margin-bottom:1.35rem;}
 .qe-options{display:flex;flex-direction:column;gap:.6rem;}
 .qe-opt{padding:.8rem 1rem;border:2px solid var(--border);border-radius:12px;cursor:pointer;font-size:0.875rem;color:var(--text);transition:all .2s;display:flex;align-items:center;gap:.75rem;background:var(--white);}
-body.dark .qe-opt{background:#0B1829;border-color:#1A3158;color:#E2EAF8;}
 .qe-opt:hover{border-color:var(--blue);background:var(--sky);}
-body.dark .qe-opt:hover{background:#0F1E35;}
 .qe-opt.selected{border-color:var(--blue);background:var(--sky);}
-body.dark .qe-opt.selected{background:#0F1E35;}
 .qe-opt.correct{border-color:var(--green);background:#ECFDF5;color:#065F46;}
 .qe-opt.wrong{border-color:var(--red);background:#FEF2F2;color:#991B1B;}
 .qe-opt .ol{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex-shrink:0;}
-body.dark .qe-opt .ol{background:#1A3158;}
 .qe-opt.correct .ol{background:#D1FAE5;}
 .qe-opt.wrong .ol{background:#FEE2E2;}
 .qe-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1.35rem;gap:1rem;flex-wrap:wrap;}
@@ -479,7 +384,6 @@ body.dark .qe-opt .ol{background:#1A3158;}
 /* Quiz Result */
 #quizResult{display:none;}
 .qr-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);padding:2.5rem;text-align:center;box-shadow:var(--shadow2);}
-body.dark .qr-card{background:#0F1E35;border-color:#1A3158;}
 .qr-circle{width:130px;height:130px;border-radius:50%;margin:0 auto 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid;}
 .qr-score{font-family:var(--font-d);font-size:2rem;font-weight:900;}
 .qr-total{font-size:0.78rem;font-weight:600;}
@@ -487,12 +391,10 @@ body.dark .qr-card{background:#0F1E35;border-color:#1A3158;}
 .qr-sub{font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem;}
 .qr-breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.75rem;}
 .qr-box{background:var(--off);border-radius:var(--r);padding:.9rem .5rem;text-align:center;}
-body.dark .qr-box{background:#122240;}
 .qr-box .qrb-num{font-family:var(--font-d);font-size:1.125rem;font-weight:800;}
 .qr-box .qrb-lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
 .review-list{text-align:left;display:flex;flex-direction:column;gap:.75rem;margin-bottom:1.75rem;}
 .rev-item{padding:1rem;border-radius:var(--r);border:1px solid var(--border);font-size:0.78rem;}
-body.dark .rev-item{border-color:#1A3158;}
 .rev-item.correct-bg{border-color:rgba(16,185,129,.25);background:rgba(16,185,129,.04);}
 .rev-item.wrong-bg{border-color:rgba(239,68,68,.25);background:rgba(239,68,68,.04);}
 .rev-q{font-weight:600;color:var(--text);margin-bottom:.35rem;}
@@ -529,21 +431,18 @@ body.dark .rev-item{border-color:#1A3158;}
    DASHBOARD
 ══════════════════════════════════════ */
 .dash-wrapper{background:var(--white);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;box-shadow:var(--shadow2);}
-body.dark .dash-wrapper{background:#0F1E35;border-color:#1A3158;}
 .dash-top{background:var(--navy);padding:1rem 1.5rem;display:flex;gap:.75rem;overflow-x:auto;}
 .dt-item{padding:.4rem .8rem;border-radius:8px;font-size:0.78rem;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;white-space:nowrap;border:none;background:transparent;font-family:var(--font-b);}
 .dt-item.active{background:rgba(245,184,0,.15);color:var(--gold);}
 .dash-body{padding:1.5rem;}
 .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;}
 .ds-box{background:var(--off);border-radius:var(--r);padding:.9rem;text-align:center;}
-body.dark .ds-box{background:#122240;}
 .ds-num{font-family:var(--font-d);font-size:1.5rem;font-weight:800;color:var(--blue);}
 .ds-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:.15rem;}
 .prog-section h4{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:.85rem;}
 .prog-bar{margin-bottom:.75rem;}
 .pb-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);margin-bottom:.3rem;}
 .pb-track{height:7px;background:var(--border);border-radius:4px;overflow:hidden;}
-body.dark .pb-track{background:#1A3158;}
 .pb-fill{height:100%;border-radius:4px;}
 
 /* ══════════════════════════════════════
@@ -600,7 +499,6 @@ body.dark .pb-track{background:#1A3158;}
 .ci-wrap{display:flex;flex-direction:column;gap:1.1rem;}
 .ci-item{display:flex;gap:.9rem;align-items:flex-start;}
 .ci-icon{width:42px;height:42px;border-radius:12px;flex-shrink:0;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:1rem;}
-body.dark .ci-icon{background:#122240;}
 .ci-item h4{font-size:0.78rem;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem;}
 .ci-item a,.ci-item p{font-size:0.875rem;color:var(--muted);display:block;}
 .ci-item a:hover{color:var(--blue);}
@@ -660,12 +558,6 @@ footer{background:#050C18;border-top:1px solid rgba(245,184,0,.08);padding:3.5re
 /* ── ABOUT SECTION ── */
 .about-body{max-width:680px;margin:0 auto;text-align:left;color:var(--muted);font-size:1rem;line-height:1.85;white-space:pre-wrap;}
 
-/* ── TESTIMONIALS ── */
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
-.testi-card{background:var(--off);border:1px solid var(--border);border-radius:16px;padding:1.75rem;}
-.testi-stars{color:var(--gold);font-size:0.875rem;margin-bottom:.75rem;}
-.testi-text{font-size:0.875rem;color:var(--text);opacity:.85;line-height:1.7;margin-bottom:1.25rem;font-style:italic;}
-
 /* ── MCQ PAGINATION ── */
 .mcq-pagination{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:2rem;}
 .pg-btn{padding:.6rem 1.1rem;border-radius:12px;border:1.5px solid var(--border);background:var(--white);color:var(--text);font-weight:600;font-size:0.875rem;cursor:pointer;font-family:inherit;transition:all .15s;}
@@ -675,10 +567,6 @@ footer{background:#050C18;border-top:1px solid rgba(245,184,0,.08);padding:3.5re
 .pg-num{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--border);background:var(--white);color:var(--text);font-weight:700;font-size:0.875rem;cursor:pointer;font-family:inherit;transition:all .15s;}
 .pg-num:hover{border-color:var(--gold);}
 .pg-num.active{background:var(--gold);border-color:var(--gold);color:var(--navy);}
-.testi-foot{display:flex;align-items:center;gap:.7rem;}
-.testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;color:var(--navy);flex-shrink:0;}
-.testi-name{font-weight:700;font-size:0.875rem;color:var(--text);}
-.testi-role{font-size:0.78rem;color:var(--muted);}
 
 /* ── FAQ ── */
 .faq-list{max-width:760px;margin:0 auto;}
@@ -807,6 +695,558 @@ body.menu-open{overflow:hidden;}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
 .bottom-nav{justify-content:space-around;}
+
+/* Audit fixes: accessibility + mobile polish */
+:focus-visible{outline:3px solid #F5B800;outline-offset:2px}
+img{max-width:100%}
+@media (max-width:640px){body{overflow-x:hidden}button,a{touch-action:manipulation}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="mk-upgrade-css">
+.mk-sec{padding:4rem 1.5rem;background:linear-gradient(135deg,#0B1829,#122240);color:#fff}
+.mk-sec.alt{background:#F8FAFC;color:#0B1829}
+.mk-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.mk-card{background:rgba(255,255,255,.06);border:1px solid rgba(245,184,0,.25);border-radius:16px;padding:1.5rem}
+.alt .mk-card{background:#fff;border-color:#E2E8F0;box-shadow:0 6px 24px rgba(11,24,41,.07)}
+.mk-card h3{margin:.2rem 0 .6rem;font-family:var(--font-d)}
+.mk-price{font-size:1.7rem;font-weight:900;color:var(--gold)}
+.mk-head{max-width:1180px;margin:0 auto 2rem;text-align:center}
+.mk-head h2{font-family:var(--font-d);font-size:clamp(1.6rem,3vw,2.3rem)}
+.mk-ad{max-width:970px;margin:1.5rem auto;border:2px dashed rgba(245,184,0,.5);border-radius:12px;padding:1.4rem;text-align:center;color:rgba(255,255,255,.55);font-size:.85rem}
+.mk-lang{font-weight:800;color:var(--gold);min-width:52px}
+@media(max-width:640px){.mk-sec{padding:2.5rem 1rem}.hero-btns .btn{width:100%;text-align:center;padding:1rem}.wa-btn{bottom:84px!important}}
+</style>
+
+<style id="mk-design-refresh">
+/* Manzil-e-Kamyabi design refresh: richer navy/gold, consistent across pages */
+:root{--navy:#081426;--navy2:#10233f;--navy3:#1b3560;--gold:#f5b800;--gold2:#ffd95e;--gold3:#c99200;--r:14px;--r2:20px;--shadow:0 4px 24px rgba(8,20,38,.10);--shadow2:0 14px 44px rgba(8,20,38,.18)}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;max-width:100%}
+body{line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video,iframe{max-width:100%}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+::selection{background:var(--gold);color:#081426}
+.btn,button.btn,a.btn{border-radius:999px!important;font-weight:700;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn:hover,a.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3))!important;color:#081426!important;box-shadow:0 8px 24px rgba(245,184,0,.35)}
+.btn-navy{background:linear-gradient(135deg,var(--navy3),var(--navy))!important;color:#fff!important;box-shadow:0 8px 24px rgba(8,20,38,.28)}
+.card,.mk-card,.paper-card,.sub-card,.uni-card,.ra-card,.mcq-card,.qt-card,.live-test-card,.subj-card{border-radius:var(--r2)!important;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.mk-card:hover,.paper-card:hover,.sub-card:hover,.uni-card:hover,.ra-card:hover,.qt-card:hover,.live-test-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.mk-price{font-size:2rem;font-weight:900;color:var(--navy)}
+input,select,textarea{border-radius:12px!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(245,184,0,.55);outline-offset:1px}
+:focus-visible{outline:3px solid rgba(245,184,0,.7);outline-offset:2px}
+@media(max-width:640px){body{font-size:15px}h1{font-size:clamp(1.7rem,8vw,2.4rem)!important}h2{font-size:clamp(1.35rem,6vw,1.8rem)!important}.btn,a.btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style id="claude-dark-restore">
+/* Original Claude premium dark navy + bright gold palette restored; features unchanged */
+:root{--navy:#081426;--navy2:#10233f;--navy3:#1b3560;--gold:#F5B800;--gold2:#FFD040;--gold3:#C99200;--blue:#2979F5;--blue2:#5B9BFF;--off:#0D1D36;--sky:#10233f;--border:rgba(245,184,0,.22);--text:#EAF1FF;--muted:#A9BCD8;--r:14px;--r2:20px;--shadow:0 10px 34px rgba(0,0,0,.35);--shadow2:0 18px 48px rgba(0,0,0,.45)}
+html{background:#060E1A}
+body,body[class]{background:linear-gradient(180deg,#060E1A 0%,#0B1829 45%,#081426 100%)!important;color:#EAF1FF!important}
+h1,h2,h3,h4,h5{color:#FFFFFF!important}
+p,li,label{color:#C7D5EC}
+a{color:#FFD040}
+section,.sec-white,.sec-off,.hero,.mk-sec,.mk-sec.alt{background:linear-gradient(135deg,#0B1829,#122240)!important;color:#EAF1FF!important}
+section p,section li,.hero p{color:#C7D5EC!important}
+header,.navbar,#navbar,.topbar,.top-header,.site-header,.sidebar,footer,.footer,.bottom-nav{background:#081426!important;border-color:rgba(245,184,0,.45)!important;color:#fff!important}
+header a,.navbar a,#navbar a,.topbar a,footer a,.footer a{color:#EAF1FF!important}
+header a:hover,.navbar a:hover,#navbar a:hover,footer a:hover{color:#F5B800!important}
+#navbar .nav-title h1,.nav-title h1,.h-title,.th-title,.tb-title{color:#FFFFFF!important}
+.card,.mk-card,.alt .mk-card,.paper-card,.sub-card,.uni-card,.ra-card,.hc,.subj-card,.test-card,.comp-card,.mcq-card,.dash-wrapper,.qr-box,.empty-state,.fb-item,.stat-card,.panel,.box,.tile,.qe-body,.modal-box,.modal-content{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03))!important;background-color:#10233f!important;border:1px solid rgba(245,184,0,.22)!important;color:#EAF1FF!important;box-shadow:var(--shadow)!important}
+.card p,.mk-card p,.paper-card p,.sub-card p,.uni-card p,.hc-sub,.es-sub{color:#A9BCD8!important}
+.hc-title,.mk-head,.ra-title,.es-title,.mk-price{color:#F5B800!important}
+.hc-tag{background:rgba(245,184,0,.14)!important;color:#FFD040!important;border:1px solid rgba(245,184,0,.4)!important}
+.btn-gold{background:linear-gradient(135deg,#FFD040,#F5B800 55%,#C99200)!important;color:#081426!important;border:none!important;box-shadow:0 8px 24px rgba(245,184,0,.35)!important}
+.btn-navy,.btn-primary{background:linear-gradient(135deg,#1B3560,#0B1829)!important;color:#fff!important;border:1px solid rgba(245,184,0,.4)!important}
+.btn-outline{background:transparent!important;color:#FFD040!important;border:1px solid #F5B800!important}
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{background:#0F1E35!important;color:#EAF1FF!important;border:1px solid rgba(245,184,0,.35)!important}
+input::placeholder,textarea::placeholder{color:#8DA0BC!important}
+table{background:#0D1D36!important;color:#EAF1FF!important}
+th{background:#10233f!important;color:#FFD040!important}
+td{color:#EAF1FF!important;border-color:rgba(255,255,255,.1)!important}
+tr:nth-child(even) td{background:rgba(255,255,255,.04)!important}
+.lb-row,.leader-row,.rank-row{background:rgba(255,255,255,.05)!important;color:#EAF1FF!important;border-color:rgba(245,184,0,.2)!important}
+.mcq-opt,.opt,.option,.quiz-opt,.answer-opt,.qe-opt{background:#10233f!important;color:#EAF1FF!important;border:1px solid rgba(245,184,0,.3)!important}
+.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct{background:rgba(16,185,129,.18)!important;color:#A7F3D0!important;border-color:#10B981!important}
+.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong{background:rgba(239,68,68,.16)!important;color:#FECACA!important;border-color:#EF4444!important}
+.eyebrow{color:#F5B800!important}
+.gold-bar{background:linear-gradient(90deg,#F5B800,#FFD040)!important}
+.rtab{background:#10233f!important;color:#C7D5EC!important;border-color:rgba(245,184,0,.3)!important}
+::-webkit-scrollbar-thumb{background:#1B3560}
+
+/* Ahmed screenshot fixes: pill feature boxes + highlighted chips + golden Solution */
+.feat-bar{background:linear-gradient(135deg,#0B1829,#122240)!important;padding:1.15rem 1rem!important}
+.feat-bar-inner{gap:.7rem!important}
+.fb-item{border-radius:999px!important;padding:.62rem 1.05rem!important;background:linear-gradient(135deg,rgba(245,184,0,.22),rgba(41,121,245,.18))!important;border:1.5px solid rgba(245,184,0,.75)!important;color:#FFFFFF!important;font-weight:700!important;font-size:.84rem!important;box-shadow:0 0 0 1px rgba(245,184,0,.15),0 8px 22px rgba(245,184,0,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;transition:transform .2s,box-shadow .2s,background .2s}
+.fb-item:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(245,184,0,.38),rgba(41,121,245,.28))!important;box-shadow:0 0 18px rgba(245,184,0,.45),0 10px 26px rgba(0,0,0,.35)!important}
+.fb-item .icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FFD040,#F5B800);color:#081426;box-shadow:0 4px 14px rgba(245,184,0,.5);flex-shrink:0}
+.ra-filter{border-radius:999px!important;padding:.58rem 1.05rem!important;background:linear-gradient(135deg,rgba(245,184,0,.16),rgba(41,121,245,.14))!important;border:1.5px solid rgba(245,184,0,.65)!important;color:#FFFFFF!important;font-weight:700!important;box-shadow:0 6px 18px rgba(245,184,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important}
+.ra-filter:hover{transform:translateY(-2px);box-shadow:0 0 16px rgba(245,184,0,.42)!important}
+.ra-filter.active{background:linear-gradient(135deg,#FFD040,#F5B800)!important;border-color:#FFD040!important;color:#081426!important;box-shadow:0 0 20px rgba(245,184,0,.55)!important}
+.mcq-main-tabs{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+.mcq-main-tabs .tstab{display:inline-flex;align-items:center;gap:.55rem;border-radius:999px!important;padding:.55rem 1.15rem .55rem .6rem!important;background:linear-gradient(135deg,rgba(245,184,0,.22),rgba(41,121,245,.18))!important;border:1.5px solid rgba(245,184,0,.75)!important;color:#FFFFFF!important;font-weight:700!important;font-size:.86rem!important;box-shadow:0 0 0 1px rgba(245,184,0,.15),0 8px 22px rgba(245,184,0,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;transition:transform .2s,box-shadow .2s,background .2s}
+.mcq-main-tabs .tstab:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(245,184,0,.38),rgba(41,121,245,.28))!important;box-shadow:0 0 18px rgba(245,184,0,.45),0 10px 26px rgba(0,0,0,.35)!important}
+.mcq-main-tabs .tstab svg.ic{width:28px;height:28px;padding:6px;box-sizing:border-box;border-radius:50%;background:linear-gradient(135deg,#FFD040,#F5B800);color:#081426;stroke:#081426;box-shadow:0 4px 14px rgba(245,184,0,.5);flex-shrink:0}
+.mcq-main-tabs .tstab.active{background:linear-gradient(135deg,#FFD040,#F5B800)!important;border-color:#FFD040!important;color:#081426!important;box-shadow:0 0 20px rgba(245,184,0,.55),0 10px 26px rgba(0,0,0,.35)!important}
+.mcq-main-tabs .tstab.active svg.ic{background:#081426;color:#FFD040;stroke:#FFD040;box-shadow:none}
+
+.solution-wrap{margin-top:.9rem}
+.solution-btn{display:flex;align-items:center;gap:.85rem;width:100%;box-sizing:border-box;text-decoration:none!important;background:linear-gradient(135deg,#FFD040,#F5B800 55%,#C99200)!important;color:#081426!important;border:2px solid #FFE27A;border-radius:16px;padding:.65rem .85rem;font-weight:900;box-shadow:0 10px 28px rgba(245,184,0,.38);transition:transform .2s,box-shadow .2s}
+.solution-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(245,184,0,.6),0 14px 32px rgba(0,0,0,.35)}
+.solution-btn img{width:112px;height:63px;object-fit:cover;border-radius:10px;border:2px solid rgba(8,20,38,.35);flex-shrink:0;background:#081426}
+.solution-btn .sol-play{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#C81E1E;color:#fff;font-size:1rem;flex-shrink:0;box-shadow:0 6px 18px rgba(200,30,30,.45)}
+.solution-btn .sol-text{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+.solution-btn .sol-text small{font-weight:700;color:#3D2E00}
+@media(max-width:480px){.solution-btn img{width:84px;height:47px}.fb-item{padding:.55rem .85rem!important}}
+
+/* Ahmed fix 2: clean hero (no grid lines) + attractive circular CTA pills */
+.hero{background:radial-gradient(900px 520px at 85% -10%,rgba(41,121,245,.22),transparent 60%),radial-gradient(700px 460px at 0% 110%,rgba(245,184,0,.12),transparent 60%),linear-gradient(135deg,#060E1A 0%,#0B1829 48%,#122240 100%)!important}
+.hero-bg-grid{display:none!important;background:none!important;background-image:none!important}
+.hero-btns{gap:.85rem!important}
+.hero-btns .btn{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:.7rem!important;border-radius:999px!important;padding:.62rem 1.45rem .62rem .68rem!important;font-weight:800!important;font-size:1rem!important;letter-spacing:.01em;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s!important}
+.hero-btns .hero-cta-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#FFD040,#F5B800);color:#081426;box-shadow:0 4px 14px rgba(245,184,0,.55),inset 0 1px 0 rgba(255,255,255,.55)}
+.hero-btns .hero-cta-icon svg.ic{width:19px;height:19px;stroke:#081426}
+.hero-btns .btn-gold{background:linear-gradient(135deg,#FFE27A,#F5B800 55%,#C99200)!important;color:#081426!important;border:1.5px solid #FFE27A!important;box-shadow:0 0 0 1px rgba(245,184,0,.25),0 10px 30px rgba(245,184,0,.45),inset 0 1px 0 rgba(255,255,255,.6)!important}
+.hero-btns .btn-gold .hero-cta-icon{background:#081426;color:#FFD040;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.7)}
+.hero-btns .btn-gold .hero-cta-icon svg.ic{stroke:#FFD040}
+.hero-btns .btn-ghost-white{background:linear-gradient(135deg,rgba(245,184,0,.20),rgba(41,121,245,.20))!important;border:1.5px solid rgba(245,184,0,.75)!important;color:#FFFFFF!important;box-shadow:0 0 0 1px rgba(245,184,0,.14),0 8px 24px rgba(245,184,0,.22),inset 0 1px 0 rgba(255,255,255,.20)!important}
+.hero-btns .btn:hover{transform:translateY(-3px)!important}
+.hero-btns .btn-gold:hover{box-shadow:0 0 24px rgba(245,184,0,.65),0 14px 34px rgba(0,0,0,.4)!important}
+.hero-btns .btn-ghost-white:hover{background:linear-gradient(135deg,rgba(245,184,0,.36),rgba(41,121,245,.30))!important;border-color:#FFD040!important;box-shadow:0 0 20px rgba(245,184,0,.5),0 12px 28px rgba(0,0,0,.38)!important}
+.hero-btns .btn:active{transform:translateY(-1px)!important}
+@media(max-width:640px){.hero-btns .btn{width:100%!important;padding:.72rem 1.2rem .72rem .72rem!important}}
+</style>
+
+<style id="unified-boxes-fix3">
+/* Ahmed fix 3: one attractive professional box/button system on every page.
+   Primary = gold gradient + navy text. Secondary = navy gradient + gold border + white text.
+   Semantic danger/success/WhatsApp colours are kept for clarity, same shape/glow. */
+:root{--mk-gold-grad:linear-gradient(135deg,#FFE27A 0%,#FFD040 28%,#F5B800 62%,#C99200 100%);--mk-navy-grad:linear-gradient(135deg,#1B3560 0%,#10233F 55%,#0B1829 100%);--mk-card-grad:linear-gradient(160deg,#162C4F 0%,#10233F 52%,#0B1829 100%);--mk-gold-border:rgba(245,184,0,.55);--mk-card-border:rgba(245,184,0,.34);--mk-glow:0 10px 28px rgba(245,184,0,.38),inset 0 1px 0 rgba(255,255,255,.55);--mk-card-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)}
+/* ---- Cards / boxes: identical navy gradient, gold-tinted border, radius, shadow ---- */
+.card,.mk-card,.alt .mk-card,.paper-card,.sub-card,.uni-card,.ra-card,.hc,.subj-card,.test-card,.comp-card,.mcq-card,.mcq-quiz-card,.qt-card,.live-test-card,.py-card,.skel-card,.qr-card,.quiz-result-card,.stat-card,.stat-box,.panel,.box,.tile,.qe-body,.dash-wrapper,.qr-box,.ds-box,.price-box,.empty-state,.faq-item,.ci-item,.dt-item,.hs-item,.login-box,.code-box,.test-item,.rtc-card,.cover-card,.cover-image-box,.name-box,.nav-panel,.q-card,.result-card,.sw-card,.timer-panel,.rev-item,.modal-box,.modal-content{background:var(--mk-card-grad)!important;border:1.5px solid var(--mk-card-border)!important;border-radius:20px!important;color:#EAF1FF!important;box-shadow:var(--mk-card-shadow)!important}
+.card:hover,.mk-card:hover,.paper-card:hover,.sub-card:hover,.uni-card:hover,.ra-card:hover,.hc:hover,.subj-card:hover,.test-card:hover,.comp-card:hover,.mcq-card:hover,.qt-card:hover,.live-test-card:hover,.stat-card:hover,.stat-box:hover,.test-item:hover{border-color:rgba(245,184,0,.65)!important;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 22px rgba(245,184,0,.20),inset 0 1px 0 rgba(255,255,255,.10)!important}
+.mk-card{display:flex;flex-direction:column}
+.mk-card .btn{margin-top:auto;width:100%;justify-content:center;text-align:center;padding:.82rem 1.25rem!important}
+#premium .mk-card[style]{border:2px solid #F5B800!important;box-shadow:0 16px 42px rgba(0,0,0,.45),0 0 26px rgba(245,184,0,.28),inset 0 1px 0 rgba(255,255,255,.10)!important}
+/* ---- Button shape shared by every button type ---- */
+.btn,a.btn,button.btn,.paper-btn,.dl-btn,.pg-btn,.prev-btn,.q-flag-btn,.review-toggle-btn,.submit-btn-panel,.copy-btn,.math-btn,.fmt-btn,.rtc-pdf-btn,.btn-toggle,.tstab,.rtab,.ra-filter,.mcq-mode-btn{border-radius:999px!important;font-weight:800!important;letter-spacing:.01em;text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease!important}
+.btn:hover,a.btn:hover,button.btn:hover,.paper-btn:hover,.pg-btn:hover:not(:disabled),.prev-btn:hover,.review-toggle-btn:hover,.submit-btn-panel:hover{transform:translateY(-2px)}
+.btn:active,a.btn:active,button.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled,button.btn:disabled,.btn-gold:disabled{opacity:.5!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
+.btn:focus-visible,a.btn:focus-visible,button:focus-visible{outline:3px solid rgba(255,224,122,.85)!important;outline-offset:2px}
+/* ---- Primary: gold gradient, navy text, pill, glow (incl. all Premium/Service card buttons) ---- */
+.btn-gold,.btn-primary,.submit-btn-panel,#premium .btn,.mk-card .btn,.tstab.active,.rtab.active,.ra-filter.active,.mcq-mode-btn.active{background:var(--mk-gold-grad)!important;color:#081426!important;border:1.5px solid #FFE27A!important;box-shadow:var(--mk-glow)!important}
+.btn-gold:hover,.btn-primary:hover,.submit-btn-panel:hover,#premium .btn:hover,.mk-card .btn:hover{box-shadow:0 0 24px rgba(245,184,0,.62),0 14px 34px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.65)!important;color:#081426!important}
+.btn-gold svg,.btn-primary svg,#premium .btn svg,.mk-card .btn svg{stroke:#081426!important;color:#081426!important}
+/* ---- Secondary: navy gradient, gold border, white text (blue/ghost/outline unified here) ---- */
+.btn-navy,.btn-blue,.btn-outline,.btn-ghost-white,.paper-btn,.dl-btn,.pg-btn,.prev-btn,.q-flag-btn,.review-toggle-btn,.copy-btn,.math-btn,.fmt-btn,.rtc-pdf-btn,.btn-toggle,.tstab:not(.active),.rtab:not(.active),.ra-filter:not(.active),.mcq-mode-btn:not(.active),.btn:not(.btn-gold):not(.btn-primary):not(.btn-red):not(.btn-green):not(.btn-wa):not([style*="239,68,68"]):not([style*="16,185,129"]):not([style*="25D366"]){background:var(--mk-navy-grad)!important;color:#FFFFFF!important;border:1.5px solid var(--mk-gold-border)!important;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)!important}
+.btn-navy:hover,.btn-blue:hover,.btn-outline:hover,.btn-ghost-white:hover,.paper-btn:hover,.pg-btn:hover:not(:disabled),.prev-btn:hover,.review-toggle-btn:hover,.copy-btn:hover,.math-btn:hover,.fmt-btn:hover,.btn-toggle:hover,.tstab:not(.active):hover,.rtab:not(.active):hover,.ra-filter:not(.active):hover{background:linear-gradient(135deg,#24477C 0%,#162C4F 55%,#0B1829 100%)!important;border-color:#FFD040!important;color:#FFFFFF!important;box-shadow:0 0 20px rgba(245,184,0,.42),0 12px 28px rgba(0,0,0,.38)!important}
+.btn-navy svg,.btn-blue svg,.btn-outline svg,.btn-ghost-white svg{stroke:#FFD040!important;color:#FFD040!important}
+/* Premium buttons must all read as the same primary gold, whatever class they carry */
+#premium .btn-navy,#premium .btn-blue,#premium .btn-outline{background:var(--mk-gold-grad)!important;color:#081426!important;border-color:#FFE27A!important}
+/* ---- Semantic actions keep meaning, same pill/glow language ---- */
+.btn-red{background:linear-gradient(135deg,rgba(239,68,68,.28),rgba(127,29,29,.45))!important;color:#FECACA!important;border:1.5px solid rgba(248,113,113,.65)!important;box-shadow:0 8px 22px rgba(239,68,68,.22)!important}
+.btn-green{background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(6,78,59,.45))!important;color:#A7F3D0!important;border:1.5px solid rgba(52,211,153,.65)!important;box-shadow:0 8px 22px rgba(16,185,129,.22)!important}
+.btn-wa{background:linear-gradient(135deg,#2EE06F,#25D366 55%,#128C4B)!important;color:#FFFFFF!important;border:1.5px solid rgba(167,243,208,.75)!important;box-shadow:0 8px 24px rgba(37,211,102,.32)!important}
+/* ---- Admin/sidebar navigation: same navy + gold language ---- */
+.nav-btn,.mn-btn{border-radius:14px!important;color:#C7D5EC!important}
+.nav-btn:hover,.mn-btn:hover{background:rgba(245,184,0,.12)!important;color:#FFFFFF!important}
+.nav-btn.active,.mn-btn.active{background:linear-gradient(135deg,rgba(245,184,0,.30),rgba(245,184,0,.12))!important;color:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.55)!important}
+.mn-btn.active span{color:#FFD040!important}
+/* ---- Quiz options, inputs, tables in the same system ---- */
+.mcq-opt,.opt,.option,.quiz-opt,.answer-opt,.qe-opt{background:var(--mk-navy-grad)!important;color:#EAF1FF!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:16px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+.mcq-opt:hover,.opt:hover,.option:hover,.quiz-opt:hover,.answer-opt:hover,.qe-opt:hover{border-color:#FFD040!important;box-shadow:0 0 16px rgba(245,184,0,.30)!important}
+.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct{background:linear-gradient(135deg,rgba(16,185,129,.32),rgba(6,78,59,.5))!important;color:#D1FAE5!important;border-color:#34D399!important}
+.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong{background:linear-gradient(135deg,rgba(239,68,68,.30),rgba(127,29,29,.5))!important;color:#FEE2E2!important;border-color:#F87171!important}
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{background:#0F1E35!important;color:#EAF1FF!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:14px!important}
+input:not([type="checkbox"]):not([type="radio"]):focus,textarea:focus,select:focus{border-color:#FFD040!important;outline:3px solid rgba(245,184,0,.28)!important;outline-offset:1px}
+th{background:#10233F!important;color:#FFD040!important}
+@media(max-width:640px){.btn,a.btn,button.btn{min-height:44px}.mk-card{border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.btn,a.btn,button.btn,.card,.mk-card{transition:none!important}.btn:hover,a.btn:hover{transform:none!important}}
+</style>
+<style id="no-copy-protection">
+/* Ahmed: website wording should not be copyable like plain text.
+   Form fields stay fully selectable/editable so search, login, submit and admin paste keep working. */
+html,body,body *:not(input):not(textarea):not(select):not([contenteditable="true"]):not([contenteditable=""]){
+  -webkit-user-select:none!important;
+  -moz-user-select:none!important;
+  -ms-user-select:none!important;
+  user-select:none!important;
+  -webkit-touch-callout:none!important;
+}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{
+  -webkit-user-select:text!important;
+  -moz-user-select:text!important;
+  -ms-user-select:text!important;
+  user-select:text!important;
+  -webkit-touch-callout:default!important;
+}
+img{-webkit-user-drag:none;user-drag:none}
+</style>
+<style id="hero-stats-professional">
+/* Ahmed: hero stats must look professional, aligned and roomy — never cramped 3+1 boxes. */
+.hero .hero-stats{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+  max-width:560px!important;
+  margin-top:4px!important;
+}
+.hero .hero-stats .hs-item{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:104px!important;
+  padding:20px 16px 18px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  background:linear-gradient(160deg,#18345E 0%,#10233F 55%,#0B1829 100%)!important;
+  border:1.5px solid rgba(245,184,0,.42)!important;
+  border-radius:20px!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+.hero .hero-stats .hs-item .num{
+  font-family:var(--font-d,inherit)!important;
+  font-size:clamp(1.75rem,4vw,2.25rem)!important;
+  line-height:1!important;
+  font-weight:900!important;
+  letter-spacing:.01em!important;
+  color:#FFD040!important;
+  white-space:nowrap!important;
+}
+.hero .hero-stats .hs-item .lbl{
+  margin-top:8px!important;
+  font-size:.78rem!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+  color:rgba(255,255,255,.88)!important;
+  white-space:normal!important;
+}
+@media(max-width:640px){
+  .hero .hero-stats{gap:12px!important;max-width:none!important}
+  .hero .hero-stats .hs-item{min-height:96px!important;padding:18px 10px 16px!important;border-radius:18px!important}
+  .hero .hero-stats .hs-item .num{font-size:1.75rem!important}
+  .hero .hero-stats .hs-item .lbl{font-size:.72rem!important;letter-spacing:.10em!important}
+}
+</style>
+<style id="notification-bell">
+.mk-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1.5px solid rgba(245,184,0,.55);background:linear-gradient(160deg,#1B3560,#0B1829);color:#FFD040;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);flex-shrink:0}
+.mk-bell:hover{border-color:#F5B800;box-shadow:0 10px 26px rgba(245,184,0,.28)}
+.mk-bell-badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#EF4444;color:#fff;font-size:.68rem;font-weight:800;line-height:19px;text-align:center;border:2px solid #0B1829;display:none}
+.mk-notif-panel{position:fixed;top:76px;right:14px;width:min(390px,calc(100vw - 28px));max-height:min(70vh,560px);overflow:auto;z-index:9999;background:linear-gradient(165deg,#132A4D,#0B1829 70%);border:1.5px solid rgba(245,184,0,.5);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:16px;display:none}
+.mk-notif-panel.open{display:block}
+.mk-notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mk-notif-head h3{margin:0;color:#fff;font-size:1rem}
+.mk-notif-head button{background:rgba(245,184,0,.14);border:1px solid rgba(245,184,0,.45);color:#FFD040;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+.mk-notif-item{display:block;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10);border-left:4px solid rgba(245,184,0,.35);border-radius:14px;padding:12px 13px;margin-bottom:10px;color:#fff;text-decoration:none}
+.mk-notif-item.unread{border-left-color:#F5B800;background:rgba(245,184,0,.09)}
+.mk-notif-meta{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mk-notif-tag{color:#0B1829;background:#F5B800;border-radius:999px;padding:2px 8px}
+.mk-notif-date{color:rgba(255,255,255,.62);margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600}
+.mk-notif-title{font-weight:800;line-height:1.35;margin-bottom:4px}
+.mk-notif-detail{color:rgba(255,255,255,.72);font-size:.84rem;line-height:1.5}
+.mk-notif-empty{color:rgba(255,255,255,.72);text-align:center;padding:24px 8px;line-height:1.6}
+@media(max-width:640px){.mk-notif-panel{top:70px;right:10px;width:calc(100vw - 20px)}.mk-bell{width:40px;height:40px}}
+</style>
+<style id="header-mobile-fix">
+/* Header mobile overflow fix: brand shrinks, controls always visible */
+.navbar{box-sizing:border-box;max-width:100vw}
+.nav-brand{min-width:0}
+.nav-title{min-width:0}
+.nav-title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-title span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-right{flex-shrink:0}
+@media(max-width:900px){
+  .navbar{padding:0 10px!important;gap:6px!important;height:60px}
+  .nav-links-wrap{display:none!important}
+  .nav-brand{flex:1 1 auto;gap:7px!important;overflow:hidden}
+  .nav-brand img{width:34px!important;height:34px!important;flex-shrink:0}
+  .nav-title{flex:1 1 auto}
+  #navbar .nav-title h1{font-size:clamp(.68rem,3.6vw,.92rem)!important;line-height:1.1!important;letter-spacing:0!important}
+  .nav-title span{font-size:.55rem!important}
+  .nav-right{gap:5px!important;margin-left:auto}
+  .nav-right .btn-gold{display:none!important}
+  .mk-lang{min-width:46px!important;width:46px!important;height:38px!important;padding:0 4px!important;font-size:.82rem!important}
+  .nav-right .btn-toggle:not(.mk-lang){width:36px!important;height:38px!important;min-width:36px!important;padding:0!important}
+  .mk-bell{width:38px!important;height:38px!important;min-width:38px!important}
+  .hamburger{display:flex!important;width:34px;height:38px;align-items:center;justify-content:center;padding:3px!important;flex-shrink:0}
+  .mob-menu{top:60px}
+}
+@media(max-width:430px){
+  .navbar{padding:0 8px!important;gap:5px!important}
+  .nav-brand{gap:6px!important}
+  .nav-brand img{width:32px!important;height:32px!important}
+  #navbar .nav-title h1{font-size:clamp(.64rem,3.55vw,.85rem)!important}
+  .nav-title span{font-size:.52rem!important}
+  .nav-right{gap:4px!important}
+  .mk-lang{min-width:44px!important;width:44px!important}
+  .nav-right .btn-toggle:not(.mk-lang){width:34px!important;min-width:34px!important}
+  .mk-bell{width:36px!important;min-width:36px!important}
+  .hamburger{width:32px}
+}
+@media(max-width:360px){
+  .navbar{padding:0 6px!important;gap:4px!important}
+  .nav-brand img{width:30px!important;height:30px!important}
+  #navbar .nav-title h1{font-size:.62rem!important}
+  .nav-title span{display:none!important}
+  .mk-lang{min-width:42px!important;width:42px!important;height:36px!important}
+  .nav-right .btn-toggle:not(.mk-lang){width:32px!important;min-width:32px!important;height:36px!important}
+  .mk-bell{width:34px!important;min-width:34px!important;height:36px!important}
+  .hamburger{width:30px;height:36px}
+}
+</style>
+<style id="icon-card-design-fix">
+.hero-btns .btn-ghost-white .hero-cta-icon{background:linear-gradient(135deg,#FFE27A,#FFD040 45%,#F5B800)!important;color:#000!important}
+.hero-btns .btn-ghost-white .hero-cta-icon svg.ic{stroke:#000!important;color:#000!important;stroke-width:2.7!important;width:20px!important;height:20px!important}
+.hero-btns .btn-gold .hero-cta-icon{background:#000!important;color:#FFD040!important;box-shadow:inset 0 0 0 2px #F5B800,0 4px 14px rgba(0,0,0,.45)!important}
+.hero-btns .btn-gold .hero-cta-icon svg.ic{stroke:#FFD040!important;color:#FFD040!important;stroke-width:2.7!important;width:20px!important;height:20px!important}
+.fb-item .icon svg.ic,.mcq-main-tabs .tstab:not(.active) svg.ic{stroke:#000!important;color:#000!important;stroke-width:2.6!important}
+.mcq-main-tabs .tstab.active svg.ic{stroke:#FFD040!important;color:#FFD040!important;stroke-width:2.6!important}
+#books .books-toggle .book-icon svg.ic{stroke:#FFD040!important;color:#FFD040!important;stroke-width:2.6!important}
+.mk-card{position:relative!important;overflow:hidden;padding:1.65rem 1.5rem 1.55rem 1.75rem!important;background:linear-gradient(155deg,rgba(245,184,0,.13),rgba(255,255,255,.035) 42%,rgba(11,24,41,.25)),var(--mk-card-grad)!important}
+.mk-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#FFE27A,#F5B800 55%,#C99200);box-shadow:2px 0 14px rgba(245,184,0,.55)}
+.mk-card:after{content:"";position:absolute;right:-46px;top:-46px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,.20),transparent 68%);pointer-events:none}
+.mk-card:hover{transform:translateY(-4px);border-color:rgba(245,184,0,.75)!important;box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 26px rgba(245,184,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.mk-card-icon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;margin-bottom:.9rem;background:linear-gradient(135deg,#FFE27A,#FFD040 45%,#F5B800);color:#000;box-shadow:0 8px 22px rgba(245,184,0,.45),inset 0 1px 0 rgba(255,255,255,.65);position:relative;z-index:1}
+.mk-card-icon svg.ic{width:24px;height:24px;stroke:#000!important;color:#000!important;stroke-width:2.5!important}
+.mk-card h3{position:relative;z-index:1;color:#fff!important;font-size:1.22rem!important;line-height:1.3;margin:.1rem 0 .65rem!important}
+.mk-card p{position:relative;z-index:1;line-height:1.75!important}
+.mk-card .chk{color:#FFD040;font-weight:900;text-shadow:0 0 10px rgba(245,184,0,.45)}
+.mk-card .btn{position:relative;z-index:1}
+@media(max-width:640px){.mk-card{padding:1.4rem 1.2rem 1.3rem 1.45rem!important}.mk-card-icon{width:44px;height:44px}}
+</style>
+
+<style id="all-sections-redesign">
+/* Ahmed: same two fixes in every section — bold icon contrast + designed plain/text areas. */
+:root{--mk-gold-grad:linear-gradient(135deg,#FFE27A 0%,#FFD040 30%,#F5B800 62%,#C99200 100%);--mk-navy-grad:linear-gradient(135deg,#1B3560 0%,#10233F 55%,#0B1829 100%);--mk-panel-grad:linear-gradient(155deg,rgba(245,184,0,.13),rgba(255,255,255,.035) 42%,rgba(11,24,41,.28)),linear-gradient(160deg,#162C4F,#10233F 55%,#0B1829)}
+section{position:relative}
+#results-board,#resources,#mcqbank,#tests,#progress,#create-quiz,#about,#faq,#contact{background:radial-gradient(760px 420px at 100% 0%,rgba(245,184,0,.10),transparent 62%),radial-gradient(680px 420px at 0% 100%,rgba(41,121,245,.13),transparent 62%),linear-gradient(135deg,#060E1C,#0B1829 52%,#122240)!important}
+.sec-head,.mk-head{position:relative;max-width:820px;margin-left:auto;margin-right:auto;padding:1.35rem 1.2rem 1.15rem;border:1.5px solid rgba(245,184,0,.34);border-radius:24px;background:linear-gradient(155deg,rgba(245,184,0,.12),rgba(255,255,255,.035) 45%,rgba(11,24,41,.30));box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10);overflow:hidden}
+.sec-head:before,.mk-head:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#FFE27A,#F5B800 55%,#C99200);box-shadow:2px 0 16px rgba(245,184,0,.55)}
+.sec-head:after,.mk-head:after{content:"";position:absolute;right:-52px;top:-52px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,.22),transparent 68%);pointer-events:none}
+.sec-head .eyebrow,.mk-head .eyebrow,.eyebrow{display:inline-flex!important;align-items:center;gap:.45rem;background:var(--mk-gold-grad)!important;color:#000!important;border:1.5px solid #FFE27A!important;border-radius:999px!important;padding:.42rem 1rem!important;font-weight:900!important;letter-spacing:.13em!important;box-shadow:0 8px 22px rgba(245,184,0,.38),inset 0 1px 0 rgba(255,255,255,.65)!important;position:relative;z-index:1}
+.sec-head h2,.mk-head h2{position:relative;z-index:1;color:#fff!important;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+.sec-head p,.mk-head p{position:relative;z-index:1;color:#C7D5EC!important}
+.gold-bar{width:76px!important;height:5px!important;border-radius:999px!important;background:linear-gradient(90deg,#C99200,#FFE27A,#F5B800)!important;box-shadow:0 0 16px rgba(245,184,0,.65);position:relative;z-index:1}
+
+/* Universal chip/tab/button icon contrast */
+.tstab,.rtab,.ra-filter,.lb-tab,.dt-item,.mcq-mode-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.55rem!important;border-radius:999px!important;padding:.58rem 1.15rem .58rem .62rem!important;background:var(--mk-navy-grad)!important;border:1.5px solid rgba(245,184,0,.68)!important;color:#fff!important;font-weight:800!important;box-shadow:0 8px 22px rgba(0,0,0,.34),0 0 0 1px rgba(245,184,0,.12),inset 0 1px 0 rgba(255,255,255,.14)!important;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s!important}
+.tstab:not(:has(svg)),.rtab:not(:has(svg)),.ra-filter:not(:has(svg)),.lb-tab,.dt-item,.mcq-mode-btn:not(:has(svg)){padding-left:1.15rem!important}
+.tstab:hover,.rtab:hover,.ra-filter:hover,.lb-tab:hover,.dt-item:hover,.mcq-mode-btn:hover{transform:translateY(-2px);border-color:#FFD040!important;box-shadow:0 0 20px rgba(245,184,0,.45),0 12px 28px rgba(0,0,0,.38)!important}
+.tstab.active,.rtab.active,.ra-filter.active,.lb-tab.active,.dt-item.active,.mcq-mode-btn.active{background:var(--mk-gold-grad)!important;border-color:#FFE27A!important;color:#000!important;box-shadow:0 0 22px rgba(245,184,0,.58),0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.65)!important}
+.tstab svg.ic,.rtab svg.ic,.ra-filter svg.ic,.mcq-mode-btn svg.ic{width:29px!important;height:29px!important;padding:6px!important;box-sizing:border-box!important;border-radius:50%!important;background:linear-gradient(135deg,#FFE27A,#FFD040 45%,#F5B800)!important;color:#000!important;stroke:#000!important;stroke-width:2.7!important;box-shadow:0 5px 15px rgba(245,184,0,.48),inset 0 1px 0 rgba(255,255,255,.65)!important;flex-shrink:0}
+.tstab.active svg.ic,.rtab.active svg.ic,.ra-filter.active svg.ic,.mcq-mode-btn.active svg.ic{background:#000!important;color:#FFD040!important;stroke:#FFD040!important;box-shadow:inset 0 0 0 2px #F5B800,0 5px 15px rgba(0,0,0,.45)!important}
+.test-subtabs,.res-tabs,.ra-filter-bar,.mcq-mode-tabs{display:flex!important;flex-wrap:wrap!important;gap:.7rem!important;justify-content:center!important}
+.lb-tabs,.dash-top{display:flex!important;flex-wrap:wrap!important;gap:.65rem!important;justify-content:center!important;background:linear-gradient(155deg,rgba(245,184,0,.12),rgba(255,255,255,.035)),#0F1E35!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:22px!important;padding:.75rem!important;box-shadow:0 14px 36px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.lb-tab,.dt-item{flex:1 1 105px;min-height:44px}
+.btn svg.ic,.paper-btn svg.ic,.calc-trigger svg.ic{width:29px!important;height:29px!important;padding:6px!important;box-sizing:border-box!important;border-radius:50%!important;background:linear-gradient(135deg,#FFE27A,#FFD040 45%,#F5B800)!important;color:#000!important;stroke:#000!important;stroke-width:2.7!important;box-shadow:0 5px 15px rgba(245,184,0,.45)!important;flex-shrink:0}
+.btn-gold svg.ic,.btn-primary svg.ic,#premium .btn svg.ic,.mk-card .btn svg.ic,.solution-btn svg.ic{background:#000!important;color:#FFD040!important;stroke:#FFD040!important;box-shadow:inset 0 0 0 2px #F5B800,0 5px 15px rgba(0,0,0,.45)!important}
+.btn-wa svg.ic{background:#fff!important;color:#075E2B!important;stroke:#075E2B!important}
+.calc-trigger{display:inline-flex!important;align-items:center!important;gap:.55rem!important;border-radius:999px!important;padding:.5rem 1rem .5rem .55rem!important;background:var(--mk-navy-grad)!important;border:1.5px solid rgba(245,184,0,.68)!important;color:#fff!important;font-weight:800!important;box-shadow:0 8px 22px rgba(0,0,0,.34)!important}
+.bn-item .bn-icon{width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:#10233F;border:1.5px solid rgba(245,184,0,.45);color:#FFD040!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.bn-item .bn-icon svg{stroke:#FFD040!important;stroke-width:2.5!important}
+.bn-item.active .bn-icon{background:var(--mk-gold-grad);border-color:#FFE27A;color:#000!important;box-shadow:0 6px 18px rgba(245,184,0,.48)}
+.bn-item.active .bn-icon svg{stroke:#000!important}
+.mk-bell svg,.nav-right .btn-toggle svg,.hamburger svg{stroke:#FFD040!important;color:#FFD040!important;stroke-width:2.5!important}
+.fb-item .icon,.hero-btns .hero-cta-icon{color:#000!important}
+.fb-item .icon svg.ic,.hero-btns .btn-ghost-white .hero-cta-icon svg.ic{stroke:#000!important;color:#000!important;stroke-width:2.7!important}
+.hero-btns .btn-gold .hero-cta-icon svg.ic{stroke:#FFD040!important;color:#FFD040!important;stroke-width:2.7!important}
+
+/* Designed cards everywhere */
+.card,.paper-card,.sub-card,.uni-card,.ra-card,.subj-card,.test-card,.comp-card,.mcq-card,.mcq-quiz-card,.qt-card,.live-test-card,.skel-card,.qr-card,.quiz-result-card,.stat-card,.stat-box,.ds-box,.panel,.box,.tile,.qe-body,.dash-wrapper,.qr-box,.empty-state,.ra-empty,.faq-item,.ci-item,.submit-mcq-form,.mcq-rank-wrap,.lb-wrap,.service-grid,.price-box,.about-body,.modal-box,.modal-content{position:relative!important;overflow:hidden!important;background:var(--mk-panel-grad)!important;border:1.5px solid rgba(245,184,0,.38)!important;border-radius:22px!important;color:#EAF1FF!important;box-shadow:0 16px 42px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.card:before,.paper-card:before,.sub-card:before,.uni-card:before,.ra-card:before,.subj-card:before,.test-card:before,.comp-card:before,.mcq-card:before,.mcq-quiz-card:before,.qt-card:before,.skel-card:before,.qr-card:before,.quiz-result-card:before,.stat-card:before,.stat-box:before,.ds-box:before,.qe-body:before,.empty-state:before,.ra-empty:before,.faq-item:before,.submit-mcq-form:before,.mcq-rank-wrap:before,.lb-wrap:before,.service-grid:before,.about-body:before,.testi-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#FFE27A,#F5B800 55%,#C99200);box-shadow:2px 0 15px rgba(245,184,0,.52);z-index:0;pointer-events:none}
+.card:after,.paper-card:after,.sub-card:after,.uni-card:after,.ra-card:after,.subj-card:after,.qt-card:after,.live-test-card:after,.mcq-card:after,.empty-state:after,.ra-empty:after,.submit-mcq-form:after,.lb-wrap:after{content:"";position:absolute;right:-48px;top:-48px;width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,0,.20),transparent 68%);pointer-events:none}
+.card:hover,.paper-card:hover,.sub-card:hover,.uni-card:hover,.ra-card:hover,.subj-card:hover,.qt-card:hover,.live-test-card:hover,.mcq-card:hover,.comp-card:hover,.testi-card:hover{transform:translateY(-4px);border-color:rgba(245,184,0,.78)!important;box-shadow:0 20px 48px rgba(0,0,0,.48),0 0 26px rgba(245,184,0,.28),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.card>* ,.paper-card>* ,.sub-card>* ,.uni-card>* ,.ra-card>* ,.subj-card>* ,.qt-card>* ,.live-test-card>* ,.mcq-card>* ,.empty-state>* ,.ra-empty>* ,.submit-mcq-form>* ,.lb-wrap>*{position:relative;z-index:1}
+.sc-icon,.qt-icon,.es-icon,.pc-icon,.sub-icon,.u-icon,.ci-icon,.hc-icon,.qr-history-title svg.ic,.quiz-header svg.ic{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:54px!important;height:54px!important;min-width:54px!important;border-radius:50%!important;margin:0 auto .85rem!important;background:linear-gradient(135deg,#FFE27A,#FFD040 45%,#F5B800)!important;color:#000!important;font-size:1.45rem!important;font-weight:900!important;box-shadow:0 9px 24px rgba(245,184,0,.48),inset 0 1px 0 rgba(255,255,255,.65)!important}
+.sc-icon svg,.qt-icon svg,.es-icon svg,.pc-icon svg,.sub-icon svg,.u-icon svg,.ci-icon svg{stroke:#000!important;color:#000!important;stroke-width:2.6!important}
+.qt-icon:empty:before{content:"▶";color:#000;font-size:1.25rem}
+.es-icon:empty:before{content:"◷";color:#000;font-size:1.55rem;font-weight:900}
+.pc-icon:empty:before{content:"▣";color:#000;font-size:1.35rem;font-weight:900}
+.sub-icon:empty:before,.u-icon:empty:before{content:"◆";color:#000;font-size:1.25rem}
+.sc-name,.subj-card h3,.qt-card h3,.paper-card h3,.uni-card h3,.sub-card h3,.ra-title,.live-test-card h3,.comp-card h3{color:#fff!important;font-weight:900!important}
+.sc-count,.qt-card p,.paper-card p,.uni-card p,.sub-card p,.ra-desc,.live-test-card p,.comp-card p{color:#B9CBE4!important}
+.sc-count,.mcq-badge,.ptag,.qt-tag,.ra-type,.badge,.rank-badge,.uc-status{display:inline-flex!important;align-items:center!important;border-radius:999px!important;padding:.28rem .72rem!important;background:rgba(245,184,0,.16)!important;border:1.5px solid rgba(245,184,0,.55)!important;color:#FFD040!important;font-weight:900!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+.ra-card-top{border-bottom:1px solid rgba(245,184,0,.28)!important;background:linear-gradient(135deg,rgba(245,184,0,.10),transparent)}
+.ra-card-bottom{background:rgba(0,0,0,.16)}
+.ra-date{color:#B9CBE4!important;font-weight:700}
+.ra-link{color:#FFD040!important;font-weight:900!important}
+.ra-empty,.empty-state{text-align:center!important;padding:2.6rem 1.5rem!important;border-style:solid!important}
+.ra-empty svg.ic{width:54px!important;height:54px!important;padding:13px!important;box-sizing:border-box!important;border-radius:50%!important;background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;stroke:#000!important;stroke-width:2.6!important;box-shadow:0 9px 24px rgba(245,184,0,.48)!important;margin-bottom:.8rem}
+.es-title{color:#fff!important;font-size:1.08rem!important;font-weight:900!important}
+.es-sub{color:#B9CBE4!important}
+
+/* Progress / rankings */
+#mkStreak{position:relative!important;max-width:640px!important;margin:1.15rem auto!important;padding:1.05rem 1.2rem 1.05rem 4.4rem!important;text-align:left!important;background:linear-gradient(135deg,rgba(245,184,0,.22),rgba(255,255,255,.045)),#10233F!important;border:1.5px solid rgba(245,184,0,.72)!important;border-radius:20px!important;color:#fff!important;font-weight:900!important;box-shadow:0 14px 36px rgba(0,0,0,.40),0 0 22px rgba(245,184,0,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;overflow:hidden}
+#mkStreak:before{content:"🔥";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#000;font-size:1.35rem;box-shadow:0 8px 22px rgba(245,184,0,.50)}
+.lb-wrap,.mcq-rank-wrap{padding:1rem!important}
+.lb-head,.rank-row.header{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;border-radius:16px!important;padding:.85rem 1rem!important;font-weight:900!important;letter-spacing:.08em!important;box-shadow:0 10px 26px rgba(245,184,0,.34)!important;margin-bottom:.65rem}
+.lb-row,.rank-row{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important;border:1.5px solid rgba(245,184,0,.30)!important;border-radius:18px!important;padding:.95rem 1rem!important;margin-bottom:.6rem!important;box-shadow:0 10px 26px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08)!important;overflow:hidden}
+.lb-row:before,.rank-row:not(.header):before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FFE27A,#C99200)}
+.lb-row:hover,.rank-row:hover{border-color:rgba(245,184,0,.72)!important;box-shadow:0 14px 34px rgba(0,0,0,.40),0 0 20px rgba(245,184,0,.22)!important}
+.lb-rank,.rank-pos{width:42px;height:42px;margin:auto;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#000!important;color:#FFD040!important;border:2px solid #F5B800!important;font-weight:900!important;box-shadow:0 7px 18px rgba(0,0,0,.42)}
+.lb-rank.g,.rank-pos.gold{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important}
+.lb-name,.rank-name{color:#fff!important;font-weight:900!important}
+.lb-sub,.rank-name div{color:#A9BCD8!important}
+.lb-score-num,.rank-pts{color:#FFD040!important;font-weight:900!important;font-size:1rem!important}
+.lb-score-pct{color:#B9CBE4!important}
+.badge.b-gold,.rank-badge{background:var(--mk-gold-grad)!important;color:#000!important;border-color:#FFE27A!important}
+.dash-wrapper{padding:.8rem!important}
+.dash-top{border-radius:20px!important;margin-bottom:1rem}
+.dash-body{padding:.45rem!important}
+.dash-stats{gap:1rem!important}
+.ds-box{padding:1.35rem .8rem 1.2rem!important;text-align:center}
+.ds-box:before{content:"◆";position:absolute;left:50%;top:12px;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#000;font-weight:900;box-shadow:0 8px 20px rgba(245,184,0,.45)}
+.ds-box:nth-child(1):before{content:"✓"}.ds-box:nth-child(2):before{content:"%"}.ds-box:nth-child(3):before{content:"★"}
+.ds-num{margin-top:3.15rem!important;color:#FFD040!important;font-size:1.8rem!important;font-weight:900!important}
+.ds-lbl{color:#D7E3F5!important;font-weight:900!important;letter-spacing:.1em!important}
+.prog-section{margin-top:1.2rem;padding:1.25rem;border:1.5px solid rgba(245,184,0,.34);border-radius:20px;background:linear-gradient(155deg,rgba(245,184,0,.10),rgba(255,255,255,.03)),#0F1E35;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.prog-section h4{display:flex;align-items:center;gap:.65rem;color:#fff!important;font-size:1rem!important;font-weight:900!important;margin-bottom:1.1rem!important}
+.prog-section h4:before{content:"↗";width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#000;font-weight:900;box-shadow:0 7px 18px rgba(245,184,0,.45)}
+.prog-bar{margin-bottom:1rem!important}
+.pb-label{color:#EAF1FF!important;font-weight:800!important;margin-bottom:.45rem!important}
+.pb-label span:last-child{color:#FFD040!important}
+.pb-track{height:12px!important;background:#071222!important;border:1px solid rgba(245,184,0,.38)!important;border-radius:999px!important;overflow:hidden!important;box-shadow:inset 0 2px 7px rgba(0,0,0,.55)}
+.pb-fill{height:100%!important;border-radius:999px!important;background:linear-gradient(90deg,#C99200,#FFD040,#FFE27A)!important;box-shadow:0 0 14px rgba(245,184,0,.55)}
+#progress .btn-blue{background:var(--mk-gold-grad)!important;color:#000!important;border:1.5px solid #FFE27A!important;box-shadow:0 12px 30px rgba(245,184,0,.42)!important}
+
+/* Tests / MCQ / resources details */
+.skel-card{min-height:150px}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(245,184,0,.20) 42%,rgba(255,255,255,.05) 60%)!important;background-size:800px 100%!important;border-radius:999px!important}
+.skel-icon{width:54px!important;height:54px!important;border-radius:50%!important;background:linear-gradient(135deg,#FFE27A,#F5B800)!important;box-shadow:0 8px 22px rgba(245,184,0,.42)}
+.skel-row{background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025))!important;border:1.5px solid rgba(245,184,0,.30)!important;border-radius:18px!important}
+.skel-circle{background:linear-gradient(135deg,#FFE27A,#F5B800)!important}
+.mcq-card{padding:1.45rem 1.35rem 1.35rem 1.6rem!important}
+.mcq-num{background:var(--mk-gold-grad)!important;color:#000!important;border:1.5px solid #FFE27A!important;border-radius:999px!important;padding:.32rem .78rem!important;font-weight:900!important;box-shadow:0 7px 18px rgba(245,184,0,.36)}
+.mcq-q,.quiz-question,.qe-qtext{color:#fff!important;font-weight:800!important;line-height:1.7!important}
+.mcq-opt-letter{width:34px!important;height:34px!important;border-radius:50%!important;background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;border:1.5px solid #FFE27A!important;font-weight:900!important;box-shadow:0 6px 16px rgba(245,184,0,.42)!important}
+.mcq-opt.correct .mcq-opt-letter{background:#10B981!important;color:#000!important;border-color:#A7F3D0!important}
+.mcq-opt.wrong .mcq-opt-letter{background:#EF4444!important;color:#fff!important;border-color:#FECACA!important}
+.mcq-ans-area{border:1.5px solid rgba(52,211,153,.55)!important;border-radius:18px!important;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,78,59,.28))!important;padding:1rem!important}
+.mcq-ans-label{color:#A7F3D0!important;font-weight:900!important}
+.mcq-ans-label svg.ic{background:#10B981!important;color:#000!important;stroke:#000!important;border-radius:50%;padding:4px;box-sizing:border-box}
+.mcq-exp,.mcq-desc{color:#D7E3F5!important;line-height:1.7!important}
+.submit-mcq-form{padding:1.6rem 1.4rem 1.4rem 1.65rem!important}
+.submit-mcq-form h3{display:flex;align-items:center;gap:.7rem;color:#fff!important;font-size:1.15rem!important}
+.submit-mcq-form h3 svg.ic{width:42px!important;height:42px!important;padding:10px!important;box-sizing:border-box!important;border-radius:50%!important;background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;stroke:#000!important;stroke-width:2.6!important;box-shadow:0 8px 20px rgba(245,184,0,.45)}
+.submit-mcq-form label{color:#FFD040!important;font-weight:900!important}
+#paperSearch,#searchInput{border:1.5px solid rgba(245,184,0,.62)!important;border-radius:999px!important;background:#0F1E35!important;color:#fff!important;box-shadow:0 10px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)!important;padding:1rem 1.25rem!important}
+.u-logo-wrap{width:74px;height:74px;margin:0 auto .9rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800);box-shadow:0 10px 26px rgba(245,184,0,.45);overflow:hidden}
+.u-logo-img{max-width:62px;max-height:62px;object-fit:contain}
+.u-logo-fallback{width:100%;height:100%;align-items:center;justify-content:center;background:#000!important;color:#FFD040!important;font-weight:900}
+.ui-row{color:#C7D5EC!important;font-weight:700}
+.ui-row:before{content:"✓ ";color:#FFD040;font-weight:900}
+.service-steps .sstep{position:relative;padding:1rem;border:1.5px solid rgba(245,184,0,.32);border-radius:18px;background:rgba(255,255,255,.045)}
+.ss-num{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important;border:1.5px solid #FFE27A!important;font-weight:900!important;box-shadow:0 7px 18px rgba(245,184,0,.45)}
+.price-box{background:var(--mk-gold-grad)!important;color:#000!important;border:1.5px solid #FFE27A!important;box-shadow:0 14px 36px rgba(245,184,0,.42)!important}
+.price-main,.price-sub{color:#000!important}
+.faq-q{color:#fff!important}.faq-a-inner{color:#C7D5EC!important}.faq-arrow{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#000!important;font-weight:900;box-shadow:0 7px 18px rgba(245,184,0,.42)}
+.ci-icon{margin:0!important}
+@media(max-width:640px){.sec-head,.mk-head{padding:1.15rem .95rem 1rem}.lb-wrap,.mcq-rank-wrap{padding:.75rem!important}.lb-head,.lb-row,.rank-row.header,.rank-row{grid-template-columns:42px minmax(0,1fr) 62px 72px!important;gap:.5rem!important}.dash-stats{gap:.65rem!important}.ds-box{padding:1.1rem .35rem 1rem!important}.ds-num{font-size:1.35rem!important}.ds-lbl{font-size:.58rem!important}.prog-section{padding:1rem}.tstab,.rtab,.ra-filter{font-size:.8rem!important}}
+@media(prefers-reduced-motion:reduce){.tstab,.rtab,.ra-filter,.lb-tab,.dt-item,.mcq-mode-btn,.card,.paper-card,.subj-card,.qt-card,.ra-card{transition:none!important}.tstab:hover,.rtab:hover,.ra-filter:hover,.card:hover,.paper-card:hover,.subj-card:hover,.qt-card:hover,.ra-card:hover{transform:none!important}}
+</style>
+
+<style id="mk-subject-colours">
+/* Subject colour coding only (login/results removed for now) */
+.subj-card{--subj:#38BDF8;border-top:5px solid var(--subj)!important}
+.subj-card:before{background:linear-gradient(180deg,var(--subj),transparent)!important;box-shadow:2px 0 15px var(--subj)!important}
+.subj-card:hover{border-color:var(--subj)!important;box-shadow:0 18px 42px rgba(0,0,0,.45),0 0 22px var(--subj)!important}
+.sc-icon{width:58px;height:58px;margin:0 auto .7rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--subj);color:#06121F;font-size:1.45rem;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.sc-count{color:var(--subj)!important;font-weight:900}
+#mcq-subject-title{border:1.5px solid var(--subj,#38BDF8);color:var(--subj,#7DD3FC);border-radius:999px;padding:.35rem .85rem;display:inline-block}
+.prog-bar{--subj:#38BDF8}.pb-label span:first-child{color:var(--subj);font-weight:900}
+.pb-fill{background:linear-gradient(90deg,var(--subj),#fff3)!important;background-color:var(--subj)!important;box-shadow:0 0 14px var(--subj)!important}
+</style>
+
+<style id="responsive-consistency">
+/* Responsive consistency: mobile, tablet, laptop, desktop */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-size:16px;line-height:1.6;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,a.btn,.btn{min-height:44px}
+input,select,textarea{max-width:100%;font-size:16px}
+table{width:100%;border-collapse:collapse}
+h1{font-size:clamp(1.65rem,3.2vw,2.75rem);line-height:1.15}
+h2{font-size:clamp(1.35rem,2.4vw,2.1rem);line-height:1.22}
+h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
+@media(max-width:900px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{white-space:nowrap}}
+@media(max-width:430px){body{font-size:15px}button,a.btn,.btn{min-height:46px}}
+</style>
+
+<style id="responsive-index">
+.container,.mk-grid,.footer-grid{width:min(1240px,100%);margin-left:auto;margin-right:auto}
+.container{padding-left:clamp(16px,3vw,32px);padding-right:clamp(16px,3vw,32px)}
+.mk-sec{padding:clamp(48px,6vw,84px) clamp(16px,3vw,32px)}
+.mk-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.hero-inner{width:min(1240px,100%);margin:auto}
+.feat-bar-inner{max-width:1240px;margin:auto}
+@media(min-width:1367px){.container,.mk-grid,.footer-grid,.hero-inner{width:min(1280px,100%)}.mk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px) and (max-width:1366px){.container,.mk-grid,.footer-grid{width:min(1180px,100%)}.grid-5{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-inner{gap:2rem}}
+@media(min-width:769px) and (max-width:1023px){.grid-3,.grid-4,.grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}.mk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr;max-width:760px}.hero-cards{display:none}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){.bottom-nav{display:none!important}body{padding-bottom:0!important}}
+@media(max-width:1150px){.nav-links-wrap{display:none!important}.hamburger{display:flex!important}}
+@media(min-width:1151px){.nav-links-wrap{display:flex!important}.hamburger{display:none!important}}
+@media(max-width:768px){.bottom-nav{display:flex!important}.grid-2,.grid-3,.grid-4,.grid-5,.mk-grid,.contact-grid{grid-template-columns:1fr!important}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.footer-grid{grid-template-columns:1fr!important}.hero{min-height:auto;padding-top:92px}.hero-inner{grid-template-columns:1fr;padding:2.5rem 0}.hero-btns .btn{width:100%;justify-content:center}}
+@media(max-width:430px){.container{padding-left:16px;padding-right:16px}.mk-sec{padding:44px 16px}.subject-grid{gap:10px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+<style id="mk-clarity">
+/* Clarity: heading above every button group; yellow only selected/primary/numbers */
+.mk-group-head{max-width:760px;margin:0 auto .8rem;text-align:center}
+.mk-group-head h3{margin:0;color:#fff;font-size:1.12rem;font-weight:900;letter-spacing:.01em}
+.mk-group-head p{margin:.3rem 0 0;color:rgba(255,255,255,.62);font-size:.84rem;line-height:1.5}
+.mk-group-label{display:block;text-align:center;color:#C7D5EC;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 auto .65rem}
+/* Table/header bars are information, not buttons: light navy, white text, no glow */
+.lb-head,.rank-row.header,table th,thead th{background:linear-gradient(135deg,#1B3358,#132845)!important;color:#EAF1FF!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important;font-weight:800!important}
+.lb-head{border-radius:12px!important}
+/* Inactive tabs navy with yellow icon; only selected tab yellow */
+.tstab:not(.active) svg.ic,.rtab:not(.active) svg.ic,.ra-filter:not(.active) svg.ic,.mcq-mode-btn:not(.active) svg.ic,.fb-item .icon{background:#081426!important;color:#FFD040!important;stroke:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.65)!important}
+.tstab:not(.active),.rtab:not(.active),.ra-filter:not(.active),.lb-tab:not(.active),.dt-item:not(.active),.mcq-mode-btn:not(.active),.nav-btn:not(.active),.mn-btn:not(.active){border-color:rgba(255,255,255,.22)!important;box-shadow:0 6px 18px rgba(0,0,0,.3)!important}
+#premium .btn-navy{background:linear-gradient(135deg,#1B3358,#0B1829)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.28)!important;box-shadow:0 8px 22px rgba(0,0,0,.32)!important}
+.ds-box:before{background:#081426!important;color:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.65)!important}
+.mk-empty-note{text-align:center;color:rgba(255,255,255,.68);font-size:.88rem;line-height:1.6;margin:.2rem auto 1.1rem;max-width:520px}
+.mk-empty-note .btn{margin-top:.7rem}
+.lb-tabs,.dash-top{margin-top:.2rem}
+@media(max-width:640px){.mk-group-head h3{font-size:1.02rem}.lb-tab,.dt-item{flex:1 1 46%}}
+</style>
+<style id="mk-icon-contrast-final">
+/* Final icon contrast: inactive/feature = navy-black circle + yellow bold icon; active = yellow circle + black bold icon */
+.fb-item .icon,.tstab:not(.active) svg.ic,.rtab:not(.active) svg.ic,.ra-filter:not(.active) svg.ic,.mcq-mode-btn:not(.active) svg.ic,.lb-tab:not(.active) svg.ic,.dt-item:not(.active) svg.ic{background:#081426!important;color:#FFD040!important;stroke:#FFD040!important;box-shadow:inset 0 0 0 1.5px rgba(245,184,0,.7),0 4px 14px rgba(0,0,0,.35)!important}
+.fb-item .icon svg.ic,.tstab:not(.active) svg.ic,.rtab:not(.active) svg.ic,.ra-filter:not(.active) svg.ic,.mcq-mode-btn:not(.active) svg.ic{stroke:#FFD040!important;color:#FFD040!important;stroke-width:2.7!important;fill:none!important}
+.tstab.active svg.ic,.rtab.active svg.ic,.ra-filter.active svg.ic,.mcq-mode-btn.active svg.ic,.lb-tab.active svg.ic,.dt-item.active svg.ic{background:linear-gradient(135deg,#FFD040,#F5B800)!important;color:#000!important;stroke:#000!important;stroke-width:2.7!important;fill:none!important;box-shadow:0 4px 14px rgba(245,184,0,.5)!important}
+.mcq-main-tabs .tstab.active svg.ic{box-shadow:inset 0 0 0 2px #081426,0 4px 14px rgba(0,0,0,.25)!important}
+</style>
+<style id="mk-icon-visibility-v2">
+/* Icon visibility v2: beats earlier .mcq-main-tabs overrides (body prefix + child selectors).
+   Active tab: yellow circle, black bold icon, navy ring. Inactive tab/filter: navy circle, bright yellow bold icon, yellow ring. */
+body .tstab svg.ic,body .rtab svg.ic,body .ra-filter svg.ic,body .mcq-mode-btn svg.ic,body .lb-tab svg.ic,body .dt-item svg.ic{width:32px!important;height:32px!important;padding:5px!important;box-sizing:border-box!important;border-radius:50%!important;flex-shrink:0!important;opacity:1!important;filter:none!important;stroke-width:2.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+body .tstab.active svg.ic,body .rtab.active svg.ic,body .ra-filter.active svg.ic,body .mcq-mode-btn.active svg.ic,body .lb-tab.active svg.ic,body .dt-item.active svg.ic,body .mcq-main-tabs .tstab.active svg.ic{background:linear-gradient(135deg,#FFE27A,#FFD34D 55%,#F5B800)!important;color:#000!important;stroke:#000!important;border:2px solid #081426!important;box-shadow:0 3px 10px rgba(8,20,38,.45)!important}
+body .tstab:not(.active) svg.ic,body .rtab:not(.active) svg.ic,body .ra-filter:not(.active) svg.ic,body .mcq-mode-btn:not(.active) svg.ic,body .lb-tab:not(.active) svg.ic,body .dt-item:not(.active) svg.ic,body .mcq-main-tabs .tstab:not(.active) svg.ic{background:#081426!important;color:#FFD34D!important;stroke:#FFD34D!important;border:2px solid #FFD34D!important;box-shadow:0 3px 10px rgba(0,0,0,.5)!important}
+body .tstab.active svg.ic>:not([fill]),body .rtab.active svg.ic>:not([fill]),body .ra-filter.active svg.ic>:not([fill]),body .mcq-mode-btn.active svg.ic>:not([fill]),body .lb-tab.active svg.ic>:not([fill]),body .dt-item.active svg.ic>:not([fill]){stroke:#000!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+body .tstab:not(.active) svg.ic>:not([fill]),body .rtab:not(.active) svg.ic>:not([fill]),body .ra-filter:not(.active) svg.ic>:not([fill]),body .mcq-mode-btn:not(.active) svg.ic>:not([fill]),body .lb-tab:not(.active) svg.ic>:not([fill]),body .dt-item:not(.active) svg.ic>:not([fill]){stroke:#FFD34D!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+/* Feature pills (navy pill): yellow circle, black bold icon */
+body .fb-item .icon{width:32px!important;height:32px!important;background:linear-gradient(135deg,#FFE27A,#FFD34D 55%,#F5B800)!important;color:#000!important;border:2px solid #081426!important;box-shadow:0 3px 10px rgba(0,0,0,.45)!important;opacity:1!important}
+body .fb-item .icon svg.ic{width:19px!important;height:19px!important;padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important;color:#000!important;stroke:#000!important;stroke-width:2.8!important;opacity:1!important}
+body .fb-item .icon svg.ic>:not([fill]){stroke:#000!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+/* Hero: gold pill = black circle + yellow icon; navy pill = yellow circle + black icon */
+body .hero-btns .btn-gold .hero-cta-icon{background:#081426!important;color:#FFD34D!important;border:2px solid #081426!important;box-shadow:0 3px 10px rgba(8,20,38,.5)!important;opacity:1!important}
+body .hero-btns .btn-gold .hero-cta-icon svg.ic{color:#FFD34D!important;stroke:#FFD34D!important;stroke-width:2.8!important;width:20px!important;height:20px!important;opacity:1!important}
+body .hero-btns .btn-gold .hero-cta-icon svg.ic>:not([fill]){stroke:#FFD34D!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+body .hero-btns .btn-ghost-white .hero-cta-icon{background:linear-gradient(135deg,#FFE27A,#FFD34D 55%,#F5B800)!important;color:#000!important;border:2px solid #081426!important;box-shadow:0 3px 10px rgba(0,0,0,.45)!important;opacity:1!important}
+body .hero-btns .btn-ghost-white .hero-cta-icon svg.ic{color:#000!important;stroke:#000!important;stroke-width:2.8!important;width:20px!important;height:20px!important;opacity:1!important}
+body .hero-btns .btn-ghost-white .hero-cta-icon svg.ic>:not([fill]){stroke:#000!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+/* Bottom nav + header icons: bright yellow, bold */
+body .bn-item .bn-icon svg,body .mk-bell svg,body .nav-right .btn-toggle svg,body .hamburger svg{stroke:#FFD34D!important;color:#FFD34D!important;stroke-width:2.8!important;opacity:1!important}
+body .bn-item .bn-icon svg>:not([fill]),body .mk-bell svg>:not([fill]),body .nav-right .btn-toggle svg>:not([fill]){stroke:#FFD34D!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill]){stroke:#000!important;color:#000!important}
 </style>
 </head>
 <body>
@@ -829,7 +1269,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </a>
   <div class="nav-links-wrap">
     <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
+      <li><a href="#home" data-i18n="home">Home</a></li>
       <li><a href="#results-board">Updates</a></li>
       <li>
         <a href="#resources"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Resources <span class="arr">▾</span></a>
@@ -838,7 +1278,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg> Universities</a>
         </div>
       </li>
-      <li><a href="#mcqbank">MCQ Bank</a></li>
+      <li><a href="#mcqbank" data-i18n="mcq">MCQ Bank</a></li>
       <li>
         <a href="#tests"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Tests <span class="arr">▾</span></a>
         <div class="dropdown">
@@ -847,33 +1287,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Competitions</a>
         </div>
       </li>
-      <li><a href="#progress">Progress</a></li>
-      <li><a href="#create-quiz">Create Quiz</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#progress" data-i18n="progress">Progress</a></li>
+      <li><a href="#create-quiz">Create Quiz</a></li><li><a href="#premium" data-i18n="premium">Premium</a></li>
+      <li><a href="#contact" data-i18n="contact">Contact</a></li>
     </ul>
   </div>
-  <div class="nav-right">
+  <div class="nav-right"><button id="langBtn" class="btn-toggle mk-lang" onclick="toggleLang()" title="Urdu / English" aria-label="Toggle Urdu">اردو</button>
     <button class="btn-toggle" onclick="openSearchModal()" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-    <button class="btn-toggle" onclick="toggleThemePanel()" title="Change Theme" aria-label="Change theme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-    <a href="#tests" class="btn btn-gold btn-sm">Join Now</a>
+    <button class="mk-bell" id="mkBell" onclick="toggleNotifications(event)" title="Notifications" aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="mk-bell-badge" id="mkBellBadge">0</span></button>
     <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
-
-<!-- THEME PANEL -->
-<div class="theme-panel" id="themePanel">
-  <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Theme</h4>
-  <button class="theme-option active" id="topt-default" onclick="applyTheme('default','topt-default')">
-    <div class="theme-dot" style="background:linear-gradient(135deg,#0B1829,#F5B800);"></div>
-    <span>Light (Navy Gold)</span>
-  </button>
-  <button class="theme-option" id="topt-dark" onclick="applyTheme('dark','topt-dark')">
-    <div class="theme-dot" style="background:linear-gradient(135deg,#070E1A,#F5B800);"></div>
-    <span>Dark Navy</span>
-  </button>
+<div class="mk-notif-panel" id="mkNotifPanel" role="dialog" aria-label="Latest educational updates">
+  <div class="mk-notif-head"><h3>Latest Updates & Deadlines</h3><button type="button" onclick="markAllNotificationsRead()">Mark all read</button></div>
+  <div id="mkNotifList"><div class="mk-notif-empty">Loading latest updates...</div></div>
 </div>
+
+
 
 <!-- MOBILE MENU -->
 <div class="mob-menu" id="mobMenu">
@@ -897,7 +1329,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <!-- ════════════════ HERO ════════════════ -->
 <section id="home" class="hero">
-  <div class="hero-bg-grid"></div>
   <div class="hero-glow-1"></div>
   <div class="hero-glow-2"></div>
   <div class="container">
@@ -907,9 +1338,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <h1>Your Journey to<br><span class="accent">SUCCESS Starts Here</span></h1>
         <p class="hero-desc">Best platform for Entry Test Preparation, Past Papers, MCQs, Mock Tests & University Guidance for QUEST, MUET, MDCAT, IBA and more.</p>
         <div class="hero-btns">
-          <a href="#tests" class="btn btn-gold btn-lg">Start Mock Test →</a>
-          <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),300)" class="btn btn-ghost-white btn-lg">Join Competition</a>
-          <a href="#resources" class="btn btn-ghost-white btn-lg">Past Papers</a>
+          <a href="#tests" class="btn btn-gold btn-lg"><span class="hero-cta-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span><span data-i18n="startTest">Start Free Test →</span></a>
+          <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),300)" class="btn btn-ghost-white btn-lg"><span class="hero-cta-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span>Join Competition</span></a>
+          <a href="#resources" class="btn btn-ghost-white btn-lg"><span class="hero-cta-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Past Papers</span></a>
         </div>
         <div class="hero-stats">
           <div class="hs-item"><div class="num">50K+</div><div class="lbl">Students</div></div>
@@ -941,7 +1372,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <p id="ltpDetail" style="font-size:0.78rem;color:rgba(255,255,255,.5);margin-bottom:.5rem;"></p>
     <p id="ltpTime" style="font-size:0.78rem;color:var(--gold);margin-bottom:1.5rem;font-weight:600;"></p>
     <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;">
-      <a id="ltpBtn" href="#" class="btn btn-gold" style="padding:.75rem 1.75rem;font-size:0.875rem;">Join Test →</a>
+      <a id="ltpBtn" href="#tests" class="btn btn-gold" style="padding:.75rem 1.75rem;font-size:0.875rem;">Join Test →</a>
       <button onclick="closeLivePopup()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:.75rem 1.2rem;border-radius:12px;cursor:pointer;font-size:0.875rem;font-family:var(--font-b);">Later</button>
     </div>
   </div>
@@ -961,7 +1392,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <!-- ════ FEAT BAR ════ -->
-<div class="feat-bar"><div class="feat-bar-inner">
+<div class="feat-bar" id="featBar"><div class="feat-bar-inner">
   <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span> Past Papers</div>
   <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span> MCQs & Quizzes</div>
   <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span> Mock Tests</div>
@@ -980,12 +1411,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p>Test results, merit lists, exam dates and important notifications.</p>
       <div class="gold-bar"></div>
     </div>
+    <div class="mk-group-head fade"><h3>Choose Update Type</h3><p>Neeche button dabayein — sirf usi qisam ki updates nazar aayengi.</p></div>
     <div class="ra-filter-bar fade">
-      <button class="ra-filter active" onclick="filterRA('all',this)">All</button>
-      <button class="ra-filter" onclick="filterRA('result',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></svg> Results</button>
-      <button class="ra-filter" onclick="filterRA('exam',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> Exams</button>
+      <button class="ra-filter active" onclick="filterRA('all',this)">All Updates</button>
+      <button class="ra-filter" onclick="filterRA('result',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></svg> Result Updates</button>
+      <button class="ra-filter" onclick="filterRA('exam',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> Exam Dates</button>
       <button class="ra-filter" onclick="filterRA('merit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Merit Lists</button>
-      <button class="ra-filter" onclick="filterRA('announce',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> General</button>
+      <button class="ra-filter" onclick="filterRA('announce',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> General Announcements</button>
     </div>
     <div class="ra-grid fade" id="raGrid">
       <div class="ra-empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> No announcements yet. Stay tuned!</div>
@@ -1003,11 +1435,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p>Past Papers aur University Guide — all in one place.</p>
       <div class="gold-bar"></div>
     </div>
+    <div class="mk-group-head fade"><h3>Choose Study Resource</h3><p>Past papers chahiye ya university ki maloomat — ek button chunein.</p></div>
     <div class="res-tabs fade">
       <button class="rtab active" onclick="switchRes('papers',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> Past Papers</button>
-      <button class="rtab" onclick="switchRes('uni',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg> Universities</button>
+      <button class="rtab" onclick="switchRes('uni',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg> University Guide</button>
     </div>
-    <div id="res-papers" class="res-pane">
+    <div id="res-papers" class="res-pane"><input id="paperSearch" type="search" placeholder=" Search past papers by university, subject or year..." oninput="filterCards(this.value,'papersGrid')" style="width:100%;max-width:560px;margin:0 auto 1.25rem;display:block;padding:.8rem 1rem;border-radius:12px;border:2px solid rgba(245,184,0,.35);font-size:1rem;box-sizing:border-box;">
       <div class="papers-grid fade" id="papersGrid"></div>
     </div>
     <div id="res-uni" class="res-pane" style="display:none;">
@@ -1046,10 +1479,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
 
     <!-- Main MCQ Tabs -->
-    <div class="test-subtabs fade" style="margin-bottom:1.5rem;">
+    <div class="mk-group-head fade"><h3>MCQ Bank — Kya Karna Hai?</h3><p>MCQs practice karein, ranking dekhein, ya apna MCQ bhejein.</p></div>
+    <div class="test-subtabs mcq-main-tabs fade" style="margin-bottom:1.5rem;">
       <button class="tstab active" onclick="switchMCQ('browse',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Browse MCQs</button>
-      <button class="tstab" onclick="switchMCQ('ranking',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Ranking</button>
-      <button class="tstab" onclick="switchMCQ('submit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Submit MCQ</button>
+      <button class="tstab" onclick="switchMCQ('ranking',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> MCQ Ranking</button>
+      <button class="tstab" onclick="switchMCQ('submit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Submit Your MCQ</button>
     </div>
 
     <!-- BROWSE PANE -->
@@ -1097,7 +1531,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
               <div class="quiz-opts" id="quizOpts"></div>
               <div class="mcq-ans-area" id="quizAnsArea">
                 <div class="mcq-ans-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg> Correct Answer</div>
-                <div class="mcq-desc" id="quizDesc"></div>
+                <div class="mcq-desc" id="quizDesc"></div><div id="quizSolution"></div>
               </div>
               <div class="quiz-foot">
                 <button class="btn btn-gold btn-sm" id="quizNextBtn" onclick="quizNext()" style="display:none;">Next →</button>
@@ -1137,8 +1571,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
               </div>
 
               <div class="quiz-result-btns">
-                <button class="btn btn-gold" onclick="retryQuiz()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg> Try Again</button>
-                <button class="btn btn-navy" onclick="nextPageQuiz()">Next Page →</button>
+                <button class="btn btn-gold" onclick="retryQuiz()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg> Try This Quiz Again</button>
+                <button class="btn btn-navy" onclick="nextPageQuiz()">Next MCQ Page →</button>
                 <button class="btn btn-wa" onclick="shareQuizResult()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Share</button>
               </div>
             </div>
@@ -1149,10 +1583,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
     <!-- RANKING PANE -->
     <div id="mcq-ranking" class="mcq-pane" style="display:none;">
+      <div class="mk-group-head"><h3>MCQ Ranking — Time Chunein</h3><p>Daily quiz ke points par top students ki ranking.</p></div>
       <div class="test-subtabs" style="margin-bottom:1.25rem;">
-        <button class="tstab active" onclick="switchMCQRank('daily',this)">Today</button>
-        <button class="tstab" onclick="switchMCQRank('weekly',this)">This Week</button>
-        <button class="tstab" onclick="switchMCQRank('alltime',this)">All Time</button>
+        <button class="tstab active" onclick="switchMCQRank('daily',this)">Today's MCQ Ranking</button>
+        <button class="tstab" onclick="switchMCQRank('weekly',this)">This Week MCQ Ranking</button>
+        <button class="tstab" onclick="switchMCQRank('alltime',this)">All Time MCQ Ranking</button>
       </div>
       <div class="mcq-rank-wrap">
         <div class="rank-row header">
@@ -1228,6 +1663,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p style="color:rgba(255,255,255,.5);">MCQ Practice, Mock Tests, Live Tests and Competitions — all in one place.</p>
       <div class="gold-bar"></div>
     </div>
+    <div class="mk-group-head fade"><h3>Choose Test Type</h3><p>Practice mock test, live test, ya competition — ek chunein.</p></div>
     <div class="test-subtabs fade">
       <button class="tstab active" onclick="switchTest('mock',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Mock Tests</button>
       <button class="tstab" onclick="switchTest('live',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#EF4444" stroke="none"/></svg> Live Tests</button>
@@ -1284,38 +1720,44 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="container">
     <div class="sec-head light fade">
       <div class="eyebrow eyebrow-white">Progress</div>
-      <h2 style="color:#fff;">Rankings & Dashboard</h2>
+      <h2 style="color:#fff;">Rankings & Dashboard</h2><div id="mkStreak" style="max-width:560px;margin:1rem auto;background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.35);color:#fff;border-radius:14px;padding:1rem;text-align:center;font-weight:700;"></div>
       <p style="color:rgba(255,255,255,.5);">Leaderboard and your personal progress — all in one place.</p>
       <div class="gold-bar"></div>
     </div>
     <div class="lb-wrap fade" style="margin-bottom:2.5rem;">
+      <div class="mk-group-head"><h3>Top Students Ranking</h3><p>Test aur competition ke results par top students. Time chunein:</p></div>
       <div class="lb-tabs">
-        <button class="lb-tab active" onclick="switchLB('weekly',this)">This Week</button>
-        <button class="lb-tab" onclick="switchLB('monthly',this)">This Month</button>
-        <button class="lb-tab" onclick="switchLB('all',this)">All Time</button>
+        <button class="lb-tab active" onclick="switchLB('weekly',this)">This Week Ranking</button>
+        <button class="lb-tab" onclick="switchLB('monthly',this)">This Month Ranking</button>
+        <button class="lb-tab" onclick="switchLB('all',this)">All Time Ranking</button>
       </div>
       <div class="lb-head"><span>#</span><span>Student</span><span style="text-align:center;">Score</span><span style="text-align:center;">Badge</span></div>
       <div id="lbBody"></div>
     </div>
     <div class="dash-wrapper fade" style="background:#0F1E35;border:1px solid rgba(255,255,255,.08);border-radius:16px;">
+      <div class="mk-group-head" style="padding-top:1.1rem;"><h3>My Progress</h3><p>Ye aap ki apni progress hai — test dene ke baad yahan result aayega.</p></div>
       <div class="dash-top">
-        <button class="dt-item active">Overview</button>
-        <button class="dt-item">Tests</button>
-        <button class="dt-item">Performance</button>
+        <button class="dt-item active" onclick="document.querySelectorAll('.dt-item').forEach(b=>b.classList.remove('active'));this.classList.add('active')">My Overview</button>
+        <button class="dt-item" onclick="location.hash='#tests'">My Tests — Start Test</button>
+        <button class="dt-item" onclick="document.querySelectorAll('.dt-item').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.querySelector('.prog-section').scrollIntoView({behavior:'smooth',block:'center'})">Subject Performance</button>
       </div>
       <div class="dash-body">
         <div class="dash-stats">
-          <div class="ds-box"><div class="ds-num">—</div><div class="ds-lbl">Tests Taken</div></div>
-          <div class="ds-box"><div class="ds-num" style="color:var(--gold);">—</div><div class="ds-lbl">Avg Score</div></div>
-          <div class="ds-box"><div class="ds-num" style="color:var(--green);">—</div><div class="ds-lbl">Nat. Rank</div></div>
+          <div class="ds-box"><div class="ds-num">0</div><div class="ds-lbl">Tests Taken</div></div>
+          <div class="ds-box"><div class="ds-num" style="color:var(--gold);">0%</div><div class="ds-lbl">Average Score</div></div>
+          <div class="ds-box"><div class="ds-num" style="color:var(--green);">0</div><div class="ds-lbl">National Rank</div></div>
         </div>
+        <div class="mk-empty-note">Abhi aap ne koi test nahi diya, is liye numbers 0 hain.<br><a href="#tests" class="btn btn-gold">Start Test — Pehla Test Dein</a></div>
         <div class="prog-section">
           <h4>Subject-wise Progress</h4>
-          <div class="prog-bar"><div class="pb-label"><span>Physics</span><span>—</span></div><div class="pb-track"><div class="pb-fill" style="width:0%;background:linear-gradient(90deg,var(--blue),var(--blue2));"></div></div></div>
-          <div class="prog-bar"><div class="pb-label"><span>Mathematics</span><span>—</span></div><div class="pb-track"><div class="pb-fill" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));"></div></div></div>
-          <div class="prog-bar"><div class="pb-label"><span>Chemistry</span><span>—</span></div><div class="pb-track"><div class="pb-fill" style="width:0%;background:linear-gradient(90deg,var(--green),#34D399);"></div></div></div>
+          <div class="prog-bar" style="--subj:#38BDF8"><div class="pb-label"><span>Physics</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
+          <div class="prog-bar" style="--subj:#22C55E"><div class="pb-label"><span>Chemistry</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
+          <div class="prog-bar" style="--subj:#A78BFA"><div class="pb-label"><span>Mathematics</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
+          <div class="prog-bar" style="--subj:#10B981"><div class="pb-label"><span>Biology</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
+          <div class="prog-bar" style="--subj:#FB923C"><div class="pb-label"><span>English</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
+          <div class="prog-bar" style="--subj:#F472B6"><div class="pb-label"><span>Logical Reasoning</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
+          <div class="prog-bar" style="--subj:#2DD4BF"><div class="pb-label"><span>General Knowledge</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
         </div>
-      </div>
     </div>
     <div style="text-align:center;margin-top:1.75rem;">
       <a href="#tests" class="btn btn-blue btn-lg" style="color:#fff;">Take a Test and Track Your Progress →</a>
@@ -1345,7 +1787,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
       <div>
         <div class="price-box"><div class="price-main">Rs. 200</div><div class="price-sub">Per Quiz — All Features Included</div></div>
-        <a href="https://wa.me/923073179891" target="_blank" class="btn btn-wa btn-full btn-lg" style="margin-top:1rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Order on WhatsApp</a>
+        <a href="https://wa.me/923073179891" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full btn-lg" style="margin-top:1rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Order on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -1363,18 +1805,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </section>
 
-<!-- ══════════ TESTIMONIALS SECTION ══════════ -->
-<section id="testimonials" class="sec-white" style="display:none;">
-  <div class="container">
-    <div class="sec-head fade">
-      <div class="eyebrow eyebrow-blue">Testimonials</div>
-      <h2>What Students Say</h2>
-      <div class="gold-bar"></div>
-    </div>
-    <div class="testi-grid fade" id="testiGrid"></div>
-  </div>
-</section>
-
 <!-- ══════════ FAQ SECTION ══════════ -->
 <section id="faq" class="sec-off" style="display:none;">
   <div class="container">
@@ -1385,6 +1815,75 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
     <div class="faq-list fade" id="faqListPublic"></div>
   </div>
+</section>
+
+
+<!-- ═══ TRUST / PREMIUM / EARNINGS (added) ═══ -->
+<section id="trust" class="mk-sec"><div class="mk-head"><h2 data-i18n="trust">Why Students Trust <span style="color:var(--gold)">Manzil-e-Kamyabi</span></h2><p>Past papers, MCQs, mock tests, live competitions aur university guidance — sab ek hi jagah.</p></div>
+<div class="mk-grid">
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Entry-Test Focused</h3><p>QUEST, MUET, MDCAT, IBA aur doosri universities ke pattern ke mutabiq tayyari.</p></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><h3>Instant Results</h3><p>Mock test dete hi score, ranking aur weak topics ka pata chal jata hai.</p></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Weekly Competitions</h3><p>Doosre students ke saath compete karein aur leaderboard par apna naam dekhein.</p></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><h3>Students ke liye faiday</h3><p><span class="chk">✓</span> Subject-wise MCQ practice<br><span class="chk">✓</span> Past papers ek hi jagah<br><span class="chk">✓</span> Instant result aur ranking<br><span class="chk">✓</span> Weekly competitions<br><span class="chk">✓</span> University guidance</p></div>
+</div><!-- AdSense slot hidden until approval: add ad code here --></section>
+
+<section id="premium" class="mk-sec alt"><div class="mk-head"><h2 data-i18n="premiumH">Premium Membership</h2><p>Free features hamesha free rahenge. Premium se extra mock tests, solved past papers aur detailed results milenge.</p></div>
+<div class="mk-grid">
+<div class="mk-card"><h3>Free</h3><div class="mk-price">Rs. 0</div><p><span class="chk">✓</span> MCQ Bank<br><span class="chk">✓</span> Past Papers<br><span class="chk">✓</span> Basic Mock Tests<br><span class="chk">✓</span> Weekly Competition</p><a class="btn btn-navy btn-full" href="#tests">Start Free Test — No Payment</a></div>
+<div class="mk-card" style="border:2px solid var(--gold)"><h3>⭐ Premium Monthly</h3><div class="mk-price">Rs. 299<small>/month</small></div><p><span class="chk">✓</span> Sab Free features<br><span class="chk">✓</span> Extra Mock Tests<br><span class="chk">✓</span> Solved Past Papers<br><span class="chk">✓</span> Detailed Result Analysis<br><span class="chk">✓</span> Priority WhatsApp Support</p><a class="btn btn-gold btn-full" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+Premium+Membership">Subscribe Monthly Plan — Rs. 299</a></div>
+<div class="mk-card"><h3>Premium — Full Season</h3><div class="mk-price">Rs. 999<small>/season</small></div><p><span class="chk">✓</span> Sab Premium features<br><span class="chk">✓</span> Crash Course discount<br><span class="chk">✓</span> Competition priority entry</p><a class="btn btn-navy btn-full" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+Premium+Season+Plan">Subscribe Full Season Plan — Rs. 999</a></div>
+</div><p style="text-align:center;margin-top:1rem">Payment: <b>JazzCash / Easypaisa</b> — subscribe karne ke liye WhatsApp par contact karein, payment details wahi confirm hongi.</p></section>
+
+<section id="services" class="mk-sec"><div class="mk-head"><h2>Services for Academies & Teachers</h2></div><div class="mk-grid">
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>Quiz Creation Service</h3><p>Apni academy, class ya WhatsApp group ke liye professional online quiz banwayein — result aur ranking ke saath.</p><a class="btn btn-gold" href="#create-quiz">Order Quiz — Rs. 200</a></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Paid Crash Course</h3><p>Entry test se pehle 2–4 haftay ka focused crash course: live/recorded lectures, daily MCQs aur mock tests. <b>Dates jald announce hongi</b> — dates aur fees ke liye WhatsApp group join karein.</p><a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+Crash+Course+details">WhatsApp Group Join Karein</a></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 18-7v16L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3>Advertise With Us</h3><p>Academies aur bookshops apna banner/announcement yahan laga sakti hain — hazaron students tak pohanch.</p><a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+to+advertise+on+Manzil-e-Kamyabi">Advertise Karein</a></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Competitions</h3><p>Weekly competitions mein hissa lein, top rankers ko prizes aur recognition milega. Rules competition page par saaf likhe hain.</p><a class="btn btn-gold" href="competition.html">Join Competition</a></div>
+</div><!-- AdSense slot hidden until approval: add ad code here --></section>
+
+<section id="books" class="mk-sec alt">
+<style id="recommended-books-fix4">
+#books .books-intro{max-width:820px;margin:0 auto;text-align:center}
+#books .books-note{max-width:900px;margin:1.2rem auto 0;padding:1rem 1.2rem;border:1.5px solid rgba(245,184,0,.55);border-radius:16px;background:linear-gradient(135deg,rgba(245,184,0,.16),rgba(245,184,0,.05));color:#FFE9A8!important;font-weight:700}
+#books .books-boards{margin-top:.8rem;color:#C7D5EC!important}
+#books .books-toggle-wrap{text-align:center;margin:1.6rem auto 0}
+#books .books-toggle{display:inline-flex;align-items:center;gap:.65rem;padding:1rem 1.8rem!important;font-size:1.05rem;font-weight:900;cursor:pointer}
+#books .books-toggle .book-icon{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:#081426;color:#F5B800}
+#booksPanel{margin-top:1.8rem}
+#booksPanel[hidden]{display:none!important}
+#books .book-card{position:relative;overflow:hidden}
+#books .book-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#FFE27A,#F5B800,#C99200)}
+#books .book-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+#books .book-num{display:inline-flex;width:42px;height:42px;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#FFE27A,#F5B800);color:#081426;font-weight:900;box-shadow:0 8px 22px rgba(245,184,0,.35)}
+#books .book-badges{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+#books .book-badge{padding:.28rem .65rem;border-radius:999px;background:#F5B800;color:#081426;font-size:.72rem;font-weight:900;letter-spacing:.04em}
+#books .book-badge.alt{background:rgba(245,184,0,.14);color:#FFD040;border:1px solid rgba(245,184,0,.55)}
+#books .book-sub{color:#FFD040!important;font-weight:800}
+</style>
+<div class="mk-head"><h2>Recommended Books</h2><p class="books-intro">The best books for ECAT and MDCAT preparation in Pakistan — starting with your own provincial textbooks.</p>
+<p class="books-note">Give the highest priority to your provincial textbook. Most entry test questions come from there.</p>
+<p class="books-boards">Sindh Textbook Board &nbsp;•&nbsp; Punjab Textbook Board &nbsp;•&nbsp; Khyber Pakhtunkhwa Textbook Board &nbsp;•&nbsp; Balochistan Textbook Board &nbsp;•&nbsp; Federal Board</p>
+<div class="books-toggle-wrap"><button type="button" class="btn btn-gold books-toggle" id="booksToggle" aria-expanded="false" aria-controls="booksPanel" onclick="toggleRecommendedBooks()"><span class="book-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span id="booksToggleText">Recommended Books</span><span aria-hidden="true">▾</span></button></div></div>
+<div id="booksPanel" hidden><div class="mk-grid">
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">01</span><div class="book-badges"><span class="book-badge">ECAT</span><span class="book-badge alt">MDCAT</span></div></div><h3>FSc Physics</h3><p class="book-sub">Your Provincial Textbook Board — Books 1 &amp; 2</p><p>Core concepts and numericals for both entry tests.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">02</span><div class="book-badges"><span class="book-badge">ECAT</span><span class="book-badge alt">MDCAT</span></div></div><h3>FSc Chemistry</h3><p class="book-sub">Your Provincial Textbook Board — Books 1 &amp; 2</p><p>Theory, reactions and numerical practice from your own board book.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">03</span><div class="book-badges"><span class="book-badge">MDCAT</span></div></div><h3>FSc Biology</h3><p class="book-sub">Your Provincial Textbook Board — Books 1 &amp; 2</p><p>The most important book for MDCAT Biology.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">04</span><div class="book-badges"><span class="book-badge">ECAT</span></div></div><h3>FSc Mathematics</h3><p class="book-sub">Your Provincial Textbook Board — Books 1 &amp; 2</p><p>Formulas, concepts and chapter-wise practice for ECAT.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">05</span><div class="book-badges"><span class="book-badge">ECAT</span></div></div><h3>KIPS ECAT Series</h3><p class="book-sub">Physics, Chemistry, Mathematics and English</p><p>Focused ECAT preparation with practice MCQs.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">06</span><div class="book-badges"><span class="book-badge">MDCAT</span></div></div><h3>KIPS MDCAT Series</h3><p class="book-sub">Biology, Chemistry, Physics, English and Logical Reasoning</p><p>Complete MDCAT preparation in one series.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">07</span><div class="book-badges"><span class="book-badge">ECAT</span><span class="book-badge alt">MDCAT</span></div></div><h3>Star ECAT / MDCAT</h3><p class="book-sub">Practice MCQs</p><p>Extra MCQ practice after completing your textbooks.</p></article>
+<article class="mk-card book-card"><div class="book-top"><span class="book-num">08</span><div class="book-badges"><span class="book-badge">ECAT</span><span class="book-badge alt">MDCAT</span></div></div><h3>Dogar ECAT / MDCAT Guide</h3><p class="book-sub">Solved Past Papers</p><p>Past-paper practice to understand the real test pattern.</p></article>
+</div></div>
+<script>
+function toggleRecommendedBooks(){
+  var panel=document.getElementById('booksPanel');
+  var btn=document.getElementById('booksToggle');
+  var label=document.getElementById('booksToggleText');
+  var open=panel.hasAttribute('hidden');
+  if(open){panel.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');label.textContent='Hide Recommended Books';}
+  else{panel.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');label.textContent='Recommended Books';}
+}
+</script>
 </section>
 
 <!-- ══════════ SECTION 7: CONTACT ══════════ -->
@@ -1398,9 +1897,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="contact-grid fade">
       <div class="ci-wrap">
         <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><h4>Administrator</h4><p>Ahmed Jamali</p></div></div>
-        <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><h4>WhatsApp</h4><a href="https://wa.me/923073179891" target="_blank">03073179891</a></div></div>
-        <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><div><h4>Facebook</h4><a href="#" target="_blank">Manzil-e-Kamyabi Official</a></div></div>
-        <div class="ci-item"><div class="ci-icon">▶️</div><div><h4>YouTube</h4><a href="#" target="_blank">Manzil-e-Kamyabi Channel</a></div></div>
+        <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><h4>WhatsApp</h4><a href="https://wa.me/923073179891" target="_blank" rel="noopener noreferrer">03073179891</a></div></div>
+        <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><div><h4>Facebook</h4><span>Manzil-e-Kamyabi Official — Coming Soon</span></div></div>
+        <div class="ci-item"><div class="ci-icon"></div><div><h4>YouTube</h4><span>Manzil-e-Kamyabi Channel — Coming Soon</span></div></div>
       </div>
       <div class="cf-wrap">
         <div class="cf-row">
@@ -1415,7 +1914,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <!-- FOOTER -->
-<footer>
+<footer id="siteFooter">
   <div class="footer-grid">
     <div class="fb">
       <h2><span>Manzil-e-</span>Kamyabi</h2>
@@ -1423,24 +1922,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p>Pakistan's comprehensive platform for entry test prep, past papers, mock tests and university guidance.</p>
       <div class="fb-admin">Admin: <b>Ahmed Jamali</b></div>
       <div class="socials">
-        <a href="#" class="soc" title="Facebook"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></a>
-        <a href="https://wa.me/923073179891" class="soc" title="WhatsApp" target="_blank"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
-        <a href="#" class="soc" title="YouTube">▶️</a>
-        <a href="#" class="soc" title="Instagram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
-        <a href="#" class="soc" title="Telegram"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/></svg></a>
+        <a href="#contact" class="soc" title="Facebook — Coming Soon" aria-label="Facebook Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+        <a href="https://wa.me/923073179891" class="soc" title="WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+        <a href="#contact" class="soc" title="YouTube — Coming Soon" aria-label="YouTube Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-3.3-.4-4.8c-.2-.9-.9-1.6-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4C3.3 5.6 2.6 6.3 2.4 7.2 2 8.7 2 12 2 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8 1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.5.4-4.8.4-4.8z"/><path d="m10 15.5 5-3.5-5-3.5z"/></svg></a>
+        <span class="soc" title="Instagram — Coming Soon" aria-label="Instagram Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <span class="soc" title="Telegram — Coming Soon" aria-label="Telegram Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/></svg></span>
       </div>
     </div>
     <div class="fc"><h4>Past Papers</h4><a href="#resources">QUEST Papers</a><a href="#resources">MUET Papers</a><a href="#resources">MDCAT Papers</a><a href="#resources">IBA Sukkur</a><a href="#resources">ECAT Papers</a></div>
     <div class="fc"><h4>Preparation</h4><a href="#mcqbank">Engineering</a><a href="#mcqbank">MDCAT</a><a href="#mcqbank">Computer Science</a><a href="#tests">Mock Tests</a><a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200)">Competitions</a></div>
-    <div class="fc"><h4>Quick Links</h4><a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200)">University Guide</a><a href="#create-quiz">Create Quiz — Rs.200</a><a href="#progress">Dashboard</a><a href="https://wa.me/923073179891" target="_blank">WhatsApp Support</a><a href="#contact">Contact Us</a></div>
+    <div class="fc"><h4>Quick Links</h4><a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200)">University Guide</a><a href="#create-quiz">Create Quiz — Rs.200</a><a href="#progress">Dashboard</a><a href="https://wa.me/923073179891" target="_blank" rel="noopener noreferrer">WhatsApp Support</a><a href="#contact">Contact Us</a></div>
   </div>
   <div class="footer-bottom">
     <span>© 2025 Manzil-e-Kamyabi. All Rights Reserved. Admin: Ahmed Jamali</span>
-    <span>Made with <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> for Pakistani Students</span>
+    <span><button type="button" onclick="openPolicy('about')" style="background:none;border:0;padding:0;cursor:pointer;color:#CBD5E1;font:inherit">About</button> · <a href="#contact" style="color:#CBD5E1">Contact</a> · <button type="button" onclick="openPolicy('privacy')" style="background:none;border:0;padding:0;cursor:pointer;color:#CBD5E1;font:inherit">Privacy Policy</button> · <button type="button" onclick="openPolicy('terms')" style="background:none;border:0;padding:0;cursor:pointer;color:#CBD5E1;font:inherit">Terms</button></span><span>Made with <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg> for Pakistani Students</span>
   </div>
 </footer>
 
-<a href="https://wa.me/923073179891?text=Assalamu+Alaikum!+I+need+help+with+entry+test+preparation." target="_blank" class="wa-btn" title="WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+<a href="https://wa.me/923073179891?text=Assalamu+Alaikum!+I+need+help+with+entry+test+preparation." target="_blank" rel="noopener noreferrer" class="wa-btn" title="WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1507,34 +2006,34 @@ const MCQ_BANK = {
 };
 
 const QUIZ_TYPES = [
-  {id:'engineering',title:'Engineering Mock Test',icon:'⚙️',desc:'Physics, Math, Chemistry, English, IQ',qs:15,time:20,neg:true,tags:['QUEST','NED','MUET']},
-  {id:'mdcat',title:'MDCAT Mock Test',icon:'🏥',desc:'Biology, Chemistry, Physics, English',qs:10,time:15,neg:false,tags:['PMC','MDCAT']},
-  {id:'cs',title:'CS Entry Test',icon:'💻',desc:'Math, IQ, Computer Basics, English',qs:10,time:12,neg:false,tags:['IBA','FAST']},
+  {id:'engineering',title:'Engineering Mock Test',icon:'⚙',desc:'Physics, Math, Chemistry, English, IQ',qs:15,time:20,neg:true,tags:['QUEST','NED','MUET']},
+  {id:'mdcat',title:'MDCAT Mock Test',icon:'',desc:'Biology, Chemistry, Physics, English',qs:10,time:15,neg:false,tags:['PMC','MDCAT']},
+  {id:'cs',title:'CS Entry Test',icon:'',desc:'Math, IQ, Computer Basics, English',qs:10,time:12,neg:false,tags:['IBA','FAST']},
   {id:'engineering',title:'Physics Only Test',icon:'⚡',desc:'Focused physics MCQs for engineers',qs:10,time:12,neg:false,tags:['Topic','Physics']},
-  {id:'mdcat',title:'Biology Test',icon:'🧬',desc:'Cell biology, genetics, physiology',qs:10,time:10,neg:false,tags:['Topic','Bio']},
-  {id:'cs',title:'IQ Speed Test',icon:'🧩',desc:'Logical reasoning under time pressure',qs:8,time:8,neg:true,tags:['IQ','Speed']},
+  {id:'mdcat',title:'Biology Test',icon:'',desc:'Cell biology, genetics, physiology',qs:10,time:10,neg:false,tags:['Topic','Bio']},
+  {id:'cs',title:'IQ Speed Test',icon:'',desc:'Logical reasoning under time pressure',qs:8,time:8,neg:true,tags:['IQ','Speed']},
 ];
 
 const PREP_DATA = {
   eng:[
-    {icon:'📐',title:'Mathematics',desc:'Algebra, Calculus, Trigonometry',mcq:'500+ MCQs'},
+    {icon:'',title:'Mathematics',desc:'Algebra, Calculus, Trigonometry',mcq:'500+ MCQs'},
     {icon:'⚡',title:'Physics',desc:'Mechanics, Electricity, Waves',mcq:'450+ MCQs'},
-    {icon:'🧪',title:'Chemistry',desc:'Organic, Inorganic, Physical',mcq:'400+ MCQs'},
-    {icon:'📝',title:'English',desc:'Grammar, Vocabulary, Comprehension',mcq:'300+ MCQs'},
-    {icon:'🧩',title:'IQ / Logical',desc:'Reasoning, Patterns, Problem Solving',mcq:'250+ MCQs'},
+    {icon:'',title:'Chemistry',desc:'Organic, Inorganic, Physical',mcq:'400+ MCQs'},
+    {icon:'',title:'English',desc:'Grammar, Vocabulary, Comprehension',mcq:'300+ MCQs'},
+    {icon:'',title:'IQ / Logical',desc:'Reasoning, Patterns, Problem Solving',mcq:'250+ MCQs'},
   ],
   med:[
-    {icon:'🧬',title:'Biology',desc:'Cell Bio, Genetics, Physiology',mcq:'600+ MCQs'},
-    {icon:'🧪',title:'Chemistry',desc:'Organic Chemistry & Biochemistry',mcq:'400+ MCQs'},
+    {icon:'',title:'Biology',desc:'Cell Bio, Genetics, Physiology',mcq:'600+ MCQs'},
+    {icon:'',title:'Chemistry',desc:'Organic Chemistry & Biochemistry',mcq:'400+ MCQs'},
     {icon:'⚡',title:'Physics',desc:'Medical Physics & Biophysics',mcq:'350+ MCQs'},
-    {icon:'📝',title:'English',desc:'Vocabulary, Grammar, Passages',mcq:'300+ MCQs'},
-    {icon:'🧩',title:'Logical Reasoning',desc:'Critical Thinking & Analysis',mcq:'200+ MCQs'},
+    {icon:'',title:'English',desc:'Vocabulary, Grammar, Passages',mcq:'300+ MCQs'},
+    {icon:'',title:'Logical Reasoning',desc:'Critical Thinking & Analysis',mcq:'200+ MCQs'},
   ],
   cs:[
-    {icon:'📐',title:'Mathematics',desc:'Discrete Math, Algebra, Stats',mcq:'450+ MCQs'},
-    {icon:'🧩',title:'IQ / Aptitude',desc:'Patterns, Series, Problem Solving',mcq:'250+ MCQs'},
-    {icon:'💾',title:'Computer Basics',desc:'Hardware, Software, Networking',mcq:'300+ MCQs'},
-    {icon:'📝',title:'English',desc:'Grammar, Vocabulary, Comprehension',mcq:'300+ MCQs'},
+    {icon:'',title:'Mathematics',desc:'Discrete Math, Algebra, Stats',mcq:'450+ MCQs'},
+    {icon:'',title:'IQ / Aptitude',desc:'Patterns, Series, Problem Solving',mcq:'250+ MCQs'},
+    {icon:'',title:'Computer Basics',desc:'Hardware, Software, Networking',mcq:'300+ MCQs'},
+    {icon:'',title:'English',desc:'Grammar, Vocabulary, Comprehension',mcq:'300+ MCQs'},
   ]
 };
 
@@ -1543,7 +2042,7 @@ const PREP_DATA = {
 // ═══════════════════════════════════════
 // RENDER FUNCTIONS
 // ═══════════════════════════════════════
-const PAPER_ICONS = ['⚙️','🏛️','🏥','📊','🔬','⚡','💻','⚛️','📐','📋','🎓','📚'];
+const PAPER_ICONS = ['⚙','','','','','⚡','','⚛','','','',''];
 let LIVE_PAPERS_GROUPED = {};
 
 async function renderPapers(){
@@ -1559,7 +2058,7 @@ async function renderPapers(){
     const snap = await db.ref('papers').once('value');
     const data = snap.val();
     if(!data){
-      el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">📄</div><div class="es-title">No papers available yet</div><div class="es-sub">New past papers coming soon!</div></div>`;
+      el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon"></div><div class="es-title">No papers available yet</div><div class="es-sub">New past papers coming soon!</div></div>`;
       return;
     }
     LIVE_PAPERS_GROUPED = {};
@@ -1577,12 +2076,12 @@ async function renderPapers(){
         <h3>${safeHTML(uni)}</h3>
         <p>${papers.length} paper${papers.length>1?'s':''} available</p>
         <div class="paper-tags">${types.map(t=>`<span class="ptag">${safeHTML(t)}</span>`).join('')}</div>
-        <button class="paper-btn" onclick="openPapersModal('${uni.replace(/'/g,"\\'")}')">View Papers →</button>
+        <button class="paper-btn" onclick="openPapersModal('${safeHTML(uni).replace(/'/g,"\\'")}')">View Papers →</button>
       </div>`;
     }).join('');
   }catch(e){
     console.error('Papers load failed:', e);
-    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">⚠️</div><div class="es-title">Couldn't load papers</div><div class="es-sub">Check your internet and refresh.</div></div>`;
+    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">⚠</div><div class="es-title">Couldn't load papers</div><div class="es-sub">Check your internet and refresh.</div></div>`;
   }
 }
 
@@ -1621,7 +2120,7 @@ async function loadLiveTests(){
     const snap = await db.ref('tests').once('value');
     const data = snap.val();
     if(!data){
-      el.innerHTML = `<div class="empty-state"><div class="es-icon">📝</div><div class="es-title">No tests available yet</div><div class="es-sub">New tests coming soon — check back!</div></div>`;
+      el.innerHTML = `<div class="empty-state"><div class="es-icon"></div><div class="es-title">No tests available yet</div><div class="es-sub">New tests coming soon — check back!</div></div>`;
       return;
     }
     const cards = Object.keys(data).map(id=>{
@@ -1630,21 +2129,21 @@ async function loadLiveTests(){
       const qCount = t.questions ? t.questions.length : 0;
       return `
       <div class="qt-card fade" onclick="location.href='test.html?id=${id}'">
-        <div class="qt-icon">📝</div>
-        <h3>${t.title}</h3>
-        <p>${t.subject||'Official Test'}</p>
+        <div class="qt-icon"></div>
+        <h3>${safeHTML(t.title)}</h3>
+        <p>${safeHTML(t.subject||'Official Test')}</p>
         <div class="qt-meta">
-          <span class="qt-tag" style="background:rgba(16,185,129,.12);color:#34D399;">🔴 Live</span>
+          <span class="qt-tag" style="background:rgba(16,185,129,.12);color:#34D399;"> Live</span>
           <span class="qt-tag qt-tag-gold">${qCount} Qs</span>
           <span class="qt-tag qt-tag-green">${t.timeLimit||30} min</span>
           ${t.negMarking>0?'<span class="qt-tag" style="background:rgba(239,68,68,.12);color:#FC8181;">-ve marking</span>':''}
         </div>
       </div>`;
     }).join('');
-    el.innerHTML = cards || `<div class="empty-state"><div class="es-icon">📝</div><div class="es-title">No tests available yet</div><div class="es-sub">New tests coming soon — check back!</div></div>`;
+    el.innerHTML = cards || `<div class="empty-state"><div class="es-icon"></div><div class="es-title">No tests available yet</div><div class="es-sub">New tests coming soon — check back!</div></div>`;
   }catch(e){
     console.error('Live tests load failed:', e);
-    el.innerHTML = `<div class="empty-state"><div class="es-icon">⚠️</div><div class="es-title">Couldn't load tests</div><div class="es-sub">Check your internet and refresh the page.</div></div>`;
+    el.innerHTML = `<div class="empty-state"><div class="es-icon">⚠</div><div class="es-title">Couldn't load tests</div><div class="es-sub">Check your internet and refresh the page.</div></div>`;
   }
 }
 
@@ -1659,12 +2158,19 @@ async function renderLB(key){
       <div class="skel skel-line w60" style="margin-bottom:0;"></div>
     </div>`).join('');
   try{
-    const [resultsSnap, testsSnap] = await Promise.all([
+    const [resultsSnap, testsSnap, compResultsSnap, competitionsSnap] = await Promise.all([
       db.ref('results').once('value'),
-      db.ref('tests').once('value')
+      db.ref('tests').once('value'),
+      // Competition results live in compResults; read them too so Progress
+      // ranking shows test + competition together. If rules deny this read,
+      // fall back to test results only instead of breaking the leaderboard.
+      db.ref('compResults').once('value').catch(()=>null),
+      db.ref('competitions').once('value').catch(()=>null)
     ]);
     const resultsData = resultsSnap.val() || {};
     const testsData = testsSnap.val() || {};
+    const compResultsData = compResultsSnap ? (compResultsSnap.val() || {}) : {};
+    const competitionsData = competitionsSnap ? (competitionsSnap.val() || {}) : {};
     const now = Date.now();
     const cutoff = key==='weekly' ? now - 7*24*60*60*1000 : key==='monthly' ? now - 30*24*60*60*1000 : 0;
 
@@ -1681,17 +2187,31 @@ async function renderLB(key){
       });
     });
 
+    // Competition (Round 1) results — compResults2 is only the tiebreaker,
+    // so it is intentionally not counted again here.
+    Object.keys(compResultsData).forEach(compId=>{
+      const compTitle = competitionsData[compId]?.title || 'Competition';
+      const entries = compResultsData[compId] || {};
+      Object.keys(entries).forEach(studentKey=>{
+        const r = entries[studentKey];
+        if(!r || typeof r.score !== 'number' || !r.total) return;
+        if(cutoff && (!r.submittedAt || r.submittedAt < cutoff)) return;
+        const pct = Math.round((r.score / r.total) * 100);
+        rows.push({ name: r.name||'Anonymous', sub: 'Competition: ' + compTitle, score: r.score, total: r.total, pct, submittedAt: r.submittedAt||0 });
+      });
+    });
+
     rows.sort((a,b)=> b.pct - a.pct || b.submittedAt - a.submittedAt);
     rows = rows.slice(0, 20);
 
     if(rows.length===0){
-      el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon">🏆</div><div class="es-title">No results for this period yet</div><div class="es-sub">Take a test and be first on the leaderboard!</div></div>`;
+      el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon"></div><div class="es-title">No results for this period yet</div><div class="es-sub">Take a test or join a competition and be first on the leaderboard!</div></div>`;
       return;
     }
 
     el.innerHTML = rows.map((r,i)=>{
       const rank = i+1;
-      const medal = rank===1?'🥇 ':rank===2?'🥈 ':rank===3?'🥉 ':rank;
+      const medal = rank===1?' ':rank===2?' ':rank===3?' ':rank;
       const cls = rank===1?'g':rank===2?'s':rank===3?'b':'';
       const badge = rank===1?'Champion':rank===2?'Top Scorer':rank===3?'Rising':'Active';
       const bc = rank===1?'b-gold':rank===2?'b-blue':rank===3?'b-green':'b-blue';
@@ -1704,7 +2224,7 @@ async function renderLB(key){
     }).join('');
   }catch(e){
     console.error('Leaderboard load failed:', e);
-    el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon">⚠️</div><div class="es-title">Couldn't load results</div><div class="es-sub">Check your internet and refresh the page.</div></div>`;
+    el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon">⚠</div><div class="es-title">Couldn't load results</div><div class="es-sub">Check your internet and refresh the page.</div></div>`;
   }
 }
 
@@ -1732,7 +2252,7 @@ function startQuiz(idx){
   document.getElementById('quizEngine').style.removeProperty('display');
   document.getElementById('quizEngine').style.display='';
   document.getElementById('qeTitle').textContent=qt.title;
-  if(qt.neg) document.getElementById('qeNeg').innerHTML='⚠️ Negative marking: −0.25 per wrong';
+  if(qt.neg) document.getElementById('qeNeg').innerHTML='⚠ Negative marking: −0.25 per wrong';
   else document.getElementById('qeNeg').innerHTML='';
   renderQuestion();
   startTimer();
@@ -1816,7 +2336,7 @@ function finishQuiz(){
   document.getElementById('qrScore').textContent=score;
   document.getElementById('qrScore').style.color=pct>=70?'var(--green)':pct>=40?'var(--gold)':'var(--red)';
   document.getElementById('qrTotal').textContent=`/ ${total}`;
-  document.getElementById('qrStatus').textContent=pass?'🎉 Passed!':'😔 Failed';
+  document.getElementById('qrStatus').textContent=pass?' Passed!':' Failed';
   document.getElementById('qrStatus').style.color=pass?'var(--green)':'var(--red)';
   document.getElementById('qrSub').textContent=`${pct}% score — ${pct>=70?'Excellent':pct>=50?'Good':'Needs improvement'}`;
   document.getElementById('qrCorrect').textContent=correct;
@@ -1854,7 +2374,7 @@ function backToSelector(){
   renderQuizTypes();
 }
 function shareWA(){
-  const txt=encodeURIComponent(`🎓 Manzil-e-Kamyabi Quiz Result\n📝 Test: ${quiz.title}\n🏆 Score: ${document.getElementById('qrScore').textContent}/${document.getElementById('qrTotal').textContent.replace('/ ','')}\nTake the test: https://manzil-e-kamyabi.netlify.app`);
+  const txt=encodeURIComponent(` Manzil-e-Kamyabi Quiz Result\n Test: ${quiz.title}\n Score: ${document.getElementById('qrScore').textContent}/${document.getElementById('qrTotal').textContent.replace('/ ','')}\nTake the test: https://manzil-e-kamyabi.netlify.app`);
   window.open(`https://wa.me/?text=${txt}`,'_blank');
 }
 function startSubjectPractice(key){
@@ -1880,7 +2400,7 @@ function openPapersModal(uni){
         <div class="yr">${safeHTML(p.year||'—')}</div>
         <div class="type">${safeHTML(p.name||'')}${p.type?' — '+safeHTML(p.type):''}</div>
         <div class="dl-btns">
-          ${p.link ? `<a class="dl-btn dl-pdf" href="${p.link}" target="_blank" rel="noopener" style="text-decoration:none;">📄 Download</a>` : `<span class="dl-btn dl-pdf" style="opacity:.5;">Link N/A</span>`}
+          ${p.link ? `<a class="dl-btn dl-pdf" href="${p.link}" target="_blank" rel="noopener" style="text-decoration:none;"> Download</a>` : `<span class="dl-btn dl-pdf" style="opacity:.5;">Link N/A</span>`}
         </div>
       </div>`).join('')}
     </div>`;
@@ -1908,44 +2428,9 @@ function switchLB(key,btn){
 // ═══════════════════════════════════════
 // UI HELPERS
 // ═══════════════════════════════════════
-// ══ THEME SYSTEM ══
-const THEMES = ['default','dark'];
-let currentTheme = localStorage.getItem('mk_theme') || 'default';
-if(currentTheme==='midnight') currentTheme='dark';
-if(!THEMES.includes(currentTheme)) currentTheme='default';
-
-function applyTheme(theme, optId) {
-  // Remove all theme classes
-  THEMES.forEach(t => { if(t!=='default') document.body.classList.remove('theme-'+t); });
-  if(theme !== 'default') document.body.classList.add('theme-'+theme);
-  currentTheme = theme;
-  localStorage.setItem('mk_theme', theme);
-  // Update active state
-  document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
-  if(optId) document.getElementById(optId)?.classList.add('active');
-}
-
-function toggleThemePanel() {
-  document.getElementById('themePanel').classList.toggle('open');
-}
-
-// Close theme panel on outside click
-document.addEventListener('click', e => {
-  const panel = document.getElementById('themePanel');
-  const btn = document.querySelector('[onclick="toggleThemePanel()"]');
-  if(panel && !panel.contains(e.target) && btn && !btn.contains(e.target)) {
-    panel.classList.remove('open');
-  }
-});
-
-// Apply saved theme on load
-window.addEventListener('DOMContentLoaded', () => {
-  if(currentTheme && currentTheme !== 'default') {
-    applyTheme(currentTheme, 'topt-'+currentTheme);
-  } else {
-    document.getElementById('topt-default')?.classList.add('active');
-  }
-});
+// Government-style light theme only (dark theme removed): clear any saved legacy theme.
+try{localStorage.removeItem('mk_theme');}catch(e){}
+if(document.body){document.body.classList.remove('dark');[...document.body.classList].filter(c=>c.startsWith('theme-')).forEach(c=>document.body.classList.remove(c));}
 
 function toggleMob(){
   document.getElementById('mobMenu').classList.toggle('open');
@@ -1974,12 +2459,50 @@ function observeFade(){ document.querySelectorAll('.fade').forEach(el=>obs.obser
 // ═══════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════
+
+// ── NOTIFICATION BELL (latest educational updates / deadlines) ──
+let _mkNotifications=[];
+function _mkReadIds(){try{return JSON.parse(localStorage.getItem('mk_notif_read')||'[]')}catch(e){return[]}}
+function _mkSaveRead(ids){try{localStorage.setItem('mk_notif_read',JSON.stringify([...new Set(ids)].slice(-200)))}catch(e){}}
+function renderNotifications(){
+  const list=document.getElementById('mkNotifList'); const badge=document.getElementById('mkBellBadge');
+  if(!list) return;
+  const read=new Set(_mkReadIds());
+  const unread=_mkNotifications.filter(a=>!read.has(a._id)).length;
+  if(badge){badge.textContent=unread>99?'99+':String(unread);badge.style.display=unread?'block':'none';}
+  if(!_mkNotifications.length){list.innerHTML='<div class="mk-notif-empty">No new updates yet.<br>Latest deadlines and educational updates will appear here.</div>';return;}
+  const labels={deadline:'Deadline',result:'Result',exam:'Exam',merit:'Merit List',announce:'Update',notice:'Notice',event:'Event'};
+  list.innerHTML=_mkNotifications.slice(0,20).map(a=>{
+    const tag=a.tag||a.type||'announce';
+    const date=a.deadline?('Last date: '+a.deadline):(a.date||(a.createdAt?new Date(a.createdAt).toLocaleDateString('en-PK'):''));
+    const inner=`<div class="mk-notif-meta"><span class="mk-notif-tag">${safeHTML(labels[tag]||'Update')}</span><span class="mk-notif-date">${safeHTML(date)}</span></div><div class="mk-notif-title">${safeHTML(a.title||'')}</div>${a.detail?`<div class="mk-notif-detail">${safeHTML(a.detail)}</div>`:''}`;
+    const cls='mk-notif-item'+(read.has(a._id)?'':' unread');
+    return a.link?`<a class="${cls}" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer" onclick="markNotificationRead('${a._id}')">${inner}</a>`:`<div class="${cls}" onclick="markNotificationRead('${a._id}')">${inner}</div>`;
+  }).join('');
+}
+function markNotificationRead(id){const ids=_mkReadIds();ids.push(id);_mkSaveRead(ids);renderNotifications();}
+function markAllNotificationsRead(){_mkSaveRead(_mkNotifications.map(a=>a._id));renderNotifications();}
+function toggleNotifications(ev){
+  if(ev) ev.stopPropagation();
+  const panel=document.getElementById('mkNotifPanel'); const bell=document.getElementById('mkBell');
+  if(!panel) return;
+  const open=panel.classList.toggle('open');
+  if(bell) bell.setAttribute('aria-expanded',open?'true':'false');
+  if(open) renderNotifications();
+}
+document.addEventListener('click',e=>{
+  const panel=document.getElementById('mkNotifPanel');
+  if(panel&&panel.classList.contains('open')&&!panel.contains(e.target)&&!e.target.closest('#mkBell')){panel.classList.remove('open');const b=document.getElementById('mkBell');if(b)b.setAttribute('aria-expanded','false');}
+});
+function setNotifications(entries){_mkNotifications=entries;renderNotifications();}
+
 function loadAnnouncements(){
   if(!db) return;
-  db.ref('announcements').orderByChild('createdAt').once('value').then(snap=>{
+  db.ref('announcements').orderByChild('createdAt').on('value').then(snap=>{
     const anns=snap.val()||{};
-    const entries=Object.values(anns).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    if(!entries.length) return;
+    const entries=Object.entries(anns).map(([id,a])=>({...a,_id:id})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    setNotifications(entries);
+    if(!entries.length){setNotifications([]);return;}
     const latest=entries[0];
     const nb=document.getElementById('nb');
     const nbBadge=document.getElementById('nb-badge');
@@ -1995,16 +2518,16 @@ function loadAnnouncements(){
     if(sec && grid){
       const tagColor={exam:'rgba(245,184,0,.12)',event:'rgba(16,185,129,.1)',notice:'rgba(139,92,246,.12)',result:'rgba(21,101,216,.12)'};
       const tagText={exam:'var(--gold)',event:'#10B981',notice:'#A78BFA',result:'#60A5FA'};
-      const tagIcon={exam:'📝',event:'🎯',notice:'📢',result:'🏆'};
+      const tagIcon={exam:'',event:'',notice:'',result:''};
       grid.innerHTML=entries.map(a=>`
         <div class="fade" style="background:#0F1E35;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.25rem 1.35rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(245,184,0,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
           <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
-            <span style="font-size:1.125rem;">${tagIcon[a.tag]||'📢'}</span>
+            <span style="font-size:1.125rem;">${tagIcon[a.tag]||''}</span>
             <span style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .6rem;border-radius:20px;background:${tagColor[a.tag]||'rgba(255,255,255,.07)'};color:${tagText[a.tag]||'rgba(255,255,255,.5)'};">${a.tag?.toUpperCase()||'NOTICE'}</span>
-            <span style="font-size:.65rem;color:rgba(255,255,255,.25);margin-left:auto;">${a.date||''}</span>
+            <span style="font-size:.65rem;color:rgba(255,255,255,.25);margin-left:auto;">${safeHTML(a.date||'')}</span>
           </div>
-          <h4 style="font-family:'Poppins',sans-serif;font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:.4rem;line-height:1.4;">${a.title}</h4>
-          ${a.detail?`<p style="font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.6;">${a.detail}</p>`:''}
+          <h4 style="font-family:'Poppins',sans-serif;font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:.4rem;line-height:1.4;">${safeHTML(a.title||'')}</h4>
+          ${a.detail?`<p style="font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.6;">${safeHTML(a.detail)}</p>`:''}
         </div>`).join('');
       sec.style.display='block';
       setTimeout(observeFade,100);
@@ -2030,20 +2553,20 @@ function filterRA(type, btn) {
   if(!grid) return;
   const filtered = type==='all' ? _raAllData : _raAllData.filter(a=> type==='announce' ? ['announce','notice','event'].includes(a.type) : a.type===type);
   if(!filtered.length) { grid.innerHTML='<div class="ra-empty">⏳ No announcements yet. Stay tuned!</div>'; return; }
-  const typeLabels = {result:'📊 Result',exam:'📝 Exam',merit:'🏆 Merit List',announce:'📢 Announcement',notice:'📋 Notice',event:'🎯 Event'};
+  const typeLabels = {result:' Result',exam:' Exam',merit:' Merit List',announce:' Announcement',notice:' Notice',event:' Event'};
   const typeClasses = {result:'ra-type-result',exam:'ra-type-exam',merit:'ra-type-merit',announce:'ra-type-announce',notice:'ra-type-announce',event:'ra-type-exam'};
   grid.innerHTML = filtered.map(a=>{
     const dateStr = typeof a.date === 'string' && a.date ? a.date : (a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-PK') : (a.date ? new Date(a.date).toLocaleDateString('en-PK') : ''));
     return `
     <div class="ra-card fade">
       <div class="ra-card-top">
-        <span class="ra-type ${typeClasses[a.type]||'ra-type-announce'}">${typeLabels[a.type]||'📢 Notice'}</span>
+        <span class="ra-type ${typeClasses[a.type]||'ra-type-announce'}">${typeLabels[a.type]||' Notice'}</span>
         <div class="ra-title">${safeHTML(a.title||'')}</div>
         <div class="ra-desc">${safeHTML(a.detail||'')}</div>
       </div>
       <div class="ra-card-bottom">
         <span class="ra-date">${safeHTML(dateStr)}</span>
-        ${a.link?`<a class="ra-link" href="${a.link}" target="_blank" rel="noopener">View →</a>`:''}
+        ${a.link?`<a class="ra-link" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">View →</a>`:''}
       </div>
     </div>`;
   }).join('');
@@ -2062,7 +2585,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   checkLiveTests();
   initMCQBank();
   loadAboutSection();
-  loadTestimonials();
   loadFAQs();
   setTimeout(observeFade,100);
 });
@@ -2072,13 +2594,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 // ════════════════════════════════════════
 
 const MCQ_SUBJECTS = [
-  {id:'physics',name:'Physics',icon:'⚛️'},
-  {id:'chemistry',name:'Chemistry',icon:'🧪'},
-  {id:'mathematics',name:'Mathematics',icon:'📐'},
-  {id:'biology',name:'Biology',icon:'🧬'},
-  {id:'english',name:'English',icon:'📝'},
-  {id:'logical',name:'Logical Reasoning',icon:'🧠'},
-  {id:'general',name:'General Knowledge',icon:'🌍'},
+  {id:'physics',name:'Physics',icon:'Φ',color:'#38BDF8'},
+  {id:'chemistry',name:'Chemistry',icon:'⚗',color:'#22C55E'},
+  {id:'mathematics',name:'Mathematics',icon:'π',color:'#A78BFA'},
+  {id:'biology',name:'Biology',icon:'🧬',color:'#10B981'},
+  {id:'english',name:'English',icon:'Aa',color:'#FB923C'},
+  {id:'logical',name:'Logical Reasoning',icon:'◆',color:'#F472B6'},
+  {id:'general',name:'General Knowledge',icon:'◎',color:'#2DD4BF'},
 ];
 
 const MCQ_PER_PAGE = 10;
@@ -2103,7 +2625,7 @@ let mcqState = {
 // ── MATH FORMAT ──
 function formatMath(text) {
   if(!text) return '';
-  return text
+  return safeHTML(text)
     .replace(/\^(\d+)/g, '<sup>$1</sup>')
     .replace(/sqrt\(([^)]+)\)/g, '√($1)')
     .replace(/\bsqrt\b/g, '√')
@@ -2148,7 +2670,7 @@ function renderSubjectGrid() {
     const data = snap.val()||{};
     grid.innerHTML = MCQ_SUBJECTS.map(s=>{
       const count = data[s.id] ? Object.keys(data[s.id]).length : 0;
-      return `<div class="subj-card fade" onclick="selectSubject('${s.id}','${s.name}')">
+      return `<div class="subj-card fade" style="--subj:${s.color}" onclick="selectSubject('${s.id}','${s.name}')">
         <div class="sc-icon">${s.icon}</div>
         <div class="sc-name">${s.name}</div>
         <div class="sc-count">${count} MCQs</div>
@@ -2166,7 +2688,7 @@ function selectSubject(subjectId, subjectName) {
   mcqState.currentPage = 1;
   document.getElementById('mcq-subject-select').style.display='none';
   document.getElementById('mcq-content').style.display='block';
-  document.getElementById('mcq-subject-title').textContent = MCQ_SUBJECTS.find(s=>s.id===subjectId)?.icon+' '+subjectName;
+  const _subj=MCQ_SUBJECTS.find(s=>s.id===subjectId); const _t=document.getElementById('mcq-subject-title'); _t.textContent=(_subj?_subj.icon+' ':'')+subjectName; _t.style.setProperty('--subj',_subj?_subj.color:'#38BDF8');
   loadMCQPage();
 }
 
@@ -2179,12 +2701,34 @@ function backToSubjects() {
   renderSubjectGrid();
 }
 
+
+// ── YOUTUBE SOLUTION BUTTON ──
+function youtubeVideoId(url){
+  if(!url) return '';
+  const m=String(url).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:'';
+}
+function mcqSolutionLink(m){
+  return (m&&(m.youtubeLink||m.videoLink||m.youtube||m.solutionLink||m.videoUrl||(m._vq&&m._vq.youtubeLink)))||'';
+}
+function solutionButtonHTML(m){
+  const link=mcqSolutionLink(m);
+  if(!link||!/^https?:\/\//i.test(link)) return '';
+  const vid=youtubeVideoId(link);
+  const thumb=vid?`<img src="https://img.youtube.com/vi/${vid}/hqdefault.jpg" alt="YouTube solution video thumbnail" loading="lazy" onerror="this.style.display='none'">`:'';
+  return `<div class="solution-wrap"><a class="solution-btn" href="${safeHTML(link)}" target="_blank" rel="noopener noreferrer" aria-label="Watch MCQ solution video on YouTube">${thumb}<span class="sol-play">▶</span><span class="sol-text">Solution<small>Watch explanation on YouTube</small></span></a></div>`;
+}
+
 // ── LOAD MCQ PAGE ──
 function loadMCQPage() {
   if(!db||!mcqState.subject) return;
-  db.ref('mcqBank/'+mcqState.subject).orderByChild('approved').equalTo(true).once('value').then(snap=>{
+  Promise.all([
+    db.ref('mcqBank/'+mcqState.subject).orderByChild('approved').equalTo(true).once('value'),
+    db.ref('videoQueue').once('value').catch(()=>null)
+  ]).then(([snap,vqSnap])=>{
     const data = snap.val()||{};
-    mcqState.allMCQs = Object.values(data).filter(m=>m.approved);
+    const vq = (vqSnap&&vqSnap.val())||{};
+    mcqState.allMCQs = Object.entries(data).filter(([,m])=>m&&m.approved).map(([id,m])=>({...m,_id:id,_vq:vq[mcqState.subject+'__'+id]||null}));
     mcqState.totalPages = Math.max(1, Math.ceil(mcqState.allMCQs.length/MCQ_PER_PAGE));
     document.getElementById('mcqPageCurrent').textContent = mcqState.currentPage;
     document.getElementById('mcqPageTotal').textContent = mcqState.totalPages;
@@ -2216,6 +2760,7 @@ function renderMCQList() {
       <div class="mcq-ans-area" id="ans-${globalNum}">
         <div class="mcq-ans-label">✅ Correct Answer: ${m.correct}</div>
         ${m.description?`<div class="mcq-desc">${formatMath(m.description)}</div>`:''}
+        ${solutionButtonHTML(m)}
       </div>
     </div>`;
   }).join('');
@@ -2322,6 +2867,7 @@ function renderQuizQuestion() {
   document.getElementById('quizProgressFill').style.width = `${((cur+1)/total)*100}%`;
   document.getElementById('quizQuestion').innerHTML = formatMath(q.question);
   document.getElementById('quizAnsArea').style.display='none';
+  const qs=document.getElementById('quizSolution'); if(qs) qs.innerHTML='';
   document.getElementById('quizNextBtn').style.display='none';
   mcqState.quiz.answered = false;
   const opts = ['A','B','C','D'];
@@ -2347,8 +2893,9 @@ function answerQuiz(chosen, correct) {
   if(chosen===correct) mcqState.quiz.score++;
   // Show description
   const q = mcqState.quiz.questions[mcqState.quiz.current];
-  if(q.description){
-    document.getElementById('quizDesc').innerHTML = '📖 '+formatMath(q.description);
+  document.getElementById('quizDesc').innerHTML = q.description ? ' '+formatMath(q.description) : '';
+  document.getElementById('quizSolution').innerHTML = solutionButtonHTML(q);
+  if(q.description || mcqSolutionLink(q)){
     document.getElementById('quizAnsArea').style.display='block';
   }
   document.getElementById('quizNextBtn').style.display='block';
@@ -2399,9 +2946,9 @@ function endQuiz() {
   document.getElementById('quiz-result-screen').style.display='block';
   document.getElementById('quizFinalScore').textContent = `${score}/${total}`;
   document.getElementById('quizResultSubject').textContent = mcqState.subjectName+' — Page '+mcqState.currentPage;
-  const msgs = pct>=90?'🏆 Excellent! Outstanding result!':pct>=70?'👍 Great result! Keep pushing.':pct>=50?'📚 Not bad. Try again!':"💪 Don't give up — keep practicing!";
+  const msgs = pct>=90?' Excellent! Outstanding result!':pct>=70?' Great result! Keep pushing.':pct>=50?' Not bad. Try again!':" Don't give up — keep practicing!";
   document.getElementById('quizResultMsg').textContent = msgs;
-  document.getElementById('quizResultEmoji').textContent = pct>=90?'🏆':pct>=70?'🎓':pct>=50?'📚':'💪';
+  document.getElementById('quizResultEmoji').textContent = pct>=90?'':pct>=70?'':pct>=50?'':'';
   // Show history
   const hist = JSON.parse(localStorage.getItem(histKey+'_all')||'[]');
   if(hist.length>1){
@@ -2462,7 +3009,7 @@ function shareQuizResult() {
   const score = mcqState.quiz.score;
   const total = mcqState.quiz.questions.length;
   const pct = Math.round((score/total)*100);
-  const text = `🎓 Manzil-e-Kamyabi MCQ Quiz Result!\n📚 Subject: ${mcqState.subjectName}\n📄 Page: ${mcqState.currentPage}\n✅ Score: ${score}/${total} (${pct}%)\n\nJoin us: https://manzil-e-kamyabi.netlify.app`;
+  const text = ` Manzil-e-Kamyabi MCQ Quiz Result!\n Subject: ${mcqState.subjectName}\n Page: ${mcqState.currentPage}\n✅ Score: ${score}/${total} (${pct}%)\n\nJoin us: https://manzil-e-kamyabi.netlify.app`;
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
 
@@ -2486,12 +3033,12 @@ function loadMCQRanking(period) {
     const body = document.getElementById('mcqRankBody');
     if(!body) return;
     if(!entries.length){body.innerHTML='<div style="text-align:center;padding:2rem;color:rgba(255,255,255,.3);font-size:0.78rem;">No data yet. Take a quiz to appear on the ranking!</div>';return;}
-    const badges = ['🥇','🥈','🥉'];
+    const badges = ['','',''];
     const badgeColors = [['#FFD700','rgba(255,215,0,.1)'],['#C0C0C0','rgba(192,192,192,.1)'],['#CD7F32','rgba(205,127,50,.1)']];
     body.innerHTML = entries.map((e,i)=>`
       <div class="rank-row" style="${i<3?`background:${badgeColors[i]?.[1]||'transparent'}`:''}">
         <div class="rank-pos ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${i<3?badges[i]:i+1}</div>
-        <div class="rank-name">${e.name||'—'}<div style="font-size:.65rem;color:rgba(255,255,255,.3);">${e.quizzes||1} quiz${(e.quizzes||1)>1?'zes':''}</div></div>
+        <div class="rank-name">${safeHTML(e.name||'—')}<div style="font-size:.65rem;color:rgba(255,255,255,.3);">${e.quizzes||1} quiz${(e.quizzes||1)>1?'zes':''}</div></div>
         <div class="rank-pts">${e.points||0}</div>
         <div><span class="rank-badge" style="background:${i<3?badgeColors[i]?.[1]:'rgba(255,255,255,.05)'};color:${i===0?'#FFD700':i===1?'#C0C0C0':i===2?'#CD7F32':'rgba(255,255,255,.4)'};">${i===0?'Champion':i===1?'Top 2%':i===2?'Rising':i<10?'Top 10':'Active'}</span></div>
       </div>`).join('');
@@ -2520,7 +3067,7 @@ function submitUserMCQ() {
   const description = document.getElementById('subDesc').value.trim();
   const msg = document.getElementById('subMsg');
   if(!name||!subject||!question||!optA||!optB||!optC||!optD){
-    msg.innerHTML='<span style="color:#EF4444;">⚠️ Please fill in all required fields!</span>';return;
+    msg.innerHTML='<span style="color:#EF4444;">⚠ Please fill in all required fields!</span>';return;
   }
   const data = {name,subject,question,optA,optB,optC,optD,correct,description,approved:false,submittedAt:Date.now()};
   db.ref('mcqPending').push(data).then(()=>{
@@ -2528,7 +3075,7 @@ function submitUserMCQ() {
     ['subName','subQuestion','subA','subB','subC','subD','subDesc'].forEach(id=>document.getElementById(id).value='');
     document.getElementById('subSubject').value='';
     document.getElementById('subCorrect').value='A';
-  }).catch(e=>{msg.innerHTML='<span style="color:#EF4444;">Error: '+e.message+'</span>';});
+  }).catch(e=>{msg.innerHTML='<span style="color:#EF4444;">Error: '+safeHTML(e.message)+'</span>';});
 }
 
 // ── INIT ──
@@ -2576,7 +3123,7 @@ function closeCalcModalBtn() {
   document.getElementById('calcModal').classList.remove('open');
 }
 function calcInsert(symbol) {
-  if(!calcTargetField) { showToast('⚠️ Tap a field first'); return; }
+  if(!calcTargetField) { showToast('⚠ Tap a field first'); return; }
   const el = document.getElementById(calcTargetField);
   if(!el) return;
   const pos = (calcCursorPos !== null) ? calcCursorPos : el.value.length;
@@ -2639,7 +3186,7 @@ async function loadCompetitionsList() {
     const snap = await db.ref('competitions').once('value');
     const data = snap.val();
     if(!data){
-      el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">🏆</div><div class="es-title">No competitions available yet</div><div class="es-sub">New competitions coming soon!</div></div>`;
+      el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon"></div><div class="es-title">No competitions available yet</div><div class="es-sub">New competitions coming soon!</div></div>`;
       return;
     }
     const now = Date.now();
@@ -2651,7 +3198,7 @@ async function loadCompetitionsList() {
     }).sort((a,b)=>a[1].startTime-b[1].startTime);
 
     if(!upcoming.length){
-      el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">🏆</div><div class="es-title">No competitions available yet</div><div class="es-sub">New competitions coming soon!</div></div>`;
+      el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon"></div><div class="es-title">No competitions available yet</div><div class="es-sub">New competitions coming soon!</div></div>`;
       return;
     }
 
@@ -2664,14 +3211,14 @@ async function loadCompetitionsList() {
           <span style="width:8px;height:8px;border-radius:50%;background:${isLive?'#EF4444':'#F5B800'};${isLive?'animation:blink 1s infinite;':''}display:inline-block;"></span>
           <span style="font-size:.65rem;font-weight:800;color:${isLive?'#EF4444':'#F5B800'};text-transform:uppercase;letter-spacing:.08em;">${isLive?'Live Now':'Starts '+startStr}</span>
         </div>
-        <h3 style="font-family:var(--font-d);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem;">${c.title}</h3>
-        <p style="color:rgba(255,255,255,.5);font-size:0.78rem;margin-bottom:.9rem;">${c.description||`${qCount} questions — everyone at the same time`}</p>
+        <h3 style="font-family:var(--font-d);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem;">${safeHTML(c.title||'')}</h3>
+        <p style="color:rgba(255,255,255,.5);font-size:0.78rem;margin-bottom:.9rem;">${safeHTML(c.description||(qCount+' questions — everyone at the same time'))}</p>
         <a href="competition.html?id=${id}" class="btn btn-gold" style="display:block;text-align:center;text-decoration:none;">${isLive?'Join Now →':'Join Waiting Room →'}</a>
       </div>`;
     }).join('');
   }catch(e){
     console.error('Competitions load failed:', e);
-    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">⚠️</div><div class="es-title">Couldn't load</div><div class="es-sub">Check your internet and refresh.</div></div>`;
+    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="es-icon">⚠</div><div class="es-title">Couldn't load</div><div class="es-sub">Check your internet and refresh.</div></div>`;
   }
 }
 
@@ -2692,33 +3239,6 @@ async function loadAboutSection() {
     document.getElementById('aboutBodyText').textContent = about.body;
     document.getElementById('about').style.display = 'block';
   }catch(e){ console.error('About load failed:', e); }
-}
-
-// ══ TESTIMONIALS ══
-async function loadTestimonials() {
-  if(!db) return;
-  const el = document.getElementById('testiGrid');
-  try{
-    const snap = await db.ref('testimonials').once('value');
-    const data = snap.val();
-    if(!data) return; // stays hidden if none added yet
-    const rows = Object.values(data).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    el.innerHTML = rows.map(t=>{
-      const initial = (t.name||'?').trim().charAt(0).toUpperCase();
-      return `<div class="testi-card fade">
-        <div class="testi-stars">${'⭐'.repeat(t.rating||5)}</div>
-        <p class="testi-text">"${safeHTML(t.text)}"</p>
-        <div class="testi-foot">
-          <div class="testi-avatar">${initial}</div>
-          <div>
-            <div class="testi-name">${safeHTML(t.name)}</div>
-            <div class="testi-role">${safeHTML(t.role||'')}</div>
-          </div>
-        </div>
-      </div>`;
-    }).join('');
-    document.getElementById('testimonials').style.display = 'block';
-  }catch(e){ console.error('Testimonials load failed:', e); }
 }
 
 // ══ FAQ ══
@@ -2795,27 +3315,27 @@ function performSearch(query) {
     const matchedMcqs = SEARCH_INDEX.mcqs.filter(m=> m.question.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q)).slice(0,5);
 
     if(!matchedTests.length && !matchedPapers.length && !matchedMcqs.length){
-      el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon">🔍</div><div class="es-title">No results for "${safeHTML(query)}"</div><div class="es-sub">Try a different keyword.</div></div>`;
+      el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon"></div><div class="es-title">No results for "${safeHTML(query)}"</div><div class="es-sub">Try a different keyword.</div></div>`;
       return;
     }
 
     let html = '';
     if(matchedTests.length){
-      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .5rem;">📝 Tests</div>`;
+      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .5rem;"> Tests</div>`;
       html += matchedTests.map(t=>`<a href="test.html?id=${t.id}" style="display:block;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--border);margin-bottom:.5rem;text-decoration:none;color:inherit;">
         <div style="font-weight:600;font-size:0.875rem;color:var(--text);">${safeHTML(t.title)}</div>
         ${t.subject?`<div style="font-size:0.78rem;color:var(--muted);">${safeHTML(t.subject)}</div>`:''}
       </a>`).join('');
     }
     if(matchedPapers.length){
-      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .5rem;">📄 Papers</div>`;
+      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .5rem;"> Papers</div>`;
       html += matchedPapers.map(p=>`<a href="${p.link||'#resources'}" target="${p.link?'_blank':'_self'}" rel="noopener" style="display:block;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--border);margin-bottom:.5rem;text-decoration:none;color:inherit;">
         <div style="font-weight:600;font-size:0.875rem;color:var(--text);">${safeHTML(p.name)}</div>
         <div style="font-size:0.78rem;color:var(--muted);">${safeHTML(p.uni)}${p.year?' — '+safeHTML(p.year):''}</div>
       </a>`).join('');
     }
     if(matchedMcqs.length){
-      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .5rem;">🧠 MCQs</div>`;
+      html += `<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.5rem 0 .5rem;"> MCQs</div>`;
       html += matchedMcqs.map(m=>`<div onclick="closeModal('searchModal');goSection('mcqbank');" style="cursor:pointer;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--border);margin-bottom:.5rem;">
         <div style="font-weight:600;font-size:0.875rem;color:var(--text);">${safeHTML(m.question)}</div>
         <div style="font-size:0.78rem;color:var(--muted);">${safeHTML(m.subject)}</div>
@@ -2826,7 +3346,13 @@ function performSearch(query) {
 }
 function safeHTML(text){
   if(text===undefined||text===null) return '';
-  return String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function escHtml(text){ return safeHTML(text); }
+function safeUrl(url){
+  const u=String(url||'').trim();
+  if(/^https:\/\//i.test(u)||/^\/(?!\/)/.test(u)||/^[a-z0-9._-]+\.html(\?|#|$)/i.test(u)) return safeHTML(u);
+  return '#';
 }
 
 function checkLiveTests() {
@@ -2852,10 +3378,10 @@ function checkLiveTests() {
             <span style="width:8px;height:8px;border-radius:50%;background:#EF4444;animation:blink 1s infinite;display:inline-block;"></span>
             <span style="font-size:.65rem;font-weight:800;color:#EF4444;text-transform:uppercase;letter-spacing:.08em;">Live Now</span>
           </div>
-          <h3 style="font-family:var(--font-d);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem;">${t.title||'Live Test'}</h3>
-          <p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:.35rem;">${t.detail||''}</p>
-          ${t.timeInfo?`<p style="font-size:0.78rem;color:var(--gold);margin-bottom:1rem;">⏰ ${t.timeInfo}</p>`:'<div style="height:.5rem;"></div>'}
-          <a href="${t.link||'/test.html?id='+lid}" class="btn btn-gold btn-sm">Join Test →</a>
+          <h3 style="font-family:var(--font-d);font-size:1rem;font-weight:700;color:#fff;margin-bottom:.4rem;">${safeHTML(t.title||'Live Test')}</h3>
+          <p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:.35rem;">${safeHTML(t.detail||'')}</p>
+          ${t.timeInfo?`<p style="font-size:0.78rem;color:var(--gold);margin-bottom:1rem;">⏰ ${safeHTML(t.timeInfo)}</p>`:'<div style="height:.5rem;"></div>'}
+          <a href="${safeUrl(t.link||'/test.html?id='+lid)}" class="btn btn-gold btn-sm">Join Test →</a>
         </div>`).join('');
     }
   }).catch(e=>console.error(e));
@@ -2887,7 +3413,7 @@ function renderUnis(){
       </div>
       <h3>${u.name}</h3>
       <p>${u.desc}</p>
-      <div class="uni-info">${u.info.map(i=>`<div class="ui-row">📌 ${i}</div>`).join('')}</div>
+      <div class="uni-info">${u.info.map(i=>`<div class="ui-row"> ${i}</div>`).join('')}</div>
     </div>`).join('');
 }
 
@@ -2970,7 +3496,7 @@ function renderUnis(){
 
 <script>
 (function(){
-  var VIEWS={home:['home','about','testimonials'],updates:['announcements','results-board'],resources:['resources'],mcq:['mcqbank'],tests:['tests'],progress:['progress'],service:['create-quiz'],contact:['faq','contact']};
+  var VIEWS={home:['home','featBar','about','trust','premium','services','books','siteFooter'],updates:['announcements','results-board'],resources:['resources'],mcq:['mcqbank'],tests:['tests'],progress:['progress'],service:['create-quiz'],contact:['faq','contact']};
   var BN={home:'bn-home',updates:'bn-updates',mcq:'bn-mcq',tests:'bn-tests',progress:'bn-progress',service:'bn-service',contact:'bn-contact'};
   var OF={}; Object.keys(VIEWS).forEach(function(v){VIEWS[v].forEach(function(id){OF[id]=v;});});
   var cur=null;
@@ -3005,6 +3531,77 @@ function renderUnis(){
   function route(){var id=(location.hash||'#home').slice(1); if(!go(id,false)) show('home');}
   window.addEventListener('popstate',route);
   try{route();}catch(err){console.error(err);}finally{document.documentElement.classList.remove('vw-pending');}
+})();
+</script>
+
+<div id="policyModal" style="display:none;position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:1rem">
+<div style="background:#10233f;color:#EAF1FF;border:1px solid rgba(245,184,0,.35);max-width:640px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:2rem">
+<button onclick="document.getElementById('policyModal').style.display='none'" style="float:right;border:0;background:#F1F5F9;border-radius:50%;width:34px;height:34px;cursor:pointer">✕</button>
+<h2 id="policyTitle"></h2><div id="policyBody" style="line-height:1.75"></div></div></div>
+<script>
+function filterCards(q,id){q=(q||'').toLowerCase();document.querySelectorAll('#'+id+' > *').forEach(c=>{c.style.display=c.textContent.toLowerCase().includes(q)?'':'none'})}
+const MK_I18N={en:{home:'Home',mcq:'MCQ Bank',progress:'Progress',contact:'Contact',premium:'Premium',startTest:'Start Free Test →',trust:'Why Students Trust Manzil-e-Kamyabi',premiumH:'Premium Membership'},ur:{home:'ہوم',mcq:'ایم سی کیو بینک',progress:'پروگریس',contact:'رابطہ',premium:'پریمیم',startTest:'مفت ٹیسٹ شروع کریں ←',trust:'طلبہ منزلِ کامیابی پر کیوں اعتماد کرتے ہیں',premiumH:'پریمیم ممبرشپ'}};
+function toggleLang(){let cur=localStorage.getItem('mk_lang')==='ur'?'en':'ur';localStorage.setItem('mk_lang',cur);applyLang(cur)}
+const MK_EN_PHRASES=[
+["Neeche button dabayein — sirf usi qisam ki updates nazar aayengi.","Tap a button below — only updates of that type will be shown."],
+["Past Papers aur University Guide — all in one place.","Past Papers and University Guide — all in one place."],
+["Past papers chahiye ya university ki maloomat — ek button chunein.","Choose past papers or university information — tap one button."],
+["MCQ Bank — Kya Karna Hai?","MCQ Bank — What Would You Like to Do?"],
+["MCQs practice karein, ranking dekhein, ya apna MCQ bhejein.","Practice MCQs, view the ranking, or submit your own MCQ."],
+["MCQ Ranking — Time Chunein","MCQ Ranking — Choose a Time Period"],
+["Daily quiz ke points par top students ki ranking.","Top students ranked by daily quiz points."],
+["Practice mock test, live test, ya competition — ek chunein.","Choose a practice mock test, live test, or competition."],
+["Test aur competition ke results par top students. Time chunein:","Top students based on test and competition results. Choose a time period:"],
+["Ye aap ki apni progress hai — test dene ke baad yahan result aayega.","This is your personal progress — your result will appear here after you take a test."],
+["Abhi aap ne koi test nahi diya, is liye numbers 0 hain.","You have not taken a test yet, so the numbers are 0."],
+["Start Test — Pehla Test Dein","Start Test — Take Your First Test"],
+["Past papers, MCQs, mock tests, live competitions aur university guidance — sab ek hi jagah.","Past papers, MCQs, mock tests, live competitions and university guidance — all in one place."],
+["QUEST, MUET, MDCAT, IBA aur doosri universities ke pattern ke mutabiq tayyari.","Preparation matched to the patterns of QUEST, MUET, MDCAT, IBA and other universities."],
+["Mock test dete hi score, ranking aur weak topics ka pata chal jata hai.","See your score, ranking and weak topics as soon as you finish a mock test."],
+["Doosre students ke saath compete karein aur leaderboard par apna naam dekhein.","Compete with other students and see your name on the leaderboard."],
+["Students ke liye faiday","Benefits for Students"],
+["Past papers ek hi jagah","Past papers in one place"],
+["Instant result aur ranking","Instant results and ranking"],
+["Free features hamesha free rahenge. Premium se extra mock tests, solved past papers aur detailed results milenge.","Free features will always stay free. Premium gives you extra mock tests, solved past papers and detailed results."],
+["Sab Free features","All Free features"],["Sab Premium features","All Premium features"],
+["subscribe karne ke liye WhatsApp par contact karein, payment details wahi confirm hongi.","contact us on WhatsApp to subscribe; payment details will be confirmed there."],
+["Apni academy, class ya WhatsApp group ke liye professional online quiz banwayein — result aur ranking ke saath.","Get a professional online quiz made for your academy, class or WhatsApp group — with results and ranking."],
+["Entry test se pehle 2–4 haftay ka focused crash course: live/recorded lectures, daily MCQs aur mock tests.","A focused 2–4 week crash course before the entry test: live/recorded lectures, daily MCQs and mock tests."],
+["Dates jald announce hongi","Dates will be announced soon"],
+["dates aur fees ke liye WhatsApp group join karein.","join the WhatsApp group for dates and fees."],
+["WhatsApp Group Join Karein","Join WhatsApp Group"],
+["Academies aur bookshops apna banner/announcement yahan laga sakti hain — hazaron students tak pohanch.","Academies and bookshops can place their banner or announcement here — reaching thousands of students."],
+["Advertise Karein","Advertise Now"],
+["Weekly competitions mein hissa lein, top rankers ko prizes aur recognition milega. Rules competition page par saaf likhe hain.","Take part in weekly competitions; top rankers receive prizes and recognition. The rules are clearly listed on the competition page."],
+["din — roz practice karein aur streak barhayein!","days — practice daily and grow your streak!"],
+["Choose a subject:","Choose a subject:"]
+];
+let MK_LANG='en';const MK_ORIGINAL=new WeakMap();
+function mkTranslateNode(root,l){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.parentElement&&n.parentElement.tagName;return (t==='SCRIPT'||t==='STYLE')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{if(!MK_ORIGINAL.has(n))MK_ORIGINAL.set(n,n.nodeValue);let v=MK_ORIGINAL.get(n);
+  if(l==='en'){MK_EN_PHRASES.forEach(([a,b])=>{v=v.split(a).join(b)})}
+  if(n.nodeValue!==v)n.nodeValue=v;});
+}
+function applyLang(l){MK_LANG=l;document.querySelectorAll('[data-i18n]').forEach(e=>{let k=e.getAttribute('data-i18n');if(MK_I18N[l]&&MK_I18N[l][k])e.textContent=MK_I18N[l][k]});mkTranslateNode(document.body,l);document.documentElement.lang=l==='ur'?'ur':'en';const lb=document.getElementById('langBtn');if(lb)lb.textContent=l==='ur'?'English':'اردو'}
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mkTranslateNode(n,MK_LANG);else if(n.nodeType===3&&n.parentElement)mkTranslateNode(n.parentElement,MK_LANG)}))}).observe(document.body,{childList:true,subtree:true});
+const MK_POLICIES={about:['About Manzil-e-Kamyabi','Manzil-e-Kamyabi Pakistan ke students ke liye entry-test preparation platform hai: past papers, MCQs, mock tests, competitions aur university guidance. Admin: Ahmed Jamali.'],privacy:['Privacy Policy','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi Pakistan ke students ke liye entry-test preparation platform hai. Ye policy batati hai ke hum konsi maloomat lete hain aur kaise istemal karte hain.</p><p><b>1. Maloomat jo hum lete hain:</b> Jab aap test, quiz ya competition mein hissa lete hain to aap ka naam, WhatsApp number (agar aap dein), score, ranking aur jawab save ho sakte hain. MCQ submit karne par aap ka bheja gaya sawal aur naam save hota hai. Contact form se bheja gaya naam, number aur message bhi save hota hai.</p><p><b>2. Maloomat ka istemal:</b> Ye maloomat sirf result, ranking, leaderboard, progress tracking aur aap ke sawal ka jawab dene ke liye istemal hoti hai. Hum aap ka data kisi teesri party ko farokht nahi karte.</p><p><b>3. Firebase:</b> Website ka data Google Firebase (Realtime Database aur Authentication) par store hota hai. Firebase apni privacy policy ke mutabiq data process karta hai.</p><p><b>4. Cookies aur local storage:</b> Website aap ki language pasand, daily streak aur progress yaad rakhne ke liye browser ki local storage istemal karti hai. Aap browser settings se ye data kabhi bhi delete kar sakte hain.</p><p><b>5. Google AdSense:</b> Mustaqbil mein website par Google AdSense ke ads lag sakte hain. Google aur us ke partners cookies istemal kar ke aap ki dilchaspi ke mutabiq ads dikha sakte hain. Aap Google Ads Settings (adssettings.google.com) se personalized ads band kar sakte hain.</p><p><b>6. Bachon ki privacy:</b> Ye website students ke liye hai; 13 saal se kam umar bachay walidain ki ijazat se istemal karein.</p><p><b>7. Aap ke huqooq:</b> Aap apna data dekhne, theek karwane ya delete karwane ke liye WhatsApp par rabta kar sakte hain. Hum munasib waqt mein jawab denge.</p><p><b>8. Rabta:</b> Privacy se mutaliq sawal ke liye WhatsApp par rabta karein: 03073179891 (Admin: Ahmed Jamali).</p><p><b>9. Tabdeeli:</b> Ye policy waqt ke saath update ho sakti hai; nayi policy isi page par lagayi jayegi.</p>'],terms:['Terms of Use','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi istemal karne se aap in sharaait se ittefaq karte hain.</p><p><b>1. Taleemi maqsad:</b> Website ka tamam content (past papers, MCQs, mock tests, videos) sirf taleemi tayyari ke liye hai. Content ko baghair ijazat copy kar ke farokht karna mana hai.</p><p><b>2. Durustgi:</b> Hum jawab aur maloomat durust rakhne ki poori koshish karte hain, lekin kisi ghalti ki surat mein university ke official syllabus/announcement ko hi final samjha jaye.</p><p><b>3. Premium membership:</b> Premium Monthly Rs. 299 aur Full Season Rs. 999 hai. Payment JazzCash/Easypaisa se WhatsApp par confirm kar ke ki jati hai. Payment confirm honay ke baad premium access diya jata hai; ghalat payment ki surat mein admin se rabta karein.</p><p><b>4. Competitions:</b> Har competition ke rules usi page par diye jate hain. Ghalat tareeqay (cheating, fake naam, score change karna) par result cancel ho sakta hai.</p><p><b>5. User content:</b> Jo MCQ ya material aap submit karte hain, woh admin ki approval ke baad publish hota hai. Ghalat ya copyright wala content reject/delete ho sakta hai.</p><p><b>6. Account aur istemal:</b> Website ka ghalat istemal (spam, system ko nuqsan pohanchana, doosron ka data lena) mana hai; aisa karne par access band ho sakta hai.</p><p><b>7. Rabta:</b> Sawal ya shikayat ke liye WhatsApp: 03073179891 (Admin: Ahmed Jamali).</p>']};
+const MK_POLICIES_EN={about:['About Manzil-e-Kamyabi','Manzil-e-Kamyabi is an entry-test preparation platform for students in Pakistan: past papers, MCQs, mock tests, competitions and university guidance. Admin: Ahmed Jamali.'],privacy:['Privacy Policy','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi is an entry-test preparation platform for students in Pakistan. This policy explains what information we collect and how we use it.</p><p><b>1. Information we collect:</b> When you take a test, quiz or competition, your name, WhatsApp number (if you provide it), score, ranking and answers may be saved. When you submit an MCQ, your question and name are saved. The contact form saves your name, number and message.</p><p><b>2. How we use it:</b> Only for results, rankings, leaderboards, progress tracking and replying to you. We do not sell your data to third parties.</p><p><b>3. Firebase:</b> Website data is stored on Google Firebase (Realtime Database and Authentication), processed under Firebase privacy policy.</p><p><b>4. Cookies and local storage:</b> We use browser local storage to remember your language, daily streak and progress. You can delete this data anytime in browser settings.</p><p><b>5. Google AdSense:</b> Ads may be shown in future. Google and its partners may use cookies to show relevant ads; manage this in Google Ads Settings (adssettings.google.com).</p><p><b>6. Children:</b> Students under 13 should use this website with parental permission.</p><p><b>7. Your rights:</b> Contact us on WhatsApp to view, correct or delete your data.</p><p><b>8. Contact:</b> WhatsApp: 03073179891 (Admin: Ahmed Jamali).</p><p><b>9. Changes:</b> Updates to this policy will be posted on this page.</p>'],terms:['Terms of Use','<p><b>Last updated: December 2026.</b> By using Manzil-e-Kamyabi you agree to these terms.</p><p><b>1. Educational use:</b> All content (past papers, MCQs, mock tests, videos) is for study preparation only. Copying and selling it without permission is not allowed.</p><p><b>2. Accuracy:</b> We try to keep answers and information correct, but the official university syllabus/announcement is final if there is any difference.</p><p><b>3. Premium membership:</b> Premium Monthly is Rs. 299 and Full Season is Rs. 999. Payment is confirmed on WhatsApp via JazzCash/Easypaisa; premium access is given after confirmation.</p><p><b>4. Competitions:</b> Rules are listed on each competition page. Cheating, fake names or changing scores may cancel a result.</p><p><b>5. User content:</b> Submitted MCQs/material are published after admin approval. Incorrect or copyrighted content may be rejected or deleted.</p><p><b>6. Misuse:</b> Spam, harming the system or accessing others data is not allowed and may block access.</p><p><b>7. Contact:</b> WhatsApp: 03073179891 (Admin: Ahmed Jamali).</p>']};
+function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!p)return;document.getElementById('policyTitle').textContent=p[0];document.getElementById('policyBody').innerHTML=p[1];document.getElementById('policyModal').style.display='flex'}
+(function(){try{applyLang(localStorage.getItem('mk_lang')||'en');let today=new Date().toDateString();let last=localStorage.getItem('mk_last');let streak=parseInt(localStorage.getItem('mk_streak')||'0');if(last!==today){let y=new Date(Date.now()-864e5).toDateString();streak=(last===y)?streak+1:1;localStorage.setItem('mk_streak',streak);localStorage.setItem('mk_last',today)}let el=document.getElementById('mkStreak');if(el)el.textContent=(localStorage.getItem('mk_lang')==='ur'?' Daily Streak: '+streak+' din — roz practice karein aur streak barhayein!':' Daily Streak: '+streak+' days — practice daily and grow your streak!')}catch(e){}})();
+</script>
+
+<script id="no-copy-protection-js">
+(function(){
+  function isEditable(el){
+    return !!(el && el.closest && el.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]'));
+  }
+  ['contextmenu','copy','cut','selectstart','dragstart'].forEach(function(evt){
+    document.addEventListener(evt,function(e){
+      if(!isEditable(e.target)) e.preventDefault();
+    },true);
+  });
 })();
 </script>
 </body>
