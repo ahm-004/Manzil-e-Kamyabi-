@@ -20,8 +20,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <style>
 :root{
   --navy:#0B1829;--navy2:#122240;--gold:#F5B800;--gold2:#FFD040;
@@ -570,7 +568,7 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
     <div class="e-icon">❌</div>
     <h2>Test Not Found</h2>
     <p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p>
-    <a href="https://wa.me/923073179891" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03073179891</a>
+    <a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a>
   </div>
 </div>
 
@@ -589,7 +587,7 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
       <div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div>
-      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03073179891</div>
+      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div>
     </div>
   </div>
 </div>
@@ -609,7 +607,7 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
       <div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
 
 Check the WhatsApp group for the next test announcement.</div>
-      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03073179891</div>
+      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div>
     </div>
   </div>
 </div>
@@ -629,7 +627,7 @@ Check the WhatsApp group for the next test announcement.</div>
       <div class="cover-msg" id="pausedMsg">Please wait — the test will resume automatically.
 
 Do not close this page.</div>
-      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03073179891</div>
+      <div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div>
     </div>
   </div>
 </div>
@@ -774,7 +772,6 @@ Do not close this page.</div>
       <div class="result-btns">
         <button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button>
         <button class="btn btn-wa btn-sm" onclick="shareWA()"> Share Result</button>
-        <button class="btn btn-gold btn-sm" onclick="downloadResultPDF()">⬇ Download PDF</button>
       </div>
     </div>
   </div>
@@ -926,12 +923,38 @@ window.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    // Quick localStorage check
-    if (testData.oneTimeOnly !== false && localStorage.getItem('mek_submitted_' + testId)) {
-      clearProgress();
-      document.getElementById('alreadyMsg').textContent = testData.msgSubmit || 'You have already taken this test. Each test can only be submitted once.';
-      showScreen('alreadyScreen');
-      return;
+    // One attempt only (default) — device check. Admin Allow Retake ON kare,
+    // is student ko Reset Attempt se ijazat de, ya result delete kar de
+    // to student dobara test de sakega.
+    var allowRetake = (testData.allowRetake === true || testData.oneTimeOnly === false);
+    if (!allowRetake && localStorage.getItem('mek_submitted_' + testId)) {
+      var savedKey = localStorage.getItem('mek_key_' + testId);
+      var stillExists = true, prevData = null;
+      if (savedKey) {
+        try {
+          var checks = await Promise.all([
+            db.ref('results/' + testId + '/' + savedKey).once('value'),
+            db.ref('retakeGrants/' + testId + '/' + savedKey).once('value').catch(()=>null)
+          ]);
+          var prevSnap = checks[0];
+          var hasGrant = !!(checks[1] && checks[1].exists());
+          stillExists = prevSnap.exists() && !hasGrant;
+          prevData = prevSnap.val();
+        } catch(e) { stillExists = true; }
+      }
+      if (stillExists && savedKey) {
+        clearProgress();
+        var prevScore = prevData && prevData.score !== undefined
+          ? prevData.score + '/' + prevData.total + ' (' + prevData.pct + '%)'
+          : localStorage.getItem('mek_score_' + testId);
+        document.getElementById('alreadyMsg').textContent = (testData.msgSubmit || 'You have already taken this test. Har student sirf ek dafa test de sakta hai.') + (prevScore ? ' Your previous score: ' + prevScore + '.' : '') + ' Dobara mauqa chahiye to admin se rabta karein.';
+        showScreen('alreadyScreen');
+        return;
+      }
+      // Admin ne result delete kiya ya Reset Attempt ijazat di — dobara mauqa.
+      // savedKey na ho to naam wala page dikhayein, startTest database check karega.
+      localStorage.removeItem('mek_submitted_' + testId);
+      localStorage.removeItem('mek_score_' + testId);
     }
 
     showNameScreen();
@@ -1049,12 +1072,21 @@ async function startTest() {
   // browser data or switching devices with the same details.
   studentKey = hashKey((studentName + '|' + studentPhone).toLowerCase().replace(/\s+/g,''));
 
-  if (testData.oneTimeOnly !== false) {
+  if (window.mkIdentifyVisitor) mkIdentifyVisitor(studentName, studentPhone);
+  {
     try {
-      const existing = await db.ref(`results/${testId}/${studentKey}`).once('value');
-      if (existing.exists()) {
+      const allowRetakeNow = (testData.allowRetake === true || testData.oneTimeOnly === false);
+      const [existing, grantSnap] = await Promise.all([
+        db.ref(`results/${testId}/${studentKey}`).once('value'),
+        db.ref(`retakeGrants/${testId}/${studentKey}`).once('value').catch(()=>null)
+      ]);
+      window._mkRetakeGrant = !!(grantSnap && grantSnap.exists());
+      if (existing.exists() && !allowRetakeNow && !window._mkRetakeGrant) {
+        const prev = existing.val() || {};
         localStorage.setItem('mek_submitted_'+testId,'1');
-        document.getElementById('alreadyMsg').textContent = testData.msgSubmit || 'You have already taken this test. Each test can only be submitted once.';
+        if (prev.score !== undefined) localStorage.setItem('mek_score_'+testId, prev.score + '/' + prev.total + ' (' + prev.pct + '%)');
+        localStorage.setItem('mek_key_'+testId, studentKey);
+        document.getElementById('alreadyMsg').textContent = (testData.msgSubmit || 'You have already taken this test. Har student sirf ek dafa test de sakta hai.') + (prev.score !== undefined ? ' Your previous score: ' + prev.score + '/' + prev.total + ' (' + prev.pct + '%).' : '') + ' Dobara mauqa chahiye to admin se rabta karein.';
         showScreen('alreadyScreen');
         return;
       }
@@ -1510,7 +1542,7 @@ async function submitTest() {
     tabSwitchLog: tabSwitchLog
   };
 
-  const oneTime = testData.oneTimeOnly !== false;
+  const oneTime = !(testData.allowRetake === true || testData.oneTimeOnly === false) && !window._mkRetakeGrant; // default one attempt; admin Allow Retake / Reset Attempt se dobara
   const key = studentKey || hashKey((studentName+'|'+studentPhone).toLowerCase().replace(/\s+/g,''));
 
   // Retry up to 3 times on network failure so a result is never silently lost
@@ -1534,13 +1566,19 @@ async function submitTest() {
         }
         submissionId = key;
       } else {
-        const ref = db.ref(`results/${testId}`).push();
-        await ref.set(resultPayload);
-        submissionId = ref.key;
-        privateKey = ref.key;
+        // Retake allowed: naya result usi student key par purane ki jagah
+        await db.ref(`results/${testId}/${key}`).set(resultPayload);
+        submissionId = key;
+        privateKey = key;
+        if (window._mkRetakeGrant) {
+          try { await db.ref(`retakeGrants/${testId}/${key}`).remove(); } catch(e) { console.error(e); }
+          window._mkRetakeGrant = false;
+        }
       }
       saved = true;
       localStorage.setItem('mek_submitted_'+testId,'1');
+      localStorage.setItem('mek_score_'+testId, score + '/' + total + ' (' + pct + '%)');
+      localStorage.setItem('mek_key_'+testId, key);
       clearProgress();
     } catch(e) {
       lastErr = e;
@@ -1601,7 +1639,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
   }
 
   const tryAgainBtn = document.getElementById('tryAgainBtn');
-  if (tryAgainBtn) tryAgainBtn.style.display = (testData.oneTimeOnly !== false) ? 'none' : 'inline-flex';
+  if (tryAgainBtn) tryAgainBtn.style.display = (testData.allowRetake === true || testData.oneTimeOnly === false) ? '' : 'none'; // Try Again sirf Allow Retake ON ho to
 
   const reviewBtn = document.getElementById('reviewToggleBtn');
   if(reviewBtn) reviewBtn.textContent = ' Show Answer Review';
@@ -1688,150 +1726,6 @@ function stripHtmlForPDF(str) {
     .trim();
 }
 
-function downloadResultPDF() {
-  if(!lastResultData || !testData) { showToast('Result data not ready yet.'); return; }
-  if(!window.jspdf) { showToast('PDF library loading... try again in a moment.'); return; }
-
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({unit:'pt',format:'a4'});
-  const pageW = doc.internal.pageSize.getWidth();
-  const gold=[245,184,0], navy=[6,14,26], green=[16,185,129], red=[239,68,68], gray=[110,120,140];
-  const { score,total,pct,pass,correct,wrong,skipped,time } = lastResultData;
-
-  // ── Header band ──
-  doc.setFillColor(...navy);
-  doc.rect(0,0,pageW,90,'F');
-  doc.setFillColor(...gold);
-  doc.roundedRect(40,22,46,46,8,8,'F');
-  doc.setTextColor(...navy);
-  doc.setFont('helvetica','bold'); doc.setFontSize(20);
-  doc.text('M', 63, 53, {align:'center'});
-  doc.setTextColor(255,255,255);
-  doc.setFont('helvetica','bold'); doc.setFontSize(16);
-  doc.text('Manzil-e-Kamyabi', 100, 42);
-  doc.setTextColor(...gold);
-  doc.setFont('helvetica','normal'); doc.setFontSize(9);
-  doc.text('Student Test Result', 100, 58);
-  doc.setTextColor(255,255,255);
-  doc.setFontSize(8);
-  doc.text(new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), pageW-40, 42, {align:'right'});
-  doc.text('Conducted by: Ahmed Jamali', pageW-40, 55, {align:'right'});
-
-  let y = 125;
-  // ── Student Info Card ──
-  doc.setFillColor(247,248,250);
-  doc.roundedRect(40, y, pageW-80, 70, 8, 8, 'F');
-  doc.setTextColor(...gray); doc.setFont('helvetica','normal'); doc.setFontSize(8);
-  doc.text('STUDENT NAME', 56, y+18);
-  doc.text('TEST', 56, y+42);
-  doc.text('SUBMITTED ON', pageW/2+10, y+18);
-  doc.text('TIME TAKEN', pageW/2+10, y+42);
-  doc.setTextColor(20,20,30); doc.setFont('helvetica','bold'); doc.setFontSize(11);
-  doc.text(doc.splitTextToSize(stripHtmlForPDF(studentName)||'Anonymous', pageW/2-70)[0]||'Anonymous', 56, y+30);
-  doc.text(doc.splitTextToSize(stripHtmlForPDF(testData.title)||'—', pageW/2-70)[0]||'—', 56, y+54);
-  doc.setFont('helvetica','normal'); doc.setFontSize(10);
-  doc.text(new Date().toLocaleString('en-GB'), pageW/2+10, y+30);
-  doc.text(time||'—', pageW/2+10, y+54);
-  y += 95;
-
-  // ── Score box ──
-  const boxColor = pass?green:red;
-  doc.setDrawColor(...boxColor);
-  doc.setFillColor(pass?245:255, pass?250:241, pass?248:241);
-  doc.roundedRect(40, y, pageW-80, 60, 8, 8, 'FD');
-
-  // Score (left side) — stacked score + percentage so it never collides
-  // with the PASS/FAIL badge on the right, even for long numbers (e.g. 9/102).
-  doc.setTextColor(...navy); doc.setFont('helvetica','bold'); doc.setFontSize(20);
-  doc.text(`${score} / ${total}`, 56, y+28);
-  doc.setFontSize(9); doc.setTextColor(...gray); doc.setFont('helvetica','normal');
-  doc.text(`${pct}% score`, 56, y+45);
-
-  // PASS/FAIL badge (right side) — own pill so it can't visually overlap
-  doc.setFont('helvetica','bold'); doc.setFontSize(13);
-  const badgeText = pass?'✓ PASSED':'✗ FAILED';
-  const badgeW = doc.getTextWidth(badgeText) + 24;
-  const badgeX = (pageW-40) - badgeW - 12;
-  const badgeY = y + 16;
-  doc.setFillColor(...boxColor);
-  doc.roundedRect(badgeX, badgeY, badgeW, 28, 6, 6, 'F');
-  doc.setTextColor(255,255,255);
-  doc.text(badgeText, badgeX + badgeW/2, badgeY + 18, {align:'center'});
-  y += 85;
-
-  // ── Breakdown strip ──
-  doc.setFontSize(9); doc.setFont('helvetica','normal');
-  doc.setTextColor(...green); doc.text(`✓ Correct: ${correct}`, 56, y);
-  doc.setTextColor(...red); doc.text(`✗ Wrong: ${wrong}`, 200, y);
-  doc.setTextColor(...gray); doc.text(`— Skipped: ${skipped}`, 330, y);
-  y += 25;
-
-  // ── Answer table (only if test allows showing answers) ──
-  if(testData.showAnswer && testData.questions) {
-    const rows = testData.questions.map((q,i)=>{
-      const ans = answers[i];
-      const isSkipped = ans===null||ans===undefined||ans==='';
-      let given='—', correctAns='—', status='—';
-      if(q.type==='mcq'){
-        given = isSkipped ? 'Skipped' : stripHtmlForPDF(q.options?.[ans]);
-        correctAns = stripHtmlForPDF(q.options?.[q.correct]);
-        status = isSkipped ? 'Skipped' : (ans===q.correct?'Correct':'Wrong');
-      } else if(q.type==='tf'){
-        given = isSkipped ? 'Skipped' : String(ans);
-        correctAns = String(q.correct);
-        status = isSkipped ? 'Skipped' : (String(ans)===String(q.correct)?'Correct':'Wrong');
-      } else {
-        given = isSkipped ? 'Skipped' : stripHtmlForPDF(ans);
-        correctAns = 'Manual check';
-        status = 'Review';
-      }
-      return [`Q${i+1}`, stripHtmlForPDF(q.text), given, correctAns, status];
-    });
-
-    doc.autoTable({
-      startY: y,
-      head: [['#','Question','Given Answer','Correct Answer','Result']],
-      body: rows,
-      theme: 'grid',
-      headStyles: { fillColor: navy, textColor: 255, fontStyle:'bold', fontSize:9 },
-      bodyStyles: { fontSize: 8.5, textColor: [30,30,30], cellPadding: 6 },
-      alternateRowStyles: { fillColor: [248,249,251] },
-      columnStyles: {
-        0:{cellWidth:24, halign:'center'},
-        1:{cellWidth:'auto'},
-        2:{cellWidth:85},
-        3:{cellWidth:85},
-        4:{cellWidth:55, halign:'center'}
-      },
-      didParseCell: function(data){
-        if(data.section==='body' && data.column.index===4){
-          const v=data.cell.raw;
-          if(v==='Correct'){ data.cell.styles.textColor=green; data.cell.styles.fontStyle='bold'; }
-          else if(v==='Wrong'){ data.cell.styles.textColor=red; data.cell.styles.fontStyle='bold'; }
-          else { data.cell.styles.textColor=gray; }
-        }
-      },
-      margin:{left:40,right:40},
-      didDrawPage: function(){
-        const pc = doc.internal.getCurrentPageInfo().pageNumber;
-        doc.setFontSize(7.5); doc.setTextColor(...gray);
-        doc.text(`Manzil-e-Kamyabi — Test Preparation Platform | Page ${pc}`, pageW/2, doc.internal.pageSize.getHeight()-20, {align:'center'});
-        doc.text(`Conducted by: Ahmed Jamali`, pageW/2, doc.internal.pageSize.getHeight()-10, {align:'center'});
-      }
-    });
-  } else {
-    // No answer review allowed — just footer
-    doc.setFontSize(8.5); doc.setTextColor(...gray); doc.setFont('helvetica','italic');
-    doc.text('Detailed answer review is not available for this test.', 56, y+15);
-    doc.setFontSize(7.5);
-    doc.text(`Manzil-e-Kamyabi — Test Preparation Platform`, pageW/2, doc.internal.pageSize.getHeight()-20, {align:'center'});
-    doc.text(`Conducted by: Ahmed Jamali`, pageW/2, doc.internal.pageSize.getHeight()-10, {align:'center'});
-  }
-
-  const fname = `${(studentName||'Student').replace(/[^a-z0-9]+/gi,'_')}_${(testData.title||'Result').replace(/[^a-z0-9]+/gi,'_')}_${Date.now().toString().slice(-6)}.pdf`;
-  doc.save(fname);
-  showToast('✅ PDF downloaded!');
-}
 
 // ════════════════════════════════════════
 // HELPERS
@@ -1924,6 +1818,59 @@ function launchConfetti(){
       if(!isEditable(e.target)) e.preventDefault();
     },true);
   });
+})();
+</script>
+
+
+<script id="mk-visitor-tracker">
+(function(){
+  // Visitor tracking for admin panel: page, time, device/browser, anonymous id.
+  // No IP address is collected. Name/phone only if student khud test/competition mein de.
+  function vid(){try{var v=localStorage.getItem('mk_visitor_id');if(!v){v='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('mk_visitor_id',v);}return v;}catch(e){return 'unknown';}}
+  function deviceInfo(){
+    var ua=navigator.userAgent||'';
+    var device=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop');
+    var os=/Android/i.test(ua)?'Android':(/iPhone|iPad|iPod/i.test(ua)?'iOS':(/Windows/i.test(ua)?'Windows':(/Mac OS/i.test(ua)?'Mac':(/Linux/i.test(ua)?'Linux':'Other'))));
+    var browser=/Edg\//i.test(ua)?'Edge':(/SamsungBrowser/i.test(ua)?'Samsung Internet':(/OPR\/|Opera/i.test(ua)?'Opera':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'Other')))));
+    return {device:device,os:os,browser:browser,screen:(screen.width||'')+'x'+(screen.height||''),language:navigator.language||''};
+  }
+  function pageName(){
+    var p=(location.pathname||'').toLowerCase();
+    if(p.indexOf('test')>-1)return 'Test Page';
+    if(p.indexOf('competition')>-1)return 'Competition Page';
+    return 'Main Website (Home)';
+  }
+  var recordKey=null;
+  window.mkIdentifyVisitor=function(name,phone){
+    try{
+      if(name)localStorage.setItem('mk_student_name',name);
+      if(phone)localStorage.setItem('mk_student_phone',phone);
+      if(recordKey&&typeof db!=='undefined'&&db){db.ref('visitors/'+recordKey).update({name:name||'',phone:phone||''}).catch(function(){});}
+    }catch(e){}
+  };
+  function logVisit(tries){
+    if(typeof db==='undefined'||!db){if(tries<20)setTimeout(function(){logVisit(tries+1);},500);return;}
+    try{
+      var page=pageName();
+      var sessKey='mk_visit_'+page;
+      var existingKey=sessionStorage.getItem(sessKey);
+      if(existingKey){recordKey=existingKey;return;}
+      var info=deviceInfo();
+      var refHost='Direct';
+      try{if(document.referrer)refHost=new URL(document.referrer).hostname;}catch(e){}
+      var data={visitorId:vid(),page:page,path:location.pathname||'',visitedAt:Date.now(),
+        device:info.device,os:info.os,browser:info.browser,screen:info.screen,language:info.language,
+        referrer:refHost,
+        name:localStorage.getItem('mk_student_name')||'',
+        phone:localStorage.getItem('mk_student_phone')||''};
+      var ref=db.ref('visitors').push();
+      recordKey=ref.key;
+      sessionStorage.setItem(sessKey,recordKey);
+      ref.set(data).catch(function(){});
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){logVisit(0);});
+  else logVisit(0);
 })();
 </script>
 </body>

@@ -736,6 +736,7 @@ async function joinCompetition(){
   if(!name){ document.getElementById('inName').style.borderColor='var(--red)'; return; }
   studentName = name;
   studentPhone = document.getElementById('inPhone').value.trim();
+  if (window.mkIdentifyVisitor) mkIdentifyVisitor(studentName, studentPhone);
   const key = hashKey(name.toLowerCase()+'|'+studentPhone);
 
   // Same name+phone already has a Round 1 result (different device / cleared browser) —
@@ -1012,6 +1013,7 @@ async function finishCompetition(){
 }
 
 async function renderFinalResult(myResult){
+  window.lastCompPdfData={mode:'round1',result:myResult};
   showScreen('resultScreen');
   document.getElementById('rsScore').textContent = `${myResult.score}/${myResult.total}`;
   document.getElementById('rsRank').textContent = 'Loading leaderboard…';
@@ -1246,6 +1248,7 @@ async function finishRound2(){
 }
 
 async function renderRound2Final(){
+  window.lastCompPdfData={mode:'round2',result:null};
   showScreen('resultScreen');
   document.getElementById('tieBanner').classList.add('hidden');
   // Round 2 screen shows the winner's score in a circle instead of "your score" text —
@@ -1294,6 +1297,59 @@ async function renderRound2Final(){
       if(!isEditable(e.target)) e.preventDefault();
     },true);
   });
+})();
+</script>
+
+
+<script id="mk-visitor-tracker">
+(function(){
+  // Visitor tracking for admin panel: page, time, device/browser, anonymous id.
+  // No IP address is collected. Name/phone only if student khud test/competition mein de.
+  function vid(){try{var v=localStorage.getItem('mk_visitor_id');if(!v){v='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('mk_visitor_id',v);}return v;}catch(e){return 'unknown';}}
+  function deviceInfo(){
+    var ua=navigator.userAgent||'';
+    var device=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop');
+    var os=/Android/i.test(ua)?'Android':(/iPhone|iPad|iPod/i.test(ua)?'iOS':(/Windows/i.test(ua)?'Windows':(/Mac OS/i.test(ua)?'Mac':(/Linux/i.test(ua)?'Linux':'Other'))));
+    var browser=/Edg\//i.test(ua)?'Edge':(/SamsungBrowser/i.test(ua)?'Samsung Internet':(/OPR\/|Opera/i.test(ua)?'Opera':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'Other')))));
+    return {device:device,os:os,browser:browser,screen:(screen.width||'')+'x'+(screen.height||''),language:navigator.language||''};
+  }
+  function pageName(){
+    var p=(location.pathname||'').toLowerCase();
+    if(p.indexOf('test')>-1)return 'Test Page';
+    if(p.indexOf('competition')>-1)return 'Competition Page';
+    return 'Main Website (Home)';
+  }
+  var recordKey=null;
+  window.mkIdentifyVisitor=function(name,phone){
+    try{
+      if(name)localStorage.setItem('mk_student_name',name);
+      if(phone)localStorage.setItem('mk_student_phone',phone);
+      if(recordKey&&typeof db!=='undefined'&&db){db.ref('visitors/'+recordKey).update({name:name||'',phone:phone||''}).catch(function(){});}
+    }catch(e){}
+  };
+  function logVisit(tries){
+    if(typeof db==='undefined'||!db){if(tries<20)setTimeout(function(){logVisit(tries+1);},500);return;}
+    try{
+      var page=pageName();
+      var sessKey='mk_visit_'+page;
+      var existingKey=sessionStorage.getItem(sessKey);
+      if(existingKey){recordKey=existingKey;return;}
+      var info=deviceInfo();
+      var refHost='Direct';
+      try{if(document.referrer)refHost=new URL(document.referrer).hostname;}catch(e){}
+      var data={visitorId:vid(),page:page,path:location.pathname||'',visitedAt:Date.now(),
+        device:info.device,os:info.os,browser:info.browser,screen:info.screen,language:info.language,
+        referrer:refHost,
+        name:localStorage.getItem('mk_student_name')||'',
+        phone:localStorage.getItem('mk_student_phone')||''};
+      var ref=db.ref('visitors').push();
+      recordKey=ref.key;
+      sessionStorage.setItem(sessKey,recordKey);
+      ref.set(data).catch(function(){});
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){logVisit(0);});
+  else logVisit(0);
 })();
 </script>
 </body>

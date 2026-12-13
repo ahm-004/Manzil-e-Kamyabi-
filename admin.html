@@ -534,6 +534,53 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
 .lb-tabs,.dash-top{margin-top:.2rem}
 @media(max-width:640px){.mk-group-head h3{font-size:1.02rem}.lb-tab,.dt-item{flex:1 1 46%}}
 </style>
+
+<style id="mk-admin-menu-pro">
+body .sidebar .sb-label{color:#FFD34D!important;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:16px 16px 8px}
+body .sidebar .nav-btn{display:flex;align-items:center;gap:11px;width:calc(100% - 20px);margin:0 10px 7px;padding:11px 13px;border-radius:14px;border:1px solid rgba(245,184,0,.22);background:linear-gradient(135deg,rgba(20,42,76,.9),rgba(10,25,48,.9));color:#fff;font-weight:700;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s}
+body .sidebar .nav-btn .ni{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#081426;border:2px solid rgba(245,184,0,.75);color:#FFD34D;font-weight:900}
+body .sidebar .nav-btn.active{background:linear-gradient(135deg,#FFD34D,#F5B800);color:#081426;border-color:#FFE27A}
+body .sidebar .nav-btn.active .ni{background:#081426;color:#FFD34D;border-color:#081426}
+body .mob-nav{gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#081426;border-top:1px solid rgba(245,184,0,.4)}
+body .mob-nav .mn-btn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 13px;border-radius:15px;border:1px solid rgba(245,184,0,.25);background:#0E2140;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer}
+body .mob-nav .mn-btn.active{background:linear-gradient(135deg,#FFD34D,#F5B800);color:#081426;border-color:#FFE27A}
+</style>
+
+<style id="mk-admin-notif-css">
+.tb-bell{position:relative;width:42px;height:42px;border-radius:50%;background:#0F1E35;border:1.5px solid rgba(245,184,0,.55);color:#FFD34D;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tb-bell svg{width:20px;height:20px;stroke:#FFD34D;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tb-bell .nb-badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#EF4444;color:#fff;font-size:.65rem;font-weight:800;display:none;align-items:center;justify-content:center;border:2px solid #060E1A}
+.notif-panel{position:fixed;top:64px;right:12px;width:min(430px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow:auto;background:linear-gradient(160deg,#0B1829,#122240);border:1.5px solid rgba(245,184,0,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:9999;display:none;padding:16px}
+.notif-panel.open{display:block}
+.notif-panel h3{color:#fff;font-family:var(--font-d);font-size:1rem;margin:0 0 4px}
+.notif-panel .np-sub{color:rgba(255,255,255,.55);font-size:.75rem;margin-bottom:12px}
+.np-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.np-cat{position:relative;border:1.5px solid rgba(245,184,0,.35);background:#0F1E35;color:#fff;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font-family:inherit}
+.np-cat.active{background:linear-gradient(135deg,#F5B800,#FFD040);color:#000;border-color:#FFE27A}
+.np-cat b{display:block;font-size:.8rem}.np-cat span{font-size:.68rem;opacity:.75}
+.np-cat .nb-badge{position:absolute;top:-7px;right:-5px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#EF4444;color:#fff;font-size:.66rem;font-weight:800;display:none;align-items:center;justify-content:center}
+.np-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 12px;margin-bottom:8px;color:#E2EAF8;cursor:pointer;font-family:inherit}
+.np-item.unread{border-color:rgba(245,184,0,.65);background:rgba(245,184,0,.08)}
+.np-dot{width:9px;height:9px;border-radius:50%;background:#F5B800;flex:none;margin-top:6px}
+.np-item.read .np-dot{background:rgba(255,255,255,.2)}
+.np-item b{color:#fff;font-size:.84rem;display:block}
+.np-item small{color:rgba(255,255,255,.55);font-size:.72rem;line-height:1.45;display:block}
+.np-empty{color:rgba(255,255,255,.45);text-align:center;padding:1.4rem .5rem;font-size:.8rem}
+.np-actions{display:flex;gap:8px;margin-bottom:12px}
+tr.mk-highlight-row{outline:2px solid #F5B800;outline-offset:-2px;background:rgba(245,184,0,.16)!important;animation:mkPulse 1.1s ease-in-out 3}
+@keyframes mkPulse{0%,100%{background:rgba(245,184,0,.16)}50%{background:rgba(245,184,0,.38)}}
+.mk-act{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+table tbody tr{transition:background .2s}
+table tbody tr:hover{background:rgba(245,184,0,.05)}
+.test-list .test-card,.rtc-card{border:1px solid rgba(245,184,0,.22)}
+</style>
+<style id="mk-admin-list-polish">
+.test-item,.card{border-radius:18px}
+.ti-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ti-actions .btn,#resBody .btn{border-radius:999px;font-weight:700}
+#resBody td{vertical-align:middle}
+.res-filter,.res-search{border-radius:999px!important}
+</style>
 </head>
 <body>
 
@@ -572,10 +619,20 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
       <div class="tb-title"><span>MEK</span> Admin Panel</div>
     </div>
     <div class="tb-right">
+      <button class="tb-bell" id="adminBell" type="button" aria-label="Notifications" onclick="toggleNotifPanel(event)"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nb-badge" id="adminBellBadge">0</span></button>
       <span class="tb-user" id="tbUser"></span>
       <button class="btn btn-outline btn-sm" onclick="doLogout()">Logout</button>
     </div>
   </div>
+
+  
+<div class="notif-panel" id="notifPanel" role="dialog" aria-label="Admin notifications">
+  <h3>Notifications</h3>
+  <div class="np-sub">New results, competition results, MCQ submissions aur announcements — category choose karein, item par click karein.</div>
+  <div class="np-cats" id="notifCats"></div>
+  <div class="np-actions"><button class="btn btn-outline btn-sm" type="button" onclick="markAllNotifRead()">Mark All Read</button><button class="btn btn-outline btn-sm" type="button" onclick="toggleNotifPanel()">Close</button></div>
+  <div id="notifList"><div class="np-empty">Loading notifications...</div></div>
+</div>
 
   <!-- MOBILE BOTTOM NAV -->
   <div class="mob-nav">
@@ -590,6 +647,7 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
     <button class="mn-btn" onclick="showTabMob('content',this)"><span style="font-size:1.125rem;"></span><span>Site Content</span></button>
     <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span style="font-size:1.125rem;"></span><span>MCQ Bank</span></button>
     <button class="mn-btn" onclick="showTabMob('videoqueue',this)"><span style="font-size:1.125rem;"></span><span>Video Queue</span></button>
+    <button class="mn-btn" onclick="showTabMob('visitors',this)"><span style="font-size:1.125rem;">👥</span><span>Visitors</span></button>
   </div>
 
   <div class="layout">
@@ -612,6 +670,7 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
         <button class="nav-btn" onclick="showTab('mcqadmin',this)"><span class="ni"></span> MCQ Bank</button>
         <button class="nav-btn" onclick="showTab('videoqueue',this)"><span class="ni"></span> Video Queue</button>
         <button class="nav-btn" onclick="showTab('leaderboard',this)"><span class="ni"></span> Leaderboard</button>
+        <button class="nav-btn" onclick="showTab('visitors',this)"><span class="ni">👥</span> Visitors</button>
       </div>
       <div class="sb-section">
         <div class="sb-label">Help</div>
@@ -684,11 +743,11 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
           <div style="border-top:1px solid rgba(255,255,255,.08);margin:1.25rem 0;padding-top:1.1rem;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;">
               <div>
-                <div style="font-size:0.875rem;font-weight:700;color:#fff;"> One Attempt Per Student</div>
-                <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-top:.15rem;">On = har student sirf 1 dafa test de sakega. Off = jitni baar chahe de sakta hai.</div>
+                <div style="font-size:0.875rem;font-weight:700;color:#fff;">🔁 Allow Retake (Dobara Test)</div>
+                <div style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-top:.15rem;">Default OFF — har student sirf 1 dafa test de sakega. ON karein to student dobara test de sakega (naya result purane ki jagah aa jayega). Kisi ek student ko dobara mauqa dene ke liye Results mein us ke naam par "Reset Attempt" button hai.</div>
               </div>
               <label class="switch">
-                <input type="checkbox" id="testOneTime" checked aria-label="test One Time">
+                <input type="checkbox" id="testAllowRetake" aria-label="Allow Retake">
                 <span class="switch-track"></span>
               </label>
             </div>
@@ -817,9 +876,36 @@ h3{font-size:clamp(1.02rem,1.5vw,1.25rem);line-height:1.3}
             <table>
               <thead><tr>
                 <th>Student Name</th><th>Test</th><th>Score</th><th>%</th>
-                <th>Status</th><th>Time</th><th>Tab ⚠</th><th>Submitted At</th><th></th>
+                <th>Status</th><th>Time</th><th>Tab ⚠</th><th>Submitted At</th><th>Actions</th>
               </tr></thead>
               <tbody id="resBody"><tr><td colspan="9" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">No results yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ── VISITORS ── -->
+      <div class="tab-pane" id="tab-visitors">
+        <div class="page-head">
+          <h1>Visitors 👥</h1>
+          <p>Website par kon aaya, kab aaya, kis page par aur kis device se — naam/number sirf tab jab student test ya competition de. IP address save nahi hota.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box"><div class="sb-label2">Total Visits</div><div class="sb-val" id="visTotal">0</div></div>
+          <div class="stat-box"><div class="sb-label2">Aaj Ke Visits</div><div class="sb-val" id="visToday">0</div></div>
+          <div class="stat-box"><div class="sb-label2">Unique Visitors</div><div class="sb-val" id="visUnique">0</div></div>
+          <div class="stat-box"><div class="sb-label2">Naam Walay Visitors</div><div class="sb-val" id="visNamed">0</div></div>
+        </div>
+        <div class="card">
+          <div class="results-top">
+            <input type="text" class="res-search" id="visSearch" placeholder="Naam, number ya page search..." oninput="filterVisitors()">
+            <button class="btn btn-outline btn-sm" onclick="loadVisitors()">Refresh</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Visitor</th><th>Page</th><th>Device</th><th>Kahan Se Aaya</th><th>Waqt</th></tr></thead>
+              <tbody id="visBody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">Visitors load ho rahe hain...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -1410,9 +1496,21 @@ const firebaseConfig = {
       "$compId": {
         "$sid": { ".write": "!data.exists() || auth != null" }
       }
+    },
+    "retakeGrants": {
+      ".read": "auth != null",
+      "$testId": {
+        "$sid": { ".read": true, ".write": "auth != null || !newData.exists()" }
+      }
+    },
+    "visitors": {
+      ".read": "auth != null",
+      "$vid": { ".write": "!data.exists() || auth != null || (newData.exists() && newData.child('visitorId').val() === data.child('visitorId').val())" }
     }
   }
 }</div>
+              <p><b>Retake ijazat:</b> admin jab kisi student ko "Reset Attempt" se dobara test ki ijazat deta hai to woh <code>retakeGrants</code> mein save hoti hai. Upar wala <code>retakeGrants</code> rule zaroor lagayein — student sirf apni ijazat parh sakta hai aur test dobara dene ke baad woh khud khatam ho jati hai; ijazat dena/wapas lena sirf admin (login) kar sakta hai.</p>
+              <p><b>Visitors:</b> website visits <code>visitors</code> mein save hoti hain (page, waqt, device/browser — IP nahi). Upar wala <code>visitors</code> rule zaroor lagayein, warna Visitors tab khaali rahega. Parhna sirf admin ko hai.</p>
               <p><b>Phone privacy:</b> student phone numbers privatePhones / compPrivatePhones mein save hote hain. In ka <b>.read sirf admin</b> ko dein — behtar hai "auth != null" ki jagah apni admin UID likhein: <code>auth != null &amp;&amp; auth.uid === 'APNI_ADMIN_UID'</code>. Students sirf apna number ek dafa likh sakte hain, parh nahi sakte.</p>
             </div>
           </div>
@@ -1431,7 +1529,7 @@ const firebaseConfig = {
 
           <div class="step-success">
             ✅ <b>Total Cost: ZERO</b> — Firebase free tier + Netlify free tier = bilkul free!<br>
-            Koi bhi masla ho to WhatsApp karein: <b>03073179891</b>
+            Koi bhi masla ho to WhatsApp karein: <b>03043207186</b>
           </div>
         </div>
       </div>
@@ -1464,7 +1562,7 @@ const firebaseConfig = {
     </div>
     <p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;">Yeh link students ko share karein. Woh seedha is link se test de saken ge.</p>
     <div class="fi"><label>Student Test Link</label>
-      <div class="link-row"><span class="link-text" id="genLink"></span><button class="copy-btn" onclick="copyLink()">Copy</button></div>
+      <div class="link-row"><span class="link-text" id="genLink"></span><button class="copy-btn" onclick="copyLink()">Copy Link</button></div>
     </div>
     <p style="font-size:0.78rem;color:rgba(255,255,255,.25);margin-top:.65rem;">⚠ Pehle Netlify par deploy karein, phir yeh link kaam karega. Setup Guide dekhein.</p>
     <div style="display:flex;gap:.65rem;margin-top:1.25rem;">
@@ -1530,6 +1628,7 @@ if(auth) {
       document.getElementById('dashboard').style.display='block';
       document.getElementById('tbUser').textContent=u.email;
       loadAll();
+      if(typeof startAdminNotifications==='function')startAdminNotifications();
       startInactivityWatch();
     } else {
       document.getElementById('loginScreen').style.display='flex';
@@ -1590,6 +1689,7 @@ function showTabMob(name, btn) {
   if(name==='content') loadSiteContent();
   if(name==='mcqadmin') {loadPendingMCQs();}
   if(name==='videoqueue') {loadVideoQueue();}
+  if(name==='visitors') loadVisitors();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -1609,6 +1709,7 @@ function showTab(name, btn) {
   if(name==='mcqadmin') {loadPendingMCQs();}
   if(name==='videoqueue') {loadVideoQueue();}
   if(name==='leaderboard') loadLeaderboard();
+  if(name==='visitors') loadVisitors();
 }
 
 // ── LOAD ALL ──
@@ -1701,7 +1802,7 @@ async function loadOverview() {
     const el=document.getElementById('recentSubs');
     if(!recent.length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:2rem;">No submissions yet.</p>';return;}
     el.innerHTML=`<table><thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Submitted</th></tr></thead><tbody>
-      ${recent.slice(0,8).map(r=>`<tr><td style="color:#fff;font-weight:500;">${escHTML(r.name||'Anonymous')}</td><td>${escHTML(r.testTitle)}</td><td>${scorePill(r.pct)}</td><td style="font-family:'JetBrains Mono';font-size:0.78rem;">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td></tr>`).join('')}
+      ${recent.slice(0,8).map(r=>`<tr><td style="color:#fff;font-weight:500;">${escHTML(r.name||'Anonymous')}${r.retakeGranted?` <span title="Admin ne dobara test ki ijazat di hai" style="display:inline-block;background:rgba(16,185,129,.15);color:#10B981;font-size:.62rem;font-weight:700;padding:.1rem .4rem;border-radius:8px;margin-left:.3rem;">🔁 RETAKE ALLOWED</span>`:''}</td><td>${escHTML(r.testTitle)}</td><td>${scorePill(r.pct)}</td><td style="font-family:'JetBrains Mono';font-size:0.78rem;">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td></tr>`).join('')}
     </tbody></table>`;
   } catch(e){console.error(e);}
 }
@@ -1795,7 +1896,8 @@ async function saveTest() {
     showOnLeaderboard:document.getElementById('testShowLB').value==='yes',
     instructions:document.getElementById('testInstr').value.trim(),
     coverImage:document.getElementById('testCoverUrl').value.trim() || null,
-    oneTimeOnly:document.getElementById('testOneTime').checked,
+    allowRetake:document.getElementById('testAllowRetake').checked,
+    oneTimeOnly:!document.getElementById('testAllowRetake').checked,
     shuffleQ:document.getElementById('testShuffleQ').checked,
     shuffleOpt:document.getElementById('testShuffleOpt').checked,
     deadline:document.getElementById('testDeadline').value ? new Date(document.getElementById('testDeadline').value).getTime() : null,
@@ -1819,7 +1921,7 @@ function resetCreateForm(){
   ['testTitle','testSubject','testTime','testPass','testInstr','testCoverUrl','testDeadline','testMsgSubmit','testMsgDeadline','testMsgPaused'].forEach(id=>document.getElementById(id).value='');
   const tcp=document.getElementById('testCoverPreview'); if(tcp){tcp.style.display='none';tcp.src='';}
   const tcs=document.getElementById('testCoverStatus'); if(tcs) tcs.textContent='';
-  document.getElementById('testOneTime').checked=true;
+  document.getElementById('testAllowRetake').checked=false;
   document.getElementById('testShuffleQ').checked=false;
   document.getElementById('testShuffleOpt').checked=false;
   document.getElementById('qList').innerHTML='<p id="qEmpty3" style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se add karein.</p>';
@@ -1848,6 +1950,7 @@ async function loadTests() {
             <span class="ti-tag">✅ Pass: ${t.passPercent||50}%</span>
             ${t.negMarking?`<span class="ti-tag">➖ -${t.negMarking}/wrong</span>`:''}
             <span class="ti-tag" id="dl-tag-${id}"> ${deadlineStr}</span>
+            <span class="ti-tag" style="${(t.allowRetake===true||t.oneTimeOnly===false)?'background:rgba(16,185,129,.15);color:#10B981;':'background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);'}">🔁 Retake: ${(t.allowRetake===true||t.oneTimeOnly===false)?'ON':'OFF (1 attempt)'}</span>
           </div>
           <div class="link-row" style="margin-top:.65rem;">
             <span class="link-text">${link}</span>
@@ -1855,9 +1958,10 @@ async function loadTests() {
           </div>
         </div>
         <div class="ti-actions">
-          <button class="btn btn-green btn-sm" onclick="viewTestResults('${id}')">Results</button>
+          <button class="btn btn-green btn-sm" onclick="viewTestResults('${id}')">View Results</button>
           <button class="btn btn-sm" style="background:${isPaused?'rgba(16,185,129,.15);color:#10B981':'rgba(239,68,68,.15);color:#EF4444'};border:1px solid ${isPaused?'rgba(16,185,129,.3)':'rgba(239,68,68,.3)'};" id="pause-btn-${id}" onclick="togglePauseTest('${id}',${isPaused})">${isPaused?' Resume':'⏸ Pause'}</button>
           <button class="btn btn-outline btn-sm" onclick="setDeadlinePrompt('${id}')"> Deadline</button>
+          <button class="btn btn-sm" style="background:${(t.allowRetake===true||t.oneTimeOnly===false)?'rgba(239,68,68,.15);color:#EF4444':'rgba(16,185,129,.15);color:#10B981'};border:1px solid ${(t.allowRetake===true||t.oneTimeOnly===false)?'rgba(239,68,68,.3)':'rgba(16,185,129,.3)'};" onclick="toggleAllowRetake('${id}',${(t.allowRetake===true||t.oneTimeOnly===false)})">${(t.allowRetake===true||t.oneTimeOnly===false)?'🔁 Retake OFF Karein':'🔁 Allow Retake ON Karein'}</button>
           <button class="btn btn-sm" style="background:rgba(21,101,216,.15);color:#60A5FA;border:1px solid rgba(21,101,216,.3);" onclick="editTestPrompt('${id}')">✏ Edit</button>
           <button class="btn btn-red btn-sm" onclick="deleteTest('${id}')">Delete</button>
         </div>
@@ -1869,10 +1973,22 @@ async function loadTests() {
 async function deleteTest(id) {
   if(!(await uiConfirm('Is test ko aur iske sare results ko delete karein?'))) return;
   try {
-    await Promise.all([db.ref('tests/'+id).remove(), db.ref('results/'+id).remove(), db.ref('privatePhones/'+id).remove()]);
+    await Promise.all([db.ref('tests/'+id).remove(), db.ref('results/'+id).remove(), db.ref('privatePhones/'+id).remove(), db.ref('retakeGrants/'+id).remove()]);
     loadTests(); loadOverview();
     showToast('Test delete ho gaya.','success');
   } catch(e){showToast('Error: '+e.message,'error');}
+}
+
+async function toggleAllowRetake(id, currentlyOn) {
+  const turnOn = !currentlyOn;
+  if(!(await uiConfirm(turnOn
+    ? 'Is test mein Allow Retake ON karein? Phir har student dobara test de sakega, naya result purane ki jagah aa jayega.'
+    : 'Allow Retake OFF karein? Phir har student sirf 1 dafa test de sakega (jo de chuka hai woh dobara nahi de sakega).'))) return;
+  try {
+    await db.ref('tests/'+id).update({ allowRetake: turnOn, oneTimeOnly: !turnOn });
+    showToast(turnOn ? '🔁 Allow Retake ON ho gaya — students dobara test de sakte hain.' : '🔁 Allow Retake OFF — ab sirf 1 attempt milega.','success');
+    loadTests();
+  } catch(e){ showToast('Error: '+e.message,'error'); }
 }
 
 // ════════════════════════════════════════
@@ -2311,6 +2427,7 @@ async function viewCompResults(id, title) {
           <div style="font-size:0.78rem;color:rgba(255,255,255,.4);">${escHTML(r.phone||'')}</div>
         </div>
         <div style="font-weight:700;color:var(--gold);font-size:0.875rem;">${r.score}/${r.total}</div>
+        <button onclick="exportCompResultPDF('${id}','${r.key}')" style="background:rgba(245,184,0,.15);color:#FFD34D;border:1px solid rgba(245,184,0,.4);border-radius:8px;padding:.3rem .5rem;font-size:0.72rem;font-weight:700;cursor:pointer;">Download PDF</button>
         <button onclick="deleteCompResult('${id}','${r.key}','${title.replace(/'/g,"\\'")}')" style="background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:.3rem .5rem;font-size:0.78rem;cursor:pointer;"></button>
       </div>`).join('');
 
@@ -2335,6 +2452,25 @@ async function viewCompResults(id, title) {
   } catch(e){
     document.getElementById('_compResultsBody').innerHTML = '<p style="color:#EF4444;font-size:0.78rem;text-align:center;padding:1.5rem;">Load error.</p>';
   }
+}
+
+// ── PDF EXPORT — COMPETITION STUDENT (admin only) ──
+async function exportCompResultPDF(compId,key) {
+  try {
+    const [cs,rs]=await Promise.all([db.ref('competitions/'+compId).once('value'),db.ref(`compResults/${compId}/${key}`).once('value')]);
+    const comp=cs.val(); const sub=rs.val();
+    if(!comp||!sub){showToast('Result nahi mila!','error');return;}
+    const questions=comp.questions||[];
+    const corrects=await Promise.all(questions.map((_,i)=>db.ref(`competitionAnswers/${compId}/${i}`).once('value').then(s=>s.val()).catch(()=>null)));
+    const qs=questions.map((q,i)=>{
+      const ans=sub.answers?.[i];
+      const skip=ans===null||ans===undefined;
+      const corr=corrects[i]!==null&&corrects[i]!==undefined?corrects[i]:q.correct;
+      return {q:q.text||q.question||'',correct:(q.options&&corr!==undefined&&corr!==null)?(q.options[corr]??'-'):'-',your:skip?'Skipped':((q.options&&q.options[ans])??String(ans)),status:skip?'Skipped':(ans===corr?'Correct':'Wrong')};
+    });
+    await mkDownloadStudentPDF({kind:'Student Competition Result',student:sub.name||'Student',title:comp.title||'Competition',score:sub.score,total:sub.total,pct:sub.total?Math.round(sub.score/sub.total*100):0,meta:'Competition Result',questions:qs});
+    showToast('PDF download ho gayi!','success');
+  } catch(e){ console.error(e); showToast('PDF banane mein masla hua!','error'); }
 }
 
 async function deleteCompResult(compId, key, title) {
@@ -2578,11 +2714,11 @@ async function editTestPrompt(id) {
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.9rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:.65rem .8rem;">
         <div>
-          <div style="font-size:0.78rem;font-weight:600;color:#fff;">Allow Only Once</div>
-          <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.1rem;">Off karke sab students ko dubara test dene dein</div>
+          <div style="font-size:0.78rem;font-weight:600;color:#fff;">🔁 Allow Retake (Dobara Test)</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.1rem;">OFF = sirf 1 attempt. ON = student dobara test de sakega. Ek student ke liye Results mein "Reset Attempt" button hai.</div>
         </div>
         <label class="switch">
-          <input type="checkbox" id="_etOneTime" ${t.oneTimeOnly!==false?'checked':''} aria-label=" et One Time">
+          <input type="checkbox" id="_etAllowRetake" ${(t.allowRetake===true||t.oneTimeOnly===false)?'checked':''} aria-label="Allow Retake">
           <span class="switch-track"></span>
         </label>
       </div>
@@ -2639,7 +2775,8 @@ async function saveEditTest(id) {
     passPercent: parseInt(document.getElementById('_etPass').value)||50,
     negMarking: parseFloat(document.getElementById('_etNeg').value)||0,
     showOnLeaderboard: document.getElementById('_etShowLB').value==='yes',
-    oneTimeOnly: document.getElementById('_etOneTime').checked,
+    allowRetake: document.getElementById('_etAllowRetake').checked,
+    oneTimeOnly: !document.getElementById('_etAllowRetake').checked,
     shuffleQ: document.getElementById('_etShuffleQ').checked,
     shuffleOpt: document.getElementById('_etShuffleOpt').checked,
     instructions: document.getElementById('_etInstr').value.trim(),
@@ -2704,28 +2841,90 @@ async function deleteResult(tid, sid, name) {
     const rec = allResults.find(x=>x.tid===tid && x.sid===sid);
     name = rec?.name || 'Anonymous';
   }
-  if(!(await uiConfirm(`"${name}" ka result delete karein? Yeh wapas nahi aayega.`))) return;
+  if(!(await uiConfirm(`"${name}" ka result delete karein? Yeh wapas nahi aayega. Delete karne ke baad student dobara test de sakega (naye phone/browser ya admin ke kehne par).`))) return;
   try {
     await Promise.all([
       db.ref(`results/${tid}/${sid}`).remove(),
-      db.ref(`privatePhones/${tid}/${sid}`).remove()
+      db.ref(`privatePhones/${tid}/${sid}`).remove(),
+      db.ref(`retakeGrants/${tid}/${sid}`).remove()
     ]);
     showToast('✅ Result delete ho gaya.','success');
     loadResults();
   } catch(e){ showToast('Error: '+e.message,'error'); }
 }
 
+
+// ── RESET ONE STUDENT'S ATTEMPT (allow one retake) ──
+async function resetStudentAttempt(tid, sid) {
+  const rec = allResults.find(x=>x.tid===tid && x.sid===sid);
+  const name = rec?.name || 'Anonymous';
+  if(rec?.retakeGranted){
+    if(!(await uiConfirm(`"${name}" ko pehle se dobara test ki ijazat di hui hai. Ijazat wapas lein?`))) return;
+    try {
+      await db.ref(`retakeGrants/${tid}/${sid}`).remove();
+      showToast('Retake ijazat wapas le li gayi.','success');
+      loadResults();
+    } catch(e){ showToast('Error: '+e.message,'error'); }
+    return;
+  }
+  if(!(await uiConfirm(`"${name}" ko ek dafa dobara test dene ki ijazat dein? Purana result tab tak mehfooz rahega jab tak woh naya test submit na kare — phir naya result purane ki jagah aa jayega.`))) return;
+  try {
+    await db.ref(`retakeGrants/${tid}/${sid}`).set({ name, grantedAt: Date.now(), grantedBy: currentUser.email });
+    showToast(`🔁 "${name}" ko dobara test ki ijazat mil gayi. Wohi link khol kar wohi naam/number likhe to test dobara de sakega.`,'success');
+    loadResults();
+  } catch(e){ showToast('Error: '+e.message,'error'); }
+}
+
+// ── VISITORS ──
+let allVisitors=[];
+async function loadVisitors(){
+  if(!db) return;
+  const body=document.getElementById('visBody');
+  try{
+    const snap=await db.ref('visitors').orderByChild('visitedAt').limitToLast(500).once('value');
+    const data=snap.val()||{};
+    allVisitors=Object.entries(data).map(([id,v])=>({id,...v})).sort((a,b)=>(b.visitedAt||0)-(a.visitedAt||0));
+    const todayStart=new Date(); todayStart.setHours(0,0,0,0);
+    document.getElementById('visTotal').textContent=allVisitors.length;
+    document.getElementById('visToday').textContent=allVisitors.filter(v=>(v.visitedAt||0)>=todayStart.getTime()).length;
+    document.getElementById('visUnique').textContent=new Set(allVisitors.map(v=>v.visitorId||v.id)).size;
+    document.getElementById('visNamed').textContent=new Set(allVisitors.filter(v=>v.name).map(v=>v.visitorId||v.id)).size;
+    filterVisitors();
+  }catch(e){
+    console.error(e);
+    if(body)body.innerHTML='<tr><td colspan="5" style="text-align:center;padding:2rem;color:#EF4444;">Visitors load nahi hue. Firebase rules mein visitors ki permission check karein (Setup Guide dekhein).</td></tr>';
+  }
+}
+function filterVisitors(){
+  const q=(document.getElementById('visSearch')?.value||'').toLowerCase();
+  let data=allVisitors;
+  if(q)data=data.filter(v=>((v.name||'')+' '+(v.phone||'')+' '+(v.page||'')+' '+(v.device||'')).toLowerCase().includes(q));
+  const body=document.getElementById('visBody');
+  if(!body)return;
+  if(!data.length){body.innerHTML='<tr><td colspan="5" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">Abhi koi visitor record nahi hai. Deploy ke baad website khulne par yahan nazar aayega.</td></tr>';return;}
+  body.innerHTML=data.map(v=>`
+    <tr>
+      <td style="color:#fff;font-weight:500;">${escHTML(v.name||'Anonymous Visitor')}${v.phone?`<div style="font-size:.72rem;color:rgba(255,255,255,.45);font-weight:400;">${escHTML(v.phone)}</div>`:''}</td>
+      <td>${escHTML(v.page||'—')}</td>
+      <td>${escHTML(v.device||'—')} · ${escHTML(v.os||'')} · ${escHTML(v.browser||'')}</td>
+      <td>${escHTML(v.referrer||'Direct')}</td>
+      <td style="font-family:'JetBrains Mono';font-size:.68rem;color:rgba(255,255,255,.35);">${v.visitedAt?new Date(v.visitedAt).toLocaleString():''}</td>
+    </tr>`).join('');
+}
+
 // ── RESULTS ──
 async function loadResults() {
   if(!db) return;
   try {
-    const [ts,rs,ps]=await Promise.all([
+    const [ts,rs,ps,gs]=await Promise.all([
       db.ref('tests').orderByChild('createdBy').equalTo(currentUser.email).once('value'),
       db.ref('results').once('value'),
-      db.ref('privatePhones').once('value').catch(()=>null)
+      db.ref('privatePhones').once('value').catch(()=>null),
+      db.ref('retakeGrants').once('value').catch(()=>null)
     ]);
     const tests=ts.val()||{}; const results=rs.val()||{};
     const privPhones=ps ? (ps.val()||{}) : {};
+    const retakeGrants=gs ? (gs.val()||{}) : {};
     const sel=document.getElementById('resFilter');
     const prev=sel.value;
     sel.innerHTML='<option value="all">All Tests</option>'+Object.entries(tests).map(([id,t])=>`<option value="${id}">${t.title}</option>`).join('');
@@ -2736,7 +2935,7 @@ async function loadResults() {
       Object.entries(subs).forEach(([sid,sub])=>{
         const p=privPhones[tid]?.[sid];
         const phone=(typeof p==='string'?p:p?.phone)||sub.phone||'';
-        allResults.push({...sub,phone,testTitle:tests[tid].title,passPercent:tests[tid].passPercent||50,tid,sid});
+        allResults.push({...sub,phone,testTitle:tests[tid].title,passPercent:tests[tid].passPercent||50,tid,sid,retakeGranted:!!(retakeGrants[tid]&&retakeGrants[tid][sid])});
       });
     });
     allResults.sort((a,b)=> (b.score||0)-(a.score||0) || (b.pct||0)-(a.pct||0));
@@ -2816,13 +3015,15 @@ function filterResults() {
       <td>${r.tabSwitchCount>0?`<span style="color:#F97316;font-weight:700;font-size:0.78rem;" title="${r.tabSwitchCount} tab switches logged">⚠ ${r.tabSwitchCount}x</span>`:`<span style="color:rgba(255,255,255,.2);font-size:0.78rem;">—</span>`}</td>
       <td style="font-family:'JetBrains Mono';font-size:.68rem;color:rgba(255,255,255,.35);">${r.submittedAt?new Date(r.submittedAt).toLocaleString():''}</td>
       <td style="white-space:nowrap;">
-        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showResDetail('${r.tid}','${r.sid}')">Detail</button>
-        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.25);" onclick="event.stopPropagation();editResult('${r.tid}','${r.sid}')">✏</button>
-        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);" onclick="event.stopPropagation();deleteResult('${r.tid}','${r.sid}')"></button>
-        <button class="btn btn-gold btn-sm" style="padding:.45rem .55rem;" onclick="event.stopPropagation();exportSingleResultPDF('${r.tid}','${r.sid}')" title="PDF"></button>
-        <button class="btn btn-sm" style="padding:.45rem .55rem;background:#25D366;color:#fff;" onclick="event.stopPropagation();exportAndSendWhatsApp('${r.tid}','${r.sid}')"></button>
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();showResDetail('${r.tid}','${r.sid}')">View Result</button>
+        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.25);" onclick="event.stopPropagation();editResult('${r.tid}','${r.sid}')">Edit</button>
+        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(239,68,68,.12);color:#EF4444;border:1px solid rgba(239,68,68,.25);" onclick="event.stopPropagation();deleteResult('${r.tid}','${r.sid}')">Delete</button>
+        <button class="btn btn-gold btn-sm" style="padding:.45rem .55rem;" onclick="event.stopPropagation();exportSingleResultPDF('${r.tid}','${r.sid}')" title="Student ka branded PDF download karein">Download PDF</button>
+        <button class="btn btn-sm" style="padding:.45rem .55rem;background:#25D366;color:#fff;" onclick="event.stopPropagation();exportAndSendWhatsApp('${r.tid}','${r.sid}')">WhatsApp</button>
+        <button class="btn btn-sm" style="padding:.45rem .55rem;background:rgba(245,184,0,.15);color:#F5B800;border:1px solid rgba(245,184,0,.35);" title="Is student ko ek dafa dobara test dene ki ijazat dein (purana result tab tak rahega jab tak naya submit na ho)" onclick="event.stopPropagation();resetStudentAttempt('${r.tid}','${r.sid}')">${r.retakeGranted?'🔁 Retake Ijazat Di Hui':'🔁 Reset Attempt'}</button>
       </td>
     </tr>`).join('');
+  if(typeof window.mkApplyResultHighlight==='function')window.mkApplyResultHighlight();
 }
 
 async function showResDetail(tid,sid) {
@@ -2868,107 +3069,16 @@ async function exportSingleResultPDF(tid,sid) {
     const [s,t]=await Promise.all([db.ref(`results/${tid}/${sid}`).once('value'),db.ref(`tests/${tid}`).once('value')]);
     const sub=s.val(); const test=t.val();
     if(!sub||!test){showToast('Result nahi mila!','error');return;}
-
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({unit:'pt',format:'a4'});
-    const pageW = doc.internal.pageSize.getWidth();
-    const gold=[245,184,0], navy=[6,14,26], green=[16,185,129], red=[239,68,68], gray=[110,120,140];
-
-    // ── Header band ──
-    doc.setFillColor(...navy);
-    doc.rect(0,0,pageW,90,'F');
-    doc.setFillColor(...gold);
-    doc.roundedRect(40,22,46,46,8,8,'F');
-    doc.setTextColor(...navy);
-    doc.setFont('helvetica','bold'); doc.setFontSize(20);
-    doc.text('M', 63, 53, {align:'center'});
-    doc.setTextColor(255,255,255);
-    doc.setFont('helvetica','bold'); doc.setFontSize(16);
-    doc.text('Manzil-e-Kamyabi', 100, 42);
-    doc.setTextColor(...gold);
-    doc.setFont('helvetica','normal'); doc.setFontSize(9);
-    doc.text('Student Test Result', 100, 58);
-    doc.setTextColor(255,255,255);
-    doc.setFontSize(8);
-    doc.text(new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), pageW-40, 42, {align:'right'});
-    doc.text('By: Admin Ahmed Jamali', pageW-40, 55, {align:'right'});
-
-    let y = 125;
-    // ── Student Info Card ──
-    doc.setFillColor(247,248,250);
-    doc.roundedRect(40, y, pageW-80, 70, 8, 8, 'F');
-    doc.setTextColor(...gray); doc.setFont('helvetica','normal'); doc.setFontSize(8);
-    doc.text('STUDENT NAME', 56, y+18);
-    doc.text('TEST', 56, y+42);
-    doc.text('SUBMITTED ON', pageW/2+10, y+18);
-    doc.text('TIME TAKEN', pageW/2+10, y+42);
-    doc.setTextColor(20,20,30); doc.setFont('helvetica','bold'); doc.setFontSize(11);
-    doc.text(sub.name||'Anonymous', 56, y+30);
-    doc.text(test.title||'—', 56, y+54);
-    doc.setFont('helvetica','normal'); doc.setFontSize(10);
-    doc.text(sub.submittedAt?new Date(sub.submittedAt).toLocaleString('en-GB'):'—', pageW/2+10, y+30);
-    doc.text(sub.timeTaken||'—', pageW/2+10, y+54);
-    y += 95;
-
-    // ── Score box ──
-    const passPercent = test.passPercent||50;
-    const passed = sub.pct>=passPercent;
-    const boxColor = passed?green:red;
-    doc.setDrawColor(...boxColor);
-    doc.setFillColor(passed?245:255, passed?250:241, passed?248:241);
-    doc.roundedRect(40, y, pageW-80, 60, 8, 8, 'FD');
-    doc.setTextColor(...navy); doc.setFont('helvetica','bold'); doc.setFontSize(22);
-    doc.text(`${sub.score} / ${sub.total}`, 56, y+38);
-    doc.setFontSize(10); doc.setTextColor(...gray); doc.setFont('helvetica','normal');
-    doc.text(`(${sub.pct}%)`, 56+doc.getTextWidth(`${sub.score} / ${sub.total}  `)+0, y+38);
-    doc.setTextColor(...boxColor); doc.setFont('helvetica','bold'); doc.setFontSize(14);
-    doc.text(passed?'✓ PASSED':'✗ FAILED', pageW-56, y+38, {align:'right'});
-    y += 85;
-
-    // ── Answer table ──
-    const rows = (test.questions||[]).map((q,i)=>{
-      const ans = sub.answers?.[i];
-      let given='—', correct='—', status='—';
-      if(q.type==='mcq'){ given=q.options?.[ans]??'Skipped'; correct=q.options?.[q.correct]??'—'; status=ans===q.correct?'Correct':'Wrong'; }
-      else if(q.type==='tf'){ given=ans===undefined?'Skipped':String(ans); correct=String(q.correct); status=String(ans)===String(q.correct)?'Correct':'Wrong'; }
-      else if(q.type==='short'){ given=ans||'Skipped'; correct='Manual check'; status='Review'; }
-      return [`Q${i+1}`, stripTags(q.text||''), stripTags(given), stripTags(correct), status];
+    const qs=(test.questions||[]).map((q,i)=>{
+      const ans=sub.answers?.[i];
+      const skip=ans===null||ans===undefined||ans==='';
+      let correct='-', your=skip?'Skipped':String(ans), status=skip?'Skipped':'Review';
+      if(q.type==='mcq'){correct=q.options?.[q.correct]??'-';your=skip?'Skipped':(q.options?.[ans]??String(ans));status=skip?'Skipped':(ans===q.correct?'Correct':'Wrong');}
+      else if(q.type==='tf'){correct=String(q.correct);status=skip?'Skipped':(String(ans)===String(q.correct)?'Correct':'Wrong');}
+      else{correct=q.answer||'Manual check';status=skip?'Skipped':(q.answer?(String(ans).trim().toLowerCase()===String(q.answer).trim().toLowerCase()?'Correct':'Wrong'):'Review');}
+      return {q:q.text,correct:correct,your:your,status:status};
     });
-
-    doc.autoTable({
-      startY: y,
-      head: [['#','Question','Given Answer','Correct Answer','Result']],
-      body: rows,
-      theme: 'grid',
-      headStyles: { fillColor: navy, textColor: 255, fontStyle:'bold', fontSize:9 },
-      bodyStyles: { fontSize: 8.5, textColor: [30,30,30], cellPadding: 6 },
-      alternateRowStyles: { fillColor: [248,249,251] },
-      columnStyles: {
-        0:{cellWidth:24, halign:'center'},
-        1:{cellWidth:'auto'},
-        2:{cellWidth:85},
-        3:{cellWidth:85},
-        4:{cellWidth:55, halign:'center'}
-      },
-      didParseCell: function(data){
-        if(data.section==='body' && data.column.index===4){
-          const v=data.cell.raw;
-          if(v==='Correct'){ data.cell.styles.textColor=green; data.cell.styles.fontStyle='bold'; }
-          else if(v==='Wrong'){ data.cell.styles.textColor=red; data.cell.styles.fontStyle='bold'; }
-          else { data.cell.styles.textColor=gray; }
-        }
-      },
-      margin:{left:40,right:40},
-      didDrawPage: function(data){
-        const pc = doc.internal.getCurrentPageInfo().pageNumber;
-        doc.setFontSize(7.5); doc.setTextColor(...gray);
-        doc.text(`Manzil-e-Kamyabi — Test Preparation Platform | Page ${pc}`, pageW/2, doc.internal.pageSize.getHeight()-20, {align:'center'});
-        doc.text(`Generated by Admin: Ahmed Jamali`, pageW/2, doc.internal.pageSize.getHeight()-10, {align:'center'});
-      }
-    });
-
-    const fname = `${(sub.name||'Student').replace(/[^a-z0-9]+/gi,'_')}_${(test.title||'Result').replace(/[^a-z0-9]+/gi,'_')}.pdf`;
-    doc.save(fname);
+    await mkDownloadStudentPDF({kind:'Student Test Result',student:sub.name||'Student',title:test.title||'Test',score:sub.score,total:sub.total,pct:sub.pct,meta:'Correct: '+(sub.correct??'-')+'  |  Wrong: '+(sub.wrong??'-')+'  |  Skipped: '+(sub.skipped??'-')+'  |  Time: '+(sub.timeTaken||'-'),questions:qs});
     showToast('PDF download ho gayi!','success');
   } catch(e){ console.error(e); showToast('PDF banane mein masla hua!','error'); }
 }
@@ -3496,7 +3606,7 @@ function loadPendingMCQs() {
           ${m.description?`<div style="font-size:0.78rem;color:rgba(255,255,255,.35);background:rgba(255,255,255,.03);border-radius:8px;padding:.4rem .6rem;margin-top:.3rem;"> ${escHTML(m.description)}</div>`:''}
         </div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06);width:100%;">
-          <button class="btn btn-green btn-sm" onclick="publishPendingMCQ('${id}')">✅ Publish</button>
+          <button class="btn btn-green btn-sm" onclick="publishPendingMCQ('${id}')">Publish MCQ</button>
           <button class="btn btn-sm" style="background:rgba(21,101,216,.15);border:1px solid rgba(21,101,216,.3);color:#60A5FA;" onclick="editPendingMCQ('${id}')">✏ Edit & Publish</button>
           <button class="btn btn-red btn-sm" onclick="rejectMCQ('${id}')"> Delete</button>
         </div>
@@ -4037,6 +4147,144 @@ async function copyVideoQueueForClaude(){
       if(!isEditable(e.target)) e.preventDefault();
     },true);
   });
+})();
+</script>
+
+<script id="mk-admin-notifications">
+(function(){
+ var CATS=[
+  {id:'test',label:'New Test Results',sub:'Student test submissions'},
+  {id:'comp',label:'Competition Results',sub:'Competition submissions'},
+  {id:'mcq',label:'MCQ Submissions',sub:'Pending student MCQs'},
+  {id:'ann',label:'Announcements',sub:'Published updates'}
+ ];
+ var items={test:[],comp:[],mcq:[],ann:[]};
+ var activeCat='test', started=false;
+ var READ_KEY='mk_admin_notif_read_v1';
+ function readSet(){try{return new Set(JSON.parse(localStorage.getItem(READ_KEY)||'[]'));}catch(e){return new Set();}}
+ function saveRead(s){try{localStorage.setItem(READ_KEY,JSON.stringify(Array.from(s).slice(-800)));}catch(e){}}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function when(t){return t?new Date(t).toLocaleString():'Date not saved';}
+ function unread(cat){var r=readSet();return items[cat].filter(function(i){return !r.has(i.key);}).length;}
+ function render(){
+   var total=CATS.reduce(function(a,c){return a+unread(c.id);},0);
+   var badge=document.getElementById('adminBellBadge');
+   if(badge){badge.textContent=total>99?'99+':total;badge.style.display=total?'inline-flex':'none';}
+   var cats=document.getElementById('notifCats');
+   if(cats)cats.innerHTML=CATS.map(function(c){var u=unread(c.id);return '<button type="button" class="np-cat'+(activeCat===c.id?' active':'')+'" onclick="setNotifCat(\''+c.id+'\')"><b>'+esc(c.label)+'</b><span>'+esc(c.sub)+'</span><span class="nb-badge" style="display:'+(u?'inline-flex':'none')+'">'+u+'</span></button>';}).join('');
+   var list=document.getElementById('notifList'); if(!list)return;
+   var r=readSet(), arr=items[activeCat].slice(0,60);
+   if(!arr.length){list.innerHTML='<div class="np-empty">Is category mein abhi koi notification nahi hai.</div>';return;}
+   list.innerHTML=arr.map(function(i){var un=!r.has(i.key);return '<button type="button" class="np-item '+(un?'unread':'read')+'" onclick="openNotif(\''+i.cat+'\',\''+encodeURIComponent(i.key)+'\')"><span class="np-dot"></span><span><b>'+esc(i.title)+'</b><small>'+esc(i.detail)+'</small><small>'+esc(when(i.at))+(un?' • New':'')+'</small></span></button>';}).join('');
+ }
+ window.setNotifCat=function(cat){activeCat=cat;render();};
+ window.toggleNotifPanel=function(ev){if(ev)ev.stopPropagation();var p=document.getElementById('notifPanel');if(p)p.classList.toggle('open');render();};
+ document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&p.classList.contains('open')&&!p.contains(e.target))p.classList.remove('open');});
+ window.markAllNotifRead=function(){var r=readSet();CATS.forEach(function(c){items[c.id].forEach(function(i){r.add(i.key);});});saveRead(r);render();};
+ function markRead(key){var r=readSet();r.add(key);saveRead(r);}
+ window.openNotif=function(cat,encKey){
+   var key=decodeURIComponent(encKey); markRead(key);
+   var it=null; items[cat].forEach(function(i){if(i.key===key)it=i;});
+   var p=document.getElementById('notifPanel'); if(p)p.classList.remove('open');
+   render();
+   if(!it)return;
+   if(cat==='test'){
+     try{sessionStorage.setItem('mk_highlight_result',JSON.stringify({tid:it.tid,sid:it.sid,at:Date.now()}));}catch(e){}
+     if(typeof showTab==='function')showTab('results',document.querySelector('.nav-btn[onclick*="results"]'));
+     setTimeout(function(){if(typeof window.mkApplyResultHighlight==='function')window.mkApplyResultHighlight();},900);
+   }else if(cat==='comp'){
+     if(typeof showTab==='function')showTab('competitions',document.querySelector('.nav-btn[onclick*="competitions"]'));
+     setTimeout(function(){if(it.cid&&typeof viewCompResults==='function')viewCompResults(it.cid);},500);
+   }else if(cat==='mcq'){
+     if(typeof showTab==='function')showTab('mcqadmin',document.querySelector('.nav-btn[onclick*="mcqadmin"]'));
+   }else if(cat==='ann'){
+     if(typeof showTab==='function')showTab('announce',document.querySelector('.nav-btn[onclick*="announce"]'));
+   }
+ };
+ // Highlight ONLY when arriving via notification (session flag), never on normal list visit.
+ window.mkApplyResultHighlight=function(){
+   var raw=null; try{raw=sessionStorage.getItem('mk_highlight_result');}catch(e){}
+   if(!raw)return;
+   var h; try{h=JSON.parse(raw);}catch(e){return;}
+   try{sessionStorage.removeItem('mk_highlight_result');}catch(e){}
+   var rows=document.querySelectorAll('#resBody tr[data-tid]');
+   var found=null;
+   rows.forEach(function(row){if(row.getAttribute('data-tid')===String(h.tid)&&row.getAttribute('data-sid')===String(h.sid))found=row;});
+   if(found){found.classList.add('mk-highlight-row');found.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){found.classList.remove('mk-highlight-row');},6000);}
+ };
+ function flattenResults(data,cat,label){
+   var out=[]; if(!data||typeof data!=='object')return out;
+   Object.keys(data).forEach(function(parentId){
+     var subs=data[parentId]; if(!subs||typeof subs!=='object')return;
+     Object.keys(subs).forEach(function(sid){
+       var r=subs[sid]; if(!r||typeof r!=='object')return;
+       out.push({cat:cat,key:cat+':'+parentId+':'+sid,tid:parentId,cid:parentId,sid:sid,
+         title:(r.name||'Anonymous')+' — '+(typeof r.pct==='number'?r.pct+'%':((r.score!=null?r.score:'')+(r.total?'/'+r.total:''))),
+         detail:label+' result'+(r.testTitle?' • '+r.testTitle:'')+(r.score!=null&&r.total?' • Score '+r.score+'/'+r.total:''),
+         at:r.submittedAt||r.createdAt||0});
+     });
+   });
+   return out.sort(function(a,b){return b.at-a.at;});
+ }
+ window.startAdminNotifications=function(){
+   if(started||typeof db==='undefined'||!db)return; started=true;
+   try{db.ref('results').on('value',function(s){items.test=flattenResults(s.val(),'test','Test');render();},function(){});}catch(e){}
+   try{db.ref('compResults').on('value',function(s){items.comp=flattenResults(s.val(),'comp','Competition');render();},function(){});}catch(e){}
+   try{db.ref('mcqPending').on('value',function(s){var d=s.val()||{};items.mcq=Object.keys(d).map(function(id){var m=d[id]||{};return {cat:'mcq',key:'mcq:'+id,title:(m.subject||'MCQ')+' submission',detail:String(m.question||m.q||'New MCQ submitted by student').slice(0,120),at:m.submittedAt||m.createdAt||m.addedAt||0};}).sort(function(a,b){return b.at-a.at;});render();},function(){});}catch(e){}
+   try{db.ref('announcements').on('value',function(s){var d=s.val()||{};items.ann=Object.keys(d).map(function(id){var a=d[id]||{};return {cat:'ann',key:'ann:'+id,title:a.title||'Announcement',detail:String(a.detail||a.tag||'Published announcement').slice(0,120),at:a.createdAt||0};}).sort(function(a,b){return b.at-a.at;});render();},function(){});}catch(e){}
+   render();
+ };
+})();
+</script>
+<script id="mk-student-pdf">
+(function(){
+function clean(v){return String(v==null?'':v).replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/&amp;/gi,'&').replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/[✓✔]/g,'').replace(/[^\x09\x0A\x0D\x20-\x7E]/g,' ').replace(/\s+/g,' ').trim();}
+function loadLogo(){return new Promise(function(resolve){var srcs=['images/logo.png','https://manzil-e-kamyabi.vercel.app/images/logo.png'];var i=0;function next(){if(i>=srcs.length)return resolve(null);var img=new Image();img.crossOrigin='anonymous';img.onload=function(){resolve(img)};img.onerror=function(){i++;next()};img.src=srcs[i];}next();});}
+function transparentLogo(img){try{var c=document.createElement('canvas');c.width=c.height=512;var x=c.getContext('2d');x.drawImage(img,0,0,512,512);var d=x.getImageData(0,0,512,512),px=d.data;for(var i=0;i<px.length;i+=4){var lum=0.2126*px[i]+0.7152*px[i+1]+0.0722*px[i+2];px[i+3]=Math.max(0,Math.min(255,(lum-28)*2.4));}x.putImageData(d,0,0);return c.toDataURL('image/png');}catch(e){return null;}}
+window.mkDownloadStudentPDF=async function(data){
+ if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF library is loading. Please try again in a moment.');return;}
+ var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+ var navy=[6,14,26],navy2=[11,24,41],gold=[245,184,0],green=[16,185,129],red=[220,38,38],gray=[100,116,139],ink=[15,23,42];
+ var logo=await loadLogo();var wmLogo=logo?transparentLogo(logo):null;
+ function watermark(){var src=wmLogo||logo;if(!src)return;try{doc.saveGraphicsState();doc.setGState(new doc.GState({opacity:wmLogo?0.42:0.13}));var s=380;doc.addImage(src,'PNG',(W-s)/2,(H-s)/2+10,s,s);doc.restoreGraphicsState();}catch(e){}}
+ function header(){doc.setFillColor.apply(doc,navy);doc.rect(0,0,W,64,'F');doc.setFillColor.apply(doc,gold);doc.rect(0,64,W,4,'F');if(logo){try{doc.addImage(logo,'PNG',36,10,44,44);}catch(e){}}doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Manzil-e-Kamyabi',90,30);doc.setTextColor.apply(doc,gold);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Your Journey to Success Starts Here',90,46);doc.setTextColor(255,255,255);doc.setFontSize(8);doc.text('Ahmed Jamali',W-36,30,{align:'right'});doc.setTextColor.apply(doc,gold);doc.text('03043207186',W-36,46,{align:'right'});}
+ // Cover
+ doc.setFillColor.apply(doc,navy);doc.rect(0,0,W,H,'F');doc.setFillColor.apply(doc,gold);doc.rect(0,0,W,8,'F');doc.rect(0,H-8,W,8,'F');
+ if(logo){try{doc.addImage(logo,'PNG',W/2-82,72,164,164);}catch(e){}}
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(28);doc.text('Manzil-e-Kamyabi',W/2,282,{align:'center'});
+ doc.setTextColor.apply(doc,gold);doc.setFontSize(13);doc.text(clean(data.kind||'Student Result'),W/2,310,{align:'center'});
+ doc.setDrawColor.apply(doc,gold);doc.setLineWidth(2);doc.line(W/2-90,330,W/2+90,330);
+ doc.setTextColor(255,255,255);doc.setFontSize(12);doc.setFont('helvetica','normal');doc.text('Student Name',W/2,372,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text(doc.splitTextToSize(clean(data.student)||'Student',W-110),W/2,402,{align:'center'});
+ doc.setFontSize(14);doc.setTextColor.apply(doc,gold);doc.text(doc.splitTextToSize(clean(data.title)||'Result',W-110),W/2,452,{align:'center'});
+ doc.setFillColor(255,255,255);doc.roundedRect(W/2-105,492,210,82,14,14,'F');doc.setTextColor.apply(doc,navy2);doc.setFontSize(26);doc.text(clean(data.score)+' / '+clean(data.total),W/2,532,{align:'center'});doc.setFontSize(12);doc.setTextColor.apply(doc,gray);doc.text(clean(data.pct)+'% Score',W/2,556,{align:'center'});
+ if(data.meta){doc.setTextColor(226,232,240);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(doc.splitTextToSize(clean(data.meta),W-120),W/2,612,{align:'center'});}
+ doc.setTextColor.apply(doc,gold);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('Ahmed Jamali  |  03043207186',W/2,H-72,{align:'center'});
+ doc.setTextColor(203,213,225);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('manzil-e-kamyabi.vercel.app',W/2,H-52,{align:'center'});
+ // Questions
+ doc.addPage();watermark();header();var y=96;
+ doc.setTextColor.apply(doc,ink);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('Questions and Answers',36,y);y+=14;doc.setDrawColor.apply(doc,gold);doc.setLineWidth(2.5);doc.line(36,y,150,y);y+=24;
+ var qs=data.questions||[];
+ if(!qs.length){doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor.apply(doc,gray);doc.text('Detailed answers are not available for this result.',36,y);}
+ qs.forEach(function(item,i){
+   var q=doc.splitTextToSize('Q'+(i+1)+'. '+clean(item.q),W-96);
+   var ca=doc.splitTextToSize('Correct Answer: '+clean(item.correct||'-'),W-116);
+   var ya=doc.splitTextToSize('Your Answer: '+clean(item.your||'Skipped'),W-116);
+   var h=q.length*15+ca.length*14+ya.length*14+34;
+   if(y+h>H-58){doc.addPage();watermark();header();y=92;}
+   try{doc.saveGraphicsState();doc.setGState(new doc.GState({opacity:0.86}));doc.setFillColor(255,255,255);doc.roundedRect(36,y,W-72,h,10,10,'F');doc.restoreGraphicsState();}catch(e){doc.setFillColor(255,255,255);doc.roundedRect(36,y,W-72,h,10,10,'F');}doc.setDrawColor(226,232,240);doc.roundedRect(36,y,W-72,h,10,10,'D');
+   doc.setFillColor.apply(doc,gold);doc.rect(36,y,5,h,'F');
+   var yy=y+22;doc.setTextColor.apply(doc,ink);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(q,52,yy);yy+=q.length*15+4;
+   doc.setTextColor.apply(doc,green);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(ca,66,yy);yy+=ca.length*14+2;
+   var ok=item.status==='Correct';doc.setDrawColor.apply(doc,ok?green:red);doc.setLineWidth(2);if(ok){doc.line(52,yy-4,56,yy);doc.line(56,yy,63,yy-9);}else{doc.line(52,yy-8,61,yy+1);doc.line(61,yy-8,52,yy+1);}
+   doc.setTextColor.apply(doc,ok?green:red);doc.text(ya,66,yy);
+   y+=h+14;
+ });
+ var pages=doc.getNumberOfPages();
+ for(var p=2;p<=pages;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor.apply(doc,gray);doc.text('Manzil-e-Kamyabi  |  Ahmed Jamali  |  03043207186',36,H-24);doc.text('Page '+p+' of '+pages,W-36,H-24,{align:'right'});}
+ var fn=((clean(data.student)||'Student')+'_'+(clean(data.title)||'Result')).replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'')+'.pdf';
+ doc.save(fn);
+};
 })();
 </script>
 </body>

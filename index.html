@@ -1248,6 +1248,58 @@ body .bn-item .bn-icon svg,body .mk-bell svg,body .nav-right .btn-toggle svg,bod
 body .bn-item .bn-icon svg>:not([fill]),body .mk-bell svg>:not([fill]),body .nav-right .btn-toggle svg>:not([fill]){stroke:#FFD34D!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
 body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill]){stroke:#000!important;color:#000!important}
 </style>
+
+<style id="mk-hero-icon-size-v3">
+/* Hero CTA icons bigger like other pill icons; text clear of circle */
+body .hero-btns .btn{min-height:62px!important;gap:14px!important;padding:8px 24px 8px 9px!important;align-items:center!important}
+body .hero-btns .hero-cta-icon{width:46px!important;height:46px!important;min-width:46px!important;flex:0 0 46px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;box-sizing:border-box!important}
+body .hero-btns .btn-gold .hero-cta-icon{background:#081426!important;color:#FFD34D!important;border:2.5px solid #081426!important;box-shadow:0 4px 14px rgba(8,20,38,.55),inset 0 0 0 1.5px rgba(255,211,77,.55)!important}
+body .hero-btns .btn-ghost-white .hero-cta-icon{background:linear-gradient(135deg,#FFE27A,#FFD34D 55%,#F5B800)!important;color:#000!important;border:2.5px solid #081426!important;box-shadow:0 4px 14px rgba(0,0,0,.5)!important}
+body .hero-btns .hero-cta-icon svg.ic{width:27px!important;height:27px!important;padding:0!important;stroke-width:3.1!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:1!important;filter:none!important}
+body .hero-btns .btn-gold .hero-cta-icon svg.ic,body .hero-btns .btn-gold .hero-cta-icon svg.ic>:not([fill]){color:#FFD34D!important;stroke:#FFD34D!important;stroke-width:3.1!important;fill:none!important;opacity:1!important}
+body .hero-btns .btn-ghost-white .hero-cta-icon svg.ic,body .hero-btns .btn-ghost-white .hero-cta-icon svg.ic>:not([fill]){color:#000!important;stroke:#000!important;stroke-width:3.1!important;fill:none!important;opacity:1!important}
+body .hero-btns .btn>span:last-child{white-space:nowrap!important;line-height:1.15!important}
+/* Similar pills slightly larger for consistency */
+body .fb-item .icon{width:38px!important;height:38px!important;min-width:38px!important;flex:0 0 38px!important}
+body .fb-item .icon svg.ic{width:23px!important;height:23px!important;stroke-width:3!important}
+body .tstab svg.ic,body .rtab svg.ic,body .ra-filter svg.ic,body .mcq-mode-btn svg.ic,body .lb-tab svg.ic,body .dt-item svg.ic{width:36px!important;height:36px!important;padding:5px!important;stroke-width:3!important}
+@media(max-width:430px){body .hero-btns .btn{min-height:60px!important;padding:7px 18px 7px 8px!important;gap:12px!important;font-size:1rem!important}body .hero-btns .hero-cta-icon{width:44px!important;height:44px!important;min-width:44px!important;flex-basis:44px!important}body .hero-btns .hero-cta-icon svg.ic{width:26px!important;height:26px!important}}
+</style>
+
+<style id="mk-menu-pro">
+/* Professional hamburger menu */
+body .mob-menu{display:flex!important;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .28s ease,transform .28s ease,visibility .28s;background:linear-gradient(180deg,#081426,#0B1B31 55%,#081426)!important;padding:0 14px calc(6.5rem + env(safe-area-inset-bottom,0px))!important;gap:0}
+body .mob-menu.open{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+.mm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px 14px;background:linear-gradient(180deg,#081426 82%,transparent);border-bottom:1px solid rgba(245,184,0,.28);margin-bottom:6px}
+.mm-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.mm-logo{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#FFD34D,#F5B800);color:#081426;font-weight:900;font-size:21px;border:2px solid #FFE27A;box-shadow:0 6px 18px rgba(245,184,0,.35)}
+.mm-brand-txt{display:flex;flex-direction:column;min-width:0}
+.mm-brand-txt strong{color:#fff;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.mm-brand-txt small{color:#FFD34D;font-size:11.5px;margin-top:2px}
+.mm-close{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1.5px solid rgba(245,184,0,.65);background:#0E2140;color:#FFD34D;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mm-close:active{transform:scale(.94)}
+.mm-group{margin-top:14px}
+body .mob-menu .mob-section{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFD34D;margin:0 2px 9px}
+body .mob-menu .mob-section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(245,184,0,.45),transparent)}
+body .mob-menu a.mm-item{display:flex;align-items:center;gap:13px;padding:11px 13px;margin:0 0 8px;border:1px solid rgba(245,184,0,.24);border-radius:16px;background:linear-gradient(135deg,rgba(20,42,76,.92),rgba(10,25,48,.92));color:#fff!important;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+body .mob-menu a.mm-item:active{transform:scale(.985)}
+.mm-ic{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#081426;border:2px solid rgba(245,184,0,.75)}
+.mm-ic svg{width:22px;height:22px;fill:none;stroke:#FFD34D;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mm-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.mm-txt strong{font-size:15.5px;font-weight:750;color:#fff;line-height:1.25}
+.mm-txt small{font-size:12px;color:rgba(226,236,255,.72);line-height:1.35}
+.mm-chev{color:#FFD34D;font-size:24px;font-weight:700;line-height:1}
+body .mob-menu a.mm-item.mm-active{background:linear-gradient(135deg,#FFD34D,#F5B800);border-color:#FFE27A;box-shadow:0 8px 22px rgba(245,184,0,.32)}
+body .mob-menu a.mm-item.mm-active .mm-txt strong{color:#081426}
+body .mob-menu a.mm-item.mm-active .mm-txt small{color:rgba(8,20,38,.78)}
+body .mob-menu a.mm-item.mm-active .mm-chev{color:#081426}
+body .mob-menu a.mm-item.mm-active .mm-ic{background:#081426;border-color:#081426}
+.mm-foot{text-align:center;color:rgba(226,236,255,.55);font-size:12px;line-height:1.6;padding:18px 18px 4px;margin:0}
+body .hamburger{border:1.5px solid rgba(245,184,0,.65)!important;border-radius:50%!important;background:#0E2140!important;width:42px!important;height:42px!important}
+body .hamburger span{background:#FFD34D!important;height:2.6px!important;border-radius:3px!important}
+@media(min-width:641px){body .mob-menu{left:auto!important;width:min(430px,100vw);box-shadow:-18px 0 50px rgba(0,0,0,.45)}}
+@media(prefers-reduced-motion:reduce){body .mob-menu{transition:none}}
+</style>
 </head>
 <body>
 
@@ -1295,7 +1347,7 @@ body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill])
   <div class="nav-right"><button id="langBtn" class="btn-toggle mk-lang" onclick="toggleLang()" title="Urdu / English" aria-label="Toggle Urdu">اردو</button>
     <button class="btn-toggle" onclick="openSearchModal()" title="Search" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
     <button class="mk-bell" id="mkBell" onclick="toggleNotifications(event)" title="Notifications" aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="mk-bell-badge" id="mkBellBadge">0</span></button>
-    <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Open menu">
+    <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1308,23 +1360,33 @@ body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill])
 
 
 <!-- MOBILE MENU -->
-<div class="mob-menu" id="mobMenu">
-  <span class="mob-section">Main</span>
-  <a href="#home" onclick="toggleMob()">Home</a>
-  <a href="#results-board" onclick="toggleMob()">Updates</a>
-  <span class="mob-section">Study</span>
-  <a href="#resources" onclick="toggleMob()">Past Papers</a>
-  <a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200);toggleMob()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg> Universities</a>
-  <a href="#mcqbank" onclick="toggleMob()">MCQ Bank</a>
-  <span class="mob-section">Tests</span>
-  <a href="#mcqbank" onclick="toggleMob()">MCQ Practice</a>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('mock',document.querySelectorAll('#tests .tstab')[0]),200);toggleMob()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Mock Tests</a>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('live',document.querySelectorAll('#tests .tstab')[1]),200);toggleMob()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#EF4444" stroke="none"/></svg> Live Tests</a>
-  <a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200);toggleMob()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Competitions</a>
-  <span class="mob-section">More</span>
-  <a href="#progress" onclick="toggleMob()">Progress & Rankings</a>
-  <a href="#create-quiz" onclick="toggleMob()">Create Quiz — Rs.200</a>
-  <a href="#contact" onclick="toggleMob()">Contact Us</a>
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Website menu">
+  <div class="mm-head">
+    <div class="mm-brand"><span class="mm-logo">M</span><span class="mm-brand-txt"><strong>MANZIL-E-KAMYABI</strong><small>Your Success, Our Mission</small></span></div>
+    <button type="button" class="mm-close" onclick="toggleMob()" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mm-group"><span class="mob-section">Main Menu</span>
+  <a class="mm-item" data-view="home" href="#home" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span class="mm-txt"><strong>Home</strong><small>Main page — start here</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="updates" href="#results-board" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="mm-txt"><strong>Updates & Deadlines</strong><small>Exam dates and latest announcements</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  </div>
+  <div class="mm-group"><span class="mob-section">Study Material</span>
+  <a class="mm-item" data-view="resources" href="#resources" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="mm-txt"><strong>Past Papers</strong><small>Previous papers for practice</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="resources" href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200);toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg></span><span class="mm-txt"><strong>University Guide</strong><small>Universities, dates and guidance</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="mcq" href="#mcqbank" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span class="mm-txt"><strong>MCQ Bank</strong><small>Subject-wise MCQs and daily quiz</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  </div>
+  <div class="mm-group"><span class="mob-section">Tests & Competitions</span>
+  <a class="mm-item" data-view="mcq" href="#mcqbank" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="mm-txt"><strong>MCQ Practice</strong><small>Practice questions with instant answers</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="tests" href="#tests" onclick="setTimeout(()=>switchTest('mock',document.querySelectorAll('#tests .tstab')[0]),200);toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span class="mm-txt"><strong>Mock Tests</strong><small>Full tests like the real entry test</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="tests" href="#tests" onclick="setTimeout(()=>switchTest('live',document.querySelectorAll('#tests .tstab')[1]),200);toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#EF4444" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span><span class="mm-txt"><strong>Live Tests</strong><small>Tests happening right now</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="tests" href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200);toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mm-txt"><strong>Competitions</strong><small>Compete and win top ranking</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  </div>
+  <div class="mm-group"><span class="mob-section">My Account & More</span>
+  <a class="mm-item" data-view="progress" href="#progress" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mm-txt"><strong>Progress & Rankings</strong><small>Your score and top students list</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="home" href="#premium" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></span><span class="mm-txt"><strong>Premium Membership</strong><small>Extra tests and solved papers</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="service" href="#create-quiz" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="mm-txt"><strong>Create Quiz — Rs.200</strong><small>Quiz for your academy or group</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  <a class="mm-item" data-view="contact" href="#contact" onclick="toggleMob()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="mm-txt"><strong>Contact Us</strong><small>Ask anything on WhatsApp</small></span><span class="mm-chev" aria-hidden="true">›</span></a>
+  </div>
+  <p class="mm-foot">Manzil-e-Kamyabi — Entry test preparation for every student in Pakistan.</p>
 </div>
 
 <!-- ════════════════ HERO ════════════════ -->
@@ -1343,10 +1405,10 @@ body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill])
           <a href="#resources" class="btn btn-ghost-white btn-lg"><span class="hero-cta-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span>Past Papers</span></a>
         </div>
         <div class="hero-stats">
-          <div class="hs-item"><div class="num">50K+</div><div class="lbl">Students</div></div>
-          <div class="hs-item"><div class="num">10K+</div><div class="lbl">MCQs</div></div>
-          <div class="hs-item"><div class="num">200+</div><div class="lbl">Papers</div></div>
-          <div class="hs-item"><div class="num">95%</div><div class="lbl">Success Rate</div></div>
+          <div class="hs-item"><div class="num" id="hsStudents">0</div><div class="lbl">Students</div></div>
+          <div class="hs-item"><div class="num" id="hsMcqs">0</div><div class="lbl">MCQs</div></div>
+          <div class="hs-item"><div class="num" id="hsPapers">0</div><div class="lbl">Papers</div></div>
+          <div class="hs-item"><div class="num" id="hsAvg">0%</div><div class="lbl">Average Score</div></div>
         </div>
       </div>
       <div class="hero-cards">
@@ -1481,18 +1543,18 @@ body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill])
     <!-- Main MCQ Tabs -->
     <div class="mk-group-head fade"><h3>MCQ Bank — Kya Karna Hai?</h3><p>MCQs practice karein, ranking dekhein, ya apna MCQ bhejein.</p></div>
     <div class="test-subtabs mcq-main-tabs fade" style="margin-bottom:1.5rem;">
-      <button class="tstab active" onclick="switchMCQ('browse',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Browse MCQs</button>
+      <button class="tstab" onclick="switchMCQ('browse',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Browse MCQs</button>
       <button class="tstab" onclick="switchMCQ('ranking',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> MCQ Ranking</button>
       <button class="tstab" onclick="switchMCQ('submit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Submit Your MCQ</button>
     </div>
 
     <!-- BROWSE PANE -->
-    <div id="mcq-browse" class="mcq-pane">
+    <div id="mcq-browse" class="mcq-pane" style="display:none;">
 
       <!-- Subject not selected -->
       <div id="mcq-subject-select">
-        <p style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:1rem;">Choose a subject:</p>
-        <div class="subject-grid fade" id="subjectGrid"></div>
+        <div class="mk-group-head"><h3>Choose a Subject</h3><p>Subject choose karein aur MCQs practice shuru karein.</p></div>
+        <div class="subject-grid" id="subjectGrid"></div>
       </div>
 
       <!-- MCQ List + Quiz -->
@@ -1780,14 +1842,14 @@ body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill])
         <h3 style="font-family:var(--font-d);font-size:1.125rem;font-weight:800;color:#fff;margin-bottom:.5rem;">Professional Quiz Creation Service</h3>
         <p style="font-size:0.875rem;color:rgba(255,255,255,.5);margin-bottom:1.5rem;line-height:1.75;">Get a professional online quiz created for your academy, class, or WhatsApp group.</p>
         <div class="service-steps">
-          <div class="sstep"><div class="ss-num">1</div><div><h4>Send Rs. 200 via EasyPaisa</h4><p>03073179891</p></div></div>
-          <div class="sstep"><div class="ss-num">2</div><div><h4>Send Screenshot on WhatsApp</h4><p>03073179891</p></div></div>
+          <div class="sstep"><div class="ss-num">1</div><div><h4>Send Rs. 200 via EasyPaisa</h4><p>03043207186</p></div></div>
+          <div class="sstep"><div class="ss-num">2</div><div><h4>Send Screenshot on WhatsApp</h4><p>03043207186</p></div></div>
           <div class="sstep"><div class="ss-num">3</div><div><h4>Receive Your Quiz Link</h4><p>Delivered on WhatsApp</p></div></div>
         </div>
       </div>
       <div>
         <div class="price-box"><div class="price-main">Rs. 200</div><div class="price-sub">Per Quiz — All Features Included</div></div>
-        <a href="https://wa.me/923073179891" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full btn-lg" style="margin-top:1rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Order on WhatsApp</a>
+        <a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full btn-lg" style="margin-top:1rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg> Order on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -1830,14 +1892,14 @@ body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill])
 <section id="premium" class="mk-sec alt"><div class="mk-head"><h2 data-i18n="premiumH">Premium Membership</h2><p>Free features hamesha free rahenge. Premium se extra mock tests, solved past papers aur detailed results milenge.</p></div>
 <div class="mk-grid">
 <div class="mk-card"><h3>Free</h3><div class="mk-price">Rs. 0</div><p><span class="chk">✓</span> MCQ Bank<br><span class="chk">✓</span> Past Papers<br><span class="chk">✓</span> Basic Mock Tests<br><span class="chk">✓</span> Weekly Competition</p><a class="btn btn-navy btn-full" href="#tests">Start Free Test — No Payment</a></div>
-<div class="mk-card" style="border:2px solid var(--gold)"><h3>⭐ Premium Monthly</h3><div class="mk-price">Rs. 299<small>/month</small></div><p><span class="chk">✓</span> Sab Free features<br><span class="chk">✓</span> Extra Mock Tests<br><span class="chk">✓</span> Solved Past Papers<br><span class="chk">✓</span> Detailed Result Analysis<br><span class="chk">✓</span> Priority WhatsApp Support</p><a class="btn btn-gold btn-full" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+Premium+Membership">Subscribe Monthly Plan — Rs. 299</a></div>
-<div class="mk-card"><h3>Premium — Full Season</h3><div class="mk-price">Rs. 999<small>/season</small></div><p><span class="chk">✓</span> Sab Premium features<br><span class="chk">✓</span> Crash Course discount<br><span class="chk">✓</span> Competition priority entry</p><a class="btn btn-navy btn-full" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+Premium+Season+Plan">Subscribe Full Season Plan — Rs. 999</a></div>
+<div class="mk-card" style="border:2px solid var(--gold)"><h3>⭐ Premium Monthly</h3><div class="mk-price">Rs. 299<small>/month</small></div><p><span class="chk">✓</span> Sab Free features<br><span class="chk">✓</span> Extra Mock Tests<br><span class="chk">✓</span> Solved Past Papers<br><span class="chk">✓</span> Detailed Result Analysis<br><span class="chk">✓</span> Priority WhatsApp Support</p><a class="btn btn-gold btn-full" target="_blank" rel="noopener noreferrer" href="https://wa.me/923043207186?text=I+want+Premium+Membership">Subscribe Monthly Plan — Rs. 299</a></div>
+<div class="mk-card"><h3>Premium — Full Season</h3><div class="mk-price">Rs. 999<small>/season</small></div><p><span class="chk">✓</span> Sab Premium features<br><span class="chk">✓</span> Crash Course discount<br><span class="chk">✓</span> Competition priority entry</p><a class="btn btn-navy btn-full" target="_blank" rel="noopener noreferrer" href="https://wa.me/923043207186?text=I+want+Premium+Season+Plan">Subscribe Full Season Plan — Rs. 999</a></div>
 </div><p style="text-align:center;margin-top:1rem">Payment: <b>JazzCash / Easypaisa</b> — subscribe karne ke liye WhatsApp par contact karein, payment details wahi confirm hongi.</p></section>
 
 <section id="services" class="mk-sec"><div class="mk-head"><h2>Services for Academies & Teachers</h2></div><div class="mk-grid">
 <div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>Quiz Creation Service</h3><p>Apni academy, class ya WhatsApp group ke liye professional online quiz banwayein — result aur ranking ke saath.</p><a class="btn btn-gold" href="#create-quiz">Order Quiz — Rs. 200</a></div>
-<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Paid Crash Course</h3><p>Entry test se pehle 2–4 haftay ka focused crash course: live/recorded lectures, daily MCQs aur mock tests. <b>Dates jald announce hongi</b> — dates aur fees ke liye WhatsApp group join karein.</p><a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+Crash+Course+details">WhatsApp Group Join Karein</a></div>
-<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 18-7v16L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3>Advertise With Us</h3><p>Academies aur bookshops apna banner/announcement yahan laga sakti hain — hazaron students tak pohanch.</p><a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/923073179891?text=I+want+to+advertise+on+Manzil-e-Kamyabi">Advertise Karein</a></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Paid Crash Course</h3><p>Entry test se pehle 2–4 haftay ka focused crash course: live/recorded lectures, daily MCQs aur mock tests. <b>Dates jald announce hongi</b> — dates aur fees ke liye WhatsApp group join karein.</p><a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/923043207186?text=I+want+Crash+Course+details">WhatsApp Group Join Karein</a></div>
+<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="m3 11 18-7v16L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3>Advertise With Us</h3><p>Academies aur bookshops apna banner/announcement yahan laga sakti hain — hazaron students tak pohanch.</p><a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="https://wa.me/923043207186?text=I+want+to+advertise+on+Manzil-e-Kamyabi">Advertise Karein</a></div>
 <div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Competitions</h3><p>Weekly competitions mein hissa lein, top rankers ko prizes aur recognition milega. Rules competition page par saaf likhe hain.</p><a class="btn btn-gold" href="competition.html">Join Competition</a></div>
 </div><!-- AdSense slot hidden until approval: add ad code here --></section>
 
@@ -1897,7 +1959,7 @@ function toggleRecommendedBooks(){
     <div class="contact-grid fade">
       <div class="ci-wrap">
         <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div><h4>Administrator</h4><p>Ahmed Jamali</p></div></div>
-        <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><h4>WhatsApp</h4><a href="https://wa.me/923073179891" target="_blank" rel="noopener noreferrer">03073179891</a></div></div>
+        <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div><div><h4>WhatsApp</h4><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">03043207186</a></div></div>
         <div class="ci-item"><div class="ci-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><div><h4>Facebook</h4><span>Manzil-e-Kamyabi Official — Coming Soon</span></div></div>
         <div class="ci-item"><div class="ci-icon"></div><div><h4>YouTube</h4><span>Manzil-e-Kamyabi Channel — Coming Soon</span></div></div>
       </div>
@@ -1923,7 +1985,7 @@ function toggleRecommendedBooks(){
       <div class="fb-admin">Admin: <b>Ahmed Jamali</b></div>
       <div class="socials">
         <a href="#contact" class="soc" title="Facebook — Coming Soon" aria-label="Facebook Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
-        <a href="https://wa.me/923073179891" class="soc" title="WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+        <a href="https://wa.me/923043207186" class="soc" title="WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
         <a href="#contact" class="soc" title="YouTube — Coming Soon" aria-label="YouTube Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12s0-3.3-.4-4.8c-.2-.9-.9-1.6-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4C3.3 5.6 2.6 6.3 2.4 7.2 2 8.7 2 12 2 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8 1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.5.4-4.8.4-4.8z"/><path d="m10 15.5 5-3.5-5-3.5z"/></svg></a>
         <span class="soc" title="Instagram — Coming Soon" aria-label="Instagram Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
         <span class="soc" title="Telegram — Coming Soon" aria-label="Telegram Coming Soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/></svg></span>
@@ -1931,7 +1993,7 @@ function toggleRecommendedBooks(){
     </div>
     <div class="fc"><h4>Past Papers</h4><a href="#resources">QUEST Papers</a><a href="#resources">MUET Papers</a><a href="#resources">MDCAT Papers</a><a href="#resources">IBA Sukkur</a><a href="#resources">ECAT Papers</a></div>
     <div class="fc"><h4>Preparation</h4><a href="#mcqbank">Engineering</a><a href="#mcqbank">MDCAT</a><a href="#mcqbank">Computer Science</a><a href="#tests">Mock Tests</a><a href="#tests" onclick="setTimeout(()=>switchTest('comp',document.querySelectorAll('#tests .tstab')[2]),200)">Competitions</a></div>
-    <div class="fc"><h4>Quick Links</h4><a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200)">University Guide</a><a href="#create-quiz">Create Quiz — Rs.200</a><a href="#progress">Dashboard</a><a href="https://wa.me/923073179891" target="_blank" rel="noopener noreferrer">WhatsApp Support</a><a href="#contact">Contact Us</a></div>
+    <div class="fc"><h4>Quick Links</h4><a href="#resources" onclick="setTimeout(()=>switchRes('uni',document.querySelectorAll('.rtab')[1]),200)">University Guide</a><a href="#create-quiz">Create Quiz — Rs.200</a><a href="#progress">Dashboard</a><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">WhatsApp Support</a><a href="#contact">Contact Us</a></div>
   </div>
   <div class="footer-bottom">
     <span>© 2025 Manzil-e-Kamyabi. All Rights Reserved. Admin: Ahmed Jamali</span>
@@ -1939,7 +2001,7 @@ function toggleRecommendedBooks(){
   </div>
 </footer>
 
-<a href="https://wa.me/923073179891?text=Assalamu+Alaikum!+I+need+help+with+entry+test+preparation." target="_blank" rel="noopener noreferrer" class="wa-btn" title="WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+<a href="https://wa.me/923043207186?text=Assalamu+Alaikum!+I+need+help+with+entry+test+preparation." target="_blank" rel="noopener noreferrer" class="wa-btn" title="WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2433,10 +2495,26 @@ try{localStorage.removeItem('mk_theme');}catch(e){}
 if(document.body){document.body.classList.remove('dark');[...document.body.classList].filter(c=>c.startsWith('theme-')).forEach(c=>document.body.classList.remove(c));}
 
 function toggleMob(){
-  document.getElementById('mobMenu').classList.toggle('open');
-  document.getElementById('hbg').classList.toggle('open');
-  document.body.classList.toggle('menu-open',document.getElementById('mobMenu').classList.contains('open'));
+  var m=document.getElementById('mobMenu'),h=document.getElementById('hbg');
+  var open=m.classList.toggle('open');
+  h.classList.toggle('open',open);
+  h.setAttribute('aria-expanded',open?'true':'false');
+  h.setAttribute('aria-label',open?'Close menu':'Open menu');
+  document.body.classList.toggle('menu-open',open);
+  if(open){
+    var id=(location.hash||'#home').slice(1);
+    var view={home:'home',announcements:'updates','results-board':'updates',resources:'resources',mcqbank:'mcq',tests:'tests',progress:'progress',premium:'home','create-quiz':'service',faq:'contact',contact:'contact'}[id]||'home';
+    var done=false;
+    m.querySelectorAll('.mm-item').forEach(function(a){
+      var on=!done&&a.getAttribute('data-view')===view&&a.getAttribute('href')==='#'+id;
+      a.classList.toggle('mm-active',!!on); if(on)done=true;
+    });
+    if(!done){var f=m.querySelector('.mm-item[data-view="'+view+'"]'); if(f)f.classList.add('mm-active');}
+  }
 }
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var m=document.getElementById('mobMenu'); if(m&&m.classList.contains('open'))toggleMob();}
+});
 window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>50));
 function showToast(msg){
   const t=document.getElementById('toast');
@@ -2448,7 +2526,7 @@ function sendContact(){
   const name=w.querySelector('input[type=text]').value.trim(), ph=w.querySelector('input[type=tel]').value.trim(), msg=w.querySelector('textarea').value.trim();
   if(!name||!msg){ showToast('Please enter your name and message.'); return; }
   const text=`Name: ${name}\n${ph?'WhatsApp: '+ph+'\n':''}Message: ${msg}`;
-  window.open('https://wa.me/923073179891?text='+encodeURIComponent(text),'_blank');
+  window.open('https://wa.me/923043207186?text='+encodeURIComponent(text),'_blank');
 }
 
 
@@ -2656,6 +2734,7 @@ function switchMCQ(tab, btn) {
   document.querySelectorAll('.mcq-pane').forEach(p=>p.style.display='none');
   if(btn) btn.classList.add('active');
   document.getElementById('mcq-'+tab).style.display='block';
+  if(tab==='browse') renderSubjectGrid();
   if(tab==='ranking') loadMCQRanking('daily');
   if(tab==='submit') populateSubjectDropdown();
   setTimeout(observeFade,100);
@@ -2663,21 +2742,21 @@ function switchMCQ(tab, btn) {
 
 // ── LOAD SUBJECTS ──
 function renderSubjectGrid() {
-  if(!db) return;
   const grid = document.getElementById('subjectGrid');
   if(!grid) return;
-  db.ref('mcqBank').once('value').then(snap=>{
-    const data = snap.val()||{};
+  const draw = data => {
     grid.innerHTML = MCQ_SUBJECTS.map(s=>{
-      const count = data[s.id] ? Object.keys(data[s.id]).length : 0;
-      return `<div class="subj-card fade" style="--subj:${s.color}" onclick="selectSubject('${s.id}','${s.name}')">
+      const count = data && data[s.id] ? Object.keys(data[s.id]).length : null;
+      return `<div class="subj-card" style="--subj:${s.color}" onclick="selectSubject('${s.id}','${s.name}')">
         <div class="sc-icon">${s.icon}</div>
         <div class="sc-name">${s.name}</div>
-        <div class="sc-count">${count} MCQs</div>
+        <div class="sc-count">${count===null?'…':count} MCQs</div>
       </div>`;
     }).join('');
-    setTimeout(observeFade,100);
-  });
+  };
+  draw(null);
+  if(!db) return;
+  db.ref('mcqBank').once('value').then(snap=>draw(snap.val()||{})).catch(()=>{});
 }
 
 // ── SELECT SUBJECT ──
@@ -2850,6 +2929,7 @@ function startPageQuiz() {
   if(!mcqState.quiz.questions.length){showToast('No MCQs available on this page!');return;}
   mcqState.quiz.current = 0;
   mcqState.quiz.score = 0;
+  mcqState.quiz.answers = new Array(mcqState.quiz.questions.length).fill(null);
   mcqState.quiz.answered = false;
   mcqState.quiz.timeLeft = 600;
   document.getElementById('quiz-start-screen').style.display='none';
@@ -2890,6 +2970,8 @@ function answerQuiz(chosen, correct) {
     if(o===correct) btn.classList.add('correct');
     else if(o===chosen) btn.classList.add('wrong');
   });
+  mcqState.quiz.answers = mcqState.quiz.answers || [];
+  mcqState.quiz.answers[mcqState.quiz.current] = chosen;
   if(chosen===correct) mcqState.quiz.score++;
   // Show description
   const q = mcqState.quiz.questions[mcqState.quiz.current];
@@ -3586,8 +3668,8 @@ function mkTranslateNode(root,l){
 }
 function applyLang(l){MK_LANG=l;document.querySelectorAll('[data-i18n]').forEach(e=>{let k=e.getAttribute('data-i18n');if(MK_I18N[l]&&MK_I18N[l][k])e.textContent=MK_I18N[l][k]});mkTranslateNode(document.body,l);document.documentElement.lang=l==='ur'?'ur':'en';const lb=document.getElementById('langBtn');if(lb)lb.textContent=l==='ur'?'English':'اردو'}
 new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)mkTranslateNode(n,MK_LANG);else if(n.nodeType===3&&n.parentElement)mkTranslateNode(n.parentElement,MK_LANG)}))}).observe(document.body,{childList:true,subtree:true});
-const MK_POLICIES={about:['About Manzil-e-Kamyabi','Manzil-e-Kamyabi Pakistan ke students ke liye entry-test preparation platform hai: past papers, MCQs, mock tests, competitions aur university guidance. Admin: Ahmed Jamali.'],privacy:['Privacy Policy','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi Pakistan ke students ke liye entry-test preparation platform hai. Ye policy batati hai ke hum konsi maloomat lete hain aur kaise istemal karte hain.</p><p><b>1. Maloomat jo hum lete hain:</b> Jab aap test, quiz ya competition mein hissa lete hain to aap ka naam, WhatsApp number (agar aap dein), score, ranking aur jawab save ho sakte hain. MCQ submit karne par aap ka bheja gaya sawal aur naam save hota hai. Contact form se bheja gaya naam, number aur message bhi save hota hai.</p><p><b>2. Maloomat ka istemal:</b> Ye maloomat sirf result, ranking, leaderboard, progress tracking aur aap ke sawal ka jawab dene ke liye istemal hoti hai. Hum aap ka data kisi teesri party ko farokht nahi karte.</p><p><b>3. Firebase:</b> Website ka data Google Firebase (Realtime Database aur Authentication) par store hota hai. Firebase apni privacy policy ke mutabiq data process karta hai.</p><p><b>4. Cookies aur local storage:</b> Website aap ki language pasand, daily streak aur progress yaad rakhne ke liye browser ki local storage istemal karti hai. Aap browser settings se ye data kabhi bhi delete kar sakte hain.</p><p><b>5. Google AdSense:</b> Mustaqbil mein website par Google AdSense ke ads lag sakte hain. Google aur us ke partners cookies istemal kar ke aap ki dilchaspi ke mutabiq ads dikha sakte hain. Aap Google Ads Settings (adssettings.google.com) se personalized ads band kar sakte hain.</p><p><b>6. Bachon ki privacy:</b> Ye website students ke liye hai; 13 saal se kam umar bachay walidain ki ijazat se istemal karein.</p><p><b>7. Aap ke huqooq:</b> Aap apna data dekhne, theek karwane ya delete karwane ke liye WhatsApp par rabta kar sakte hain. Hum munasib waqt mein jawab denge.</p><p><b>8. Rabta:</b> Privacy se mutaliq sawal ke liye WhatsApp par rabta karein: 03073179891 (Admin: Ahmed Jamali).</p><p><b>9. Tabdeeli:</b> Ye policy waqt ke saath update ho sakti hai; nayi policy isi page par lagayi jayegi.</p>'],terms:['Terms of Use','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi istemal karne se aap in sharaait se ittefaq karte hain.</p><p><b>1. Taleemi maqsad:</b> Website ka tamam content (past papers, MCQs, mock tests, videos) sirf taleemi tayyari ke liye hai. Content ko baghair ijazat copy kar ke farokht karna mana hai.</p><p><b>2. Durustgi:</b> Hum jawab aur maloomat durust rakhne ki poori koshish karte hain, lekin kisi ghalti ki surat mein university ke official syllabus/announcement ko hi final samjha jaye.</p><p><b>3. Premium membership:</b> Premium Monthly Rs. 299 aur Full Season Rs. 999 hai. Payment JazzCash/Easypaisa se WhatsApp par confirm kar ke ki jati hai. Payment confirm honay ke baad premium access diya jata hai; ghalat payment ki surat mein admin se rabta karein.</p><p><b>4. Competitions:</b> Har competition ke rules usi page par diye jate hain. Ghalat tareeqay (cheating, fake naam, score change karna) par result cancel ho sakta hai.</p><p><b>5. User content:</b> Jo MCQ ya material aap submit karte hain, woh admin ki approval ke baad publish hota hai. Ghalat ya copyright wala content reject/delete ho sakta hai.</p><p><b>6. Account aur istemal:</b> Website ka ghalat istemal (spam, system ko nuqsan pohanchana, doosron ka data lena) mana hai; aisa karne par access band ho sakta hai.</p><p><b>7. Rabta:</b> Sawal ya shikayat ke liye WhatsApp: 03073179891 (Admin: Ahmed Jamali).</p>']};
-const MK_POLICIES_EN={about:['About Manzil-e-Kamyabi','Manzil-e-Kamyabi is an entry-test preparation platform for students in Pakistan: past papers, MCQs, mock tests, competitions and university guidance. Admin: Ahmed Jamali.'],privacy:['Privacy Policy','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi is an entry-test preparation platform for students in Pakistan. This policy explains what information we collect and how we use it.</p><p><b>1. Information we collect:</b> When you take a test, quiz or competition, your name, WhatsApp number (if you provide it), score, ranking and answers may be saved. When you submit an MCQ, your question and name are saved. The contact form saves your name, number and message.</p><p><b>2. How we use it:</b> Only for results, rankings, leaderboards, progress tracking and replying to you. We do not sell your data to third parties.</p><p><b>3. Firebase:</b> Website data is stored on Google Firebase (Realtime Database and Authentication), processed under Firebase privacy policy.</p><p><b>4. Cookies and local storage:</b> We use browser local storage to remember your language, daily streak and progress. You can delete this data anytime in browser settings.</p><p><b>5. Google AdSense:</b> Ads may be shown in future. Google and its partners may use cookies to show relevant ads; manage this in Google Ads Settings (adssettings.google.com).</p><p><b>6. Children:</b> Students under 13 should use this website with parental permission.</p><p><b>7. Your rights:</b> Contact us on WhatsApp to view, correct or delete your data.</p><p><b>8. Contact:</b> WhatsApp: 03073179891 (Admin: Ahmed Jamali).</p><p><b>9. Changes:</b> Updates to this policy will be posted on this page.</p>'],terms:['Terms of Use','<p><b>Last updated: December 2026.</b> By using Manzil-e-Kamyabi you agree to these terms.</p><p><b>1. Educational use:</b> All content (past papers, MCQs, mock tests, videos) is for study preparation only. Copying and selling it without permission is not allowed.</p><p><b>2. Accuracy:</b> We try to keep answers and information correct, but the official university syllabus/announcement is final if there is any difference.</p><p><b>3. Premium membership:</b> Premium Monthly is Rs. 299 and Full Season is Rs. 999. Payment is confirmed on WhatsApp via JazzCash/Easypaisa; premium access is given after confirmation.</p><p><b>4. Competitions:</b> Rules are listed on each competition page. Cheating, fake names or changing scores may cancel a result.</p><p><b>5. User content:</b> Submitted MCQs/material are published after admin approval. Incorrect or copyrighted content may be rejected or deleted.</p><p><b>6. Misuse:</b> Spam, harming the system or accessing others data is not allowed and may block access.</p><p><b>7. Contact:</b> WhatsApp: 03073179891 (Admin: Ahmed Jamali).</p>']};
+const MK_POLICIES={about:['About Manzil-e-Kamyabi','Manzil-e-Kamyabi Pakistan ke students ke liye entry-test preparation platform hai: past papers, MCQs, mock tests, competitions aur university guidance. Admin: Ahmed Jamali.'],privacy:['Privacy Policy','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi Pakistan ke students ke liye entry-test preparation platform hai. Ye policy batati hai ke hum konsi maloomat lete hain aur kaise istemal karte hain.</p><p><b>1. Maloomat jo hum lete hain:</b> Jab aap test, quiz ya competition mein hissa lete hain to aap ka naam, WhatsApp number (agar aap dein), score, ranking aur jawab save ho sakte hain. MCQ submit karne par aap ka bheja gaya sawal aur naam save hota hai. Contact form se bheja gaya naam, number aur message bhi save hota hai.</p><p><b>2. Maloomat ka istemal:</b> Ye maloomat sirf result, ranking, leaderboard, progress tracking aur aap ke sawal ka jawab dene ke liye istemal hoti hai. Hum aap ka data kisi teesri party ko farokht nahi karte.</p><p><b>3. Firebase:</b> Website ka data Google Firebase (Realtime Database aur Authentication) par store hota hai. Firebase apni privacy policy ke mutabiq data process karta hai.</p><p><b>4. Cookies aur local storage:</b> Website aap ki language pasand, daily streak aur progress yaad rakhne ke liye browser ki local storage istemal karti hai. Aap browser settings se ye data kabhi bhi delete kar sakte hain.</p><p><b>5. Google AdSense:</b> Mustaqbil mein website par Google AdSense ke ads lag sakte hain. Google aur us ke partners cookies istemal kar ke aap ki dilchaspi ke mutabiq ads dikha sakte hain. Aap Google Ads Settings (adssettings.google.com) se personalized ads band kar sakte hain.</p><p><b>6. Bachon ki privacy:</b> Ye website students ke liye hai; 13 saal se kam umar bachay walidain ki ijazat se istemal karein.</p><p><b>7. Aap ke huqooq:</b> Aap apna data dekhne, theek karwane ya delete karwane ke liye WhatsApp par rabta kar sakte hain. Hum munasib waqt mein jawab denge.</p><p><b>8. Rabta:</b> Privacy se mutaliq sawal ke liye WhatsApp par rabta karein: 03043207186 (Admin: Ahmed Jamali).</p><p><b>9. Tabdeeli:</b> Ye policy waqt ke saath update ho sakti hai; nayi policy isi page par lagayi jayegi.</p>'],terms:['Terms of Use','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi istemal karne se aap in sharaait se ittefaq karte hain.</p><p><b>1. Taleemi maqsad:</b> Website ka tamam content (past papers, MCQs, mock tests, videos) sirf taleemi tayyari ke liye hai. Content ko baghair ijazat copy kar ke farokht karna mana hai.</p><p><b>2. Durustgi:</b> Hum jawab aur maloomat durust rakhne ki poori koshish karte hain, lekin kisi ghalti ki surat mein university ke official syllabus/announcement ko hi final samjha jaye.</p><p><b>3. Premium membership:</b> Premium Monthly Rs. 299 aur Full Season Rs. 999 hai. Payment JazzCash/Easypaisa se WhatsApp par confirm kar ke ki jati hai. Payment confirm honay ke baad premium access diya jata hai; ghalat payment ki surat mein admin se rabta karein.</p><p><b>4. Competitions:</b> Har competition ke rules usi page par diye jate hain. Ghalat tareeqay (cheating, fake naam, score change karna) par result cancel ho sakta hai.</p><p><b>5. User content:</b> Jo MCQ ya material aap submit karte hain, woh admin ki approval ke baad publish hota hai. Ghalat ya copyright wala content reject/delete ho sakta hai.</p><p><b>6. Account aur istemal:</b> Website ka ghalat istemal (spam, system ko nuqsan pohanchana, doosron ka data lena) mana hai; aisa karne par access band ho sakta hai.</p><p><b>7. Rabta:</b> Sawal ya shikayat ke liye WhatsApp: 03043207186 (Admin: Ahmed Jamali).</p>']};
+const MK_POLICIES_EN={about:['About Manzil-e-Kamyabi','Manzil-e-Kamyabi is an entry-test preparation platform for students in Pakistan: past papers, MCQs, mock tests, competitions and university guidance. Admin: Ahmed Jamali.'],privacy:['Privacy Policy','<p><b>Last updated: December 2026.</b> Manzil-e-Kamyabi is an entry-test preparation platform for students in Pakistan. This policy explains what information we collect and how we use it.</p><p><b>1. Information we collect:</b> When you take a test, quiz or competition, your name, WhatsApp number (if you provide it), score, ranking and answers may be saved. When you submit an MCQ, your question and name are saved. The contact form saves your name, number and message.</p><p><b>2. How we use it:</b> Only for results, rankings, leaderboards, progress tracking and replying to you. We do not sell your data to third parties.</p><p><b>3. Firebase:</b> Website data is stored on Google Firebase (Realtime Database and Authentication), processed under Firebase privacy policy.</p><p><b>4. Cookies and local storage:</b> We use browser local storage to remember your language, daily streak and progress. You can delete this data anytime in browser settings.</p><p><b>5. Google AdSense:</b> Ads may be shown in future. Google and its partners may use cookies to show relevant ads; manage this in Google Ads Settings (adssettings.google.com).</p><p><b>6. Children:</b> Students under 13 should use this website with parental permission.</p><p><b>7. Your rights:</b> Contact us on WhatsApp to view, correct or delete your data.</p><p><b>8. Contact:</b> WhatsApp: 03043207186 (Admin: Ahmed Jamali).</p><p><b>9. Changes:</b> Updates to this policy will be posted on this page.</p>'],terms:['Terms of Use','<p><b>Last updated: December 2026.</b> By using Manzil-e-Kamyabi you agree to these terms.</p><p><b>1. Educational use:</b> All content (past papers, MCQs, mock tests, videos) is for study preparation only. Copying and selling it without permission is not allowed.</p><p><b>2. Accuracy:</b> We try to keep answers and information correct, but the official university syllabus/announcement is final if there is any difference.</p><p><b>3. Premium membership:</b> Premium Monthly is Rs. 299 and Full Season is Rs. 999. Payment is confirmed on WhatsApp via JazzCash/Easypaisa; premium access is given after confirmation.</p><p><b>4. Competitions:</b> Rules are listed on each competition page. Cheating, fake names or changing scores may cancel a result.</p><p><b>5. User content:</b> Submitted MCQs/material are published after admin approval. Incorrect or copyrighted content may be rejected or deleted.</p><p><b>6. Misuse:</b> Spam, harming the system or accessing others data is not allowed and may block access.</p><p><b>7. Contact:</b> WhatsApp: 03043207186 (Admin: Ahmed Jamali).</p>']};
 function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!p)return;document.getElementById('policyTitle').textContent=p[0];document.getElementById('policyBody').innerHTML=p[1];document.getElementById('policyModal').style.display='flex'}
 (function(){try{applyLang(localStorage.getItem('mk_lang')||'en');let today=new Date().toDateString();let last=localStorage.getItem('mk_last');let streak=parseInt(localStorage.getItem('mk_streak')||'0');if(last!==today){let y=new Date(Date.now()-864e5).toDateString();streak=(last===y)?streak+1:1;localStorage.setItem('mk_streak',streak);localStorage.setItem('mk_last',today)}let el=document.getElementById('mkStreak');if(el)el.textContent=(localStorage.getItem('mk_lang')==='ur'?' Daily Streak: '+streak+' din — roz practice karein aur streak barhayein!':' Daily Streak: '+streak+' days — practice daily and grow your streak!')}catch(e){}})();
 </script>
@@ -3602,6 +3684,90 @@ function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!
       if(!isEditable(e.target)) e.preventDefault();
     },true);
   });
+})();
+</script>
+
+<script id="mk-hero-realtime">
+(function(){
+ function fmt(n){n=+n||0; if(n>=1000000)return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M+'; if(n>=1000)return (n/1000).toFixed(1).replace(/\.0$/,'')+'K+'; return String(n);}
+ function set(id,v){var e=document.getElementById(id); if(e)e.textContent=v;}
+ var students=new Set(), pctSum=0, pctCount=0;
+ function collect(data){
+   if(!data||typeof data!=='object')return;
+   Object.keys(data).forEach(function(k){
+     var subs=data[k]; if(!subs||typeof subs!=='object')return;
+     Object.keys(subs).forEach(function(sk){
+       var r=subs[sk]; if(!r||typeof r!=='object')return;
+       var name=String(r.name||'').trim().toLowerCase();
+       students.add(name?('n:'+name):('k:'+sk));
+       if(typeof r.pct==='number'){pctSum+=r.pct;pctCount++;}
+     });
+   });
+ }
+ function renderStudents(){set('hsStudents',fmt(students.size)); set('hsAvg',(pctCount?Math.round(pctSum/pctCount):0)+'%');}
+ function start(){
+   if(typeof db==='undefined'||!db)return;
+   var resData=null, compData=null;
+   function recompute(){students=new Set();pctSum=0;pctCount=0;collect(resData);collect(compData);renderStudents();}
+   try{db.ref('results').on('value',function(s){resData=s.val();recompute();},function(){});}catch(e){}
+   try{db.ref('compResults').on('value',function(s){compData=s.val();recompute();},function(){});}catch(e){}
+   try{db.ref('mcqBank').on('value',function(s){var d=s.val()||{},n=0;Object.keys(d).forEach(function(k){var v=d[k];if(v&&typeof v==='object')n+=Object.keys(v).length;});set('hsMcqs',fmt(n));},function(){});}catch(e){}
+   try{db.ref('papers').on('value',function(s){var d=s.val()||{};set('hsPapers',fmt(Object.keys(d).length));},function(){});}catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+
+
+<script id="mk-visitor-tracker">
+(function(){
+  // Visitor tracking for admin panel: page, time, device/browser, anonymous id.
+  // No IP address is collected. Name/phone only if student khud test/competition mein de.
+  function vid(){try{var v=localStorage.getItem('mk_visitor_id');if(!v){v='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem('mk_visitor_id',v);}return v;}catch(e){return 'unknown';}}
+  function deviceInfo(){
+    var ua=navigator.userAgent||'';
+    var device=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop');
+    var os=/Android/i.test(ua)?'Android':(/iPhone|iPad|iPod/i.test(ua)?'iOS':(/Windows/i.test(ua)?'Windows':(/Mac OS/i.test(ua)?'Mac':(/Linux/i.test(ua)?'Linux':'Other'))));
+    var browser=/Edg\//i.test(ua)?'Edge':(/SamsungBrowser/i.test(ua)?'Samsung Internet':(/OPR\/|Opera/i.test(ua)?'Opera':(/Firefox\//i.test(ua)?'Firefox':(/Chrome\//i.test(ua)?'Chrome':(/Safari\//i.test(ua)?'Safari':'Other')))));
+    return {device:device,os:os,browser:browser,screen:(screen.width||'')+'x'+(screen.height||''),language:navigator.language||''};
+  }
+  function pageName(){
+    var p=(location.pathname||'').toLowerCase();
+    if(p.indexOf('test')>-1)return 'Test Page';
+    if(p.indexOf('competition')>-1)return 'Competition Page';
+    return 'Main Website (Home)';
+  }
+  var recordKey=null;
+  window.mkIdentifyVisitor=function(name,phone){
+    try{
+      if(name)localStorage.setItem('mk_student_name',name);
+      if(phone)localStorage.setItem('mk_student_phone',phone);
+      if(recordKey&&typeof db!=='undefined'&&db){db.ref('visitors/'+recordKey).update({name:name||'',phone:phone||''}).catch(function(){});}
+    }catch(e){}
+  };
+  function logVisit(tries){
+    if(typeof db==='undefined'||!db){if(tries<20)setTimeout(function(){logVisit(tries+1);},500);return;}
+    try{
+      var page=pageName();
+      var sessKey='mk_visit_'+page;
+      var existingKey=sessionStorage.getItem(sessKey);
+      if(existingKey){recordKey=existingKey;return;}
+      var info=deviceInfo();
+      var refHost='Direct';
+      try{if(document.referrer)refHost=new URL(document.referrer).hostname;}catch(e){}
+      var data={visitorId:vid(),page:page,path:location.pathname||'',visitedAt:Date.now(),
+        device:info.device,os:info.os,browser:info.browser,screen:info.screen,language:info.language,
+        referrer:refHost,
+        name:localStorage.getItem('mk_student_name')||'',
+        phone:localStorage.getItem('mk_student_phone')||''};
+      var ref=db.ref('visitors').push();
+      recordKey=ref.key;
+      sessionStorage.setItem(sessKey,recordKey);
+      ref.set(data).catch(function(){});
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){logVisit(0);});
+  else logVisit(0);
 })();
 </script>
 </body>
