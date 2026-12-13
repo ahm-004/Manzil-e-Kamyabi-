@@ -1300,6 +1300,19 @@ body .hamburger span{background:#FFD34D!important;height:2.6px!important;border-
 @media(min-width:641px){body .mob-menu{left:auto!important;width:min(430px,100vw);box-shadow:-18px 0 50px rgba(0,0,0,.45)}}
 @media(prefers-reduced-motion:reduce){body .mob-menu{transition:none}}
 </style>
+<style id="mk-bottom-nav-final">
+body .bottom-nav{gap:6px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important}
+body .bn-item{position:relative;border-radius:16px!important;background:#0E2140!important;border:1px solid rgba(245,184,0,.28)!important;padding:7px 10px!important;min-width:62px}
+body .bn-item .bn-icon{width:38px!important;height:38px!important;border-radius:50%!important;background:#081426!important;border:1.5px solid rgba(245,184,0,.65)!important;color:#FFD34D!important}
+body .bn-item .bn-icon svg,body .bn-item .bn-icon svg>:not([fill]){stroke:#FFD34D!important;color:#FFD34D!important;stroke-width:2.8!important;fill:none!important;opacity:1!important}
+body .bn-item .bn-label{color:#EAF1FF!important;font-weight:700!important}
+body .bn-item.active{background:linear-gradient(135deg,#FFD34D,#F5B800)!important;border-color:#FFE27A!important;box-shadow:0 8px 22px rgba(245,184,0,.45)!important}
+body .bn-item.active .bn-icon{background:rgba(0,0,0,.08)!important;border-color:#000!important;color:#000!important}
+body .bn-item.active .bn-icon svg,body .bn-item.active .bn-icon svg>:not([fill]){stroke:#000!important;color:#000!important}
+body .bn-item.active .bn-label{color:#000!important}
+body .bn-item.has-badge:not(.active) .bn-label,body .bn-item .bn-badge{color:#FFD34D!important}
+body .bn-badge{position:absolute;top:3px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EF4444;color:#fff!important;font-size:10px;font-weight:800;line-height:18px;text-align:center}
+</style>
 </head>
 <body>
 
@@ -2209,85 +2222,63 @@ async function loadLiveTests(){
   }
 }
 
-async function renderLB(key){
-  const el = document.getElementById('lbBody');
-  if(!el || !db) return;
-  el.innerHTML = Array(4).fill(`
-    <div class="skel-row">
-      <div class="skel skel-circle"></div>
-      <div><div class="skel skel-line w85" style="height:11px;margin-bottom:.4rem;"></div><div class="skel skel-line w40" style="height:9px;margin-bottom:0;"></div></div>
-      <div class="skel skel-line w60" style="margin-bottom:0;"></div>
-      <div class="skel skel-line w60" style="margin-bottom:0;"></div>
-    </div>`).join('');
-  try{
-    const [resultsSnap, testsSnap, compResultsSnap, competitionsSnap] = await Promise.all([
-      db.ref('results').once('value'),
-      db.ref('tests').once('value'),
-      // Competition results live in compResults; read them too so Progress
-      // ranking shows test + competition together. If rules deny this read,
-      // fall back to test results only instead of breaking the leaderboard.
-      db.ref('compResults').once('value').catch(()=>null),
-      db.ref('competitions').once('value').catch(()=>null)
-    ]);
-    const resultsData = resultsSnap.val() || {};
-    const testsData = testsSnap.val() || {};
-    const compResultsData = compResultsSnap ? (compResultsSnap.val() || {}) : {};
-    const competitionsData = competitionsSnap ? (competitionsSnap.val() || {}) : {};
-    const now = Date.now();
-    const cutoff = key==='weekly' ? now - 7*24*60*60*1000 : key==='monthly' ? now - 30*24*60*60*1000 : 0;
-
-    let rows = [];
-    Object.keys(resultsData).forEach(testId=>{
-      if(testsData[testId]?.showOnLeaderboard === false) return;
-      const testTitle = testsData[testId]?.title || 'Test';
-      const entries = resultsData[testId] || {};
-      Object.keys(entries).forEach(studentKey=>{
-        const r = entries[studentKey];
-        if(!r || typeof r.pct !== 'number') return;
-        if(cutoff && (!r.submittedAt || r.submittedAt < cutoff)) return;
-        rows.push({ name: r.name||'Anonymous', sub: testTitle, score: r.score, total: r.total, pct: r.pct, submittedAt: r.submittedAt||0 });
-      });
+let _lbKey='weekly', _lbStarted=false, _lbData={results:{},tests:{},compResults:{},competitions:{}}, _lbLoaded=false;
+function _lbTime(r){
+  let t=r.submittedAt||r.createdAt||r.completedAt||r.timestamp||r.time||r.date||0;
+  if(typeof t==='string'){const n=Number(t); t=isNaN(n)?Date.parse(t):n;}
+  if(t&&t<100000000000) t*=1000; // seconds -> ms
+  return t||0;
+}
+function _lbRows(key){
+  const now=Date.now();
+  const cutoff=key==='weekly'?now-7*24*60*60*1000:key==='monthly'?now-30*24*60*60*1000:0;
+  let rows=[];
+  Object.keys(_lbData.results||{}).forEach(testId=>{
+    if(_lbData.tests[testId]?.showOnLeaderboard===false) return;
+    const title=_lbData.tests[testId]?.title||'Test';
+    Object.values(_lbData.results[testId]||{}).forEach(r=>{
+      if(!r||typeof r!=='object')return;
+      const score=Number(r.score), total=Number(r.total);
+      let pct=Number(r.pct); if(isNaN(pct)&&total) pct=Math.round(score/total*100);
+      if(isNaN(pct))return;
+      const at=_lbTime(r); if(cutoff&&(!at||at<cutoff))return;
+      rows.push({name:r.name||'Anonymous',sub:title,score:isNaN(score)?'—':score,total:total||'—',pct,submittedAt:at});
     });
-
-    // Competition (Round 1) results — compResults2 is only the tiebreaker,
-    // so it is intentionally not counted again here.
-    Object.keys(compResultsData).forEach(compId=>{
-      const compTitle = competitionsData[compId]?.title || 'Competition';
-      const entries = compResultsData[compId] || {};
-      Object.keys(entries).forEach(studentKey=>{
-        const r = entries[studentKey];
-        if(!r || typeof r.score !== 'number' || !r.total) return;
-        if(cutoff && (!r.submittedAt || r.submittedAt < cutoff)) return;
-        const pct = Math.round((r.score / r.total) * 100);
-        rows.push({ name: r.name||'Anonymous', sub: 'Competition: ' + compTitle, score: r.score, total: r.total, pct, submittedAt: r.submittedAt||0 });
-      });
+  });
+  Object.keys(_lbData.compResults||{}).forEach(compId=>{
+    const title=_lbData.competitions[compId]?.title||'Competition';
+    Object.values(_lbData.compResults[compId]||{}).forEach(r=>{
+      if(!r||typeof r!=='object')return;
+      const score=Number(r.score), total=Number(r.total); if(isNaN(score)||!total)return;
+      let pct=Number(r.pct); if(isNaN(pct))pct=Math.round(score/total*100);
+      const at=_lbTime(r); if(cutoff&&(!at||at<cutoff))return;
+      rows.push({name:r.name||'Anonymous',sub:'Competition: '+title,score,total,pct,submittedAt:at});
     });
-
-    rows.sort((a,b)=> b.pct - a.pct || b.submittedAt - a.submittedAt);
-    rows = rows.slice(0, 20);
-
-    if(rows.length===0){
-      el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon"></div><div class="es-title">No results for this period yet</div><div class="es-sub">Take a test or join a competition and be first on the leaderboard!</div></div>`;
-      return;
-    }
-
-    el.innerHTML = rows.map((r,i)=>{
-      const rank = i+1;
-      const medal = rank===1?' ':rank===2?' ':rank===3?' ':rank;
-      const cls = rank===1?'g':rank===2?'s':rank===3?'b':'';
-      const badge = rank===1?'Champion':rank===2?'Top Scorer':rank===3?'Rising':'Active';
-      const bc = rank===1?'b-gold':rank===2?'b-blue':rank===3?'b-green':'b-blue';
-      return `<div class="lb-row">
-        <div class="lb-rank ${cls}">${rank<=3?medal:rank}</div>
-        <div><div class="lb-name">${safeHTML(r.name)}</div><div class="lb-name lb-sub">${safeHTML(r.sub)}</div></div>
-        <div class="lb-score-col"><div class="lb-score-num">${r.score}/${r.total}</div><div class="lb-score-pct">${r.pct}%</div></div>
-        <div class="lb-badge-col"><span class="badge ${bc}">${badge}</span></div>
-      </div>`;
-    }).join('');
-  }catch(e){
-    console.error('Leaderboard load failed:', e);
-    el.innerHTML = `<div class="empty-state" style="grid-column:unset;"><div class="es-icon">⚠</div><div class="es-title">Couldn't load results</div><div class="es-sub">Check your internet and refresh the page.</div></div>`;
+  });
+  return rows.sort((a,b)=>b.pct-a.pct||b.submittedAt-a.submittedAt).slice(0,20);
+}
+function _lbPaint(){
+  const el=document.getElementById('lbBody'); if(!el)return;
+  if(!_lbLoaded){el.innerHTML=Array(4).fill('<div class="skel-row"><div class="skel skel-circle"></div><div><div class="skel skel-line w85" style="height:11px;margin-bottom:.4rem;"></div><div class="skel skel-line w40" style="height:9px;margin-bottom:0;"></div></div><div class="skel skel-line w60" style="margin-bottom:0;"></div><div class="skel skel-line w60" style="margin-bottom:0;"></div></div>').join('');return;}
+  const rows=_lbRows(_lbKey);
+  if(!rows.length){el.innerHTML='<div class="empty-state" style="grid-column:unset;"><div class="es-title">No results for this period yet</div><div class="es-sub">Take a test or join a competition and be first on the leaderboard!</div></div>';return;}
+  el.innerHTML=rows.map((r,i)=>{
+    const rank=i+1, cls=rank===1?'g':rank===2?'s':rank===3?'b':'';
+    const badge=rank===1?'Champion':rank===2?'Top Scorer':rank===3?'Rising':'Active';
+    const bc=rank===1?'b-gold':rank===2?'b-blue':rank===3?'b-green':'b-blue';
+    return `<div class="lb-row"><div class="lb-rank ${cls}">${rank}</div><div><div class="lb-name">${safeHTML(r.name)}</div><div class="lb-name lb-sub">${safeHTML(r.sub)}</div></div><div class="lb-score-col"><div class="lb-score-num">${r.score}/${r.total}</div><div class="lb-score-pct">${r.pct}%</div></div><div class="lb-badge-col"><span class="badge ${bc}">${badge}</span></div></div>`;
+  }).join('');
+}
+function renderLB(key){
+  _lbKey=key||_lbKey||'weekly';
+  if(!db){_lbLoaded=true;_lbPaint();return;}
+  if(!_lbStarted){
+    _lbStarted=true;
+    [['results','results'],['tests','tests'],['compResults','compResults'],['competitions','competitions']].forEach(([path,slot])=>{
+      try{db.ref(path).on('value',snap=>{_lbData[slot]=snap.val()||{};_lbLoaded=true;_lbPaint();},()=>{_lbLoaded=true;_lbPaint();});}catch(e){_lbLoaded=true;}
+    });
   }
+  _lbPaint();
 }
 
 // renderUnis defined below with logos
@@ -2540,8 +2531,8 @@ function observeFade(){ document.querySelectorAll('.fade').forEach(el=>obs.obser
 
 // ── NOTIFICATION BELL (latest educational updates / deadlines) ──
 let _mkNotifications=[];
-function _mkReadIds(){try{return JSON.parse(localStorage.getItem('mk_notif_read')||'[]')}catch(e){return[]}}
-function _mkSaveRead(ids){try{localStorage.setItem('mk_notif_read',JSON.stringify([...new Set(ids)].slice(-200)))}catch(e){}}
+let _mkReadCache=null;function _mkReadIds(){if(_mkReadCache)return _mkReadCache.slice();try{_mkReadCache=JSON.parse(localStorage.getItem('mk_notif_read')||'[]')}catch(e){_mkReadCache=[]}return _mkReadCache.slice()}
+function _mkSaveRead(ids){_mkReadCache=[...new Set(ids.map(String))].slice(-20000);try{localStorage.setItem('mk_notif_read',JSON.stringify(_mkReadCache))}catch(e){}}
 function renderNotifications(){
   const list=document.getElementById('mkNotifList'); const badge=document.getElementById('mkBellBadge');
   if(!list) return;
@@ -2555,18 +2546,18 @@ function renderNotifications(){
     const date=a.deadline?('Last date: '+a.deadline):(a.date||(a.createdAt?new Date(a.createdAt).toLocaleDateString('en-PK'):''));
     const inner=`<div class="mk-notif-meta"><span class="mk-notif-tag">${safeHTML(labels[tag]||'Update')}</span><span class="mk-notif-date">${safeHTML(date)}</span></div><div class="mk-notif-title">${safeHTML(a.title||'')}</div>${a.detail?`<div class="mk-notif-detail">${safeHTML(a.detail)}</div>`:''}`;
     const cls='mk-notif-item'+(read.has(a._id)?'':' unread');
-    return a.link?`<a class="${cls}" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer" onclick="markNotificationRead('${a._id}')">${inner}</a>`:`<div class="${cls}" onclick="markNotificationRead('${a._id}')">${inner}</div>`;
+    return a.link?`<a class="${cls}" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer" onclick="markNotificationRead(decodeURIComponent('${encodeURIComponent(a._id)}'))">${inner}</a>`:`<div class="${cls}" onclick="markNotificationRead(decodeURIComponent('${encodeURIComponent(a._id)}'))">${inner}</div>`;
   }).join('');
 }
 function markNotificationRead(id){const ids=_mkReadIds();ids.push(id);_mkSaveRead(ids);renderNotifications();}
-function markAllNotificationsRead(){_mkSaveRead(_mkNotifications.map(a=>a._id));renderNotifications();}
+function markAllNotificationsRead(ids){const snapshot=Array.isArray(ids)?ids:_mkNotifications.map(a=>a._id);_mkSaveRead(_mkReadIds().concat(snapshot));renderNotifications();}
 function toggleNotifications(ev){
   if(ev) ev.stopPropagation();
   const panel=document.getElementById('mkNotifPanel'); const bell=document.getElementById('mkBell');
   if(!panel) return;
   const open=panel.classList.toggle('open');
   if(bell) bell.setAttribute('aria-expanded',open?'true':'false');
-  if(open) renderNotifications();
+  if(open){renderNotifications();const seenIds=_mkNotifications.map(a=>a._id);setTimeout(()=>markAllNotificationsRead(seenIds),700);}
 }
 document.addEventListener('click',e=>{
   const panel=document.getElementById('mkNotifPanel');
@@ -2576,7 +2567,7 @@ function setNotifications(entries){_mkNotifications=entries;renderNotifications(
 
 function loadAnnouncements(){
   if(!db) return;
-  db.ref('announcements').orderByChild('createdAt').on('value').then(snap=>{
+  db.ref('announcements').orderByChild('createdAt').on('value',snap=>{
     const anns=snap.val()||{};
     const entries=Object.entries(anns).map(([id,a])=>({...a,_id:id})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     setNotifications(entries);
@@ -2610,7 +2601,7 @@ function loadAnnouncements(){
       sec.style.display='block';
       setTimeout(observeFade,100);
     }
-  }).catch(e=>console.error('Ann error:',e));
+  },e=>console.error('Ann error:',e));
 }
 
 // ── RESULTS BOARD ──
@@ -3770,5 +3761,6 @@ function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!
   else logVisit(0);
 })();
 </script>
+<script id="mk-bottom-badge-sync">(function(){function sync(){var b=document.getElementById('mkBellBadge'),u=document.getElementById('bn-updates');if(!b||!u)return;var n=parseInt(b.textContent,10)||0;var old=u.querySelector('.bn-badge');if(old)old.remove();u.classList.toggle('has-badge',n>0);if(n>0){var x=document.createElement('span');x.className='bn-badge';x.textContent=n>99?'99+':n;u.appendChild(x);}}var b=document.getElementById('mkBellBadge');if(b)new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true,attributes:true});sync();})();</script>
 </body>
 </html>

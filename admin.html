@@ -581,6 +581,48 @@ table tbody tr:hover{background:rgba(245,184,0,.05)}
 #resBody td{vertical-align:middle}
 .res-filter,.res-search{border-radius:999px!important}
 </style>
+<style id="mk-admin-bottom-nav-final">
+body .mob-nav{gap:7px!important}
+body .mob-nav .mn-btn{position:relative;border-radius:16px!important;background:#0E2140!important;border:1px solid rgba(245,184,0,.28)!important;color:#EAF1FF!important;padding:7px 11px!important}
+body .mob-nav .mn-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#081426;border:1.5px solid rgba(245,184,0,.65);color:#FFD34D}
+body .mob-nav .mn-icon svg{width:21px;height:21px;stroke:#FFD34D!important;color:#FFD34D!important;stroke-width:2.8!important;fill:none!important}
+body .mob-nav .mn-label{color:#EAF1FF!important;font-size:11px;font-weight:700;white-space:nowrap}
+body .mob-nav .mn-btn.active{background:linear-gradient(135deg,#FFD34D,#F5B800)!important;border-color:#FFE27A!important;color:#000!important;box-shadow:0 8px 22px rgba(245,184,0,.45)!important}
+body .mob-nav .mn-btn.active .mn-icon{background:rgba(0,0,0,.08);border-color:#000;color:#000}
+body .mob-nav .mn-btn.active .mn-icon svg{stroke:#000!important;color:#000!important}
+body .mob-nav .mn-btn.active .mn-label{color:#000!important}
+body .mob-nav .mn-btn.has-badge:not(.active) .mn-label{color:#FFD34D!important}
+body .mn-badge{position:absolute;top:3px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#EF4444;color:#fff!important;font-size:10px;font-weight:800;line-height:18px;text-align:center}
+</style>
+
+<style id="mk-admin-bottom-nav-v3">
+/* Final override: active item is a full yellow pill/card with visible black icon + label, never a blank circle */
+body .mob-nav{align-items:stretch!important;overflow-x:auto!important;scrollbar-width:none}
+body .mob-nav::-webkit-scrollbar{display:none}
+body .mob-nav .mn-btn{flex:0 0 auto!important;min-width:86px!important;max-width:132px!important;min-height:66px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border-radius:16px!important;padding:7px 10px!important;overflow:visible!important;white-space:normal!important}
+body .mob-nav .mn-btn .mn-icon{flex:0 0 38px!important;width:38px!important;height:38px!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;opacity:1!important;visibility:visible!important}
+body .mob-nav .mn-btn .mn-icon svg,body .mob-nav .mn-btn .mn-icon svg *{display:block!important;opacity:1!important;visibility:visible!important;fill:none!important;stroke-width:2.9!important}
+body .mob-nav .mn-btn .mn-label{display:block!important;opacity:1!important;visibility:visible!important;font-size:11px!important;line-height:1.15!important;font-weight:800!important;text-align:center!important;white-space:nowrap!important}
+body .mob-nav .mn-btn:not(.active){background:#0E2140!important;color:#EAF1FF!important}
+body .mob-nav .mn-btn:not(.active) .mn-icon{background:#081426!important;border:1.5px solid rgba(245,184,0,.75)!important;color:#FFD34D!important}
+body .mob-nav .mn-btn:not(.active) .mn-icon svg,body .mob-nav .mn-btn:not(.active) .mn-icon svg *{stroke:#FFD34D!important;color:#FFD34D!important}
+body .mob-nav .mn-btn:not(.active) .mn-label{color:#EAF1FF!important}
+body .mob-nav .mn-btn.active{background:linear-gradient(135deg,#FFD34D,#F5B800)!important;color:#000!important;border:1.5px solid #FFE27A!important;box-shadow:0 8px 22px rgba(245,184,0,.45)!important}
+body .mob-nav .mn-btn.active .mn-icon{background:rgba(0,0,0,.10)!important;border:2px solid #000!important;color:#000!important}
+body .mob-nav .mn-btn.active .mn-icon svg,body .mob-nav .mn-btn.active .mn-icon svg *{stroke:#000!important;color:#000!important}
+body .mob-nav .mn-btn.active .mn-label{color:#000!important}
+body .mob-nav .mn-btn.has-badge:not(.active) .mn-label{color:#FFD34D!important}
+/* Results: test list first, then detail */
+.res-list-head{margin:0 0 1rem}.res-list-head h2{color:#fff;font-size:1.05rem;margin:0 0 .25rem}.res-list-head p{color:rgba(255,255,255,.55);font-size:.82rem;margin:0}
+#resTestCards{display:grid!important}
+.rtc-card{text-align:left;width:100%;font-family:inherit}
+.rtc-open{display:inline-flex;margin-top:.75rem;padding:.42rem .8rem;border-radius:999px;background:linear-gradient(135deg,#FFD34D,#F5B800);color:#000;font-weight:800;font-size:.75rem}
+.rtc-icon{font-size:1.35rem;color:#FFD34D;margin-bottom:.35rem}
+.res-detail-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+.res-detail-head h2{color:#fff;font-size:1.05rem;margin:0}.res-detail-head p{color:rgba(255,255,255,.55);font-size:.8rem;margin:.2rem 0 0}
+.res-back-btn{background:linear-gradient(135deg,#FFD34D,#F5B800)!important;color:#000!important;border:1.5px solid #FFE27A!important;border-radius:999px!important;padding:.55rem 1rem!important;font-weight:900!important;cursor:pointer;white-space:nowrap}
+@media(max-width:640px){.res-detail-head{flex-direction:column}.res-back-btn{width:100%}}
+</style>
 </head>
 <body>
 
@@ -636,18 +678,18 @@ table tbody tr:hover{background:rgba(245,184,0,.05)}
 
   <!-- MOBILE BOTTOM NAV -->
   <div class="mob-nav">
-    <button class="mn-btn active" onclick="showTabMob('overview',this)"><span style="font-size:1.125rem;"></span><span>Admin Overview</span></button>
-    <button class="mn-btn" onclick="showTabMob('create',this)"><span style="font-size:1.125rem;">✏</span><span>Create Test</span></button>
-    <button class="mn-btn" onclick="showTabMob('tests',this)"><span style="font-size:1.125rem;"></span><span>Tests</span></button>
-    <button class="mn-btn" onclick="showTabMob('results',this)"><span style="font-size:1.125rem;"></span><span>Results</span></button>
-    <button class="mn-btn" onclick="showTabMob('papers',this)"><span style="font-size:1.125rem;"></span><span>Papers</span></button>
-    <button class="mn-btn" onclick="showTabMob('announce',this)"><span style="font-size:1.125rem;"></span><span>Announcements</span></button>
-    <button class="mn-btn" onclick="showTabMob('livetest',this)"><span style="font-size:1.125rem;"></span><span>Live Tests</span></button>
-    <button class="mn-btn" onclick="showTabMob('competitions',this)"><span style="font-size:1.125rem;"></span><span>Competitions</span></button>
-    <button class="mn-btn" onclick="showTabMob('content',this)"><span style="font-size:1.125rem;"></span><span>Site Content</span></button>
-    <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span style="font-size:1.125rem;"></span><span>MCQ Bank</span></button>
-    <button class="mn-btn" onclick="showTabMob('videoqueue',this)"><span style="font-size:1.125rem;"></span><span>Video Queue</span></button>
-    <button class="mn-btn" onclick="showTabMob('visitors',this)"><span style="font-size:1.125rem;">👥</span><span>Visitors</span></button>
+    <button class="mn-btn active" onclick="showTabMob('overview',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span class="mn-label">Admin Overview</span></button>
+    <button class="mn-btn" onclick="showTabMob('create',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="mn-label">Create Test</span></button>
+    <button class="mn-btn" onclick="showTabMob('tests',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="mn-label">Tests</span></button>
+    <button class="mn-btn" onclick="showTabMob('results',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mn-label">Results</span></button>
+    <button class="mn-btn" onclick="showTabMob('papers',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="mn-label">Papers</span></button>
+    <button class="mn-btn" onclick="showTabMob('announce',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="mn-label">Announcements</span></button>
+    <button class="mn-btn" onclick="showTabMob('livetest',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><span class="mn-label">Live Tests</span></button>
+    <button class="mn-btn" onclick="showTabMob('competitions',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/></svg></span><span class="mn-label">Competitions</span></button>
+    <button class="mn-btn" onclick="showTabMob('content',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><span class="mn-label">Site Content</span></button>
+    <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg></span><span class="mn-label">MCQ Bank</span></button>
+    <button class="mn-btn" onclick="showTabMob('videoqueue',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><span class="mn-label">Video Queue</span></button>
+    <button class="mn-btn" onclick="showTabMob('visitors',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 7M17.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg></span><span class="mn-label">Visitors</span></button>
   </div>
 
   <div class="layout">
@@ -860,12 +902,26 @@ table tbody tr:hover{background:rgba(245,184,0,.05)}
           <p>Students ke sare submissions dekhein — test card par click karke uske results dekhein</p>
         </div>
 
-        <!-- Per-test cards (shown only when 1+ live/active tests have results) -->
-        <div class="rtc-grid" id="resTestCards" style="display:none;"></div>
+        <!-- Step 1: choose a test (student results are NOT shown directly) -->
+        <div id="resTestListView">
+          <div class="res-list-head">
+            <h2>Choose a Test</h2>
+            <p>Test par click karein — phir us test ke students ke results khulenge. Sab results ek saath dekhne ke liye All Results choose karein.</p>
+          </div>
+          <div class="rtc-grid" id="resTestCards"><p style="color:rgba(255,255,255,.45);">Tests load ho rahe hain...</p></div>
+        </div>
 
-        <div class="card">
+        <!-- Step 2: student results for the chosen test -->
+        <div class="card" id="resDetailView" style="display:none;">
+          <div class="res-detail-head">
+            <button type="button" class="res-back-btn" onclick="backToResultTests()">← Back to Tests</button>
+            <div>
+              <h2 id="resDetailTitle">All Results</h2>
+              <p id="resDetailSub">Student results</p>
+            </div>
+          </div>
           <div class="results-top">
-            <select class="res-filter" id="resFilter" onchange="loadResults()">
+            <select class="res-filter" id="resFilter" onchange="onResultFilterChange()">
               <option value="all">All Tests</option>
             </select>
             <input type="text" class="res-search" id="resSearch" placeholder="Student name search..." oninput="filterResults()">
@@ -1462,7 +1518,10 @@ const firebaseConfig = {
     "results": {
       ".read": "auth != null",
       "$testId": {
-        "$sid": { ".write": "!data.exists()" }
+        "$sid": {
+          ".read": true,
+          ".write": "auth != null || !data.exists() || root.child('retakeGrants').child($testId).child($sid).exists() || root.child('tests').child($testId).child('allowRetake').val() === true"
+        }
       }
     },
     "papers": {
@@ -1599,6 +1658,7 @@ const IMGBB_API_KEY = "PASTE_YOUR_NEW_IMGBB_KEY_HERE";
 
 let db=null, auth=null, currentUser=null;
 let allResults=[], currentTestId=null;
+let resTests={}, resView='list', resListScrollY=0, resSelectedTest='all', resOpenDetailOnce=false;
 let currentDetailTid=null, currentDetailSid=null;
 let qCount=0;
 
@@ -1679,7 +1739,7 @@ function showTabMob(name, btn) {
   document.querySelectorAll('.mn-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   if(btn) btn.classList.add('active');
-  if(name==='results') loadResults();
+  if(name==='results'){resView='list';showResultTestList(false);loadResults();}
   if(name==='tests') loadTests();
   if(name==='overview') loadOverview();
   if(name==='papers') loadPapers();
@@ -1698,7 +1758,12 @@ function showTab(name, btn) {
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   if(btn) btn.classList.add('active');
-  if(name==='results') loadResults();
+  if(name==='results'){
+    let _pending=false; try{_pending=!!sessionStorage.getItem('mk_highlight_result');}catch(e){}
+    if(!_pending && !resOpenDetailOnce){resView='list';showResultTestList(false);}
+    resOpenDetailOnce=false;
+    loadResults();
+  }
   if(name==='tests') loadTests();
   if(name==='overview') loadOverview();
   if(name==='papers') loadPapers();
@@ -2923,12 +2988,14 @@ async function loadResults() {
       db.ref('retakeGrants').once('value').catch(()=>null)
     ]);
     const tests=ts.val()||{}; const results=rs.val()||{};
+    resTests=tests;
     const privPhones=ps ? (ps.val()||{}) : {};
     const retakeGrants=gs ? (gs.val()||{}) : {};
     const sel=document.getElementById('resFilter');
     const prev=sel.value;
-    sel.innerHTML='<option value="all">All Tests</option>'+Object.entries(tests).map(([id,t])=>`<option value="${id}">${t.title}</option>`).join('');
-    sel.value=prev;
+    sel.innerHTML='<option value="all">All Results</option>'+Object.entries(tests).map(([id,t])=>`<option value="${id}">${escHTML(t.title||'Untitled Test')}</option>`).join('');
+    sel.value=(prev && (prev==='all'||tests[prev])) ? prev : resSelectedTest;
+    if(!sel.value) sel.value='all';
     allResults=[];
     Object.entries(results).forEach(([tid,subs])=>{
       if(!tests[tid]) return;
@@ -2940,54 +3007,91 @@ async function loadResults() {
     });
     allResults.sort((a,b)=> (b.score||0)-(a.score||0) || (b.pct||0)-(a.pct||0));
     renderResultTestCards(tests);
-    filterResults();
+    // Notification se aaye hain to seedha us test ki list kholo (highlight ke saath)
+    let pendingTid=null;
+    try{const raw=sessionStorage.getItem('mk_highlight_result'); if(raw){const h=JSON.parse(raw); if(h&&h.tid) pendingTid=String(h.tid);}}catch(e){}
+    if(pendingTid && tests[pendingTid]){
+      openResultTest(pendingTid,{fromNotification:true});
+    }else if(resView==='detail'){
+      showResultDetail(resSelectedTest);
+    }else{
+      showResultTestList(false);
+    }
   } catch(e){console.error(e);}
 }
 
-// ── PER-TEST RESULT CARDS GRID ──
+// ── PER-TEST RESULT CARDS GRID (Step 1: test list) ──
 function renderResultTestCards(tests) {
   const wrap = document.getElementById('resTestCards');
   if(!wrap) return;
-  // Build per-test stats from allResults
+  tests = tests || resTests || {};
   const statsByTid = {};
   allResults.forEach(r=>{
     if(!statsByTid[r.tid]) statsByTid[r.tid] = {count:0,totalPct:0,title:r.testTitle};
     statsByTid[r.tid].count++;
     statsByTid[r.tid].totalPct += (r.pct||0);
   });
-  const tidsWithResults = Object.keys(statsByTid);
-  if(tidsWithResults.length < 2) { wrap.style.display='none'; return; }
-
-  wrap.style.display = 'grid';
-  const currentFilter = document.getElementById('resFilter').value;
-
-  let html = `<div class="rtc-card rtc-all-card ${currentFilter==='all'?'active':''}" onclick="selectResultTestCard('all', this)">
-    <div class="rtc-icon"></div>
-    <div class="rtc-title" style="-webkit-line-clamp:1;min-height:auto;">All Tests</div>
-    <div class="rtc-stats"><span><b>${allResults.length}</b> total submissions</div>
-  </div>`;
-
-  html += tidsWithResults.map(tid=>{
-    const s = statsByTid[tid];
-    const avgPct = s.count ? Math.round(s.totalPct/s.count) : 0;
-    const isActive = currentFilter===tid;
-    return `<div class="rtc-card ${isActive?'active':''}" onclick="selectResultTestCard('${tid}', this)">
-      <button class="rtc-pdf-btn" onclick="event.stopPropagation();exportAllResultsPDF('${tid}')" title="Export this test's results"></button>
-      <div class="rtc-top"><span class="rtc-count">${s.count} submission${s.count!==1?'s':''}</span></div>
-      <div class="rtc-title">${s.title||'Untitled Test'}</div>
-      <div class="rtc-stats">Avg Score: <b>${avgPct}%</b></div>
-    </div>`;
+  // All tests as buttons/cards — jin ke results hain woh pehle, phir baqi
+  const tids = Object.keys(tests).sort((a,b)=>((statsByTid[b]?.count||0)-(statsByTid[a]?.count||0)));
+  let html = `<button type="button" class="rtc-card rtc-all-card" onclick="openResultTest('all')">
+    <div class="rtc-icon">🏆</div>
+    <div class="rtc-title" style="-webkit-line-clamp:1;min-height:auto;">All Results</div>
+    <div class="rtc-stats"><span><b>${allResults.length}</b> total submissions</span></div>
+    <span class="rtc-open">View All Results →</span>
+  </button>`;
+  if(!tids.length){
+    html += `<div class="rtc-card"><div class="rtc-title">Abhi koi test nahi hai</div><div class="rtc-stats">Create Test se pehla test banayein.</div></div>`;
+  }
+  html += tids.map(tid=>{
+    const st = statsByTid[tid] || {count:0,totalPct:0};
+    const avgPct = st.count ? Math.round(st.totalPct/st.count) : 0;
+    const title = tests[tid]?.title || st.title || 'Untitled Test';
+    return `<button type="button" class="rtc-card" onclick="openResultTest('${tid}')">
+      <div class="rtc-top"><span class="rtc-count">${st.count} submission${st.count!==1?'s':''}</span></div>
+      <div class="rtc-title">${escHTML(title)}</div>
+      <div class="rtc-stats"><span>Avg Score: <b>${avgPct}%</b></span></div>
+      <span class="rtc-open">View Student Results →</span>
+    </button>`;
   }).join('');
-
   wrap.innerHTML = html;
 }
 
-function selectResultTestCard(tid, el) {
-  document.getElementById('resFilter').value = tid;
-  document.querySelectorAll('#resTestCards .rtc-card').forEach(c=>c.classList.remove('active'));
-  if(el) el.classList.add('active');
+function showResultTestList(restoreScroll=true){
+  resView='list';
+  const list=document.getElementById('resTestListView');
+  const detail=document.getElementById('resDetailView');
+  if(list) list.style.display='block';
+  if(detail) detail.style.display='none';
+  if(restoreScroll) requestAnimationFrame(()=>window.scrollTo({top:resListScrollY||0,behavior:'auto'}));
+}
+function showResultDetail(tid){
+  resView='detail'; resSelectedTest=tid||'all';
+  const list=document.getElementById('resTestListView');
+  const detail=document.getElementById('resDetailView');
+  if(list) list.style.display='none';
+  if(detail) detail.style.display='block';
+  const sel=document.getElementById('resFilter');
+  if(sel) sel.value=resSelectedTest;
+  const titleEl=document.getElementById('resDetailTitle');
+  const subEl=document.getElementById('resDetailSub');
+  const count = resSelectedTest==='all' ? allResults.length : allResults.filter(r=>r.tid===resSelectedTest).length;
+  if(titleEl) titleEl.textContent = resSelectedTest==='all' ? 'All Results' : ((resTests[resSelectedTest]?.title)||'Test Results');
+  if(subEl) subEl.textContent = count + ' student submission' + (count!==1?'s':'') + ' — search, Export PDF, Simple List, har student ka Download PDF aur Reset Attempt yahan hai.';
   filterResults();
 }
+function openResultTest(tid, opts={}){
+  if(resView==='list' && !opts.fromNotification) resListScrollY=window.scrollY||0;
+  showResultDetail(tid||'all');
+  if(!opts.fromNotification) requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'smooth'}));
+}
+function backToResultTests(){
+  showResultTestList(true);
+}
+function onResultFilterChange(){
+  const sel=document.getElementById('resFilter');
+  showResultDetail(sel ? sel.value : 'all');
+}
+function selectResultTestCard(tid, el) { openResultTest(tid); }
 
 function filterResults() {
   const filter=document.getElementById('resFilter').value;
@@ -2995,13 +3099,6 @@ function filterResults() {
   let data=allResults;
   if(filter!=='all') data=data.filter(r=>r.tid===filter);
   if(search) data=data.filter(r=>r.name?.toLowerCase().includes(search));
-  // sync card active states
-  document.querySelectorAll('#resTestCards .rtc-card').forEach(c=>c.classList.remove('active'));
-  const cards=document.querySelectorAll('#resTestCards .rtc-card');
-  cards.forEach(c=>{
-    const onclickAttr=c.getAttribute('onclick')||'';
-    if((filter==='all' && onclickAttr.includes("'all'")) || (filter!=='all' && onclickAttr.includes(`'${filter}'`))) c.classList.add('active');
-  });
   const body=document.getElementById('resBody');
   if(!data.length){body.innerHTML='<tr><td colspan="9" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">No results.</td></tr>';return;}
   body.innerHTML=data.map(r=>`
@@ -3058,8 +3155,9 @@ async function showResDetail(tid,sid) {
 }
 
 function viewTestResults(tid) {
+  resSelectedTest=tid; resView='detail'; resOpenDetailOnce=true;
   showTab('results', document.querySelector('.nav-btn[onclick*="results"]'));
-  setTimeout(()=>{ document.getElementById('resFilter').value=tid; filterResults(); }, 300);
+  setTimeout(()=>{ if(allResults.length||resTests[tid]) showResultDetail(tid); }, 350);
 }
 
 // ── PDF EXPORT — SINGLE STUDENT RESULT ──
@@ -4161,8 +4259,8 @@ async function copyVideoQueueForClaude(){
  var items={test:[],comp:[],mcq:[],ann:[]};
  var activeCat='test', started=false;
  var READ_KEY='mk_admin_notif_read_v1';
- function readSet(){try{return new Set(JSON.parse(localStorage.getItem(READ_KEY)||'[]'));}catch(e){return new Set();}}
- function saveRead(s){try{localStorage.setItem(READ_KEY,JSON.stringify(Array.from(s).slice(-800)));}catch(e){}}
+ var readCache=null;function readSet(){if(readCache)return new Set(readCache);try{readCache=JSON.parse(localStorage.getItem(READ_KEY)||'[]');}catch(e){readCache=[];}return new Set(readCache);}
+ function saveRead(s){readCache=Array.from(s).slice(-20000);try{localStorage.setItem(READ_KEY,JSON.stringify(readCache));}catch(e){}}
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function when(t){return t?new Date(t).toLocaleString():'Date not saved';}
  function unread(cat){var r=readSet();return items[cat].filter(function(i){return !r.has(i.key);}).length;}
@@ -4177,10 +4275,10 @@ async function copyVideoQueueForClaude(){
    if(!arr.length){list.innerHTML='<div class="np-empty">Is category mein abhi koi notification nahi hai.</div>';return;}
    list.innerHTML=arr.map(function(i){var un=!r.has(i.key);return '<button type="button" class="np-item '+(un?'unread':'read')+'" onclick="openNotif(\''+i.cat+'\',\''+encodeURIComponent(i.key)+'\')"><span class="np-dot"></span><span><b>'+esc(i.title)+'</b><small>'+esc(i.detail)+'</small><small>'+esc(when(i.at))+(un?' • New':'')+'</small></span></button>';}).join('');
  }
- window.setNotifCat=function(cat){activeCat=cat;render();};
- window.toggleNotifPanel=function(ev){if(ev)ev.stopPropagation();var p=document.getElementById('notifPanel');if(p)p.classList.toggle('open');render();};
+ window.setNotifCat=function(cat){activeCat=cat;render();var seenKeys=items[cat].map(function(i){return i.key;});setTimeout(function(){var r=readSet();seenKeys.forEach(function(k){r.add(k);});saveRead(r);render();},700);};
+ window.toggleNotifPanel=function(ev){if(ev)ev.stopPropagation();var p=document.getElementById('notifPanel');var open=p?p.classList.toggle('open'):false;render();if(open){var seenKeys=[];CATS.forEach(function(c){items[c.id].forEach(function(i){seenKeys.push(i.key);});});setTimeout(function(){window.markAllNotifRead(seenKeys);},700);}};
  document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&p.classList.contains('open')&&!p.contains(e.target))p.classList.remove('open');});
- window.markAllNotifRead=function(){var r=readSet();CATS.forEach(function(c){items[c.id].forEach(function(i){r.add(i.key);});});saveRead(r);render();};
+ window.markAllNotifRead=function(seenKeys){var r=readSet();if(Array.isArray(seenKeys)){seenKeys.forEach(function(k){r.add(k);});}else{CATS.forEach(function(c){items[c.id].forEach(function(i){r.add(i.key);});});}saveRead(r);render();};
  function markRead(key){var r=readSet();r.add(key);saveRead(r);}
  window.openNotif=function(cat,encKey){
    var key=decodeURIComponent(encKey); markRead(key);
@@ -4287,5 +4385,6 @@ window.mkDownloadStudentPDF=async function(data){
 };
 })();
 </script>
+<script id="mk-admin-bottom-badge-sync">(function(){function sync(){var b=document.getElementById('adminBellBadge');var btn=document.querySelector(".mn-btn[onclick*=\'results\']");if(!b||!btn)return;var n=parseInt(b.textContent,10)||0;var old=btn.querySelector('.mn-badge');if(old)old.remove();btn.classList.toggle('has-badge',n>0);if(n>0){var x=document.createElement('span');x.className='mn-badge';x.textContent=n>99?'99+':n;btn.appendChild(x);}}var b=document.getElementById('adminBellBadge');if(b)new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true,attributes:true});sync();})();</script>
 </body>
 </html>
