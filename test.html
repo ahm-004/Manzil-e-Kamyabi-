@@ -637,6 +637,60 @@ body{background:radial-gradient(820px 460px at 100% -5%,rgba(245,184,0,.14),tran
 @media(max-width:430px){.q-opt{min-height:60px;padding:.9rem .8rem!important}.opt-letter{width:36px!important;height:36px!important}.q-header{align-items:flex-start}.q-flag-btn{padding:.5rem .75rem!important}.waiting-checklist{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.mk-loader-logo:before,.mk-skel,.mk-loading-dots span{animation:none!important}.q-opt:hover,.q-bubble:hover{transform:none!important}}
 </style>
+<style id="mk-compact-question-mobile">
+/* Compact question page: whole test fits one mobile screen, no page scrolling.
+   Only a very long question / option list scrolls inside its own area. */
+@media(max-width:768px){
+  body:has(#quizScreen.active){height:100dvh;overflow:hidden}
+  .header{height:52px;padding:0 .8rem}
+  .h-logo{width:30px;height:30px}
+  .h-title{font-size:.84rem}
+  .h-qcount{font-size:.72rem}
+  .h-timer{font-size:.92rem;padding:.24rem .65rem}
+  #quizScreen.active{display:flex;flex-direction:column;height:100dvh;min-height:0;padding-top:52px;overflow:hidden}
+  #quizScreen .mob-bar{flex:0 0 auto;top:52px!important;padding:.42rem .65rem!important}
+  #quizScreen .mob-nav-toggle{min-height:38px;padding:.35rem .8rem!important;font-size:.8rem}
+  #quizScreen .mob-timer{padding:.34rem .7rem!important;font-size:.92rem}
+  #quizScreen .quiz-layout{flex:1 1 auto;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:.55rem .6rem .65rem!important}
+  #quizScreen .quiz-layout>div:nth-child(2){display:flex;flex-direction:column;min-height:0;height:100%}
+  #quizScreen .mk-progress-wrap{flex:0 0 auto;margin-bottom:.55rem;padding:.55rem .75rem;border-radius:16px}
+  #quizScreen .mk-progress-head{margin-bottom:.38rem;font-size:.68rem}
+  #quizScreen .q-progress-bar{height:10px!important}
+  #quizScreen .q-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:.85rem .9rem .8rem!important;border-radius:22px!important}
+  #quizScreen .q-header{flex:0 0 auto;gap:.7rem;margin-bottom:.6rem!important;align-items:center}
+  #quizScreen .q-num-badge{padding:.36rem .68rem!important;font-size:.7rem}
+  #quizScreen .q-flag-btn{min-height:38px;padding:.38rem .72rem!important;font-size:.8rem}
+  #quizScreen .q-text{flex:0 1 auto;max-height:19dvh;overflow-y:auto;overscroll-behavior:contain;font-size:1.02rem!important;line-height:1.42!important;margin-bottom:.75rem!important;padding-right:.15rem}
+  #quizScreen #qBody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:.15rem .1rem}
+  #quizScreen .q-opts{gap:.52rem!important}
+  #quizScreen .q-opt{min-height:54px;padding:.62rem .78rem!important;border-radius:16px!important;font-size:.95rem!important;line-height:1.36}
+  #quizScreen .opt-letter{width:35px!important;height:35px!important;font-size:.84rem!important}
+  #quizScreen .q-short input{min-height:50px}
+  #quizScreen .q-foot{flex:0 0 auto;margin-top:.65rem!important;padding-top:.62rem;gap:.6rem}
+  #quizScreen .q-nav-btns{gap:.55rem}
+  #quizScreen .q-nav-btns .prev-btn,#quizScreen .q-nav-btns .btn{min-height:47px;padding:.55rem .8rem!important;font-size:.88rem!important}
+}
+/* Shorter phones: a touch tighter, still comfortable tap targets */
+@media(max-width:768px) and (max-height:720px){
+  .header{height:48px}
+  #quizScreen.active{padding-top:48px}
+  #quizScreen .mob-bar{top:48px!important;padding:.34rem .6rem!important}
+  #quizScreen .mob-nav-toggle{min-height:35px}
+  #quizScreen .quiz-layout{padding:.45rem .55rem .55rem!important}
+  #quizScreen .mk-progress-wrap{margin-bottom:.45rem;padding:.45rem .65rem}
+  #quizScreen .mk-progress-head{margin-bottom:.3rem}
+  #quizScreen .q-progress-bar{height:9px!important}
+  #quizScreen .q-card{padding:.72rem .8rem .68rem!important}
+  #quizScreen .q-header{margin-bottom:.48rem!important}
+  #quizScreen .q-flag-btn{min-height:35px}
+  #quizScreen .q-text{max-height:16dvh;font-size:.97rem!important;margin-bottom:.6rem!important}
+  #quizScreen .q-opts{gap:.45rem!important}
+  #quizScreen .q-opt{min-height:49px;padding:.52rem .7rem!important;font-size:.92rem!important}
+  #quizScreen .opt-letter{width:32px!important;height:32px!important}
+  #quizScreen .q-foot{margin-top:.52rem!important;padding-top:.5rem}
+  #quizScreen .q-nav-btns .prev-btn,#quizScreen .q-nav-btns .btn{min-height:44px}
+}
+</style>
 </head>
 <body>
 
