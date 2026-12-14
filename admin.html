@@ -623,34 +623,183 @@ body .mob-nav .mn-btn.has-badge:not(.active) .mn-label{color:#FFD34D!important}
 .res-back-btn{background:linear-gradient(135deg,#FFD34D,#F5B800)!important;color:#000!important;border:1.5px solid #FFE27A!important;border-radius:999px!important;padding:.55rem 1rem!important;font-weight:900!important;cursor:pointer;white-space:nowrap}
 @media(max-width:640px){.res-detail-head{flex-direction:column}.res-back-btn{width:100%}}
 </style>
+<style id="mk-contrast-audit-v1">
+/* Final contrast audit: dark professional theme, readable everywhere */
+html body{color:#EAF1FF!important}
+body :where(h1,h2,h3,h4,h5,h6){color:#fff}
+body :where(p,li,label,td,small,figcaption,blockquote){color:#DCE8FA}
+body :where(.card,.mk-card,.modal,.calc-modal,.sw-card,.q-card,.result-card,.qr-card,.quiz-result-card,.name-box,.already-box,.nav-panel,.timer-panel,.paper-card,.py-card,.sub-card,.uni-card,.ra-card,.mcq-card,.mcq-quiz-card,.cover-card,.rtc-card,.live-test-card,.qt-card,.subj-card,.skel-card,.mk-notif-panel,.notif-panel,.empty-state,.ra-empty,.np-empty,.mk-empty-note,.mk-notif-empty){background-color:#10233F!important;color:#EAF1FF!important;border-color:rgba(245,184,0,.28)!important}
+body :where(.card,.mk-card,.modal,.calc-modal,.sw-card,.q-card,.result-card,.qr-card,.quiz-result-card,.name-box,.already-box,.nav-panel,.timer-panel,.paper-card,.py-card,.sub-card,.uni-card,.ra-card,.mcq-card,.mcq-quiz-card,.cover-card,.rtc-card,.live-test-card,.qt-card,.subj-card,.mk-notif-panel,.notif-panel,.empty-state,.ra-empty,.np-empty) :where(h1,h2,h3,h4,h5,h6,strong,b){color:#fff!important}
+body :where(.card,.mk-card,.modal,.calc-modal,.sw-card,.q-card,.result-card,.qr-card,.quiz-result-card,.name-box,.already-box,.nav-panel,.timer-panel,.paper-card,.py-card,.sub-card,.uni-card,.ra-card,.mcq-card,.mcq-quiz-card,.cover-card,.rtc-card,.live-test-card,.qt-card,.subj-card,.mk-notif-panel,.notif-panel,.empty-state,.ra-empty,.np-empty) :where(p,li,label,td,small,span,div){color:#DCE8FA}
+body :where(.empty-state,.ra-empty,.np-empty,.mk-empty-note,.mk-notif-empty,.es-title,.es-sub){color:#C7D5EC!important}
+body :where(input,select,textarea){background:#0D1D36!important;color:#fff!important;border-color:rgba(245,184,0,.35)!important;caret-color:#FFD34D}
+body :where(input,textarea)::placeholder{color:#A9BCD8!important;opacity:1!important}
+body select option{background:#10233F!important;color:#fff!important}
+body :where(label,.fi label,.cf-field label,.form-row label){color:#EAF1FF!important}
+body table td{color:#EAF1FF!important;background-color:transparent}
+body table th{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important}
+body :where(.modal-close,.calc-modal-close){background:#1B3560!important;color:#FFD34D!important;border:1px solid rgba(245,184,0,.45)!important}
+#policyModal>div{background:#10233F!important;color:#EAF1FF!important;border:1px solid rgba(245,184,0,.35)!important}
+#policyModal :where(h1,h2,h3,strong,b){color:#fff!important}
+#policyModal :where(p,li,div,span){color:#DCE8FA!important}
+#policyModal button{background:#1B3560!important;color:#FFD34D!important}
+.mk-sec.alt{background:linear-gradient(135deg,#0B1829,#122240)!important;color:#EAF1FF!important}
+.mk-sec.alt .mk-card{background:#10233F!important;border-color:rgba(245,184,0,.28)!important}
+body [style*="color:#24344D"],body [style*="color: #24344D"],body [style*="color:#33475F"],body [style*="color: #33475F"],body [style*="color:#5A6B82"],body [style*="color: #5A6B82"],body [style*="color:rgba(255,255,255,.2)"],body [style*="color: rgba(255,255,255,.2)"],body [style*="color:rgba(255,255,255,.25)"],body [style*="color: rgba(255,255,255,.25)"],body [style*="color:rgba(255,255,255,.28)"],body [style*="color:rgba(255,255,255,.3)"],body [style*="color:rgba(255,255,255,.35)"],body [style*="color:rgba(255,255,255,.4)"],body [style*="color:rgba(255,255,255,.5)"]{color:#C7D5EC!important}
+body :where(.sb-label,.sb-sub,.footer-bottom,.calc-section-label,.q-del){color:#A9BCD8!important}
+body :where(button:disabled,input:disabled,select:disabled,textarea:disabled){opacity:.72!important;color:#C7D5EC!important}
+body a:not(.btn):not(.solution-btn){color:#FFD34D}
+body :where(.btn-gold,.btn-primary,.submit-btn,.solution-btn,.price-box,.eyebrow,.tstab.active,.rtab.active,.ra-filter.active,.lb-tab.active,.dt-item.active,.mcq-mode-btn.active,.nav-btn.active,.mn-btn.active,.bn-item.active){color:#000!important}
+body :where(.btn-gold,.btn-primary,.submit-btn,.solution-btn,.price-box) :where(span,small,strong,b){color:#000!important}
+body :where(.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct){color:#D1FAE5!important}
+body :where(.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong){color:#FEE2E2!important}
+body :where(.uc-open){background:#064E3B!important;color:#A7F3D0!important}
+body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
+</style>
+
+<style id="mk-admin-animated-login">
+#loginScreen{position:relative;min-height:100dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;background:radial-gradient(circle at 15% 15%,rgba(245,184,0,.20),transparent 34%),radial-gradient(circle at 88% 88%,rgba(37,99,235,.24),transparent 38%),linear-gradient(135deg,#040B16,#081426 52%,#0D2142)}
+#loginScreen:before,#loginScreen:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;animation:mkLoginFloat 9s ease-in-out infinite alternate}
+#loginScreen:before{width:340px;height:340px;left:-130px;top:-140px;background:radial-gradient(circle,rgba(245,184,0,.28),transparent 68%)}
+#loginScreen:after{width:420px;height:420px;right:-180px;bottom:-190px;background:radial-gradient(circle,rgba(59,130,246,.25),transparent 68%);animation-delay:-4s}
+@keyframes mkLoginFloat{to{transform:translate(38px,28px) scale(1.08)}}
+.mk-login-shell{position:relative;z-index:1;width:min(980px,100%);height:min(610px,calc(100dvh - 44px));min-height:540px;overflow:hidden;border-radius:30px;background:linear-gradient(150deg,#10233F,#071426 72%);border:1.5px solid rgba(245,184,0,.55);box-shadow:0 34px 90px rgba(0,0,0,.58),0 0 0 6px rgba(245,184,0,.045),inset 0 1px 0 rgba(255,255,255,.12);animation:mkLoginIn .8s cubic-bezier(.2,.85,.25,1) both}
+@keyframes mkLoginIn{from{opacity:0;transform:translateY(28px) scale(.975);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.mk-login-form,.mk-login-help{position:absolute;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px);transition:transform .8s cubic-bezier(.65,0,.2,1),opacity .55s ease,filter .55s ease}
+.mk-login-form{left:0;width:56%;z-index:2}
+.mk-login-help{right:0;width:48%;z-index:1;color:#EAF1FF}
+.mk-login-shell.show-help .mk-login-form{transform:translateX(24%);opacity:.12;filter:blur(7px);pointer-events:none}
+.mk-login-shell:not(.show-help) .mk-login-help{transform:translateX(18%);opacity:.15;filter:blur(7px)}
+.mk-login-overlay{position:absolute;z-index:4;top:0;right:0;width:49%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 42px 48px 76px;color:#071426;background:linear-gradient(145deg,#FFE27A,#F5B800 48%,#D99A00);clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);transition:transform .85s cubic-bezier(.65,0,.2,1),clip-path .85s cubic-bezier(.65,0,.2,1);box-shadow:-24px 0 55px rgba(245,184,0,.22)}
+.mk-login-shell.show-help .mk-login-overlay{transform:translateX(-104%);clip-path:polygon(0 0,80% 0,100% 100%,0 100%);padding:48px 76px 48px 42px}
+.mk-overlay-copy{position:absolute;width:min(330px,78%);transition:opacity .35s ease,transform .65s ease,filter .45s ease}
+.mk-overlay-welcome{opacity:1;transform:none}
+.mk-overlay-secure{opacity:0;transform:translateX(-55px);filter:blur(8px);pointer-events:none}
+.mk-login-shell.show-help .mk-overlay-welcome{opacity:0;transform:translateX(55px);filter:blur(8px);pointer-events:none}
+.mk-login-shell.show-help .mk-overlay-secure{opacity:1;transform:none;filter:none;pointer-events:auto}
+.mk-overlay-logo{width:92px;height:92px;object-fit:cover;border-radius:50%;border:4px solid rgba(7,20,38,.78);box-shadow:0 18px 38px rgba(7,20,38,.28);margin:0 auto 22px;display:block;background:#071426}
+.mk-overlay-copy h2{font-family:var(--font-d);font-size:clamp(2rem,4vw,3.15rem);line-height:1.02;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+.mk-overlay-copy p{margin:18px auto 26px;font-size:.98rem;line-height:1.65;font-weight:600;color:rgba(7,20,38,.78)}
+.mk-overlay-btn{border:2px solid #071426;background:#071426;color:#FFD34D;border-radius:999px;padding:13px 24px;font:800 .9rem var(--font-b);cursor:pointer;box-shadow:0 14px 28px rgba(7,20,38,.24);transition:.25s}
+.mk-overlay-btn:hover{transform:translateY(-2px);background:transparent;color:#071426}
+.mk-login-brand{display:flex;align-items:center;gap:13px;margin-bottom:34px}
+.mk-login-brand img,.mk-login-brand .ll-mark{width:54px;height:54px;border-radius:16px;object-fit:cover;border:1.5px solid rgba(245,184,0,.65);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.mk-login-brand h1{font:800 1.08rem var(--font-d);color:#fff;line-height:1.15}
+.mk-login-brand span{display:block;margin-top:4px;color:#FFD34D;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.mk-login-form h2{font:900 clamp(2rem,4vw,2.75rem)/1.05 var(--font-d);color:#fff;letter-spacing:-.03em}
+.mk-login-sub{margin:12px 0 30px!important;color:#B9C9E2!important;font-size:.94rem!important;line-height:1.6}
+.mk-login-field{position:relative;margin-bottom:24px}
+.mk-login-field label{display:block;color:#FFD34D;font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.mk-login-field input{width:100%;height:48px;padding:8px 46px 8px 2px;border:0;border-bottom:1.5px solid rgba(255,255,255,.34);border-radius:0;background:transparent;color:#fff;font:600 1rem var(--font-b);outline:none;transition:border-color .25s,box-shadow .25s}
+.mk-login-field input:focus{border-color:#F5B800;box-shadow:0 12px 18px -16px rgba(245,184,0,.9)}
+.mk-login-field input::placeholder{color:rgba(255,255,255,.38)}
+.mk-field-icon{position:absolute;right:8px;bottom:13px;width:22px;height:22px;color:#FFD34D;pointer-events:none}
+.mk-pass-toggle{position:absolute;right:0;bottom:5px;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#FFD34D;cursor:pointer;font-size:1.05rem}
+.mk-pass-toggle:hover{background:rgba(245,184,0,.12)}
+#loginScreen .err{color:#FCA5A5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:10px 12px;margin:-6px 0 16px}
+#loginScreen .setup-warn{margin-bottom:20px}
+.mk-login-submit{width:100%;height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#FFE27A,#F5B800 58%,#D99A00);color:#071426;font:900 1rem var(--font-b);cursor:pointer;box-shadow:0 18px 34px rgba(245,184,0,.28);transition:.25s}
+.mk-login-submit:hover{transform:translateY(-2px);box-shadow:0 22px 42px rgba(245,184,0,.38)}
+.mk-login-submit:active{transform:translateY(0) scale(.99)}
+.mk-login-note{margin-top:20px!important;text-align:center;color:#93A8C6!important;font-size:.8rem!important;line-height:1.55}
+.mk-login-help h2{font:900 clamp(1.8rem,3.4vw,2.55rem)/1.08 var(--font-d);color:#fff}
+.mk-login-help>p{margin:15px 0 26px;color:#B9C9E2;line-height:1.65}
+.mk-help-list{display:grid;gap:14px}
+.mk-help-item{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid rgba(245,184,0,.28);border-radius:17px;background:rgba(255,255,255,.045)}
+.mk-help-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#F5B800;color:#071426;font-weight:900}
+.mk-help-item b{display:block;color:#fff;margin-bottom:3px}.mk-help-item span{color:#B9C9E2;font-size:.86rem;line-height:1.5}
+.mk-login-anim{animation:mkFieldIn .7s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i)*80ms)}
+@keyframes mkFieldIn{from{opacity:0;transform:translateX(-42px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:760px){
+ #loginScreen{padding:12px;align-items:stretch}
+ .mk-login-shell{height:calc(100dvh - 24px);min-height:620px;border-radius:26px}
+ .mk-login-form,.mk-login-help{left:0;right:auto;width:100%;height:72%;top:auto;bottom:0;justify-content:flex-start;padding:28px 24px 24px;overflow:auto}
+ .mk-login-overlay{width:100%;height:31%;right:auto;left:0;padding:24px 28px 42px;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+ .mk-login-shell.show-help .mk-login-overlay{transform:translateY(222%);clip-path:polygon(0 18%,100% 0,100% 100%,0 100%);padding:42px 28px 24px}
+ .mk-overlay-copy{width:min(430px,92%)}
+ .mk-overlay-logo{width:58px;height:58px;margin-bottom:10px;border-width:3px}
+ .mk-overlay-copy h2{font-size:1.65rem}.mk-overlay-copy p{margin:9px auto 14px;font-size:.86rem;line-height:1.45}
+ .mk-overlay-btn{padding:10px 19px}
+ .mk-login-shell.show-help .mk-login-form{transform:translateY(-18%);opacity:.1}
+ .mk-login-shell:not(.show-help) .mk-login-help{transform:translateY(18%);opacity:.1}
+ .mk-login-brand{margin-bottom:20px}.mk-login-brand img,.mk-login-brand .ll-mark{width:46px;height:46px}
+ .mk-login-sub{margin-bottom:22px!important}.mk-login-field{margin-bottom:18px}
+ .mk-help-item{padding:12px}
+}
+@media(max-height:700px) and (min-width:761px){.mk-login-shell{min-height:520px}.mk-overlay-logo{width:70px;height:70px;margin-bottom:14px}.mk-login-brand{margin-bottom:20px}.mk-login-sub{margin-bottom:20px!important}}
+@media(prefers-reduced-motion:reduce){#loginScreen *,#loginScreen:before,#loginScreen:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
 <!-- ════════════════ LOGIN ════════════════ -->
 <div id="loginScreen" class="login-screen">
-  <div class="login-box">
-    <div class="login-logo">
-      <img src="images/logo.png" alt="Manzil-e-Kamyabi" class="ll-mark" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'ll-mark\'>M</div>'">
-      <div>
-        <h1>Manzil-e-Kamyabi</h1>
-        <span>Admin Control Panel</span>
+  <div class="mk-login-shell" id="mkLoginShell">
+    <section class="mk-login-form" aria-label="Admin login">
+      <div class="mk-login-brand mk-login-anim" style="--i:0">
+        <img src="images/logo.png" alt="Manzil-e-Kamyabi" class="ll-mark" onerror="this.outerHTML='<div class=\'ll-mark\'>M</div>'">
+        <div><h1>Manzil-e-Kamyabi</h1><span>Admin Control Panel</span></div>
       </div>
-    </div>
-    <h2>Admin Login</h2>
-    <p>Firebase se connect ho kar apna platform manage karein.</p>
+      <h2 class="mk-login-anim" style="--i:1">Admin Login</h2>
+      <p class="mk-login-sub mk-login-anim" style="--i:2">Firebase se connect ho kar apna platform manage karein.</p>
+      <div class="setup-warn" id="setupWarn">
+        <b>⚠ Firebase Config Nahi Mila</b>
+        Neeche JS mein apna Firebase config paste karein. Setup Guide tab mein step-by-step guide hai.
+      </div>
+      <div class="mk-login-field mk-login-anim" style="--i:3">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="admin@example.com" onkeydown="if(event.key==='Enter')doLogin()">
+        <svg class="mk-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </div>
+      <div class="mk-login-field mk-login-anim" style="--i:4">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="mk-pass-toggle" type="button" aria-label="Show or hide password" onclick="toggleAdminPassword(this)">◉</button>
+      </div>
+      <p class="err" id="loginErr">❌ Galat email ya password.</p>
+      <button class="mk-login-submit mk-login-anim" style="--i:5" onclick="doLogin()">Login →</button>
+      <p class="mk-login-note mk-login-anim" style="--i:6">First time? Firebase setup ke liye login ke baad Setup Guide dekhein.</p>
+    </section>
 
-    <div class="setup-warn" id="setupWarn">
-      <b>⚠ Firebase Config Nahi Mila</b>
-      Neeche JS mein apna Firebase config paste karein. Setup Guide tab mein step-by-step guide hai.
-    </div>
+    <section class="mk-login-help" aria-label="Secure admin access information">
+      <h2>Secure Admin Access</h2>
+      <p>Ye panel sirf Manzil-e-Kamyabi admin ke liye hai. Students ke liye yahan registration nahi hai.</p>
+      <div class="mk-help-list">
+        <div class="mk-help-item"><div class="mk-help-icon">✓</div><div><b>Firebase Protected</b><span>Login Firebase Authentication se verify hota hai.</span></div></div>
+        <div class="mk-help-item"><div class="mk-help-icon">★</div><div><b>Full Platform Control</b><span>Tests, MCQs, results, notifications aur visitors manage karein.</span></div></div>
+        <div class="mk-help-item"><div class="mk-help-icon">!</div><div><b>Password Safe Rakhein</b><span>Admin email aur password kisi student ke saath share na karein.</span></div></div>
+      </div>
+    </section>
 
-    <div class="f"><label>Email</label><input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="admin@example.com"></div>
-    <div class="f"><label>Password</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••"></div>
-    <p class="err" id="loginErr">❌ Galat email ya password.</p>
-    <button class="btn btn-gold btn-full" onclick="doLogin()" style="padding:.8rem;">Login →</button>
-    <p style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;margin-top:1rem;">First time? Firebase setup ke liye login ke baad Setup Guide dekhein.</p>
+    <aside class="mk-login-overlay" aria-label="Welcome panel">
+      <div class="mk-overlay-copy mk-overlay-welcome">
+        <img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'">
+        <h2>Welcome Back!</h2>
+        <p>Your Journey to Success Starts Here. Admin panel mein dobara khush aamdeed.</p>
+        <button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(true)">Secure Access →</button>
+      </div>
+      <div class="mk-overlay-copy mk-overlay-secure">
+        <img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'">
+        <h2>Admin Only</h2>
+        <p>Platform ki hifazat ke liye sirf authorized admin login kar sakta hai.</p>
+        <button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(false)">← Back to Login</button>
+      </div>
+    </aside>
   </div>
 </div>
+<script>
+function toggleAdminLoginPanel(showHelp){
+  var shell=document.getElementById('mkLoginShell');
+  if(shell) shell.classList.toggle('show-help',!!showHelp);
+}
+function toggleAdminPassword(btn){
+  var input=document.getElementById('loginPass');
+  if(!input) return;
+  input.type=input.type==='password'?'text':'password';
+  if(btn) btn.textContent=input.type==='password'?'◉':'◎';
+  input.focus();
+}
+</script>
 
 <!-- ════════════════ DASHBOARD ════════════════ -->
 <div id="dashboard">
