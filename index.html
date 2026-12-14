@@ -1429,7 +1429,7 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
 .mk-tax-mcqmeta span{background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.3);color:#FFD98A;font-size:.64rem;font-weight:700;padding:.14rem .5rem;border-radius:999px}
 @media(max-width:560px){.mk-tax-wrap{padding:.9rem}.mk-tax-grid,.mk-tax-grid.chapters{grid-template-columns:1fr 1fr;gap:.6rem}.mk-tax-grid.chapters{grid-template-columns:1fr}.mk-tax-card{padding:.8rem}.mk-tax-total{margin-left:0}}
 </style>
-<style>.mcq-credit{margin-top:.85rem;padding-top:.65rem;border-top:1px solid rgba(245,184,0,.18);font-size:.72rem;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.mcq-credit b{color:#FFD040;font-weight:700}.mcq-admin-badge{display:inline-flex;align-items:center;gap:.25rem;background:linear-gradient(135deg,#F5B800,#FFD040);color:#111827;font-size:.58rem;font-weight:900;letter-spacing:.08em;padding:.14rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem;box-shadow:0 0 10px rgba(245,184,0,.45);text-transform:uppercase}.mcq-admin-name{color:#FFD040;font-weight:800}.mcq-student-name{color:rgba(255,255,255,.85);font-weight:600}</style></head>
+<style>.mcq-credit{margin-top:.85rem;padding-top:.65rem;border-top:1px solid rgba(245,184,0,.18);font-size:.72rem;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.mcq-credit b{color:#FFD040;font-weight:700}.mcq-admin-badge{display:inline-flex;align-items:center;gap:.25rem;background:linear-gradient(135deg,#F5B800,#FFD040);color:#111827;font-size:.58rem;font-weight:900;letter-spacing:.08em;padding:.14rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem;box-shadow:0 0 10px rgba(245,184,0,.45);text-transform:uppercase}.mcq-admin-name{color:#FFD040;font-weight:800}.mcq-student-name{color:rgba(255,255,255,.85);font-weight:600}.mcq-credit .mcq-date b{color:rgba(255,255,255,.78)}</style></head>
 <body>
 
 <!-- NOTIF BAR -->
@@ -3058,11 +3058,12 @@ function mcqCreditHTML(m){
   const ts=m&&(m.approvedAt||m.publishedAt||m.addedAt);
   let date='—';
   if(ts){const d=new Date(ts); if(!isNaN(d)) date=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
-  const isAdmin=String(by).trim().toLowerCase()==='ahmed jamali';
+  const role=String((m&&(m.submittedByRole||m.addedByRole))||'').trim().toLowerCase();
+  const isAdmin=role==='admin'||(!role&&String(by).trim().toLowerCase()==='ahmed jamali');
   const nameHTML=isAdmin
     ? '<span class="mcq-admin-name">'+safeHTML(by)+'</span><span class="mcq-admin-badge" title="Verified Admin">✓ ADMIN</span>'
     : '<span class="mcq-student-name">'+safeHTML(by)+'</span>';
-  return '<div class="mcq-credit"><span>Submitted by: '+nameHTML+'</span><span>Submitted date: <b>'+safeHTML(date)+'</b></span></div>';
+  return '<div class="mcq-credit"><span>Submitted by: '+nameHTML+'</span><span class="mcq-date">Submitted date: <b>'+safeHTML(date)+'</b></span></div>';
 }
 function mcqMetaHTML(m){
   const legacy=mkTaxIsLegacy(m);
