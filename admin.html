@@ -3772,11 +3772,11 @@ function renderPendingAnnouncements(){
   if(!entries.length){el.innerHTML='<p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p>';return;}
   el.innerHTML=entries.map(([id,a])=>`
     <div class="ann-row" style="align-items:flex-start">
-      ${a.image?`<img src="${esc(mkSafeHttpUrl(a.image))}" alt="Advertisement" style="width:130px;max-width:38vw;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(245,184,0,.45)">`:''}
+      ${a.image?`<img src="${escHTML(mkSafeHttpUrl(a.image))}" alt="Advertisement" style="width:130px;max-width:38vw;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(245,184,0,.45)">`:''}
       <div class="ann-info" style="flex:1;min-width:220px">
-        <h4><span class="ann-tag at-exam">${esc(String(a.category||a.tag||'update').toUpperCase())}</span>${esc(a.title||'')}</h4>
-        <p>${esc(a.detail||'')}</p>
-        <p>${a.deadline?'<b style="color:#FFD040">Last date: '+esc(a.deadline)+'</b> ':''}${a.link?`<a href="${esc(mkSafeHttpUrl(a.link))}" target="_blank" rel="noopener noreferrer" style="color:#FFD040">Official link check karein</a>`:''}</p>
+        <h4><span class="ann-tag at-exam">${escHTML(String(a.category||a.tag||'update').toUpperCase())}</span>${escHTML(a.title||'')}</h4>
+        <p>${escHTML(a.detail||'')}</p>
+        <p>${a.deadline?'<b style="color:#FFD040">Last date: '+escHTML(a.deadline)+'</b> ':''}${a.link?`<a href="${escHTML(mkSafeHttpUrl(a.link))}" target="_blank" rel="noopener noreferrer" style="color:#FFD040">Official link check karein</a>`:''}</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">
           <button class="btn btn-gold btn-sm" onclick="publishPendingAnnouncement('${id}')">Publish</button>
           <button class="btn btn-sm" onclick="editPendingAnnouncement('${id}')">Edit in Form</button>
