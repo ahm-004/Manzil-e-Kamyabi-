@@ -1398,7 +1398,38 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
 }
 @media(prefers-reduced-motion:reduce){body .ra-filter,body .rtab,body .tstab,body .lb-tab,body .dt-item,body .mcq-mode-btn{transition:none!important}}
 </style>
-</head>
+
+<style id="mk-taxonomy-css">
+/* MCQ Bank arrangement: province only in MDCAT */
+.mk-tax-wrap{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1.5px solid rgba(245,184,0,.35);border-radius:22px;padding:1.15rem;backdrop-filter:blur(14px);box-shadow:0 16px 42px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09)}
+.mk-tax-crumbs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:1rem}
+.mk-tax-crumb{background:rgba(245,184,0,.12);border:1px solid rgba(245,184,0,.45);color:#FFD040;font-weight:700;font-size:.72rem;padding:.34rem .7rem;border-radius:999px;cursor:pointer;font-family:var(--font-b)}
+.mk-tax-crumb:hover{background:rgba(245,184,0,.25)}
+.mk-tax-crumb.todo{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.45);cursor:default}
+.mk-tax-crumb-sep{color:rgba(255,255,255,.35);font-size:.75rem}
+.mk-tax-head{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-bottom:1rem}
+.mk-tax-back{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#EAF1FF;cursor:pointer;font-size:.78rem;font-weight:700;padding:.45rem .9rem;border-radius:10px;font-family:var(--font-b)}
+.mk-tax-back:hover{border-color:rgba(245,184,0,.6);color:#FFD040}
+.mk-tax-title{font-family:var(--font-d);font-size:1.1rem;font-weight:800;color:#fff;margin:0}
+.mk-tax-sub{font-size:.76rem;color:rgba(255,255,255,.5);margin:.15rem 0 0}
+.mk-tax-total{margin-left:auto;background:rgba(245,184,0,.12);border:1px solid rgba(245,184,0,.4);color:#FFD040;font-weight:800;font-size:.75rem;padding:.4rem .8rem;border-radius:999px;white-space:nowrap}
+.mk-tax-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.8rem}
+.mk-tax-grid.chapters{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.mk-tax-card{text-align:left;background:linear-gradient(160deg,rgba(16,35,63,.92),rgba(10,24,46,.92));border:1.5px solid rgba(245,184,0,.28);border-radius:16px;padding:1rem;cursor:pointer;color:#EAF1FF;font-family:var(--font-b);transition:transform .18s,border-color .18s,box-shadow .18s;width:100%}
+.mk-tax-card:hover{transform:translateY(-3px);border-color:rgba(245,184,0,.75);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 18px rgba(245,184,0,.18)}
+.mk-tax-card .t-ic{font-size:1.25rem;color:#F5B800;font-weight:900;display:block;margin-bottom:.35rem}
+.mk-tax-card .t-name{font-weight:800;color:#fff;font-size:.95rem;line-height:1.35;display:block}
+.mk-tax-card .t-desc{font-size:.72rem;color:rgba(255,255,255,.5);display:block;margin-top:.2rem;line-height:1.45}
+.mk-tax-card .t-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.65rem}
+.mk-tax-count{background:rgba(245,184,0,.14);color:#FFD040;border:1px solid rgba(245,184,0,.35);font-size:.68rem;font-weight:800;padding:.18rem .55rem;border-radius:999px}
+.mk-tax-soon{background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.16);font-size:.68rem;font-weight:700;padding:.18rem .55rem;border-radius:999px}
+.mk-tax-note{font-size:.74rem;color:rgba(255,255,255,.45);margin:1rem 0 0;line-height:1.6}
+.mk-tax-pathline{font-size:.74rem;color:#FFD040;font-weight:600;margin-top:.3rem}
+.mk-tax-mcqmeta{display:flex;gap:.35rem;flex-wrap:wrap;margin:.35rem 0 .55rem}
+.mk-tax-mcqmeta span{background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.3);color:#FFD98A;font-size:.64rem;font-weight:700;padding:.14rem .5rem;border-radius:999px}
+@media(max-width:560px){.mk-tax-wrap{padding:.9rem}.mk-tax-grid,.mk-tax-grid.chapters{grid-template-columns:1fr 1fr;gap:.6rem}.mk-tax-grid.chapters{grid-template-columns:1fr}.mk-tax-card{padding:.8rem}.mk-tax-total{margin-left:0}}
+</style>
+<style>.mcq-credit{margin-top:.85rem;padding-top:.65rem;border-top:1px solid rgba(245,184,0,.18);font-size:.72rem;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.mcq-credit b{color:#FFD040;font-weight:700}.mcq-admin-badge{display:inline-flex;align-items:center;gap:.25rem;background:linear-gradient(135deg,#F5B800,#FFD040);color:#111827;font-size:.58rem;font-weight:900;letter-spacing:.08em;padding:.14rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem;box-shadow:0 0 10px rgba(245,184,0,.45);text-transform:uppercase}.mcq-admin-name{color:#FFD040;font-weight:800}.mcq-student-name{color:rgba(255,255,255,.85);font-weight:600}</style></head>
 <body>
 
 <!-- NOTIF BAR -->
@@ -1620,17 +1651,27 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
     <!-- BROWSE PANE -->
     <div id="mcq-browse" class="mcq-pane" style="display:none;">
 
-      <!-- Subject not selected -->
+      <!-- MCQ Bank explorer: province step only for MDCAT -->
       <div id="mcq-subject-select">
-        <div class="subject-grid" id="subjectGrid"></div>
+        <div class="mk-tax-wrap">
+          <nav class="mk-tax-crumbs" id="mcqBreadcrumb" aria-label="MCQ Bank path"></nav>
+          <div class="mk-tax-head">
+            <button class="mk-tax-back" id="mcqTaxBack" onclick="mcqTaxBack()" style="display:none;">← Back</button>
+            <div><h3 class="mk-tax-title" id="mcqTaxTitle">Choose your test section</h3>
+            <p class="mk-tax-sub" id="mcqTaxSub">Section select karein — province sirf MDCAT mein aayega.</p></div>
+            <span class="mk-tax-total" id="mcqTaxTotal">… MCQs</span>
+          </div>
+          <div class="mk-tax-grid" id="subjectGrid"></div>
+          <p class="mk-tax-note">Province sirf <b>MDCAT</b> mein hai. Sindh (STBB) ke Class 11–12 chapters ready hain; MDCAT ke baqi provinces ke chapter names jald aa rahe hain. Purane general MCQs <b>Class 11–12 General › General / Mixed Chapter</b> mein milenge. <b>Shared pool:</b> ek MCQ ek hi dafa store/count hota hai aur relevant sections mein tags se nazar aata hai.</p>
+        </div>
       </div>
 
       <!-- MCQ List + Quiz -->
       <div id="mcq-content" style="display:none;">
         <div class="mcq-browse-header">
           <div>
-            <button onclick="backToSubjects()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);cursor:pointer;font-size:0.78rem;margin-bottom:.85rem;display:inline-flex;align-items:center;gap:5px;font-family:var(--font-b);padding:.4rem .9rem;border-radius:8px;font-weight:600;">← Back to Subjects</button>
-            <span id="mcq-subject-title" style="font-family:var(--font-d);font-size:1.125rem;font-weight:800;color:#fff;"></span>
+            <button onclick="backToSubjects()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);cursor:pointer;font-size:0.78rem;margin-bottom:.85rem;display:inline-flex;align-items:center;gap:5px;font-family:var(--font-b);padding:.4rem .9rem;border-radius:8px;font-weight:600;">← Back to Chapters</button>
+            <span id="mcq-subject-title" style="font-family:var(--font-d);font-size:1.125rem;font-weight:800;color:#fff;"></span><div id="mcqPathLine" class="mk-tax-pathline"></div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;">
             <div class="mcq-page-info">Page <span id="mcqPageCurrent">1</span> of <span id="mcqPageTotal">1</span></div>
@@ -2685,6 +2726,8 @@ const MCQ_SUBJECTS = [
 
 const MCQ_PER_PAGE = 10;
 let mcqState = {
+  section: null, province: null, classLevel: null, chapter: null,
+  step: 'section', pathName: '', bankCache: null, bankLoading: null,
   subject: null,
   subjectName: '',
   allMCQs: [],
@@ -2736,51 +2779,299 @@ function switchMCQ(tab, btn) {
   document.querySelectorAll('.mcq-pane').forEach(p=>p.style.display='none');
   if(btn) btn.classList.add('active');
   document.getElementById('mcq-'+tab).style.display='block';
-  if(tab==='browse') renderSubjectGrid();
+  if(tab==='browse'){mcqState.bankCache=null;renderSubjectGrid();} // fresh counts each visit
   if(tab==='ranking') loadMCQRanking('daily');
   if(tab==='submit') populateSubjectDropdown();
   setTimeout(observeFade,100);
 }
 
-// ── LOAD SUBJECTS ──
-function renderSubjectGrid() {
-  const grid = document.getElementById('subjectGrid');
-  if(!grid) return;
-  const draw = data => {
-    grid.innerHTML = MCQ_SUBJECTS.map(s=>{
-      const count = data && data[s.id] ? Object.keys(data[s.id]).length : null;
-      return `<div class="subj-card" style="--subj:${s.color}" onclick="selectSubject('${s.id}','${s.name}')">
-        <div class="sc-icon">${s.icon}</div>
-        <div class="sc-name">${s.name}</div>
-        <div class="sc-count">${count===null?'…':count} MCQs</div>
-      </div>`;
-    }).join('');
-  };
-  draw(null);
-  if(!db) return;
-  db.ref('mcqBank').once('value').then(snap=>draw(snap.val()||{})).catch(()=>{});
+
+// ════════════════════════════════════════════════════════════════
+// MCQ BANK TAXONOMY — MDCAT: Section › Province › Subject › Class › Chapter;
+// ECAT/University/ISSB/Jobs: Section › Subject › Class › Chapter (no province).
+// Records stay in mcqBank/<subject>/<id>; taxonomy lives in fields
+// section / province / subject / classLevel / chapter on each MCQ.
+// Legacy MCQs (no taxonomy fields, e.g. the original 27 Physics)
+// are treated as ECAT+MDCAT / Sindh (MDCAT only) / Class 11-12 General chapter.
+// Keep this block in sync between index.html and admin.html.
+// ════════════════════════════════════════════════════════════════
+const MK_TAX_GENERAL_CHAPTER = 'General / Mixed Chapter';
+const MK_TAX_SECTIONS = [
+  {id:'ecat',name:'ECAT',desc:'Engineering entry test',subjects:['physics','chemistry','mathematics','english','logical']},
+  {id:'mdcat',name:'MDCAT',desc:'Medical entry test',subjects:['biology','chemistry','physics','english','logical']},
+  {id:'university',name:'University Tests',desc:'QUEST, NED, MUET & other universities',subjects:['physics','chemistry','mathematics','biology','english','logical','general']},
+  {id:'issb',name:'ISSB & Forces',desc:'Army, Navy, Air Force & ISSB',subjects:['english','mathematics','physics','general','logical']},
+  {id:'jobs',name:'Jobs Tests',desc:'SPSC, FPSC, PPSC & govt jobs',subjects:['english','mathematics','general','logical','physics','chemistry','biology']},
+];
+const MK_TAX_PROVINCES = [
+  {id:'sindh',name:'Sindh',desc:'Sindh Textbook Board (STBB)'},
+  {id:'punjab',name:'Punjab',desc:'Punjab Textbook Board'},
+  {id:'kpk',name:'KPK',desc:'Khyber Pakhtunkhwa Board'},
+  {id:'balochistan',name:'Balochistan',desc:'Balochistan Textbook Board'},
+  {id:'federal',name:'Federal',desc:'Federal Board (FBISE)'},
+];
+const MK_TAX_CLASSES = [
+  {id:'11',name:'Class 11',desc:'First Year (XI)'},
+  {id:'12',name:'Class 12',desc:'Second Year (XII)'},
+  {id:'general',name:'Class 11–12 General',desc:'Mixed / general MCQs'},
+];
+const MK_TAX_SUBJECT_NAMES = {physics:'Physics',chemistry:'Chemistry',mathematics:'Mathematics',biology:'Biology',english:'English',logical:'Logical Reasoning',general:'General Knowledge'};
+// Sindh Textbook Board (STBB) chapter lists — Class 11 & 12.
+const MK_TAX_SINDH_CHAPTERS = {
+  physics:{
+    '11':['Physics and Measurements','Kinematics','Dynamics','Rotational and Circular Motion','Work, Energy and Power','Fluid Statics','Fluid Dynamics','Electric Fields','Capacitors','D.C Circuits','Oscillations','Acoustics','Physical Optics','Communication'],
+    '12':['Molecular Theory of Gases','First Law of Thermodynamics','Second Law of Thermodynamics','Magnetic Fields','Electromagnetic Induction','Alternating Current','Physics of Solids','Solid State Electronics','Digital Electronics','Relativity','Quantum Physics','Atomic Physics','Nuclear Physics','Particle Physics']},
+  chemistry:{
+    '11':['Stoichiometry','Atomic Structure','Theories of Covalent Bonding and Shapes of Molecules','State of Matter I: Gas','State of Matter II: Liquids','State of Matter III: Solids','Chemical Equilibrium','Acids, Bases and Salts','Chemical Kinetics','Solutions and Colloids','Thermochemistry','Electrochemistry','Introduction to Organic Chemistry','Chemistry of Hydrocarbons'],
+    '12':['Chemistry of Representative Elements','Chemistry of Outer Transition (d-Block) Elements','Organic Compounds','Nomenclature of Organic Compounds','Hydrocarbons','Alkyl Halides and Amines','Alcohols, Phenols and Ethers','Carbonyl Compounds I: Aldehydes and Ketones','Carbonyl Compounds II: Carboxylic Acid and Functional Derivatives','Biochemistry','Industrial Chemistry','Environmental Chemistry','Spectroscopy']},
+  biology:{
+    '11':['Biological Molecules','Enzymes','Cell Structure and Function','Bioenergetics','Acellular Life','Prokaryotes','Protoctists and Fungi','Diversity Among Plants','Diversity Among Animals','Forms and Functions in Plants','Holozoic Nutrition','Circulation','Immunity','Gaseous Exchange'],
+    '12':['Homeostasis','Support and Movement','Nervous Coordination','Chemical Coordination','Animal Behaviour','Reproduction','Development and Aging','Chromosome and DNA','Evolution','Man and His Environment','Biotechnology','Biology and Human Welfare']},
+  mathematics:{
+    '11':['Complex Numbers','Matrices and Determinants','Vectors','Sequences and Series','Miscellaneous Series','Permutation, Combination and Probability','Mathematical Induction and Binomial Theorem','Functions and Graphs','Linear Programming','Trigonometric Identities of Sum and Difference of Angles','Application of Trigonometry','Graphs of Trigonometric and Inverse Trigonometric Functions and Solution of Trigonometric Equations'],
+    '12':['Introduction to Symbolic Package: MAPLE','Functions and Limits','Differentiation','Higher Order Derivatives and Applications','Differentiation of Vector Functions','Integration','Plane Analytic Geometry: Straight Line','Circle','Parabola, Ellipse and Hyperbola','Differential Equations','Partial Differentiation','Introduction to Numerical Methods']},
+};
+const MK_TAX_TOPIC_CHAPTERS = {
+  english:['Grammar','Vocabulary','Synonyms & Antonyms','Sentence Correction','Comprehension','Prepositions','Tenses','Active & Passive Voice'],
+  logical:['Verbal Reasoning','Non-Verbal Reasoning','Number Series','Analytical Reasoning','Coding & Decoding','Blood Relations','Direction Sense'],
+  general:['Pakistan Studies','Current Affairs','Islamiyat','General Science','World Geography','History','Sports & Awards'],
+};
+// Where a legacy (untagged) MCQ of each subject remains visible.
+// Shared pool: one stored MCQ, tagged for every relevant section.
+const MK_TAX_LEGACY_SECTIONS = {physics:['ecat','mdcat','university','issb','jobs'],chemistry:['ecat','mdcat','university','jobs'],mathematics:['ecat','university','issb','jobs'],biology:['mdcat','university','jobs'],english:['ecat','mdcat','university','issb','jobs'],logical:['ecat','mdcat','university','issb','jobs'],general:['university','issb','jobs']};
+function mkTaxNorm(v){return String(v==null?'':v).trim().toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function mkTaxFieldHas(value,wanted){
+  if(value==null||value==='') return false;
+  const parts = Array.isArray(value)?value:String(value).split(',');
+  return parts.some(p=>mkTaxNorm(p)===mkTaxNorm(wanted));
+}
+function mkTaxSectionList(value){
+  if(value==null||value==='') return [];
+  const raw=Array.isArray(value)?value:String(value).split(/[,+;]/);
+  const aliases={uni:'university','university-tests':'university',forces:'issb','issb-and-forces':'issb',job:'jobs','jobs-tests':'jobs'};
+  return [...new Set(raw.map(v=>{const n=mkTaxNorm(v);return aliases[n]||n;}).filter(v=>MK_TAX_SECTIONS.some(x=>x.id===v)))];
+}
+function mkTaxRelevantSections(subject){return MK_TAX_SECTIONS.filter(x=>x.subjects.includes(subject)).map(x=>x.id);}
+function mkTaxSectionsFor(m,subjectKey){
+  const explicit=mkTaxSectionList(m&&(m.sections||m.sectionTags||m.section));
+  if(explicit.length) return explicit;
+  return mkTaxRelevantSections(subjectKey||(m&&m.subject));
+}
+function mkTaxHasProvince(section){return section==='shared'||mkTaxFieldHas(section,'mdcat');}
+function mkTaxIsLegacy(m){return !!m && !m.section && !m.sections && !m.sectionTags && !m.province && !m.classLevel && !m.chapter && !m.chapterName;}
+function mkTaxChapters(province,subject,classLevel){
+  const general={name:MK_TAX_GENERAL_CHAPTER,label:MK_TAX_GENERAL_CHAPTER,placeholder:false};
+  if(!subject||classLevel==='general'||!classLevel) return [general];
+  if(MK_TAX_TOPIC_CHAPTERS[subject]) return [general].concat(MK_TAX_TOPIC_CHAPTERS[subject].map((n,i)=>({name:n,label:'Topic '+(i+1)+' · '+n,placeholder:false})));
+  if((!province||province==='sindh') && MK_TAX_SINDH_CHAPTERS[subject] && MK_TAX_SINDH_CHAPTERS[subject][classLevel])
+    return [general].concat(MK_TAX_SINDH_CHAPTERS[subject][classLevel].map((n,i)=>({name:n,label:'Ch '+(i+1)+' · '+n,placeholder:false})));
+  // Other provinces: same structure, chapter names coming soon (still selectable).
+  const out=[general];
+  for(let i=1;i<=12;i++) out.push({name:'Chapter '+i,label:'Chapter '+i+' — Coming Soon',placeholder:true});
+  return out;
+}
+function mkTaxLabel(kind,id){
+  const list = kind==='section'?MK_TAX_SECTIONS:kind==='province'?MK_TAX_PROVINCES:kind==='class'?MK_TAX_CLASSES:null;
+  if(kind==='subject') return MK_TAX_SUBJECT_NAMES[id]||id||'';
+  if(kind==='section' && (Array.isArray(id)||/[,+;]/.test(String(id)))) return mkTaxSectionList(id).map(s=>mkTaxLabel('section',s)).join(' + ');
+  const f=list&&list.find(x=>x.id===String(id));
+  return f?f.name:(id||'');
+}
+// sel = partial {section,province,subject,classLevel,chapter}.
+// A field present on the MCQ must match; a missing field is a wildcard,
+// except fully-legacy MCQs which only show in their General fallback.
+function mkTaxMatches(m,subjectKey,sel){
+  if(!m) return false;
+  sel=sel||{};
+  if(sel.subject && subjectKey!==sel.subject) return false;
+  if(mkTaxIsLegacy(m)){
+    const secs=mkTaxSectionsFor(m,subjectKey);
+    if(sel.section && secs.indexOf(sel.section)<0) return false;
+    if(sel.section==='mdcat' && sel.province && sel.province!=='sindh') return false;
+    if(sel.classLevel && String(sel.classLevel)!=='general') return false;
+    if(sel.chapter && mkTaxNorm(sel.chapter)!==mkTaxNorm(MK_TAX_GENERAL_CHAPTER)) return false;
+    return true;
+  }
+  if(sel.section && mkTaxSectionsFor(m,subjectKey).indexOf(sel.section)<0) return false;
+  if(sel.section==='mdcat' && sel.province && m.province && !mkTaxFieldHas(m.province,sel.province)) return false;
+  if(sel.classLevel && m.classLevel && String(m.classLevel)!==String(sel.classLevel)) return false;
+  const ch=m.chapter||m.chapterName;
+  if(sel.chapter && ch && mkTaxNorm(ch)!==mkTaxNorm(sel.chapter)) return false;
+  return true;
+}
+function mkTaxPath(sel){
+  sel=sel||{};
+  return [sel.section&&mkTaxLabel('section',sel.section),mkTaxHasProvince(sel.section)&&sel.province&&mkTaxLabel('province',sel.province),
+    sel.subject&&mkTaxLabel('subject',sel.subject),sel.classLevel&&mkTaxLabel('class',sel.classLevel),
+    sel.chapter].filter(Boolean).join(' › ');
 }
 
-// ── SELECT SUBJECT ──
-function selectSubject(subjectId, subjectName) {
-  if(!db){showToast('Connection error!');return;}
-  mcqState.subject = subjectId;
-  mcqState.subjectName = subjectName;
-  mcqState.currentPage = 1;
-  document.getElementById('mcq-subject-select').style.display='none';
-  document.getElementById('mcq-content').style.display='block';
-  const _subj=MCQ_SUBJECTS.find(s=>s.id===subjectId); const _t=document.getElementById('mcq-subject-title'); _t.textContent=(_subj?_subj.icon+' ':'')+subjectName; _t.style.setProperty('--subj',_subj?_subj.color:'#38BDF8');
-  loadMCQPage();
+// ── MCQ BANK EXPLORER ──
+function mcqTaxSteps(){return mcqState.section==='mdcat'?['section','province','subject','class','chapter']:['section','subject','class','chapter'];}
+const MCQ_TAX_STEP_META = {
+  section:{title:'Choose your test section',sub:'ECAT, MDCAT, University, ISSB ya Jobs — apna section chunein.'},
+  province:{title:'Choose your province / board',sub:'Apne board ke chapters ke liye province select karein.'},
+  subject:{title:'Choose a subject',sub:'Is section ke relevant subjects.'},
+  class:{title:'Choose your class',sub:'Class 11, Class 12 ya mixed General MCQs.'},
+  chapter:{title:'Choose a chapter',sub:'Chapter select karte hi MCQs aur quiz khul jayega.'},
+};
+function mcqTaxSelection(){return {section:mcqState.section,province:mcqState.province,subject:mcqState.subject,classLevel:mcqState.classLevel,chapter:mcqState.chapter};}
+function mcqHistKey(){const s=mcqTaxSelection();return 'mcqHist_'+[s.section,s.province,s.subject,s.classLevel,mkTaxNorm(s.chapter),mcqState.currentPage].join('_');}
+function ensureMCQBankCache(){
+  if(mcqState.bankCache) return Promise.resolve(mcqState.bankCache);
+  if(mcqState.bankLoading) return mcqState.bankLoading;
+  if(!db) return Promise.resolve([]);
+  mcqState.bankLoading = Promise.all([
+    db.ref('mcqBank').once('value'),
+    db.ref('videoQueue').once('value').catch(()=>null)
+  ]).then(([snap,vqSnap])=>{
+    const data=snap.val()||{}, vq=(vqSnap&&vqSnap.val())||{}, out=[];
+    const seen=new Map();
+    Object.entries(data).forEach(([subjectKey,mcqs])=>{
+      Object.entries(mcqs||{}).forEach(([id,m])=>{
+        if(!(m && m.approved)) return;
+        const key=subjectKey+'|'+mkTaxNorm(m.question);
+        const rec={...m,sections:mkTaxSectionsFor(m,subjectKey),_id:id,_subjectKey:subjectKey,_vq:vq[subjectKey+'__'+id]||null};
+        if(seen.has(key)){const old=seen.get(key);old.sections=[...new Set([...(old.sections||[]),...rec.sections])];old.section=old.sections.join(',');}
+        else{seen.set(key,rec);out.push(rec);}
+      });
+    });
+    mcqState.bankCache=out; mcqState.bankLoading=null; return out;
+  }).catch(()=>{mcqState.bankLoading=null;return [];});
+  return mcqState.bankLoading;
 }
-
-// ── BACK TO SUBJECTS ──
-function backToSubjects() {
-  mcqState.subject = null;
+function mcqTaxCount(sel){
+  if(!mcqState.bankCache) return null;
+  return mcqState.bankCache.filter(m=>mkTaxMatches(m,m._subjectKey,sel)).length;
+}
+function mcqTaxOptions(step){
+  const s=mcqTaxSelection();
+  if(step==='section') return MK_TAX_SECTIONS.map(x=>({value:x.id,name:x.name,desc:x.desc,icon:'◆',sel:{section:x.id}}));
+  if(step==='province') return MK_TAX_PROVINCES.map(x=>({value:x.id,name:x.name,desc:x.desc,icon:'◎',sel:{section:s.section,province:x.id}}));
+  if(step==='subject'){
+    const sec=MK_TAX_SECTIONS.find(x=>x.id===s.section);
+    const ids=sec?sec.subjects:Object.keys(MK_TAX_SUBJECT_NAMES);
+    return ids.map(id=>{const meta=MCQ_SUBJECTS.find(x=>x.id===id)||{};return {value:id,name:MK_TAX_SUBJECT_NAMES[id],desc:[mkTaxLabel('section',s.section),s.province&&mkTaxLabel('province',s.province)].filter(Boolean).join(' · '),icon:meta.icon||'•',sel:{section:s.section,province:s.province,subject:id}};});
+  }
+  if(step==='class') return MK_TAX_CLASSES.map(x=>({value:x.id,name:x.name,desc:x.desc,icon:'▦',sel:{section:s.section,province:s.province,subject:s.subject,classLevel:x.id}}));
+  return mkTaxChapters(s.province,s.subject,s.classLevel).map(ch=>({value:ch.name,name:ch.label,desc:ch.name===MK_TAX_GENERAL_CHAPTER?'Mixed / general MCQs is chapter mein hain.':(ch.placeholder?'Chapter names jald aa rahe hain — MCQs abhi add ho sakte hain.':[s.province&&mkTaxLabel('province',s.province),mkTaxLabel('subject',s.subject),mkTaxLabel('class',s.classLevel)].filter(Boolean).join(' · ')),icon:'§',placeholder:ch.placeholder,sel:{section:s.section,province:s.province,subject:s.subject,classLevel:s.classLevel,chapter:ch.name}}));
+}
+function renderMCQBreadcrumb(){
+  const el=document.getElementById('mcqBreadcrumb'); if(!el) return;
+  const s=mcqTaxSelection();
+  const crumbs=[
+    {step:'section',label:s.section?mkTaxLabel('section',s.section):'Section',done:!!s.section},
+    ...(s.section==='mdcat'?[{step:'province',label:s.province?mkTaxLabel('province',s.province):'Province',done:!!s.province}]:[]),
+    {step:'subject',label:s.subject?mkTaxLabel('subject',s.subject):'Subject',done:!!s.subject},
+    {step:'class',label:s.classLevel?mkTaxLabel('class',s.classLevel):'Class',done:!!s.classLevel},
+    {step:'chapter',label:s.chapter||'Chapter',done:!!s.chapter},
+  ];
+  el.innerHTML=crumbs.map((c,i)=>(i?'<span class="mk-tax-crumb-sep">›</span>':'')+
+    (c.done?`<button class="mk-tax-crumb" onclick="mcqTaxGoTo('${c.step}')">${safeHTML(c.label)}</button>`
+           :`<span class="mk-tax-crumb todo">${safeHTML(c.label)}</span>`)).join('');
+}
+function renderMCQExplorer(step){
+  mcqState.step=step||mcqState.step||'section';
+  const grid=document.getElementById('subjectGrid'); if(!grid) return;
+  const meta=MCQ_TAX_STEP_META[mcqState.step];
+  const t=document.getElementById('mcqTaxTitle'), sub=document.getElementById('mcqTaxSub'),
+        back=document.getElementById('mcqTaxBack'), total=document.getElementById('mcqTaxTotal');
+  if(t) t.textContent=meta.title;
+  if(sub) sub.textContent=meta.sub;
+  if(back){const steps=mcqTaxSteps(),idx=steps.indexOf(mcqState.step);back.style.display=idx>0?'':'none';
+    back.textContent=idx>0?'← Back to '+steps[idx-1].replace('class','Class').replace(/^./,c=>c.toUpperCase()):'← Back';}
+  grid.className='mk-tax-grid'+(mcqState.step==='chapter'?' chapters':'');
+  const opts=mcqTaxOptions(mcqState.step);
+  grid.innerHTML=opts.map(o=>{
+    const count=mcqTaxCount(o.sel);
+    const soon=o.placeholder&&count===0;
+    return `<button class="mk-tax-card" onclick="mcqTaxSelect('${mcqState.step}',this.dataset.value)" data-value="${safeHTML(o.value)}">
+      <span class="t-ic">${safeHTML(o.icon)}</span><span class="t-name">${safeHTML(o.name)}</span>
+      <span class="t-desc">${safeHTML(o.desc||'')}</span>
+      <span class="t-meta"><span class="mk-tax-count">${count===null?'…':count} MCQs</span>${soon?'<span class="mk-tax-soon">Coming Soon</span>':''}</span>
+    </button>`;
+  }).join('');
+  if(total){const c=mcqTaxCount(mcqTaxSelection());total.textContent=(c===null?'…':c)+' MCQs';}
+  renderMCQBreadcrumb();
+  if(!mcqState.bankCache) ensureMCQBankCache().then(()=>{if(document.getElementById('mcq-subject-select').style.display!=='none')renderMCQExplorer(mcqState.step);});
+}
+// Back-compat name used by tabs/init.
+function renderSubjectGrid(){renderMCQExplorer(mcqState.step||'section');}
+function mcqTaxClearFrom(step){
+  const order=['section','province','subject','class','chapter'],idx=order.indexOf(step);
+  if(idx<=0) mcqState.section=null;
+  if(idx<=1) mcqState.province=null;
+  if(idx<=2){mcqState.subject=null;mcqState.subjectName='';}
+  if(idx<=3) mcqState.classLevel=null;
+  if(idx<=4) mcqState.chapter=null;
+}
+function mcqTaxGoTo(step){
+  mcqTaxClearFrom(step);
   document.getElementById('mcq-subject-select').style.display='block';
   document.getElementById('mcq-content').style.display='none';
   setMCQMode('browse');
-  renderSubjectGrid();
+  renderMCQExplorer(step);
 }
+function mcqTaxBack(){
+  const steps=mcqTaxSteps(),idx=steps.indexOf(mcqState.step);
+  if(idx>0) mcqTaxGoTo(steps[idx-1]);
+}
+function mcqTaxSelect(step,value){
+  if(step==='section'){mcqState.section=value;mcqTaxClearFrom('province');renderMCQExplorer(value==='mdcat'?'province':'subject');}
+  else if(step==='province'){mcqState.province=value;mcqTaxClearFrom('subject');renderMCQExplorer('subject');}
+  else if(step==='subject'){mcqState.subject=value;mcqState.subjectName=MK_TAX_SUBJECT_NAMES[value]||value;mcqTaxClearFrom('class');renderMCQExplorer('class');}
+  else if(step==='class'){mcqState.classLevel=value;mcqState.chapter=null;renderMCQExplorer('chapter');}
+  else if(step==='chapter'){mcqState.chapter=value;openMCQChapter();}
+}
+function openMCQChapter(){
+  if(!db){showToast('Connection error!');return;}
+  mcqState.currentPage=1;
+  mcqState.pathName=mkTaxPath(mcqTaxSelection());
+  document.getElementById('mcq-subject-select').style.display='none';
+  document.getElementById('mcq-content').style.display='block';
+  const meta=MCQ_SUBJECTS.find(s=>s.id===mcqState.subject);
+  const t=document.getElementById('mcq-subject-title');
+  t.textContent=(meta?meta.icon+' ':'')+(mcqState.subjectName||mkTaxLabel('subject',mcqState.subject))+' — '+(mcqState.chapter||'');
+  t.style.setProperty('--subj',meta?meta.color:'#38BDF8');
+  const pl=document.getElementById('mcqPathLine'); if(pl) pl.textContent=mcqState.pathName;
+  setMCQMode('browse');
+  loadMCQPage();
+}
+// Back-compat: old direct subject entry lands in the General fallback.
+function selectSubject(subjectId, subjectName) {
+  mcqState.section=(MK_TAX_LEGACY_SECTIONS[subjectId]||['ecat'])[0];
+  mcqState.province=mcqState.section==='mdcat'?'sindh':null; mcqState.subject=subjectId;
+  mcqState.subjectName=subjectName||MK_TAX_SUBJECT_NAMES[subjectId]||subjectId;
+  mcqState.classLevel='general'; mcqState.chapter=MK_TAX_GENERAL_CHAPTER;
+  openMCQChapter();
+}
+function backToSubjects() {
+  document.getElementById('mcq-subject-select').style.display='block';
+  document.getElementById('mcq-content').style.display='none';
+  setMCQMode('browse');
+  mcqState.chapter=null;
+  renderMCQExplorer('chapter');
+}
+
+function mcqCreditHTML(m){
+  const by=(m&&(m.submittedBy||m.addedBy||m.name))||'Ahmed Jamali';
+  const ts=m&&(m.approvedAt||m.publishedAt||m.addedAt);
+  let date='—';
+  if(ts){const d=new Date(ts); if(!isNaN(d)) date=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+  const isAdmin=String(by).trim().toLowerCase()==='ahmed jamali';
+  const nameHTML=isAdmin
+    ? '<span class="mcq-admin-name">'+safeHTML(by)+'</span><span class="mcq-admin-badge" title="Verified Admin">✓ ADMIN</span>'
+    : '<span class="mcq-student-name">'+safeHTML(by)+'</span>';
+  return '<div class="mcq-credit"><span>Submitted by: '+nameHTML+'</span><span>Submitted date: <b>'+safeHTML(date)+'</b></span></div>';
+}
+function mcqMetaHTML(m){
+  const legacy=mkTaxIsLegacy(m);
+  const bits=legacy?[mkTaxLabel('section',mkTaxSectionsFor(m,m._subjectKey||m.subject)),'Sindh (MDCAT)','Class 11–12 General',MK_TAX_GENERAL_CHAPTER]
+    :[mkTaxLabel('section',mkTaxSectionsFor(m,m._subjectKey||m.subject)),mkTaxHasProvince(mkTaxSectionsFor(m,m._subjectKey||m.subject))&&m.province&&mkTaxLabel('province',m.province),
+      m.classLevel&&mkTaxLabel('class',String(m.classLevel)),m.chapter||m.chapterName].filter(Boolean);
+  return bits.length?'<div class="mk-tax-mcqmeta">'+bits.map(b=>'<span>'+safeHTML(b)+'</span>').join('')+'</div>':'';
+}
+
 
 
 // ── YOUTUBE SOLUTION BUTTON ──
@@ -2800,19 +3091,20 @@ function solutionButtonHTML(m){
   return `<div class="solution-wrap"><a class="solution-btn" href="${safeHTML(link)}" target="_blank" rel="noopener noreferrer" aria-label="Watch MCQ solution video on YouTube">${thumb}<span class="sol-play">▶</span><span class="sol-text">Solution<small>Watch explanation on YouTube</small></span></a></div>`;
 }
 
-// ── LOAD MCQ PAGE ──
+// ── LOAD MCQ PAGE (province filter only in MDCAT) ──
 function loadMCQPage() {
   if(!db||!mcqState.subject) return;
-  Promise.all([
-    db.ref('mcqBank/'+mcqState.subject).orderByChild('approved').equalTo(true).once('value'),
-    db.ref('videoQueue').once('value').catch(()=>null)
-  ]).then(([snap,vqSnap])=>{
-    const data = snap.val()||{};
-    const vq = (vqSnap&&vqSnap.val())||{};
-    mcqState.allMCQs = Object.entries(data).filter(([,m])=>m&&m.approved).map(([id,m])=>({...m,_id:id,_vq:vq[mcqState.subject+'__'+id]||null}));
-    mcqState.totalPages = Math.max(1, Math.ceil(mcqState.allMCQs.length/MCQ_PER_PAGE));
-    document.getElementById('mcqPageCurrent').textContent = mcqState.currentPage;
-    document.getElementById('mcqPageTotal').textContent = mcqState.totalPages;
+  const list=document.getElementById('mcqList');
+  if(list && !mcqState.bankCache) list.innerHTML='<div style="text-align:center;padding:2rem;color:rgba(255,255,255,.45);">MCQs load ho rahe hain…</div>';
+  ensureMCQBankCache().then(all=>{
+    const sel=mcqTaxSelection();
+    mcqState.allMCQs=all.filter(m=>mkTaxMatches(m,m._subjectKey,sel));
+    mcqState.totalPages=Math.max(1,Math.ceil(mcqState.allMCQs.length/MCQ_PER_PAGE));
+    if(mcqState.currentPage>mcqState.totalPages) mcqState.currentPage=mcqState.totalPages;
+    document.getElementById('mcqPageCurrent').textContent=mcqState.currentPage;
+    document.getElementById('mcqPageTotal').textContent=mcqState.totalPages;
+    const pl=document.getElementById('mcqPathLine');
+    if(pl) pl.textContent=mcqState.pathName+' · '+mcqState.allMCQs.length+' MCQs';
     renderMCQList();
     renderPagination();
   });
@@ -2824,20 +3116,21 @@ function renderMCQList() {
   const pageMCQs = mcqState.allMCQs.slice(start, start+MCQ_PER_PAGE);
   const list = document.getElementById('mcqList');
   if(!pageMCQs.length){
-    list.innerHTML='<div style="text-align:center;padding:2rem;color:rgba(255,255,255,.3);">No MCQs available in this subject yet.</div>';
+    list.innerHTML='<div style="text-align:center;padding:2.2rem 1.2rem;color:rgba(255,255,255,.55);line-height:1.7;"><b style="color:#FFD040;">Coming Soon</b><br>Is chapter mein abhi MCQs add nahi hue.<br><span style="font-size:.78rem;">'+safeHTML(mcqState.pathName||'')+'</span><br><button class="mk-tax-back" style="margin-top:1rem;" onclick="backToSubjects()">← Back to Chapters</button></div>';
     return;
   }
   list.innerHTML = pageMCQs.map((m,i)=>{
     const globalNum = start+i+1;
     const opts = ['A','B','C','D'];
     return `<div class="mcq-card fade" id="mcqcard-${globalNum}">
-      <div class="mcq-num">Q${globalNum}</div>
+      <div class="mcq-num">Q${globalNum}</div>${mcqMetaHTML(m)}
       <div class="mcq-q">${formatMath(m.question)}</div>
       <div class="mcq-options">
         ${opts.map(o=>`<button class="mcq-opt" onclick="revealAnswer(${globalNum},'${o}','${m.correct}')" id="mcqopt-${globalNum}-${o}">
           <b>${o}.</b> ${formatMath(m['opt'+o]||m[o.toLowerCase()]||'')}
         </button>`).join('')}
       </div>
+      ${mcqCreditHTML(m)}
       <div class="mcq-ans-area" id="ans-${globalNum}">
         <div class="mcq-ans-label">✅ Correct Answer: ${m.correct}</div>
         ${m.description?`<div class="mcq-desc">${formatMath(m.description)}</div>`:''}
@@ -2908,10 +3201,10 @@ function showQuizStart() {
   document.getElementById('quiz-result-screen').style.display='none';
   const pageName = `${mcqState.subjectName} — Page ${mcqState.currentPage}`;
   mcqState.quiz.pageName = pageName;
-  document.getElementById('quizStartTitle').textContent = mcqState.subjectName+' Quiz';
+  document.getElementById('quizStartTitle').textContent = (mcqState.pathName||mcqState.subjectName)+' Quiz';
   document.getElementById('quizStartPage').textContent = mcqState.currentPage+'/'+mcqState.totalPages;
   // Show previous result if exists
-  const histKey = `mcqHist_${mcqState.subject}_${mcqState.currentPage}`;
+  const histKey = mcqHistKey();
   const prev = localStorage.getItem(histKey);
   if(prev) {
     const p = JSON.parse(prev);
@@ -3016,7 +3309,7 @@ function endQuiz() {
   const total = mcqState.quiz.questions.length;
   const pct = Math.round((score/total)*100);
   // Save to localStorage
-  const histKey = `mcqHist_${mcqState.subject}_${mcqState.currentPage}`;
+  const histKey = mcqHistKey();
   const existing = JSON.parse(localStorage.getItem(histKey+'_all')||'[]');
   const entry = {score, total, pct, page: mcqState.currentPage, date: new Date().toLocaleDateString('en-PK')};
   existing.unshift(entry);
@@ -3029,7 +3322,7 @@ function endQuiz() {
   document.getElementById('quiz-in-progress').style.display='none';
   document.getElementById('quiz-result-screen').style.display='block';
   document.getElementById('quizFinalScore').textContent = `${score}/${total}`;
-  document.getElementById('quizResultSubject').textContent = mcqState.subjectName+' — Page '+mcqState.currentPage;
+  document.getElementById('quizResultSubject').textContent = (mcqState.pathName||mcqState.subjectName)+' — Page '+mcqState.currentPage;
   const msgs = pct>=90?' Excellent! Outstanding result!':pct>=70?' Great result! Keep pushing.':pct>=50?' Not bad. Try again!':" Don't give up — keep practicing!";
   document.getElementById('quizResultMsg').textContent = msgs;
   document.getElementById('quizResultEmoji').textContent = pct>=90?'':pct>=70?'':pct>=50?'':'';
@@ -3721,7 +4014,7 @@ function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!
    function recompute(){students=new Set();pctSum=0;pctCount=0;collect(resData);collect(compData);renderStudents();}
    try{db.ref('results').on('value',function(s){resData=s.val();recompute();},function(){});}catch(e){}
    try{db.ref('compResults').on('value',function(s){compData=s.val();recompute();},function(){});}catch(e){}
-   try{db.ref('mcqBank').on('value',function(s){var d=s.val()||{},n=0;Object.keys(d).forEach(function(k){var v=d[k];if(v&&typeof v==='object')n+=Object.keys(v).length;});set('hsMcqs',fmt(n));},function(){});}catch(e){}
+   try{db.ref('mcqBank').on('value',function(s){var d=s.val()||{},seen=new Set();Object.keys(d).forEach(function(k){var v=d[k]||{};Object.keys(v).forEach(function(id){var m=v[id];if(m&&m.approved!==false)seen.add(k+'|'+String(m.question||id).trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'));});});set('hsMcqs',fmt(seen.size));},function(){});}catch(e){}
    try{db.ref('papers').on('value',function(s){var d=s.val()||{};set('hsPapers',fmt(Object.keys(d).length));},function(){});}catch(e){}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

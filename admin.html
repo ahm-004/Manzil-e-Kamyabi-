@@ -884,6 +884,18 @@ tbody tr{transition:.25s}tbody tr:hover{background:rgba(245,184,0,.10)!important
 }
 @media(max-width:480px){.mk-qa-grid{grid-template-columns:1fr 1fr!important}.tb-title{font-size:.8rem}}
 </style>
+
+<style id="mk-taxonomy-admin-css">
+/* MCQ Bank arrangement fields (Section/Province/Subject/Class/Chapter) */
+.mk-tax-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin-bottom:.85rem;background:linear-gradient(160deg,rgba(245,184,0,.08),rgba(255,255,255,.02));border:1px solid rgba(245,184,0,.35);border-radius:16px;padding:.95rem}
+.mk-tax-form .fi{margin:0}
+.mk-tax-form select{width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#0F1E35;color:#fff;font-size:.875rem;font-family:var(--font-b)}
+.mk-tax-form select:focus{border-color:var(--gold);outline:none}
+.mk-tax-hint{grid-column:1/-1;font-size:.74rem;color:rgba(255,255,255,.55);line-height:1.65}
+.mk-tax-hint code{background:rgba(245,184,0,.12);color:#FFD040;padding:.08rem .35rem;border-radius:6px;font-size:.7rem;word-break:break-all}
+.mk-tax-badge{display:inline-block;font-size:.62rem;background:rgba(245,184,0,.1);color:#FFD98A;border:1px solid rgba(245,184,0,.3);font-weight:700;padding:.12rem .5rem;border-radius:999px}
+@media(max-width:560px){.mk-tax-form{grid-template-columns:1fr;padding:.8rem}}
+</style>
 </head>
 <body>
 
@@ -1575,20 +1587,13 @@ function toggleAdminPassword(btn){
   <div id="mcqAdmin-add">
     <div class="card">
       <div class="card-title">Add MCQ</div>
-      <div class="form-row">
-        <div class="fi">
-          <label>Subject *</label>
-          <select id="aSubject" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
-            <option value="">-- Subject --</option>
-            <option value="physics">⚛ Physics</option>
-            <option value="chemistry"> Chemistry</option>
-            <option value="mathematics"> Mathematics</option>
-            <option value="biology"> Biology</option>
-            <option value="english"> English</option>
-            <option value="logical"> Logical Reasoning</option>
-            <option value="general"> General Knowledge</option>
-          </select>
-        </div>
+      <div class="mk-tax-form" aria-label="MCQ arrangement">
+        <div class="fi"><label>Shared Sections *</label><select id="aSection" onchange="mkAdmTaxSync('a')"></select></div>
+        <div class="fi mk-province-field"><label>Province *</label><select id="aProvince" onchange="mkAdmTaxSync('a')"></select></div>
+        <div class="fi"><label>Subject *</label><select id="aSubject" onchange="mkAdmTaxSync('a')"><option value="">-- Subject --</option><option value="physics">⚛ Physics</option><option value="chemistry">Chemistry</option><option value="mathematics">Mathematics</option><option value="biology">Biology</option><option value="english">English</option><option value="logical">Logical Reasoning</option><option value="general">General Knowledge</option></select></div>
+        <div class="fi"><label>Class *</label><select id="aClass" onchange="mkAdmTaxSync('a')"></select></div>
+        <div class="fi"><label>Chapter *</label><select id="aChapter"></select></div>
+        <div class="mk-tax-hint"><b>Shared pool:</b> MCQ ek hi dafa store/count hoga; relevant sections select karein. Province sirf <b>MDCAT</b> ke liye hai.</div>
       </div>
       <div class="fi" style="margin-bottom:.85rem;">
         <label>Question * <span style="font-size:0.78rem;color:rgba(255,255,255,.3);font-weight:400;">(Math symbols use kar sakte hain)</span></label>
@@ -1680,21 +1685,16 @@ function toggleAdminPassword(btn){
     <div class="card">
       <div class="card-title">Bulk Import MCQs</div>
       <p style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:1rem;">Neeche format mein MCQs paste karein — ek saath kaafi MCQs add ho jayenge.</p>
-      <div class="fi" style="margin-bottom:.75rem;">
-        <label>Subject *</label>
-        <select id="bulkSubject" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
-          <option value="">-- Subject --</option>
-          <option value="physics">Physics</option>
-          <option value="chemistry">Chemistry</option>
-          <option value="mathematics">Mathematics</option>
-          <option value="biology">Biology</option>
-          <option value="english">English</option>
-          <option value="logical">Logical Reasoning</option>
-          <option value="general">General Knowledge</option>
-        </select>
+      <div class="mk-tax-form" aria-label="MCQ arrangement">
+        <div class="fi"><label>Shared Sections *</label><select id="bulkTaxSection" onchange="mkAdmTaxSync('bulk')"></select></div>
+        <div class="fi mk-province-field"><label>Province *</label><select id="bulkTaxProvince" onchange="mkAdmTaxSync('bulk')"></select></div>
+        <div class="fi"><label>Subject *</label><select id="bulkSubject" onchange="mkAdmTaxSync('bulk')"><option value="">-- Subject --</option><option value="physics">⚛ Physics</option><option value="chemistry">Chemistry</option><option value="mathematics">Mathematics</option><option value="biology">Biology</option><option value="english">English</option><option value="logical">Logical Reasoning</option><option value="general">General Knowledge</option></select></div>
+        <div class="fi"><label>Class *</label><select id="bulkTaxClass" onchange="mkAdmTaxSync('bulk')"></select></div>
+        <div class="fi"><label>Chapter *</label><select id="bulkChapter"></select></div>
+        <div class="mk-tax-hint">Upar wale fields <b>sab MCQs</b> par apply honge. Kisi ek line ke liye alag arrangement chahiye to line se pehle metadata prefix lagayein, masalan <code>@shared|physics|11|Kinematics :: Q|A|B|C|D|A|Explanation</code> ya <code>@sections=ecat,mdcat,jobs province=sindh subject=chemistry class=11 chapter=Stoichiometry :: Q|A|B|C|D|B</code>. Ek <code>@meta sections=shared subject=physics class=11 chapter=Dynamics</code> wali line us ke baad wali tamam lines par apply hogi.</div>
       </div>
       <div class="fi" style="margin-bottom:.75rem;">
-        <label>Format: Q|A|B|C|D|CorrectLetter|Description(optional)</label>
+        <label>Format: Q|A|B|C|D|CorrectLetter|Description(optional) — optional @metadata prefix bhi chalega</label>
         <textarea id="bulkTextMCQ" rows="10" placeholder="Newton ka qanoon kya hai?|Force=ma|Force=mv|Force=ma²|Force=m/a|A|F=ma Newton ka doosra qanoon hai
 Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
       </div>
@@ -4080,6 +4080,7 @@ async function delLiveTest(id) {
 
 // ── MCQ ADMIN ──
 function switchMCQAdmin(tab, btn) {
+  mkAdmTaxInit();
   document.querySelectorAll('[id^="mcqAdminTab-"]').forEach(b=>{b.className='btn btn-outline btn-sm';});
   document.querySelectorAll('[id^="mcqAdmin-"]').forEach(p=>p.style.display='none');
   if(btn){btn.className='btn btn-navy btn-sm';}
@@ -4157,9 +4158,247 @@ function wrapSelText(elOrId, tag) {
   el.focus();
 }
 
+
+// ════════════════════════════════════════════════════════════════
+// MCQ BANK TAXONOMY — MDCAT: Section › Province › Subject › Class › Chapter;
+// ECAT/University/ISSB/Jobs: Section › Subject › Class › Chapter (no province).
+// Records stay in mcqBank/<subject>/<id>; taxonomy lives in fields
+// section / province / subject / classLevel / chapter on each MCQ.
+// Legacy MCQs (no taxonomy fields, e.g. the original 27 Physics)
+// are treated as ECAT+MDCAT / Sindh (MDCAT only) / Class 11-12 General chapter.
+// Keep this block in sync between index.html and admin.html.
+// ════════════════════════════════════════════════════════════════
+const MK_TAX_GENERAL_CHAPTER = 'General / Mixed Chapter';
+const MK_TAX_SECTIONS = [
+  {id:'ecat',name:'ECAT',desc:'Engineering entry test',subjects:['physics','chemistry','mathematics','english','logical']},
+  {id:'mdcat',name:'MDCAT',desc:'Medical entry test',subjects:['biology','chemistry','physics','english','logical']},
+  {id:'university',name:'University Tests',desc:'QUEST, NED, MUET & other universities',subjects:['physics','chemistry','mathematics','biology','english','logical','general']},
+  {id:'issb',name:'ISSB & Forces',desc:'Army, Navy, Air Force & ISSB',subjects:['english','mathematics','physics','general','logical']},
+  {id:'jobs',name:'Jobs Tests',desc:'SPSC, FPSC, PPSC & govt jobs',subjects:['english','mathematics','general','logical','physics','chemistry','biology']},
+];
+const MK_TAX_PROVINCES = [
+  {id:'sindh',name:'Sindh',desc:'Sindh Textbook Board (STBB)'},
+  {id:'punjab',name:'Punjab',desc:'Punjab Textbook Board'},
+  {id:'kpk',name:'KPK',desc:'Khyber Pakhtunkhwa Board'},
+  {id:'balochistan',name:'Balochistan',desc:'Balochistan Textbook Board'},
+  {id:'federal',name:'Federal',desc:'Federal Board (FBISE)'},
+];
+const MK_TAX_CLASSES = [
+  {id:'11',name:'Class 11',desc:'First Year (XI)'},
+  {id:'12',name:'Class 12',desc:'Second Year (XII)'},
+  {id:'general',name:'Class 11–12 General',desc:'Mixed / general MCQs'},
+];
+const MK_TAX_SUBJECT_NAMES = {physics:'Physics',chemistry:'Chemistry',mathematics:'Mathematics',biology:'Biology',english:'English',logical:'Logical Reasoning',general:'General Knowledge'};
+// Sindh Textbook Board (STBB) chapter lists — Class 11 & 12.
+const MK_TAX_SINDH_CHAPTERS = {
+  physics:{
+    '11':['Physics and Measurements','Kinematics','Dynamics','Rotational and Circular Motion','Work, Energy and Power','Fluid Statics','Fluid Dynamics','Electric Fields','Capacitors','D.C Circuits','Oscillations','Acoustics','Physical Optics','Communication'],
+    '12':['Molecular Theory of Gases','First Law of Thermodynamics','Second Law of Thermodynamics','Magnetic Fields','Electromagnetic Induction','Alternating Current','Physics of Solids','Solid State Electronics','Digital Electronics','Relativity','Quantum Physics','Atomic Physics','Nuclear Physics','Particle Physics']},
+  chemistry:{
+    '11':['Stoichiometry','Atomic Structure','Theories of Covalent Bonding and Shapes of Molecules','State of Matter I: Gas','State of Matter II: Liquids','State of Matter III: Solids','Chemical Equilibrium','Acids, Bases and Salts','Chemical Kinetics','Solutions and Colloids','Thermochemistry','Electrochemistry','Introduction to Organic Chemistry','Chemistry of Hydrocarbons'],
+    '12':['Chemistry of Representative Elements','Chemistry of Outer Transition (d-Block) Elements','Organic Compounds','Nomenclature of Organic Compounds','Hydrocarbons','Alkyl Halides and Amines','Alcohols, Phenols and Ethers','Carbonyl Compounds I: Aldehydes and Ketones','Carbonyl Compounds II: Carboxylic Acid and Functional Derivatives','Biochemistry','Industrial Chemistry','Environmental Chemistry','Spectroscopy']},
+  biology:{
+    '11':['Biological Molecules','Enzymes','Cell Structure and Function','Bioenergetics','Acellular Life','Prokaryotes','Protoctists and Fungi','Diversity Among Plants','Diversity Among Animals','Forms and Functions in Plants','Holozoic Nutrition','Circulation','Immunity','Gaseous Exchange'],
+    '12':['Homeostasis','Support and Movement','Nervous Coordination','Chemical Coordination','Animal Behaviour','Reproduction','Development and Aging','Chromosome and DNA','Evolution','Man and His Environment','Biotechnology','Biology and Human Welfare']},
+  mathematics:{
+    '11':['Complex Numbers','Matrices and Determinants','Vectors','Sequences and Series','Miscellaneous Series','Permutation, Combination and Probability','Mathematical Induction and Binomial Theorem','Functions and Graphs','Linear Programming','Trigonometric Identities of Sum and Difference of Angles','Application of Trigonometry','Graphs of Trigonometric and Inverse Trigonometric Functions and Solution of Trigonometric Equations'],
+    '12':['Introduction to Symbolic Package: MAPLE','Functions and Limits','Differentiation','Higher Order Derivatives and Applications','Differentiation of Vector Functions','Integration','Plane Analytic Geometry: Straight Line','Circle','Parabola, Ellipse and Hyperbola','Differential Equations','Partial Differentiation','Introduction to Numerical Methods']},
+};
+const MK_TAX_TOPIC_CHAPTERS = {
+  english:['Grammar','Vocabulary','Synonyms & Antonyms','Sentence Correction','Comprehension','Prepositions','Tenses','Active & Passive Voice'],
+  logical:['Verbal Reasoning','Non-Verbal Reasoning','Number Series','Analytical Reasoning','Coding & Decoding','Blood Relations','Direction Sense'],
+  general:['Pakistan Studies','Current Affairs','Islamiyat','General Science','World Geography','History','Sports & Awards'],
+};
+// Where a legacy (untagged) MCQ of each subject remains visible.
+// Shared pool: one stored MCQ, tagged for every relevant section.
+const MK_TAX_LEGACY_SECTIONS = {physics:['ecat','mdcat','university','issb','jobs'],chemistry:['ecat','mdcat','university','jobs'],mathematics:['ecat','university','issb','jobs'],biology:['mdcat','university','jobs'],english:['ecat','mdcat','university','issb','jobs'],logical:['ecat','mdcat','university','issb','jobs'],general:['university','issb','jobs']};
+function mkTaxNorm(v){return String(v==null?'':v).trim().toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function mkTaxFieldHas(value,wanted){
+  if(value==null||value==='') return false;
+  const parts = Array.isArray(value)?value:String(value).split(',');
+  return parts.some(p=>mkTaxNorm(p)===mkTaxNorm(wanted));
+}
+function mkTaxSectionList(value){
+  if(value==null||value==='') return [];
+  const raw=Array.isArray(value)?value:String(value).split(/[,+;]/);
+  const aliases={uni:'university','university-tests':'university',forces:'issb','issb-and-forces':'issb',job:'jobs','jobs-tests':'jobs'};
+  return [...new Set(raw.map(v=>{const n=mkTaxNorm(v);return aliases[n]||n;}).filter(v=>MK_TAX_SECTIONS.some(x=>x.id===v)))];
+}
+function mkTaxRelevantSections(subject){return MK_TAX_SECTIONS.filter(x=>x.subjects.includes(subject)).map(x=>x.id);}
+function mkTaxSectionsFor(m,subjectKey){
+  const explicit=mkTaxSectionList(m&&(m.sections||m.sectionTags||m.section));
+  if(explicit.length) return explicit;
+  return mkTaxRelevantSections(subjectKey||(m&&m.subject));
+}
+function mkTaxHasProvince(section){return section==='shared'||mkTaxFieldHas(section,'mdcat');}
+function mkTaxIsLegacy(m){return !!m && !m.section && !m.sections && !m.sectionTags && !m.province && !m.classLevel && !m.chapter && !m.chapterName;}
+function mkTaxChapters(province,subject,classLevel){
+  const general={name:MK_TAX_GENERAL_CHAPTER,label:MK_TAX_GENERAL_CHAPTER,placeholder:false};
+  if(!subject||classLevel==='general'||!classLevel) return [general];
+  if(MK_TAX_TOPIC_CHAPTERS[subject]) return [general].concat(MK_TAX_TOPIC_CHAPTERS[subject].map((n,i)=>({name:n,label:'Topic '+(i+1)+' · '+n,placeholder:false})));
+  if((!province||province==='sindh') && MK_TAX_SINDH_CHAPTERS[subject] && MK_TAX_SINDH_CHAPTERS[subject][classLevel])
+    return [general].concat(MK_TAX_SINDH_CHAPTERS[subject][classLevel].map((n,i)=>({name:n,label:'Ch '+(i+1)+' · '+n,placeholder:false})));
+  // Other provinces: same structure, chapter names coming soon (still selectable).
+  const out=[general];
+  for(let i=1;i<=12;i++) out.push({name:'Chapter '+i,label:'Chapter '+i+' — Coming Soon',placeholder:true});
+  return out;
+}
+function mkTaxLabel(kind,id){
+  const list = kind==='section'?MK_TAX_SECTIONS:kind==='province'?MK_TAX_PROVINCES:kind==='class'?MK_TAX_CLASSES:null;
+  if(kind==='subject') return MK_TAX_SUBJECT_NAMES[id]||id||'';
+  if(kind==='section' && (Array.isArray(id)||/[,+;]/.test(String(id)))) return mkTaxSectionList(id).map(s=>mkTaxLabel('section',s)).join(' + ');
+  const f=list&&list.find(x=>x.id===String(id));
+  return f?f.name:(id||'');
+}
+// sel = partial {section,province,subject,classLevel,chapter}.
+// A field present on the MCQ must match; a missing field is a wildcard,
+// except fully-legacy MCQs which only show in their General fallback.
+function mkTaxMatches(m,subjectKey,sel){
+  if(!m) return false;
+  sel=sel||{};
+  if(sel.subject && subjectKey!==sel.subject) return false;
+  if(mkTaxIsLegacy(m)){
+    const secs=mkTaxSectionsFor(m,subjectKey);
+    if(sel.section && secs.indexOf(sel.section)<0) return false;
+    if(sel.section==='mdcat' && sel.province && sel.province!=='sindh') return false;
+    if(sel.classLevel && String(sel.classLevel)!=='general') return false;
+    if(sel.chapter && mkTaxNorm(sel.chapter)!==mkTaxNorm(MK_TAX_GENERAL_CHAPTER)) return false;
+    return true;
+  }
+  if(sel.section && mkTaxSectionsFor(m,subjectKey).indexOf(sel.section)<0) return false;
+  if(sel.section==='mdcat' && sel.province && m.province && !mkTaxFieldHas(m.province,sel.province)) return false;
+  if(sel.classLevel && m.classLevel && String(m.classLevel)!==String(sel.classLevel)) return false;
+  const ch=m.chapter||m.chapterName;
+  if(sel.chapter && ch && mkTaxNorm(ch)!==mkTaxNorm(sel.chapter)) return false;
+  return true;
+}
+function mkTaxPath(sel){
+  sel=sel||{};
+  return [sel.section&&mkTaxLabel('section',sel.section),mkTaxHasProvince(sel.section)&&sel.province&&mkTaxLabel('province',sel.province),
+    sel.subject&&mkTaxLabel('subject',sel.subject),sel.classLevel&&mkTaxLabel('class',sel.classLevel),
+    sel.chapter].filter(Boolean).join(' › ');
+}
+
+// ── MCQ TAXONOMY ADMIN HELPERS ──
+const MK_ADM_TAX_IDS={
+  a:{section:'aSection',province:'aProvince',subject:'aSubject',classLevel:'aClass',chapter:'aChapter'},
+  bulk:{section:'bulkTaxSection',province:'bulkTaxProvince',subject:'bulkSubject',classLevel:'bulkTaxClass',chapter:'bulkTaxChapter'},
+  edit:{section:'editMCQSection',province:'editMCQProvince',subject:'editMCQSubject',classLevel:'editMCQClass',chapter:'editMCQChapter'},
+};
+let _mkAdmTaxInited=false;
+function mkAdmTaxEl(prefix,field){return document.getElementById(MK_ADM_TAX_IDS[prefix][field]);}
+function mkAdmTaxFill(select,options,value){
+  if(!select) return;
+  select.innerHTML=options.map(o=>`<option value="${escAttr(o.value)}">${escHTML(o.label)}</option>`).join('');
+  if(value!=null && options.some(o=>String(o.value)===String(value))) select.value=value;
+}
+function mkAdmTaxSubjectsFor(section){
+  const ids=new Set();
+  if(section==='shared') return Object.keys(MK_TAX_SUBJECT_NAMES);
+  mkTaxSectionList(section).forEach(id=>{const f=MK_TAX_SECTIONS.find(x=>x.id===id);(f?f.subjects:[]).forEach(x=>ids.add(x));});
+  return [...ids];
+}
+function mkAdmTaxSync(prefix){
+  const secEl=mkAdmTaxEl(prefix,'section'),provEl=mkAdmTaxEl(prefix,'province'),
+        subjEl=mkAdmTaxEl(prefix,'subject'),clsEl=mkAdmTaxEl(prefix,'classLevel'),chapEl=mkAdmTaxEl(prefix,'chapter');
+  if(!secEl||!subjEl) return;
+  const hasProvince=mkTaxHasProvince(secEl.value);
+  const provWrap=provEl?provEl.closest('.mk-province-field'):null;
+  if(provWrap) provWrap.style.display=hasProvince?'':'none';
+  const prevSubject=subjEl.value, prevChapter=chapEl?chapEl.value:'';
+  const subjectOpts=mkAdmTaxSubjectsFor(secEl.value).map(id=>({value:id,label:MK_TAX_SUBJECT_NAMES[id]}));
+  mkAdmTaxFill(subjEl,(prefix==='edit'?[]:[{value:'',label:'-- Subject --'}]).concat(subjectOpts),
+               subjectOpts.some(o=>o.value===prevSubject)?prevSubject:(prefix==='edit'?(subjectOpts[0]||{}).value:''));
+  const chapters=mkTaxChapters(hasProvince&&provEl?provEl.value:'',subjEl.value,clsEl?clsEl.value:'general');
+  mkAdmTaxFill(chapEl,chapters.map(c=>({value:c.name,label:c.label})),
+               chapters.some(c=>c.name===prevChapter)?prevChapter:MK_TAX_GENERAL_CHAPTER);
+}
+function mkAdmTaxInit(){
+  if(_mkAdmTaxInited) return; _mkAdmTaxInited=true;
+  const sectionOpts=[{value:'shared',label:'Shared — subject ke sab relevant sections'}]
+    .concat(MK_TAX_SECTIONS.map(s=>({value:s.id,label:s.name+' only'})))
+    .concat([{value:'ecat,mdcat',label:'ECAT + MDCAT'},{value:'ecat,mdcat,university',label:'ECAT + MDCAT + University'},{value:'ecat,mdcat,university,issb,jobs',label:'Sab sections'}]);
+  const provinceOpts=MK_TAX_PROVINCES.map(s=>({value:s.id,label:s.name}));
+  const classOpts=MK_TAX_CLASSES.map(s=>({value:s.id,label:s.name}));
+  ['a','bulk','edit'].forEach(prefix=>{
+    mkAdmTaxFill(mkAdmTaxEl(prefix,'section'),sectionOpts,'shared');
+    mkAdmTaxFill(mkAdmTaxEl(prefix,'province'),provinceOpts,'sindh');
+    mkAdmTaxFill(mkAdmTaxEl(prefix,'classLevel'),classOpts,'general');
+    mkAdmTaxSync(prefix);
+  });
+}
+function mkAdmTaxValues(prefix){
+  mkAdmTaxInit();
+  const v={};
+  ['section','province','subject','classLevel','chapter'].forEach(f=>{const el=mkAdmTaxEl(prefix,f);v[f]=el?el.value:'';});
+  v.sections=(v.section==='shared'||!v.section)?mkTaxRelevantSections(v.subject):mkTaxSectionList(v.section);
+  v.section=v.sections.join(','); v.sharedPool=v.sections.length>1;
+  if(!mkTaxHasProvince(v.section)) v.province='';
+  else if(!v.province) v.province='sindh';
+  if(!v.chapter) v.chapter=MK_TAX_GENERAL_CHAPTER;
+  if(!v.classLevel) v.classLevel='general';
+  return v;
+}
+function mkAdmTaxSet(prefix,tax){
+  mkAdmTaxInit(); tax=tax||{};
+  const set=(f,val)=>{const el=mkAdmTaxEl(prefix,f);if(el&&val!=null&&val!=='')el.value=val;};
+  const secVal=mkTaxSectionList(tax.sections||tax.section).join(',')||'shared';
+  const secEl=mkAdmTaxEl(prefix,'section');
+  if(secEl&&![...secEl.options].some(o=>o.value===secVal)){const o=document.createElement('option');o.value=secVal;o.textContent=mkTaxLabel('section',secVal);secEl.appendChild(o);}
+  set('section',secVal); set('province',tax.province||'sindh');
+  set('classLevel',tax.classLevel?String(tax.classLevel):'general');
+  mkAdmTaxSync(prefix);
+  set('subject',tax.subject||tax.subjectKey); mkAdmTaxSync(prefix);
+  set('chapter',tax.chapter||tax.chapterName||MK_TAX_GENERAL_CHAPTER);
+}
+function mkAdmTaxBadge(m){
+  if(mkTaxIsLegacy(m)) return '<span class="mk-tax-badge">Shared: '+escHTML(mkTaxLabel('section',mkTaxSectionsFor(m,m.subjectKey||m.subject)))+' › Class 11–12 General (legacy, count once)</span>';
+  const path=mkTaxPath({section:mkTaxSectionsFor(m,m.subjectKey||m.subject),province:m.province,subject:m.subjectKey||m.subject,classLevel:m.classLevel,chapter:m.chapter||m.chapterName});
+  return path?'<span class="mk-tax-badge">'+escHTML(path)+'</span>':'';
+}
+// Canonicalise free-text metadata (bulk import prefixes).
+function mkAdmTaxCanon(field,value){
+  const n=mkTaxNorm(value);
+  const maps={
+    section:{ecat:'ecat',mdcat:'mdcat',university:'university',uni:'university','university-tests':'university',issb:'issb',forces:'issb','issb-and-forces':'issb',jobs:'jobs',job:'jobs','jobs-tests':'jobs'},
+    province:{sindh:'sindh',punjab:'punjab',kpk:'kpk','khyber-pakhtunkhwa':'kpk',balochistan:'balochistan',federal:'federal',fbise:'federal',ict:'federal'},
+    subject:{physics:'physics',chemistry:'chemistry',mathematics:'mathematics',maths:'mathematics',math:'mathematics',biology:'biology',bio:'biology',english:'english',logical:'logical','logical-reasoning':'logical',general:'general','general-knowledge':'general',gk:'general'},
+    classLevel:{'11':'11',xi:'11','class-11':'11','1st-year':'11','first-year':'11','12':'12',xii:'12','class-12':'12','2nd-year':'12','second-year':'12',general:'general','11-12':'general','class-11-12-general':'general'},
+  };
+  if(field==='chapter') return (!value||n==='general'||n==='mixed')?MK_TAX_GENERAL_CHAPTER:String(value).trim();
+  if(field==='section'||field==='sections'){
+    if(n==='shared'||n==='all-relevant'||n==='relevant') return 'shared';
+    const list=String(value).split(/[,+;]/).map(v=>(maps.section||{})[mkTaxNorm(v)]||'').filter(Boolean);
+    return [...new Set(list)].join(',');
+  }
+  return (maps[field]||{})[n]||'';
+}
+function mkAdmTaxParseMeta(metaText,base){
+  const out={...base}; const text=String(metaText||'').trim().replace(/^@meta\s+/i,'').replace(/^@/,'');
+  if(!text) return out;
+  if(text.indexOf('=')>-1){
+    const re=/(sections|section|province|subject|classLevel|class|chapter)\s*=\s*([^=]+?)(?=\s+(?:sections|section|province|subject|classLevel|class|chapter)\s*=|$)/gi;
+    let m; while((m=re.exec(text))){const f=m[1]==='class'?'classLevel':(m[1]==='sections'?'section':m[1]);const v=mkAdmTaxCanon(f,m[2].trim());if(v)out[f]=v;}
+  } else {
+    const parts=text.split('|').map(s=>s.trim());
+    const sec=mkAdmTaxCanon('section',parts[0]||'');
+    const fields=(sec==='mdcat'||mkAdmTaxCanon('province',parts[1]||''))
+      ?['section','province','subject','classLevel','chapter']
+      :['section','subject','classLevel','chapter'];
+    fields.forEach((f,i)=>{if(parts[i]){const v=mkAdmTaxCanon(f,parts[i]);if(v)out[f]=v;}});
+  }
+  out.sections=(out.section==='shared'||!out.section)?mkTaxRelevantSections(out.subject):mkTaxSectionList(out.section);
+  out.section=out.sections.join(','); out.sharedPool=out.sections.length>1;
+  if(!mkTaxHasProvince(out.section)) out.province='';
+  else if(!out.province) out.province='sindh';
+  return out;
+}
+document.addEventListener('DOMContentLoaded',mkAdmTaxInit);
+
 async function addMCQAdmin() {
   if(!db) return;
-  const subject = document.getElementById('aSubject').value;
+  const tax = mkAdmTaxValues('a');
+  const subject = tax.subject;
   const question = document.getElementById('aQuestion').value.trim();
   const optA = document.getElementById('aOptA').value.trim();
   const optB = document.getElementById('aOptB').value.trim();
@@ -4168,15 +4407,24 @@ async function addMCQAdmin() {
   const correct = document.getElementById('aCorrect').value;
   const description = document.getElementById('aDesc').value.trim();
   const msg = document.getElementById('addMCQMsg');
-  if(!subject||!question||!optA||!optB||!optC||!optD){
-    msg.innerHTML='<span style="color:#EF4444;">⚠ Sab required fields bharein!</span>';return;
+  if(!tax.section||(mkTaxHasProvince(tax.section)&&!tax.province)||!subject||!question||!optA||!optB||!optC||!optD){
+    msg.innerHTML='<span style="color:#EF4444;">⚠ Section, Subject aur sab required fields bharein! (Province sirf MDCAT mein)</span>';return;
   }
   try {
-    await db.ref('mcqBank/'+subject).push({question,optA,optB,optC,optD,correct,description,approved:true,addedAt:Date.now()});
+    const existingSnap=await db.ref('mcqBank/'+subject).once('value');
+    const dup=Object.entries(existingSnap.val()||{}).find(([id,m])=>m&&mkTaxNorm(m.question)===mkTaxNorm(question));
+    if(dup){
+      const sections=[...new Set([...mkTaxSectionsFor(dup[1],subject),...(tax.sections||[])])];
+      await db.ref('mcqBank/'+subject+'/'+dup[0]).update({section:sections.join(','),sections,sharedPool:sections.length>1,...(tax.province?{province:tax.province}:{})});
+      msg.innerHTML='<span style="color:#10B981;">✅ Ye MCQ pehle se shared pool mein tha — duplicate nahi banaya, sirf section tags merge kar diye: '+escHTML(mkTaxLabel('section',sections))+'</span>';
+      return;
+    }
+    const _now=Date.now(); await db.ref('mcqBank/'+subject).push({question,optA,optB,optC,optD,correct,description,approved:true,addedAt:_now,submittedBy:'Ahmed Jamali',addedBy:'Ahmed Jamali',submittedAt:_now,approvedAt:_now,publishedAt:_now,
+      section:tax.section,sections:tax.sections||mkTaxSectionList(tax.section),sharedPool:(tax.sections||[]).length>1,...(tax.province?{province:tax.province}:{}),subject,classLevel:tax.classLevel,chapter:tax.chapter});
     ['aQuestion','aOptA','aOptB','aOptC','aOptD','aDesc'].forEach(id=>document.getElementById(id).value='');
-    document.getElementById('aSubject').value='';
-    msg.innerHTML='<span style="color:#10B981;">✅ MCQ add ho gaya!</span>';
-    setTimeout(()=>msg.innerHTML='',3000);
+    // Arrangement fields stay selected so the next MCQ in the same chapter is fast.
+    msg.innerHTML='<span style="color:#10B981;">✅ MCQ add ho gaya — '+escHTML(mkTaxPath(tax))+'</span>';
+    setTimeout(()=>msg.innerHTML='',4000);
   } catch(e){msg.innerHTML='<span style="color:#EF4444;">Error: '+e.message+'</span>';}
 }
 
@@ -4228,11 +4476,15 @@ async function publishPendingMCQ(pendingId) {
   if(!mcq){showToast('MCQ nahi mila!','error');return;}
   if(!mcq.subject){showToast('Subject missing hai — Edit kar ke publish karein.','error');return;}
   try {
-    await db.ref('mcqBank/'+mcq.subject).push({
+    const record={
       question:mcq.question, optA:mcq.optA, optB:mcq.optB, optC:mcq.optC, optD:mcq.optD,
-      correct:mcq.correct, description:mcq.description||'', approved:true,
-      addedBy:mcq.name||'', addedAt:Date.now()
-    });
+      correct:mcq.correct, description:mcq.description||'', approved:true, subject:mcq.subject,
+      submittedBy:mcq.submittedBy||mcq.name||'Anonymous', addedBy:mcq.submittedBy||mcq.name||'Anonymous', submittedAt:mcq.submittedAt||Date.now(), approvedAt:Date.now(), publishedAt:Date.now(), addedAt:Date.now()
+    };
+    // Only copy taxonomy fields that exist, so legacy MCQs stay legacy.
+    ['section','sections','sharedPool','classLevel','chapter'].forEach(f=>{if(mcq[f])record[f]=mcq[f];}); if(!record.sections)record.sections=mkTaxSectionsFor(mcq,mcq.subject); record.section=record.sections.join(',');
+    if(mkTaxHasProvince(mcq.section)&&mcq.province)record.province=mcq.province;
+    await db.ref('mcqBank/'+mcq.subject).push(record);
     await db.ref('mcqPending/'+pendingId).remove();
     loadPendingMCQs();
     showToast('✅ MCQ publish ho gaya — live hai!','success');
@@ -4294,7 +4546,7 @@ function searchManageMCQs() {
     (m.optC||'').toLowerCase().includes(q) ||
     (m.optD||'').toLowerCase().includes(q) ||
     (m.description||'').toLowerCase().includes(q) ||
-    (m.subjectKey||'').toLowerCase().includes(q)
+    (m.subjectKey||'').toLowerCase().includes(q) || [m.section,(m.sections||[]).join(' '),m.province,m.classLevel,m.chapter].join(' ').toLowerCase().includes(q)
   );
   document.getElementById('manageCountLabel').textContent = filtered.length + ' results';
   renderManageMCQs(filtered);
@@ -4311,7 +4563,7 @@ function renderManageMCQs(entries) {
       <div style="width:100%;">
         <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;flex-wrap:wrap;">
           <span style="font-size:.6rem;background:rgba(245,184,0,.12);color:var(--gold);font-weight:700;text-transform:uppercase;padding:.12rem .45rem;border-radius:4px;">${escHTML(m.subjectKey||'—')}</span>
-          ${m.addedBy?`<span style="font-size:.62rem;color:rgba(255,255,255,.3);">By: ${escHTML(m.addedBy)}</span>`:''}
+          ${mkAdmTaxBadge(m)} <span style="font-size:.62rem;color:rgba(255,255,255,.45);">Submitted by: ${(String(m.submittedBy||m.addedBy||'Ahmed Jamali').trim().toLowerCase()==='ahmed jamali')?'<b style="color:#FFD040;">Ahmed Jamali</b> <span style="display:inline-flex;align-items:center;background:linear-gradient(135deg,#F5B800,#FFD040);color:#111827;font-size:.55rem;font-weight:900;letter-spacing:.08em;padding:.12rem .42rem;border-radius:999px;box-shadow:0 0 10px rgba(245,184,0,.45);">✓ ADMIN</span>':'<b style="color:rgba(255,255,255,.85);font-weight:600;">'+escHTML(m.submittedBy||m.addedBy)+'</b>'} · ${(m.approvedAt||m.publishedAt||m.addedAt)?new Date(m.approvedAt||m.publishedAt||m.addedAt).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—'}</span>
         </div>
         <div style="font-size:0.875rem;font-weight:600;color:#fff;line-height:1.5;margin-bottom:.35rem;">${safeQHTML(m.question||'')}</div>
         <div style="font-size:0.78rem;color:rgba(255,255,255,.4);">
@@ -4369,6 +4621,7 @@ function openMCQEditModal(mcq) {
   document.getElementById('editMCQOptD').value = mcq.optD||'';
   document.getElementById('editMCQCorrect').value = mcq.correct||'A';
   document.getElementById('editMCQDesc').value = mcq.description||'';
+  mkAdmTaxSet('edit', mcq);
   document.getElementById('editMCQModal').classList.add('open');
 }
 
@@ -4397,10 +4650,12 @@ async function saveEditedMCQ() {
   msg.innerHTML='<span style="color:#F5B800;">⏳ Saving...</span>';
 
   try {
-    const updated = {question,optA,optB,optC,optD,correct,description,approved:true,updatedAt:Date.now()};
+    const tax = mkAdmTaxValues('edit');
+    const updated = {question,optA,optB,optC,optD,correct,description,approved:true,updatedAt:Date.now(),
+      section:tax.section,sections:tax.sections||mkTaxSectionList(tax.section),sharedPool:(tax.sections||[]).length>1,...(tax.province?{province:tax.province}:{}),subject,classLevel:tax.classLevel,chapter:tax.chapter};
     if(source==='pending') {
       // Save to mcqBank and remove from pending
-      await db.ref('mcqBank/'+subject).push({...updated, addedBy:_editMCQData.name||'', addedAt:Date.now()});
+      await db.ref('mcqBank/'+subject).push({...updated, submittedBy:_editMCQData.submittedBy||_editMCQData.name||'Anonymous', addedBy:_editMCQData.submittedBy||_editMCQData.name||'Anonymous', submittedAt:_editMCQData.submittedAt||Date.now(), approvedAt:Date.now(), publishedAt:Date.now(), addedAt:Date.now()});
       await db.ref('mcqPending/'+id).remove();
       closeEditModal();
       loadPendingMCQs();
@@ -4409,7 +4664,7 @@ async function saveEditedMCQ() {
       // Update in mcqBank — if subject changed, move it
       const oldSubject = _editMCQData.subjectKey;
       if(oldSubject !== subject) {
-        await db.ref('mcqBank/'+subject).push({...updated, addedBy:_editMCQData.addedBy||'', addedAt:_editMCQData.addedAt||Date.now()});
+        await db.ref('mcqBank/'+subject).push({...updated, submittedBy:_editMCQData.submittedBy||_editMCQData.addedBy||'Ahmed Jamali', addedBy:_editMCQData.addedBy||_editMCQData.submittedBy||'Ahmed Jamali', submittedAt:_editMCQData.submittedAt||_editMCQData.addedAt||Date.now(), approvedAt:_editMCQData.approvedAt||_editMCQData.publishedAt||_editMCQData.addedAt||Date.now(), publishedAt:_editMCQData.publishedAt||_editMCQData.approvedAt||_editMCQData.addedAt||Date.now(), addedAt:_editMCQData.addedAt||Date.now()});
         await db.ref('mcqBank/'+oldSubject+'/'+id).remove();
       } else {
         await db.ref('mcqBank/'+subject+'/'+id).update(updated);
@@ -4432,47 +4687,73 @@ function adminInsertEdit(fieldId, sym) {
 
 async function bulkImportMCQs() {
   if(!db) return;
-  const subject = document.getElementById('bulkSubject').value;
+  const defaults = mkAdmTaxValues('bulk');
   const text = document.getElementById('bulkTextMCQ').value.trim();
   const msg = document.getElementById('bulkMsg');
   const btn = document.getElementById('bulkImportBtn');
-  if(!subject){msg.innerHTML='<span style="color:#EF4444;">⚠ Pehle subject select karein!</span>';return;}
   if(!text){msg.innerHTML='<span style="color:#EF4444;">⚠ MCQs paste karein!</span>';return;}
-  
-  // Parse all lines first
+
+  // Upar wale Section/Province/Subject/Class/Chapter fields sab lines par
+  // apply hote hain. Optional per-line metadata prefix:
+  //   @ecat|physics|11|Kinematics :: Q|A|B|C|D|A|Explanation  (province sirf MDCAT mein)
+  //   @section=mdcat province=sindh subject=biology class=12 chapter=Homeostasis :: Q|...
+  // Aur @meta wali line us ke baad wali tamam lines ka arrangement badal deti hai.
+  let current = {...defaults};
   const lines = text.split('\n').filter(l=>l.trim());
   let toAdd = [], errors = 0, errorLines = [];
-  lines.forEach((line, idx)=>{
+  lines.forEach((rawLine, idx)=>{
+    let line = rawLine.trim();
+    if(/^@meta\b/i.test(line) && line.indexOf('::')<0){ current = mkAdmTaxParseMeta(line,current); return; }
+    let tax = {...current};
+    if(line.charAt(0)==='@'){
+      const sep = line.indexOf('::');
+      if(sep<0){errors++;errorLines.push(idx+1);return;}
+      tax = mkAdmTaxParseMeta(line.slice(0,sep),current);
+      line = line.slice(sep+2).trim();
+    }
     const parts = line.split('|');
     if(parts.length < 6){errors++;errorLines.push(idx+1);return;}
     const [question,optA,optB,optC,optD,correct,...rest] = parts.map(p=>p.trim());
     const description = rest.join('|').trim();
-    const validLetters = ['A','B','C','D'];
-    if(!question||!optA||!optB||!optC||!optD||!correct){errors++;errorLines.push(idx+1);return;}
-    if(!validLetters.includes(correct.toUpperCase())){errors++;errorLines.push(idx+1);return;}
-    toAdd.push({question,optA,optB,optC,optD,correct:correct.toUpperCase(),description,approved:true,addedAt:Date.now()});
+    if(!tax.subject || !MK_TAX_SUBJECT_NAMES[tax.subject] || !question||!optA||!optB||!optC||!optD||!correct){errors++;errorLines.push(idx+1);return;}
+    if(!['A','B','C','D'].includes(correct.toUpperCase())){errors++;errorLines.push(idx+1);return;}
+    const _bnow=Date.now(); toAdd.push({question,optA,optB,optC,optD,correct:correct.toUpperCase(),description,approved:true,addedAt:_bnow,submittedBy:'Ahmed Jamali',addedBy:'Ahmed Jamali',submittedAt:_bnow,approvedAt:_bnow,publishedAt:_bnow,
+      section:tax.section,sections:tax.sections||mkTaxSectionList(tax.section),sharedPool:(tax.sections||[]).length>1,...(mkTaxHasProvince(tax.section)?{province:tax.province||'sindh'}:{}),subject:tax.subject,
+      classLevel:tax.classLevel||'general',chapter:tax.chapter||MK_TAX_GENERAL_CHAPTER});
   });
 
   if(!toAdd.length){
-    msg.innerHTML=`<span style="color:#EF4444;">⚠ Koi valid MCQ nahi mila. Format check karein: Q|A|B|C|D|CorrectLetter</span>`;
+    msg.innerHTML=`<span style="color:#EF4444;">⚠ Koi valid MCQ nahi mila. Subject select karein aur format check karein: Q|A|B|C|D|CorrectLetter</span>`;
     return;
   }
-
-  // Batch write — ek hi operation mein sab
   btn.disabled=true; btn.textContent='⏳ Adding...';
   msg.innerHTML=`<span style="color:#F5B800;">⏳ ${toAdd.length} MCQs upload ho rahi hain...</span>`;
-  
   try {
-    // Build batch object for single Firebase write
+    // Shared pool dedupe: same subject+question stored once; duplicates only merge section tags.
+    const bankSnap=await db.ref('mcqBank').once('value'); const bank=bankSnap.val()||{};
+    const seen=new Map(); let merged=0, added=0;
+    Object.entries(bank).forEach(([subj,mcqs])=>Object.entries(mcqs||{}).forEach(([id,m])=>{if(m)seen.set(subj+'|'+mkTaxNorm(m.question),{id,subj,m});}));
     const updates = {};
     toAdd.forEach(mcq=>{
-      const newKey = db.ref('mcqBank/'+subject).push().key;
-      updates['mcqBank/'+subject+'/'+newKey] = mcq;
+      const key=mcq.subject+'|'+mkTaxNorm(mcq.question); const old=seen.get(key);
+      if(old){
+        const sections=[...new Set([...mkTaxSectionsFor(old.m,old.subj),...(mcq.sections||[])])];
+        updates['mcqBank/'+old.subj+'/'+old.id+'/section']=sections.join(',');
+        updates['mcqBank/'+old.subj+'/'+old.id+'/sections']=sections;
+        updates['mcqBank/'+old.subj+'/'+old.id+'/sharedPool']=sections.length>1;
+        if(mcq.province)updates['mcqBank/'+old.subj+'/'+old.id+'/province']=mcq.province;
+        old.m={...old.m,sections,section:sections.join(',')}; merged++;
+      }else{
+        const newKey = db.ref('mcqBank/'+mcq.subject).push().key;
+        updates['mcqBank/'+mcq.subject+'/'+newKey] = mcq;
+        seen.set(key,{id:newKey,subj:mcq.subject,m:mcq}); added++;
+      }
     });
     await db.ref().update(updates);
-    msg.innerHTML = `<span style="color:#10B981;">✅ ${toAdd.length} MCQs successfully add ho gaye!</span>${errors?` <span style="color:#EF4444;">⚠ ${errors} lines skip huin (line: ${errorLines.join(', ')}) — format check karein.</span>`:''}`;
+    const paths=[...new Set(toAdd.map(m=>mkTaxPath(m)))];
+    msg.innerHTML = `<span style="color:#10B981;">✅ ${added} naye MCQs add, ${merged} duplicate shared-pool mein merge (count once) — ${escHTML(paths.join(' · '))}</span>${errors?` <span style="color:#EF4444;">⚠ ${errors} lines skip huin (line: ${errorLines.join(', ')}) — format check karein.</span>`:''}`;
     document.getElementById('bulkTextMCQ').value='';
-    showToast('✅ '+toAdd.length+' MCQs add ho gaye!','success');
+    showToast('✅ '+added+' add, '+merged+' merge ho gaye!','success');
   } catch(e) {
     msg.innerHTML=`<span style="color:#EF4444;">❌ Firebase Error: ${e.message}<br><small>Firebase Rules check karein — mcqBank ke liye write permission chahiye.</small></span>`;
     showToast('Error: '+e.message,'error');
@@ -4533,18 +4814,14 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click
     <input type="hidden" id="editMCQId">
     <input type="hidden" id="editMCQSource">
 
-    <div class="fi">
-      <label>Subject *</label>
-      <select id="editMCQSubject" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0F1E35;color:#fff;font-size:0.875rem;font-family:var(--font-b);">
-        <option value="physics">⚛ Physics</option>
-        <option value="chemistry"> Chemistry</option>
-        <option value="mathematics"> Mathematics</option>
-        <option value="biology"> Biology</option>
-        <option value="english"> English</option>
-        <option value="logical"> Logical Reasoning</option>
-        <option value="general"> General Knowledge</option>
-      </select>
-    </div>
+    <div class="mk-tax-form" aria-label="MCQ arrangement">
+        <div class="fi"><label>Shared Sections *</label><select id="editMCQSection" onchange="mkAdmTaxSync('edit')"></select></div>
+        <div class="fi mk-province-field"><label>Province *</label><select id="editMCQProvince" onchange="mkAdmTaxSync('edit')"></select></div>
+        <div class="fi"><label>Subject *</label><select id="editMCQSubject" onchange="mkAdmTaxSync('edit')"><option value="physics">⚛ Physics</option><option value="chemistry">Chemistry</option><option value="mathematics">Mathematics</option><option value="biology">Biology</option><option value="english">English</option><option value="logical">Logical Reasoning</option><option value="general">General Knowledge</option></select></div>
+        <div class="fi"><label>Class *</label><select id="editMCQClass" onchange="mkAdmTaxSync('edit')"></select></div>
+        <div class="fi"><label>Chapter *</label><select id="editMCQChapter"></select></div>
+        <div class="mk-tax-hint">Purane (legacy) MCQs shared pool mein relevant sections mein dikhte hain — yahan se tags/chapter set kar sakte hain.</div>
+      </div>
 
     <div class="fi">
       <label>Question *</label>
