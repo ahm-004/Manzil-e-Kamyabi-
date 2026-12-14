@@ -691,6 +691,48 @@ body{background:radial-gradient(820px 460px at 100% -5%,rgba(245,184,0,.14),tran
   #quizScreen .q-nav-btns .prev-btn,#quizScreen .q-nav-btns .btn{min-height:44px}
 }
 </style>
+
+<style id="mk-result-msg-visibility">
+/* Admin custom result message: light text on navy card (was navy-on-navy) */
+body #rcCustomMsg{background:rgba(245,184,0,.08)!important;border:1.5px solid rgba(245,184,0,.38)!important;color:#EAF1FF!important}
+body #rcCustomMsg *,body #rcCustomMsg p,body #rcCustomMsg div,body #rcCustomMsg span,body #rcCustomMsg li{color:#EAF1FF!important}
+body #rcCustomMsg h1,body #rcCustomMsg h2,body #rcCustomMsg h3,body #rcCustomMsg h4,body #rcCustomMsg h5,body #rcCustomMsg h6{color:#F5B800!important}
+body #rcCustomMsg a{color:#FFD040!important;text-decoration:underline!important}
+body #rcCustomMsg strong,body #rcCustomMsg b{color:#fff!important}
+</style>
+<style id="mk-contrast-audit-v1">
+/* Final contrast audit: dark professional theme, readable everywhere */
+html body{color:#EAF1FF!important}
+body :where(h1,h2,h3,h4,h5,h6){color:#fff}
+body :where(p,li,label,td,small,figcaption,blockquote){color:#DCE8FA}
+body :where(.card,.mk-card,.modal,.calc-modal,.sw-card,.q-card,.result-card,.qr-card,.quiz-result-card,.name-box,.already-box,.nav-panel,.timer-panel,.paper-card,.py-card,.sub-card,.uni-card,.ra-card,.mcq-card,.mcq-quiz-card,.cover-card,.rtc-card,.live-test-card,.qt-card,.subj-card,.skel-card,.mk-notif-panel,.notif-panel,.empty-state,.ra-empty,.np-empty,.mk-empty-note,.mk-notif-empty){background-color:#10233F!important;color:#EAF1FF!important;border-color:rgba(245,184,0,.28)!important}
+body :where(.card,.mk-card,.modal,.calc-modal,.sw-card,.q-card,.result-card,.qr-card,.quiz-result-card,.name-box,.already-box,.nav-panel,.timer-panel,.paper-card,.py-card,.sub-card,.uni-card,.ra-card,.mcq-card,.mcq-quiz-card,.cover-card,.rtc-card,.live-test-card,.qt-card,.subj-card,.mk-notif-panel,.notif-panel,.empty-state,.ra-empty,.np-empty) :where(h1,h2,h3,h4,h5,h6,strong,b){color:#fff!important}
+body :where(.card,.mk-card,.modal,.calc-modal,.sw-card,.q-card,.result-card,.qr-card,.quiz-result-card,.name-box,.already-box,.nav-panel,.timer-panel,.paper-card,.py-card,.sub-card,.uni-card,.ra-card,.mcq-card,.mcq-quiz-card,.cover-card,.rtc-card,.live-test-card,.qt-card,.subj-card,.mk-notif-panel,.notif-panel,.empty-state,.ra-empty,.np-empty) :where(p,li,label,td,small,span,div){color:#DCE8FA}
+body :where(.empty-state,.ra-empty,.np-empty,.mk-empty-note,.mk-notif-empty,.es-title,.es-sub){color:#C7D5EC!important}
+body :where(input,select,textarea){background:#0D1D36!important;color:#fff!important;border-color:rgba(245,184,0,.35)!important;caret-color:#FFD34D}
+body :where(input,textarea)::placeholder{color:#A9BCD8!important;opacity:1!important}
+body select option{background:#10233F!important;color:#fff!important}
+body :where(label,.fi label,.cf-field label,.form-row label){color:#EAF1FF!important}
+body table td{color:#EAF1FF!important;background-color:transparent}
+body table th{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#000!important}
+body :where(.modal-close,.calc-modal-close){background:#1B3560!important;color:#FFD34D!important;border:1px solid rgba(245,184,0,.45)!important}
+#policyModal>div{background:#10233F!important;color:#EAF1FF!important;border:1px solid rgba(245,184,0,.35)!important}
+#policyModal :where(h1,h2,h3,strong,b){color:#fff!important}
+#policyModal :where(p,li,div,span){color:#DCE8FA!important}
+#policyModal button{background:#1B3560!important;color:#FFD34D!important}
+.mk-sec.alt{background:linear-gradient(135deg,#0B1829,#122240)!important;color:#EAF1FF!important}
+.mk-sec.alt .mk-card{background:#10233F!important;border-color:rgba(245,184,0,.28)!important}
+body [style*="color:#24344D"],body [style*="color: #24344D"],body [style*="color:#33475F"],body [style*="color: #33475F"],body [style*="color:#5A6B82"],body [style*="color: #5A6B82"],body [style*="color:rgba(255,255,255,.2)"],body [style*="color: rgba(255,255,255,.2)"],body [style*="color:rgba(255,255,255,.25)"],body [style*="color: rgba(255,255,255,.25)"],body [style*="color:rgba(255,255,255,.28)"],body [style*="color:rgba(255,255,255,.3)"],body [style*="color:rgba(255,255,255,.35)"],body [style*="color:rgba(255,255,255,.4)"],body [style*="color:rgba(255,255,255,.5)"]{color:#C7D5EC!important}
+body :where(.sb-label,.sb-sub,.footer-bottom,.calc-section-label,.q-del){color:#A9BCD8!important}
+body :where(button:disabled,input:disabled,select:disabled,textarea:disabled){opacity:.72!important;color:#C7D5EC!important}
+body a:not(.btn):not(.solution-btn){color:#FFD34D}
+body :where(.btn-gold,.btn-primary,.submit-btn,.solution-btn,.price-box,.eyebrow,.tstab.active,.rtab.active,.ra-filter.active,.lb-tab.active,.dt-item.active,.mcq-mode-btn.active,.nav-btn.active,.mn-btn.active,.bn-item.active){color:#000!important}
+body :where(.btn-gold,.btn-primary,.submit-btn,.solution-btn,.price-box) :where(span,small,strong,b){color:#000!important}
+body :where(.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct){color:#D1FAE5!important}
+body :where(.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong){color:#FEE2E2!important}
+body :where(.uc-open){background:#064E3B!important;color:#A7F3D0!important}
+body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
+</style>
 </head>
 <body>
 
@@ -928,7 +970,7 @@ Do not close this page.</div>
         <div class="rcb"><div class="rcb-num" id="rcSkip" style="color:var(--muted)">0</div><div class="rcb-lbl">Skipped</div></div>
         <div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div>
       </div>
-      <div id="rcCustomMsg" style="display:none;background:rgba(21,101,216,.06);border:1px solid rgba(21,101,216,.18);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:var(--navy);line-height:1.7;text-align:left;white-space:pre-wrap;"></div>
+      <div id="rcCustomMsg" style="display:none;background:rgba(245,184,0,.08);border:1.5px solid rgba(245,184,0,.38);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:#EAF1FF;line-height:1.7;text-align:left;white-space:pre-wrap;"></div>
       <button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()"> Show Answer Review</button>
       <div class="review-section" id="reviewSection"></div>
       <div class="result-btns">

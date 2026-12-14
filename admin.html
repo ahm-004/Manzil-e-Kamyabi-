@@ -962,7 +962,7 @@ function toggleAdminPassword(btn){
       <div class="sb-section">
         <div class="sb-label">Content</div>
         <button class="nav-btn" onclick="showTab('papers',this)"><span class="ni"></span> Past Papers</button>
-        <button class="nav-btn" onclick="showTab('announce',this)"><span class="ni"></span> Announcements</button>
+        <button class="nav-btn" onclick="showTab('announce',this)"><span class="ni"></span> Announcements <span class="nb-badge pending-nav-badge" style="display:none">0</span></button>
         <button class="nav-btn" onclick="showTab('livetest',this)"><span class="ni"></span> Live Tests</button>
         <button class="nav-btn" onclick="showTab('competitions',this)"><span class="ni"></span> Competitions</button>
         <button class="nav-btn" onclick="showTab('content',this)"><span class="ni"></span> Site Content</button>
@@ -1269,15 +1269,27 @@ function toggleAdminPassword(btn){
       <!-- ── ANNOUNCEMENTS ── -->
       <div class="tab-pane" id="tab-announce">
         <div class="page-head">
-          <h1>Announcements </h1>
+          <h1>Opportunities & Announcements</h1>
           <p>Website par notifications aur updates add karein. Yahan add karte hi students ko notification bell mein nazar aayega — website dobara deploy karne ki zaroorat nahi.</p>
         </div>
+        <div class="card" id="pendingInboxCard" style="border-color:rgba(245,184,0,.65)!important">
+          <div class="card-title">Pending Updates Inbox <span class="nb-badge" id="pendingCountBadge" style="display:none">0</span></div>
+          <p style="color:#EAF1FF;line-height:1.7;margin-bottom:1rem">Muse jo updates bhejega woh yahan aayengi. Title, detail, category, last date, official link aur advertisement image check kar ke <b style="color:#FFD040">Publish</b> ya <b style="color:#FF8A8A">Reject</b> karein. Publish se pehle students ko kuch nazar nahi aayega.</p>
+          <div class="fi"><label>Muse ka bheja hua import code yahan paste karein</label><textarea id="pendingImportCode" rows="4" placeholder='[{"title":"...","category":"admission","detail":"...","deadline":"2026-12-31","link":"https://...","image":"https://..."}]'></textarea></div>
+          <button class="btn btn-gold" onclick="importPendingUpdates()">Import to Pending Inbox</button>
+          <p style="color:rgba(255,255,255,.65);font-size:.82rem;line-height:1.6;margin:.8rem 0 1rem">Safe tareeqa: Muse WhatsApp par ek code bhejega, aap yahan paste kar dein ge. Password ya Firebase key kabhi share nahi karni. Import ke baad har update alag card mein aayegi.</p>
+          <div class="ann-list" id="pendingAnnList"><p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p></div>
+        </div>
         <div class="card">
-          <div class="card-title">Add Announcement</div>
+          <div class="card-title">Add Announcement Manually</div>
           <div class="form-row">
             <div class="fi"><label>Title *</label><input type="text" id="aTitle" placeholder="Announcement title"></div>
             <div class="fi"><label>Category</label>
               <select id="aTag">
+  <option value="admission"> Admission / University Deadline</option>
+  <option value="internship"> Internship</option>
+  <option value="course"> Course</option>
+  <option value="scholarship"> Scholarship</option>
   <option value="deadline"> Deadline / Last Date</option>
   <option value="result"> Result (Test/Quiz Result)</option>
   <option value="merit"> Merit List</option>
@@ -1290,7 +1302,8 @@ function toggleAdminPassword(btn){
           </div>
           <div class="fi"><label>Detail</label><textarea id="aDetail" rows="2" placeholder="Brief description..."></textarea></div>
           <div class="form-row"><div class="fi"><label>Last Date / Deadline (optional)</label><input type="date" id="aDeadline"></div></div>
-          <div class="fi"><label>Link (optional — result PDF ya website link)</label><input type="url" id="aLink" placeholder="https://..."></div>
+          <div class="fi"><label>Link (optional — official apply/result link)</label><input type="url" id="aLink" placeholder="https://..."></div>
+          <div class="fi"><label>Advertisement Image URL (optional)</label><input type="url" id="aImage" placeholder="https://.../banner.jpg"></div>
           <button class="btn btn-gold" onclick="addAnnouncement()">Publish Notification</button>
         </div>
         <div class="card">
@@ -1800,6 +1813,10 @@ const firebaseConfig = {
     },
     "announcements": {
       ".read": true,
+      ".write": "auth != null"
+    },
+    "pendingAnnouncements": {
+      ".read": "auth != null",
       ".write": "auth != null"
     },
     "mcqBank": {
@@ -3698,17 +3715,106 @@ async function addAnnouncement() {
   try {
     const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
     const link = document.getElementById('aLink')?.value.trim()||'';
-    await db.ref('announcements').push({title,tag,detail,link,deadline,date:today,createdAt:Date.now()});
+    const image = document.getElementById('aImage')?.value.trim()||'';
+    await db.ref('announcements').push({title,tag,category:tag,detail,link,image,deadline,date:today,createdAt:Date.now()});
     document.getElementById('aTitle').value='';
     document.getElementById('aDetail').value='';
     if(document.getElementById('aLink')) document.getElementById('aLink').value='';
     if(document.getElementById('aDeadline')) document.getElementById('aDeadline').value='';
+    if(document.getElementById('aImage')) document.getElementById('aImage').value='';
     loadAnnouncements();
     showToast('Notification publish ho gaya — website par bell mein nazar aayega.','success');
   } catch(e){showToast('Error: '+e.message,'error');}
 }
 
+
+// ── PENDING UPDATES INBOX (Muse -> Admin approval) ──
+let _pendingAnns={};
+function mkSafeHttpUrl(u){try{const x=new URL(String(u||''));return (x.protocol==='https:'||x.protocol==='http:')?x.href:'';}catch(e){return '';}}
+function mkPendingCategory(v){const c=String(v||'announce').toLowerCase().trim();return ['admission','internship','course','scholarship','deadline','result','merit','exam','announce','notice','event'].includes(c)?c:'announce';}
+async function importPendingUpdates(){
+  if(!db){showToast('Firebase config nahi!','error');return;}
+  const raw=document.getElementById('pendingImportCode').value.trim();
+  if(!raw){showToast('Pehle Muse ka import code paste karein.','error');return;}
+  let rows=[];
+  try{
+    const clean=raw.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+    const parsed=JSON.parse(clean); rows=Array.isArray(parsed)?parsed:[parsed];
+  }catch(e){
+    rows=raw.split(/\n+/).filter(Boolean).map(line=>{const a=line.split('|').map(x=>x.trim());return {title:a[0],category:a[1],detail:a[2],deadline:a[3],link:a[4],image:a[5]};});
+  }
+  rows=rows.filter(r=>r&&String(r.title||'').trim());
+  if(!rows.length){showToast('Code mein koi title nahi mila.','error');return;}
+  try{
+    for(const r of rows){
+      await db.ref('pendingAnnouncements').push({
+        title:String(r.title).trim().slice(0,220),
+        category:mkPendingCategory(r.category||r.tag),
+        tag:mkPendingCategory(r.category||r.tag),
+        detail:String(r.detail||'').trim().slice(0,1200),
+        deadline:String(r.deadline||r.lastDate||'').trim(),
+        link:mkSafeHttpUrl(r.link||r.url||''),
+        image:mkSafeHttpUrl(r.image||r.imageUrl||r.banner||''),
+        source:String(r.source||'Muse').slice(0,80),
+        status:'pending',createdAt:Date.now()
+      });
+    }
+    document.getElementById('pendingImportCode').value='';
+    showToast(rows.length+' update(s) Pending Inbox mein aa gayi hain.','success');
+  }catch(e){showToast('Import error: '+e.message,'error');}
+}
+function renderPendingAnnouncements(){
+  const el=document.getElementById('pendingAnnList'); if(!el)return;
+  const entries=Object.entries(_pendingAnns).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const badge=document.getElementById('pendingCountBadge');
+  if(badge){badge.textContent=entries.length;badge.style.display=entries.length?'inline-flex':'none';}
+  document.querySelectorAll('.pending-nav-badge').forEach(b=>{b.textContent=entries.length;b.style.display=entries.length?'inline-flex':'none';});
+  if(!entries.length){el.innerHTML='<p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p>';return;}
+  el.innerHTML=entries.map(([id,a])=>`
+    <div class="ann-row" style="align-items:flex-start">
+      ${a.image?`<img src="${esc(mkSafeHttpUrl(a.image))}" alt="Advertisement" style="width:130px;max-width:38vw;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(245,184,0,.45)">`:''}
+      <div class="ann-info" style="flex:1;min-width:220px">
+        <h4><span class="ann-tag at-exam">${esc(String(a.category||a.tag||'update').toUpperCase())}</span>${esc(a.title||'')}</h4>
+        <p>${esc(a.detail||'')}</p>
+        <p>${a.deadline?'<b style="color:#FFD040">Last date: '+esc(a.deadline)+'</b> ':''}${a.link?`<a href="${esc(mkSafeHttpUrl(a.link))}" target="_blank" rel="noopener noreferrer" style="color:#FFD040">Official link check karein</a>`:''}</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">
+          <button class="btn btn-gold btn-sm" onclick="publishPendingAnnouncement('${id}')">Publish</button>
+          <button class="btn btn-sm" onclick="editPendingAnnouncement('${id}')">Edit in Form</button>
+          <button class="btn btn-red btn-sm" onclick="rejectPendingAnnouncement('${id}')">Reject</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function startPendingAnnouncements(){
+  if(!db||window._pendingAnnStarted)return; window._pendingAnnStarted=true;
+  db.ref('pendingAnnouncements').on('value',snap=>{_pendingAnns=snap.val()||{};renderPendingAnnouncements();},e=>console.error(e));
+}
+async function publishPendingAnnouncement(id){
+  const a=_pendingAnns[id]; if(!a)return;
+  if(!(await uiConfirm('Ye update website par publish kar dein?')))return;
+  const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  await db.ref('announcements').push({title:a.title||'',tag:a.category||a.tag||'announce',category:a.category||a.tag||'announce',detail:a.detail||'',link:mkSafeHttpUrl(a.link),image:mkSafeHttpUrl(a.image),deadline:a.deadline||'',date:today,createdAt:Date.now()});
+  await db.ref('pendingAnnouncements/'+id).remove();
+  loadAnnouncements(); showToast('Publish ho gaya — students ko Opportunities aur bell mein nazar aayega.','success');
+}
+async function rejectPendingAnnouncement(id){
+  if(!(await uiConfirm('Ye pending update reject/delete kar dein?')))return;
+  await db.ref('pendingAnnouncements/'+id).remove(); showToast('Pending update reject kar di gayi.','success');
+}
+function editPendingAnnouncement(id){
+  const a=_pendingAnns[id]; if(!a)return;
+  document.getElementById('aTitle').value=a.title||'';
+  document.getElementById('aTag').value=mkPendingCategory(a.category||a.tag);
+  document.getElementById('aDetail').value=a.detail||'';
+  document.getElementById('aDeadline').value=/^\d{4}-\d{2}-\d{2}$/.test(a.deadline||'')?a.deadline:'';
+  document.getElementById('aLink').value=a.link||'';
+  document.getElementById('aImage').value=a.image||'';
+  document.getElementById('aTitle').scrollIntoView({behavior:'smooth',block:'center'});
+  showToast('Form mein bhar diya hai. Publish karne ke baad pending card Reject kar dein.','success');
+}
+
 async function loadAnnouncements() {
+  startPendingAnnouncements();
   if(!db) return;
   try {
     const snap=await db.ref('announcements').once('value');
@@ -4529,9 +4635,10 @@ async function copyVideoQueueForClaude(){
   {id:'test',label:'New Test Results',sub:'Student test submissions'},
   {id:'comp',label:'Competition Results',sub:'Competition submissions'},
   {id:'mcq',label:'MCQ Submissions',sub:'Pending student MCQs'},
+  {id:'pending',label:'Pending Updates',sub:'Muse updates — Publish/Reject'},
   {id:'ann',label:'Announcements',sub:'Published updates'}
  ];
- var items={test:[],comp:[],mcq:[],ann:[]};
+ var items={test:[],comp:[],mcq:[],pending:[],ann:[]};
  var activeCat='test', started=false;
  var READ_KEY='mk_admin_notif_read_v1';
  var readCache=null;function readSet(){if(readCache)return new Set(readCache);try{readCache=JSON.parse(localStorage.getItem(READ_KEY)||'[]');}catch(e){readCache=[];}return new Set(readCache);}
@@ -4570,7 +4677,7 @@ async function copyVideoQueueForClaude(){
      setTimeout(function(){if(it.cid&&typeof viewCompResults==='function')viewCompResults(it.cid);},500);
    }else if(cat==='mcq'){
      if(typeof showTab==='function')showTab('mcqadmin',document.querySelector('.nav-btn[onclick*="mcqadmin"]'));
-   }else if(cat==='ann'){
+   }else if(cat==='ann'||cat==='pending'){
      if(typeof showTab==='function')showTab('announce',document.querySelector('.nav-btn[onclick*="announce"]'));
    }
  };
@@ -4604,6 +4711,7 @@ async function copyVideoQueueForClaude(){
    try{db.ref('results').on('value',function(s){items.test=flattenResults(s.val(),'test','Test');render();},function(){});}catch(e){}
    try{db.ref('compResults').on('value',function(s){items.comp=flattenResults(s.val(),'comp','Competition');render();},function(){});}catch(e){}
    try{db.ref('mcqPending').on('value',function(s){var d=s.val()||{};items.mcq=Object.keys(d).map(function(id){var m=d[id]||{};return {cat:'mcq',key:'mcq:'+id,title:(m.subject||'MCQ')+' submission',detail:String(m.question||m.q||'New MCQ submitted by student').slice(0,120),at:m.submittedAt||m.createdAt||m.addedAt||0};}).sort(function(a,b){return b.at-a.at;});render();},function(){});}catch(e){}
+   try{db.ref('pendingAnnouncements').on('value',function(s){var d=s.val()||{};items.pending=Object.keys(d).map(function(id){var a=d[id]||{};return {cat:'pending',key:'pending:'+id,title:a.title||'Pending update',detail:String(a.detail||a.category||'Publish ya Reject karein').slice(0,120),at:a.createdAt||0};}).sort(function(a,b){return b.at-a.at;});render();},function(){});}catch(e){}
    try{db.ref('announcements').on('value',function(s){var d=s.val()||{};items.ann=Object.keys(d).map(function(id){var a=d[id]||{};return {cat:'ann',key:'ann:'+id,title:a.title||'Announcement',detail:String(a.detail||a.tag||'Published announcement').slice(0,120),at:a.createdAt||0};}).sort(function(a,b){return b.at-a.at;});render();},function(){});}catch(e){}
    render();
  };
