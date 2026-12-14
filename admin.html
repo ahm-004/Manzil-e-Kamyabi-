@@ -832,6 +832,58 @@ tbody tr{transition:.25s}tbody tr:hover{background:rgba(245,184,0,.10)!important
 @media(max-width:640px){#mkTopBtn{bottom:104px;right:14px}.tb-user{display:none!important}}
 @media(prefers-reduced-motion:reduce){.mk-qa,#mkTopBtn{transition:none}.mk-jump-box{animation:none}}
 </style>
+
+<style id="mk-admin-clean-compact">
+/* Clean compact glass — final layer: less clutter, calmer motion, same navy/gold */
+.topbar{height:54px!important;padding:0 1.1rem!important}
+.tb-title{font-size:.85rem}.tb-right{gap:.45rem}
+.layout{padding-top:54px!important}
+.sidebar{top:54px!important;width:208px!important;padding:1rem 0!important}
+.main{margin-left:208px!important;padding:1.25rem 1.5rem 2rem!important;max-width:1240px}
+.sb-section{padding:0 .75rem!important;margin-bottom:.95rem!important}
+.sb-label{font-size:.6rem!important;letter-spacing:.14em!important;margin-bottom:.35rem!important}
+.nav-btn{padding:.5rem .65rem!important;border-radius:10px!important;font-size:.8rem!important;gap:7px!important}
+.nav-btn:hover{transform:translateX(3px)!important}
+.nav-btn.active{transform:none!important}
+.page-head{padding:.85rem 1rem .8rem 1.15rem!important;border-radius:16px!important;margin-bottom:.9rem!important;border-width:1px!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
+.page-head:before{width:4px!important}
+.page-head h1{font-size:1.28rem!important;margin-bottom:.1rem!important}
+.page-head p{font-size:.8rem!important;color:#B9C9E2!important;line-height:1.45}
+.card{padding:1.1rem 1.15rem!important;margin-bottom:.9rem!important;border-radius:16px!important}
+.card:hover,.test-item:hover,.comp-card:hover,.mcq-card:hover,.paper-card:hover,.ann-row:hover,.lb-row:hover{transform:translateY(-2px)!important}
+.card-title{font-size:.78rem!important;letter-spacing:.06em!important;margin-bottom:.85rem!important;padding-bottom:.55rem!important;gap:.5rem!important}
+.card-title:before{content:""!important;width:8px!important;height:8px!important;border-radius:50%!important;box-shadow:0 0 0 3px rgba(245,184,0,.18)!important}
+.stats-row{gap:.75rem!important;margin-bottom:.9rem!important}
+.stat-box{padding:.9rem 1rem!important;border-radius:16px!important}
+.stat-box:hover{transform:translateY(-3px)!important}
+.stat-box::after,.btn-gold::after,.btn-primary::after{display:none!important}
+.nb-badge{animation:none!important}
+.sb-val{font-size:1.4rem!important}
+.mk-qa-grid{grid-template-columns:repeat(4,1fr)!important;gap:.6rem!important}
+.mk-qa{padding:.8rem .85rem!important;border-radius:14px!important;gap:.15rem!important}
+.mk-qa:hover{transform:translateY(-2px)!important}
+.mk-qa .mk-qa-ic{font-size:1rem!important;line-height:1}
+.mk-qa b{font-size:.88rem!important}.mk-qa span{font-size:.72rem!important}
+.btn-sm{padding:.38rem .75rem!important;font-size:.78rem!important}
+.btn:hover{transform:translateY(-1px)!important}
+.form-row{gap:.85rem!important}
+.fi{margin-bottom:.75rem!important}
+.fi input,.fi select,.fi textarea{padding:.58rem .8rem!important;border-radius:12px!important}
+#mkTopBtn{width:42px!important;height:42px!important;font-size:1.05rem!important}
+.mn-label{font-size:.58rem!important;white-space:nowrap}
+.mk-login-brand{margin-bottom:24px!important}
+.mk-login-sub{margin:10px 0 24px!important}
+.mk-help-item{padding:12px 14px!important;border-radius:14px!important}
+@media(max-width:900px){.mk-qa-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:768px){
+ .main{margin-left:0!important;padding:1rem 1rem 5.5rem!important}
+ .topbar{padding:0 .85rem!important}
+ .page-head h1{font-size:1.15rem!important}
+ .card{padding:1rem!important}
+ .stats-row{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:480px){.mk-qa-grid{grid-template-columns:1fr 1fr!important}.tb-title{font-size:.8rem}}
+</style>
 </head>
 <body>
 
@@ -844,7 +896,7 @@ tbody tr{transition:.25s}tbody tr:hover{background:rgba(245,184,0,.10)!important
         <div><h1>Manzil-e-Kamyabi</h1><span>Admin Control Panel</span></div>
       </div>
       <h2 class="mk-login-anim" style="--i:1">Admin Login</h2>
-      <p class="mk-login-sub mk-login-anim" style="--i:2">Firebase se connect ho kar apna platform manage karein.</p>
+      <p class="mk-login-sub mk-login-anim" style="--i:2">Platform manage karne ke liye login karein.</p>
       <div class="setup-warn" id="setupWarn">
         <b>⚠ Firebase Config Nahi Mila</b>
         Neeche JS mein apna Firebase config paste karein. Setup Guide tab mein step-by-step guide hai.
@@ -861,7 +913,6 @@ tbody tr{transition:.25s}tbody tr:hover{background:rgba(245,184,0,.10)!important
       </div>
       <p class="err" id="loginErr">❌ Galat email ya password.</p>
       <button class="mk-login-submit mk-login-anim" style="--i:5" onclick="doLogin()">Login →</button>
-      <p class="mk-login-note mk-login-anim" style="--i:6">First time? Firebase setup ke liye login ke baad Setup Guide dekhein.</p>
     </section>
 
     <section class="mk-login-help" aria-label="Secure admin access information">
@@ -914,8 +965,6 @@ function toggleAdminPassword(btn){
     </div>
     <div class="tb-right">
       <button class="tb-bell" id="adminBell" type="button" aria-label="Notifications" onclick="toggleNotifPanel(event)"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nb-badge" id="adminBellBadge">0</span></button>
-      <button class="btn btn-outline btn-sm" type="button" onclick="mkOpenJump()" title="Quick Jump (Ctrl+K)">⌕ Quick Jump</button>
-      <button class="btn btn-outline btn-sm" type="button" onclick="mkRefreshCurrent()" title="Current tab refresh karein">↻ Refresh</button>
       <a class="btn btn-outline btn-sm" href="index.html" target="_blank" rel="noopener noreferrer" title="Main website naye tab mein kholein">Website ↗</a>
       <span class="tb-user" id="tbUser"></span>
       <button class="btn btn-outline btn-sm" onclick="doLogout()">Logout</button>
@@ -925,7 +974,7 @@ function toggleAdminPassword(btn){
   
 <div class="notif-panel" id="notifPanel" role="dialog" aria-label="Admin notifications">
   <h3>Notifications</h3>
-  <div class="np-sub">New results, competition results, MCQ submissions aur announcements — category choose karein, item par click karein.</div>
+  <div class="np-sub">Category choose karein, item par click karein.</div>
   <div class="np-cats" id="notifCats"></div>
   <div class="np-actions"><button class="btn btn-outline btn-sm" type="button" onclick="markAllNotifRead()">Mark All Read</button><button class="btn btn-outline btn-sm" type="button" onclick="toggleNotifPanel()">Close</button></div>
   <div id="notifList"><div class="np-empty">Loading notifications...</div></div>
@@ -933,19 +982,19 @@ function toggleAdminPassword(btn){
 
   <!-- MOBILE BOTTOM NAV -->
   <div class="mob-nav">
-    <button class="mn-btn active" onclick="showTabMob('overview',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span class="mn-label">Admin Overview</span></button>
-    <button class="mn-btn" onclick="showTabMob('create',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="mn-label">Create Test</span></button>
+    <button class="mn-btn active" onclick="showTabMob('overview',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span class="mn-label">Overview</span></button>
+    <button class="mn-btn" onclick="showTabMob('create',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="mn-label">Create</span></button>
     <button class="mn-btn" onclick="showTabMob('tests',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="mn-label">Tests</span></button>
     <button class="mn-btn" onclick="showTabMob('results',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mn-label">Results</span></button>
     <button class="mn-btn" onclick="showTabMob('papers',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><span class="mn-label">Papers</span></button>
-    <button class="mn-btn" onclick="showTabMob('announce',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="mn-label">Announcements</span></button>
-    <button class="mn-btn" onclick="showTabMob('livetest',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><span class="mn-label">Live Tests</span></button>
-    <button class="mn-btn" onclick="showTabMob('competitions',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/></svg></span><span class="mn-label">Competitions</span></button>
-    <button class="mn-btn" onclick="showTabMob('content',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><span class="mn-label">Site Content</span></button>
-    <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg></span><span class="mn-label">MCQ Bank</span></button>
-    <button class="mn-btn" onclick="showTabMob('videoqueue',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><span class="mn-label">Video Queue</span></button>
-    <button class="mn-btn" onclick="showTabMob('leaderboard',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mn-label">Leaderboard</span></button>
-    <button class="mn-btn" onclick="showTabMob('setup',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span class="mn-label">Setup Guide</span></button>
+    <button class="mn-btn" onclick="showTabMob('announce',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="mn-label">Updates</span></button>
+    <button class="mn-btn" onclick="showTabMob('livetest',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><span class="mn-label">Live</span></button>
+    <button class="mn-btn" onclick="showTabMob('competitions',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/></svg></span><span class="mn-label">Contest</span></button>
+    <button class="mn-btn" onclick="showTabMob('content',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><span class="mn-label">Content</span></button>
+    <button class="mn-btn" onclick="showTabMob('mcqadmin',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"/></svg></span><span class="mn-label">MCQs</span></button>
+    <button class="mn-btn" onclick="showTabMob('videoqueue',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></span><span class="mn-label">Videos</span></button>
+    <button class="mn-btn" onclick="showTabMob('leaderboard',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span class="mn-label">Leaders</span></button>
+    <button class="mn-btn" onclick="showTabMob('setup',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span class="mn-label">Setup</span></button>
     <button class="mn-btn" onclick="showTabMob('visitors',this)"><span class="mn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 7M17.5 14.5A6.5 6.5 0 0 1 21.5 20"/></svg></span><span class="mn-label">Visitors</span></button>
   </div>
 
@@ -962,7 +1011,7 @@ function toggleAdminPassword(btn){
       <div class="sb-section">
         <div class="sb-label">Content</div>
         <button class="nav-btn" onclick="showTab('papers',this)"><span class="ni"></span> Past Papers</button>
-        <button class="nav-btn" onclick="showTab('announce',this)"><span class="ni"></span> Announcements <span class="nb-badge pending-nav-badge" style="display:none">0</span></button>
+        <button class="nav-btn" onclick="showTab('announce',this)"><span class="ni"></span> Opportunities <span class="nb-badge pending-nav-badge" style="display:none">0</span></button>
         <button class="nav-btn" onclick="showTab('livetest',this)"><span class="ni"></span> Live Tests</button>
         <button class="nav-btn" onclick="showTab('competitions',this)"><span class="ni"></span> Competitions</button>
         <button class="nav-btn" onclick="showTab('content',this)"><span class="ni"></span> Site Content</button>
@@ -983,7 +1032,7 @@ function toggleAdminPassword(btn){
       <!-- ── OVERVIEW ── -->
       <div class="tab-pane active" id="tab-overview">
         <div class="page-head">
-          <h1>Overview </h1>
+          <h1>Overview</h1>
           <p>Apne platform ki overall activity dekhein</p>
         </div>
         <div class="stats-row">
@@ -993,16 +1042,12 @@ function toggleAdminPassword(btn){
           <div class="stat-box"><div class="sb-label2">Past Papers</div><div class="sb-val" id="st-papers">0</div></div>
         </div>
         <div class="card">
-          <div class="card-title">Quick Actions — Jaldi Kaam Karein</div>
+          <div class="card-title">Quick Actions</div>
           <div class="mk-qa-grid">
             <button class="mk-qa" type="button" onclick="mkGoTab('create')"><span class="mk-qa-ic">＋</span><b>Create Test</b><span>Naya MCQ test banayein</span></button>
             <button class="mk-qa" type="button" onclick="mkGoTab('results')"><span class="mk-qa-ic">★</span><b>Results</b><span>Students ke results aur PDF</span></button>
-            <button class="mk-qa" type="button" onclick="mkGoTab('announce')"><span class="mk-qa-ic">!</span><b>Announcement</b><span>Deadline ya update publish karein</span></button>
+            <button class="mk-qa" type="button" onclick="mkGoTab('announce')"><span class="mk-qa-ic">!</span><b>Opportunities</b><span>Deadline ya update publish karein</span></button>
             <button class="mk-qa" type="button" onclick="mkGoTab('mcqadmin')"><span class="mk-qa-ic">▦</span><b>MCQ Bank</b><span>MCQs add aur approve karein</span></button>
-            <button class="mk-qa" type="button" onclick="mkGoTab('videoqueue')"><span class="mk-qa-ic">▶</span><b>Video Queue</b><span>YouTube video ke MCQs</span></button>
-            <button class="mk-qa" type="button" onclick="mkGoTab('visitors')"><span class="mk-qa-ic">●</span><b>Visitors</b><span>Website par kon aaya</span></button>
-            <button class="mk-qa" type="button" onclick="mkOpenJump()"><span class="mk-qa-ic">⌕</span><b>Quick Jump</b><span>Ctrl+K — koi bhi tab search karein</span></button>
-            <button class="mk-qa" type="button" onclick="mkRefreshCurrent()"><span class="mk-qa-ic">↻</span><b>Refresh Data</b><span>Overview dobara load karein</span></button>
           </div>
         </div>
         <div class="card">
@@ -1014,7 +1059,7 @@ function toggleAdminPassword(btn){
       <!-- ── CREATE TEST ── -->
       <div class="tab-pane" id="tab-create">
         <div class="page-head">
-          <h1>Create New Test ✏</h1>
+          <h1>Create Test</h1>
           <p>MCQ test banayein aur students ko link share karein</p>
         </div>
         <div class="card">
@@ -1157,7 +1202,7 @@ function toggleAdminPassword(btn){
       <!-- ── MY TESTS ── -->
       <div class="tab-pane" id="tab-tests">
         <div class="page-head">
-          <h1>My Tests </h1>
+          <h1>My Tests</h1>
           <p>Banaye hue tests manage karein aur links share karein</p>
         </div>
         <div class="test-list" id="testsList">
@@ -1168,8 +1213,8 @@ function toggleAdminPassword(btn){
       <!-- ── RESULTS ── -->
       <div class="tab-pane" id="tab-results">
         <div class="page-head">
-          <h1>Results </h1>
-          <p>Students ke sare submissions dekhein — test card par click karke uske results dekhein</p>
+          <h1>Results</h1>
+          <p>Test choose karke student results dekhein</p>
         </div>
 
         <!-- Step 1: choose a test (student results are NOT shown directly) -->
@@ -1214,8 +1259,8 @@ function toggleAdminPassword(btn){
       <!-- ── VISITORS ── -->
       <div class="tab-pane" id="tab-visitors">
         <div class="page-head">
-          <h1>Visitors 👥</h1>
-          <p>Website par kon aaya, kab aaya, kis page par aur kis device se — naam/number sirf tab jab student test ya competition de. IP address save nahi hota.</p>
+          <h1>Visitors</h1>
+          <p>Website visits — naam/number sirf test ya competition par. IP save nahi hota.</p>
         </div>
         <div class="stats-row">
           <div class="stat-box"><div class="sb-label2">Total Visits</div><div class="sb-val" id="visTotal">0</div></div>
@@ -1240,11 +1285,11 @@ function toggleAdminPassword(btn){
       <!-- ── PAST PAPERS ── -->
       <div class="tab-pane" id="tab-papers">
         <div class="page-head">
-          <h1>Past Papers </h1>
+          <h1>Past Papers</h1>
           <p>Papers add karein jinhein students download kar saken</p>
         </div>
         <div class="card">
-          <div class="card-title">Add New Paper</div>
+          <div class="card-title">Add Paper</div>
           <div class="form-row">
             <div class="fi"><label>Paper Name *</label><input type="text" id="pName" placeholder="e.g. QUEST 2024 Entry Test"></div>
             <div class="fi"><label>University / Category</label><input type="text" id="pUni" placeholder="e.g. QUEST Nawabshah"></div>
@@ -1269,8 +1314,8 @@ function toggleAdminPassword(btn){
       <!-- ── ANNOUNCEMENTS ── -->
       <div class="tab-pane" id="tab-announce">
         <div class="page-head">
-          <h1>Opportunities & Announcements</h1>
-          <p>Website par notifications aur updates add karein. Yahan add karte hi students ko notification bell mein nazar aayega — website dobara deploy karne ki zaroorat nahi.</p>
+          <h1>Opportunities</h1>
+          <p>Updates publish karein — students ko notification bell mein nazar aayega.</p>
         </div>
         <div class="card" id="pendingInboxCard" style="border-color:rgba(245,184,0,.65)!important">
           <div class="card-title">Pending Updates Inbox <span class="nb-badge" id="pendingCountBadge" style="display:none">0</span></div>
@@ -1281,7 +1326,7 @@ function toggleAdminPassword(btn){
           <div class="ann-list" id="pendingAnnList"><p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p></div>
         </div>
         <div class="card">
-          <div class="card-title">Add Announcement Manually</div>
+          <div class="card-title">Add Update</div>
           <div class="form-row">
             <div class="fi"><label>Title *</label><input type="text" id="aTitle" placeholder="Announcement title"></div>
             <div class="fi"><label>Category</label>
@@ -1303,11 +1348,22 @@ function toggleAdminPassword(btn){
           <div class="fi"><label>Detail</label><textarea id="aDetail" rows="2" placeholder="Brief description..."></textarea></div>
           <div class="form-row"><div class="fi"><label>Last Date / Deadline (optional)</label><input type="date" id="aDeadline"></div></div>
           <div class="fi"><label>Link (optional — official apply/result link)</label><input type="url" id="aLink" placeholder="https://..."></div>
-          <div class="fi"><label>Advertisement Image URL (optional)</label><input type="url" id="aImage" placeholder="https://.../banner.jpg"></div>
+          <div class="fi"><label>Advertisement Photo (optional)</label>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.55rem">
+              <label class="btn btn-gold btn-sm" style="cursor:pointer;margin:0">📷 Photo Upload Karein
+                <input type="file" id="aImageFile" accept="image/*" style="display:none" onchange="uploadAnnouncementPhoto(this)">
+              </label>
+              <button type="button" class="btn btn-red btn-sm" id="aImageRemove" style="display:none" onclick="clearAnnouncementPhoto()">Photo Hatayein</button>
+              <span id="aImageStatus" style="color:rgba(255,255,255,.65);font-size:.82rem">Phone se photo select karein — khud choti/compress ho jayegi.</span>
+            </div>
+            <img id="aImagePreview" alt="Advertisement preview" style="display:none;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid rgba(245,184,0,.5);margin-bottom:.65rem">
+            <label style="margin-top:.2rem">Ya Advertisement Image URL likhein (optional)</label>
+            <input type="url" id="aImage" placeholder="https://.../banner.jpg" oninput="announcementImageUrlChanged()">
+          </div>
           <button class="btn btn-gold" onclick="addAnnouncement()">Publish Notification</button>
         </div>
         <div class="card">
-          <div class="card-title">All Announcements</div>
+          <div class="card-title">Published Updates</div>
           <div class="ann-list" id="annList">
             <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;">No announcements yet.</p>
           </div>
@@ -1317,11 +1373,11 @@ function toggleAdminPassword(btn){
       <!-- ── LIVE TESTS ── -->
       <div class="tab-pane" id="tab-livetest">
         <div class="page-head">
-          <h1>Live Tests </h1>
+          <h1>Live Tests</h1>
           <p>Live test schedule karein — popup aur list dono mein show hoga</p>
         </div>
         <div class="card">
-          <div class="card-title">Schedule New Live Test</div>
+          <div class="card-title">Schedule Live Test</div>
           <div class="form-row">
             <div class="fi"><label>Test Title *</label><input type="text" id="ltTitle" placeholder="e.g. Physics Grand Test"></div>
             <div class="fi"><label>Time Info</label><input type="text" id="ltTime" placeholder="e.g. 8:00 PM Sharp — 24 Jun 2026"></div>
@@ -1343,11 +1399,11 @@ function toggleAdminPassword(btn){
 
       <div class="tab-pane" id="tab-competitions">
         <div class="page-head">
-          <h1>Competitions </h1>
-          <p>Live synchronized competition banayein — sab students ko ek hi waqt pe sawal milega, jawab dene ke liye limited seconds</p>
+          <h1>Competitions</h1>
+          <p>Live competition — sab ko ek waqt par sawal, limited seconds.</p>
         </div>
         <div class="card">
-          <div class="card-title">Create New Competition</div>
+          <div class="card-title">Create Competition</div>
           <div class="form-row">
             <div class="fi"><label>Competition Title *</label><input type="text" id="compTitle" placeholder="e.g. QUEST Speed Round"></div>
             <div class="fi"><label>Start Date &amp; Time *</label><input type="datetime-local" id="compStart" aria-label="comp Start"></div>
@@ -1478,8 +1534,8 @@ function toggleAdminPassword(btn){
 
       <div class="tab-pane" id="tab-content">
         <div class="page-head">
-          <h1>Site Content </h1>
-          <p>About section aur FAQs manage karein — index.html pe live dikhega</p>
+          <h1>Site Content</h1>
+          <p>About section aur FAQs — website par live dikhega.</p>
         </div>
 
         <div class="card">
@@ -1503,7 +1559,7 @@ function toggleAdminPassword(btn){
 <!-- TAB PANE -->
 <div class="tab-pane" id="tab-mcqadmin">
   <div class="page-head">
-    <h1>MCQ Bank </h1>
+    <h1>MCQ Bank</h1>
     <p>MCQs add karein, pending submissions approve/reject karein</p>
   </div>
 
@@ -1518,7 +1574,7 @@ function toggleAdminPassword(btn){
   <!-- ADD MCQ -->
   <div id="mcqAdmin-add">
     <div class="card">
-      <div class="card-title">➕ Naya MCQ Add Karein</div>
+      <div class="card-title">Add MCQ</div>
       <div class="form-row">
         <div class="fi">
           <label>Subject *</label>
@@ -1588,7 +1644,7 @@ function toggleAdminPassword(btn){
   <!-- PENDING -->
   <div id="mcqAdmin-pending" style="display:none;">
     <div class="card">
-      <div class="card-title">⏳ User Submissions — Pending Approval</div>
+      <div class="card-title">Pending Submissions</div>
       <div id="pendingList">
         <p style="font-size:0.78rem;color:rgba(255,255,255,.3);">Loading...</p>
       </div>
@@ -1599,7 +1655,7 @@ function toggleAdminPassword(btn){
   <div id="mcqAdmin-manage" style="display:none;">
     <div class="card">
       <div class="card-title">
-         MCQs Manage Karein
+         Manage MCQs
         <span id="manageCountLabel" style="font-size:0.78rem;color:rgba(255,255,255,.3);font-weight:400;"></span>
       </div>
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem;">
@@ -1622,7 +1678,7 @@ function toggleAdminPassword(btn){
   <!-- BULK IMPORT -->
   <div id="mcqAdmin-bulk" style="display:none;">
     <div class="card">
-      <div class="card-title"> Bulk Import MCQs</div>
+      <div class="card-title">Bulk Import MCQs</div>
       <p style="font-size:0.78rem;color:rgba(255,255,255,.4);margin-bottom:1rem;">Neeche format mein MCQs paste karein — ek saath kaafi MCQs add ho jayenge.</p>
       <div class="fi" style="margin-bottom:.75rem;">
         <label>Subject *</label>
@@ -1654,11 +1710,11 @@ Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
       <!-- ── VIDEO QUEUE ── -->
       <div class="tab-pane" id="tab-videoqueue">
         <div class="page-head">
-          <h1>Video Queue </h1>
-          <p>Har MCQ ki YouTube explanation video ka status yahan manage karein</p>
+          <h1>Video Queue</h1>
+          <p>MCQ explanation videos ka status manage karein.</p>
         </div>
         <div class="card" style="border-top:4px solid #C9A227;">
-          <div class="card-title"> Tareeqa — Roman Urdu Guide</div>
+          <div class="card-title">Guide</div>
           <ol style="color:#24344D;line-height:1.9;font-size:.9rem;padding-left:1.2rem;">
             <li><b>Naya MCQ</b> website par add karein (MCQ Bank se, ya student submission approve karein).</li>
             <li>Yahan <b>Video Queue</b> mein us MCQ par <b>“Mark for Video”</b> dabayein.</li>
@@ -1670,7 +1726,7 @@ Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
           <p style="color:#5A6B82;font-size:.82rem;">Note: Bina aap ki approval ke koi video publish nahi hogi. Pending (student) MCQs ki video tabhi banegi jab MCQ approve ho jaye.</p>
         </div>
         <div class="card">
-          <div class="card-title"> MCQ Videos <span id="vqCount" style="font-size:.78rem;color:#5A6B82;font-weight:400;"></span></div>
+          <div class="card-title">MCQ Videos <span id="vqCount" style="font-size:.78rem;color:#5A6B82;font-weight:400;"></span></div>
           <div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1rem;">
             <select id="vqSubjectFilter" onchange="renderVideoQueue()" style="flex:1;min-width:150px;padding:.6rem;border-radius:8px;border:1px solid rgba(245,184,0,.35);background:#0F1E35;color:#EAF1FF;font-size:.85rem;">
               <option value="">All Subjects</option>
@@ -1696,11 +1752,11 @@ Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
       <!-- ── LEADERBOARD ── -->
       <div class="tab-pane" id="tab-leaderboard">
         <div class="page-head">
-          <h1>Leaderboard </h1>
+          <h1>Leaderboard</h1>
           <p>Top performing students — auto Firebase se update hota hai</p>
         </div>
         <div class="card">
-          <div class="card-title">Top 10 Students (All Tests)</div>
+          <div class="card-title">Top 10 Students</div>
           <div id="lbAdmin">
             <p style="font-size:0.78rem;color:rgba(255,255,255,.3);text-align:center;padding:2rem;">Koi submissions nahi abhi tak.</p>
           </div>
@@ -1710,11 +1766,11 @@ Paani ka chemical formula?|H2O|CO2|O2|N2|A|"></textarea>
       <!-- ── SETUP GUIDE ── -->
       <div class="tab-pane" id="tab-setup">
         <div class="page-head">
-          <h1>Firebase Setup Guide </h1>
+          <h1>Setup Guide</h1>
           <p>Ek baar setup karein — sab kuch live ho jayega</p>
         </div>
         <div class="card">
-          <div class="card-title">Step-by-Step Setup (5-10 minutes)</div>
+          <div class="card-title">Setup Steps</div>
 
           <div class="setup-step">
             <div class="ss-num">1</div>
@@ -3715,13 +3771,13 @@ async function addAnnouncement() {
   try {
     const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
     const link = document.getElementById('aLink')?.value.trim()||'';
-    const image = document.getElementById('aImage')?.value.trim()||'';
+    const image = _announcementImageData || mkSafeImageUrl(document.getElementById('aImage')?.value.trim()||'');
     await db.ref('announcements').push({title,tag,category:tag,detail,link,image,deadline,date:today,createdAt:Date.now()});
     document.getElementById('aTitle').value='';
     document.getElementById('aDetail').value='';
     if(document.getElementById('aLink')) document.getElementById('aLink').value='';
     if(document.getElementById('aDeadline')) document.getElementById('aDeadline').value='';
-    if(document.getElementById('aImage')) document.getElementById('aImage').value='';
+    clearAnnouncementPhoto();
     loadAnnouncements();
     showToast('Notification publish ho gaya — website par bell mein nazar aayega.','success');
   } catch(e){showToast('Error: '+e.message,'error');}
@@ -3731,6 +3787,76 @@ async function addAnnouncement() {
 // ── PENDING UPDATES INBOX (Muse -> Admin approval) ──
 let _pendingAnns={};
 function mkSafeHttpUrl(u){try{const x=new URL(String(u||''));return (x.protocol==='https:'||x.protocol==='http:')?x.href:'';}catch(e){return '';}}
+let _announcementImageData='';
+const MK_MAX_IMAGE_DATA_URL=340000;
+function mkSafeImageUrl(u){
+  const v=String(u||'').trim();
+  if(/^data:image\/(?:jpeg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(v)) return v.length<=MK_MAX_IMAGE_DATA_URL?v:'';
+  return mkSafeHttpUrl(v);
+}
+function mkFormatBytes(n){return n>=1024*1024?(n/1024/1024).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';}
+async function mkCompressAdvertisementPhoto(file){
+  if(!file||!String(file.type||'').startsWith('image/')) throw new Error('Sirf photo/image file select karein.');
+  if(file.size>12*1024*1024) throw new Error('Photo 12 MB se choti honi chahiye.');
+  const objectUrl=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(new Error('Ye photo format browser mein nahi khula. JPG ya PNG photo select karein.'));i.src=objectUrl;});
+    const maxSide=1280;
+    const scale=Math.min(1,maxSide/Math.max(img.naturalWidth||1,img.naturalHeight||1));
+    const width=Math.max(1,Math.round((img.naturalWidth||1)*scale));
+    const height=Math.max(1,Math.round((img.naturalHeight||1)*scale));
+    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0,width,height);
+    let quality=.82, dataUrl=canvas.toDataURL('image/jpeg',quality);
+    while(dataUrl.length>MK_MAX_IMAGE_DATA_URL&&quality>.42){quality-=.08;dataUrl=canvas.toDataURL('image/jpeg',quality);}
+    if(dataUrl.length>MK_MAX_IMAGE_DATA_URL){
+      const small=document.createElement('canvas');small.width=Math.max(1,Math.round(width*.75));small.height=Math.max(1,Math.round(height*.75));
+      const sctx=small.getContext('2d');sctx.fillStyle='#ffffff';sctx.fillRect(0,0,small.width,small.height);sctx.drawImage(canvas,0,0,small.width,small.height);
+      quality=.72;dataUrl=small.toDataURL('image/jpeg',quality);
+      while(dataUrl.length>MK_MAX_IMAGE_DATA_URL&&quality>.38){quality-=.08;dataUrl=small.toDataURL('image/jpeg',quality);}
+    }
+    if(!mkSafeImageUrl(dataUrl)) throw new Error('Photo compress ke baad bhi bohat bari hai. Choti photo select karein.');
+    return dataUrl;
+  }finally{URL.revokeObjectURL(objectUrl);}
+}
+function setAnnouncementPhotoPreview(src,status){
+  const prev=document.getElementById('aImagePreview'),remove=document.getElementById('aImageRemove'),st=document.getElementById('aImageStatus');
+  if(prev){prev.src=src||'';prev.style.display=src?'block':'none';}
+  if(remove)remove.style.display=src?'inline-flex':'none';
+  if(st&&status)st.textContent=status;
+}
+async function uploadAnnouncementPhoto(input){
+  const file=input&&input.files&&input.files[0];if(!file)return;
+  const st=document.getElementById('aImageStatus');if(st)st.textContent='⏳ Photo compress ho rahi hai...';
+  try{
+    _announcementImageData=await mkCompressAdvertisementPhoto(file);
+    const urlInput=document.getElementById('aImage');if(urlInput)urlInput.value='';
+    const approx=Math.round((_announcementImageData.length-_announcementImageData.indexOf(',')-1)*3/4);
+    setAnnouncementPhotoPreview(_announcementImageData,'✅ Photo tayyar hai — '+mkFormatBytes(file.size)+' se compress ho kar taqreeban '+mkFormatBytes(approx)+' reh gayi.');
+  }catch(e){_announcementImageData='';setAnnouncementPhotoPreview('','❌ '+e.message);showToast(e.message,'error');}
+  input.value='';
+}
+function announcementImageUrlChanged(){
+  const v=document.getElementById('aImage')?.value.trim()||'';
+  if(v){_announcementImageData='';setAnnouncementPhotoPreview(mkSafeImageUrl(v),'URL wali photo preview hai. Publish par yehi lagegi.');}
+  else if(!_announcementImageData)setAnnouncementPhotoPreview('','Phone se photo select karein — khud choti/compress ho jayegi.');
+}
+function clearAnnouncementPhoto(){
+  _announcementImageData='';
+  const urlInput=document.getElementById('aImage');if(urlInput)urlInput.value='';
+  const fileInput=document.getElementById('aImageFile');if(fileInput)fileInput.value='';
+  setAnnouncementPhotoPreview('','Phone se photo select karein — khud choti/compress ho jayegi.');
+}
+async function uploadPendingAnnouncementPhoto(input,id){
+  const file=input&&input.files&&input.files[0];if(!file||!db)return;
+  showToast('Photo compress ho rahi hai...','');
+  try{
+    const dataUrl=await mkCompressAdvertisementPhoto(file);
+    await db.ref('pendingAnnouncements/'+id).update({image:dataUrl});
+    showToast('Advertisement photo lag gayi. Ab Publish kar sakte hain.','success');
+  }catch(e){showToast(e.message,'error');}
+  input.value='';
+}
 function mkPendingCategory(v){const c=String(v||'announce').toLowerCase().trim();return ['admission','internship','course','scholarship','deadline','result','merit','exam','announce','notice','event'].includes(c)?c:'announce';}
 async function importPendingUpdates(){
   if(!db){showToast('Firebase config nahi!','error');return;}
@@ -3754,7 +3880,7 @@ async function importPendingUpdates(){
         detail:String(r.detail||'').trim().slice(0,1200),
         deadline:String(r.deadline||r.lastDate||'').trim(),
         link:mkSafeHttpUrl(r.link||r.url||''),
-        image:mkSafeHttpUrl(r.image||r.imageUrl||r.banner||''),
+        image:mkSafeImageUrl(r.image||r.imageUrl||r.banner||''),
         source:String(r.source||'Muse').slice(0,80),
         status:'pending',createdAt:Date.now()
       });
@@ -3772,7 +3898,7 @@ function renderPendingAnnouncements(){
   if(!entries.length){el.innerHTML='<p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p>';return;}
   el.innerHTML=entries.map(([id,a])=>`
     <div class="ann-row" style="align-items:flex-start">
-      ${a.image?`<img src="${escHTML(mkSafeHttpUrl(a.image))}" alt="Advertisement" style="width:130px;max-width:38vw;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(245,184,0,.45)">`:''}
+      ${a.image?`<img src="${escHTML(mkSafeImageUrl(a.image))}" alt="Advertisement" style="width:130px;max-width:38vw;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(245,184,0,.45)">`:''}
       <div class="ann-info" style="flex:1;min-width:220px">
         <h4><span class="ann-tag at-exam">${escHTML(String(a.category||a.tag||'update').toUpperCase())}</span>${escHTML(a.title||'')}</h4>
         <p>${escHTML(a.detail||'')}</p>
@@ -3780,6 +3906,7 @@ function renderPendingAnnouncements(){
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem">
           <button class="btn btn-gold btn-sm" onclick="publishPendingAnnouncement('${id}')">Publish</button>
           <button class="btn btn-sm" onclick="editPendingAnnouncement('${id}')">Edit in Form</button>
+          <label class="btn btn-sm" style="cursor:pointer;margin:0">📷 ${a.image?'Photo Badlein':'Advertisement Photo Lagayein'}<input type="file" accept="image/*" style="display:none" onchange="uploadPendingAnnouncementPhoto(this,'${id}')"></label>
           <button class="btn btn-red btn-sm" onclick="rejectPendingAnnouncement('${id}')">Reject</button>
         </div>
       </div>
@@ -3793,7 +3920,7 @@ async function publishPendingAnnouncement(id){
   const a=_pendingAnns[id]; if(!a)return;
   if(!(await uiConfirm('Ye update website par publish kar dein?')))return;
   const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-  await db.ref('announcements').push({title:a.title||'',tag:a.category||a.tag||'announce',category:a.category||a.tag||'announce',detail:a.detail||'',link:mkSafeHttpUrl(a.link),image:mkSafeHttpUrl(a.image),deadline:a.deadline||'',date:today,createdAt:Date.now()});
+  await db.ref('announcements').push({title:a.title||'',tag:a.category||a.tag||'announce',category:a.category||a.tag||'announce',detail:a.detail||'',link:mkSafeHttpUrl(a.link),image:mkSafeImageUrl(a.image),deadline:a.deadline||'',date:today,createdAt:Date.now()});
   await db.ref('pendingAnnouncements/'+id).remove();
   loadAnnouncements(); showToast('Publish ho gaya — students ko Opportunities aur bell mein nazar aayega.','success');
 }
@@ -3808,7 +3935,9 @@ function editPendingAnnouncement(id){
   document.getElementById('aDetail').value=a.detail||'';
   document.getElementById('aDeadline').value=/^\d{4}-\d{2}-\d{2}$/.test(a.deadline||'')?a.deadline:'';
   document.getElementById('aLink').value=a.link||'';
-  document.getElementById('aImage').value=a.image||'';
+  const pendingImage=mkSafeImageUrl(a.image||'');
+  if(pendingImage.startsWith('data:image/')){_announcementImageData=pendingImage;document.getElementById('aImage').value='';setAnnouncementPhotoPreview(pendingImage,'Pending update ki photo lag gayi hai.');}
+  else{_announcementImageData='';document.getElementById('aImage').value=pendingImage;setAnnouncementPhotoPreview(pendingImage,pendingImage?'Pending update ki URL photo preview hai.':'Phone se photo select karein — khud choti/compress ho jayegi.');}
   document.getElementById('aTitle').scrollIntoView({behavior:'smooth',block:'center'});
   showToast('Form mein bhar diya hai. Publish karne ke baad pending card Reject kar dein.','success');
 }
@@ -4640,6 +4769,12 @@ async function copyVideoQueueForClaude(){
  ];
  var items={test:[],comp:[],mcq:[],pending:[],ann:[]};
  var activeCat='test', started=false;
+ // Badge stays while viewing a category/section; marked read only after leaving it.
+ var panelOpen=false,currentTab='overview',seenByCat={};
+ var TAB_CATS={results:['test'],competitions:['comp'],mcqadmin:['mcq'],announce:['pending','ann']};
+ function viewedCats(){var c=panelOpen?[activeCat]:[];return c.concat(TAB_CATS[currentTab]||[]);}
+ function collectSeen(){viewedCats().forEach(function(cat){if(!seenByCat[cat])seenByCat[cat]=new Set();items[cat].forEach(function(i){seenByCat[cat].add(i.key);});});}
+ function syncViewing(prevCats){var now=viewedCats();(prevCats||[]).forEach(function(cat){if(now.indexOf(cat)<0&&seenByCat[cat]){var r=readSet();seenByCat[cat].forEach(function(k){r.add(k);});saveRead(r);delete seenByCat[cat];}});collectSeen();}
  var READ_KEY='mk_admin_notif_read_v1';
  var readCache=null;function readSet(){if(readCache)return new Set(readCache);try{readCache=JSON.parse(localStorage.getItem(READ_KEY)||'[]');}catch(e){readCache=[];}return new Set(readCache);}
  function saveRead(s){readCache=Array.from(s).slice(-20000);try{localStorage.setItem(READ_KEY,JSON.stringify(readCache));}catch(e){}}
@@ -4647,6 +4782,7 @@ async function copyVideoQueueForClaude(){
  function when(t){return t?new Date(t).toLocaleString():'Date not saved';}
  function unread(cat){var r=readSet();return items[cat].filter(function(i){return !r.has(i.key);}).length;}
  function render(){
+   collectSeen();
    var total=CATS.reduce(function(a,c){return a+unread(c.id);},0);
    var badge=document.getElementById('adminBellBadge');
    if(badge){badge.textContent=total>99?'99+':total;badge.style.display=total?'inline-flex':'none';}
@@ -4657,15 +4793,17 @@ async function copyVideoQueueForClaude(){
    if(!arr.length){list.innerHTML='<div class="np-empty">Is category mein abhi koi notification nahi hai.</div>';return;}
    list.innerHTML=arr.map(function(i){var un=!r.has(i.key);return '<button type="button" class="np-item '+(un?'unread':'read')+'" onclick="openNotif(\''+i.cat+'\',\''+encodeURIComponent(i.key)+'\')"><span class="np-dot"></span><span><b>'+esc(i.title)+'</b><small>'+esc(i.detail)+'</small><small>'+esc(when(i.at))+(un?' • New':'')+'</small></span></button>';}).join('');
  }
- window.setNotifCat=function(cat){activeCat=cat;render();var seenKeys=items[cat].map(function(i){return i.key;});setTimeout(function(){var r=readSet();seenKeys.forEach(function(k){r.add(k);});saveRead(r);render();},700);};
- window.toggleNotifPanel=function(ev){if(ev)ev.stopPropagation();var p=document.getElementById('notifPanel');var open=p?p.classList.toggle('open'):false;render();if(open){var seenKeys=[];CATS.forEach(function(c){items[c.id].forEach(function(i){seenKeys.push(i.key);});});setTimeout(function(){window.markAllNotifRead(seenKeys);},700);}};
- document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&p.classList.contains('open')&&!p.contains(e.target))p.classList.remove('open');});
+ window.setNotifCat=function(cat){var prev=viewedCats();activeCat=cat;render();syncViewing(prev);render();};
+ function closePanel(){var prev=viewedCats();var p=document.getElementById('notifPanel');if(p)p.classList.remove('open');panelOpen=false;syncViewing(prev);render();}
+ window.mkCloseNotifPanel=closePanel;
+ window.toggleNotifPanel=function(ev){if(ev)ev.stopPropagation();var p=document.getElementById('notifPanel');if(!p)return;if(p.classList.contains('open')){closePanel();return;}p.classList.add('open');panelOpen=true;collectSeen();render();};
+ document.addEventListener('click',function(e){var p=document.getElementById('notifPanel');if(p&&p.classList.contains('open')&&!p.contains(e.target)&&!e.target.closest('#adminBell'))closePanel();});
  window.markAllNotifRead=function(seenKeys){var r=readSet();if(Array.isArray(seenKeys)){seenKeys.forEach(function(k){r.add(k);});}else{CATS.forEach(function(c){items[c.id].forEach(function(i){r.add(i.key);});});}saveRead(r);render();};
  function markRead(key){var r=readSet();r.add(key);saveRead(r);}
  window.openNotif=function(cat,encKey){
-   var key=decodeURIComponent(encKey); markRead(key);
+   var key=decodeURIComponent(encKey);
    var it=null; items[cat].forEach(function(i){if(i.key===key)it=i;});
-   var p=document.getElementById('notifPanel'); if(p)p.classList.remove('open');
+   var p=document.getElementById('notifPanel'); if(p)p.classList.remove('open'); panelOpen=false;
    render();
    if(!it)return;
    if(cat==='test'){
@@ -4681,6 +4819,7 @@ async function copyVideoQueueForClaude(){
      if(typeof showTab==='function')showTab('announce',document.querySelector('.nav-btn[onclick*="announce"]'));
    }
  };
+ ['showTab','showTabMob'].forEach(function(fn){var orig=window[fn];if(typeof orig!=='function')return;window[fn]=function(name,btn){var prev=viewedCats();var out=orig(name,btn);currentTab=name;syncViewing(prev);render();return out;};});
  // Highlight ONLY when arriving via notification (session flag), never on normal list visit.
  window.mkApplyResultHighlight=function(){
    var raw=null; try{raw=sessionStorage.getItem('mk_highlight_result');}catch(e){}
@@ -4863,7 +5002,7 @@ window.mkDownloadStudentPDF=async function(data){
  });
  document.addEventListener('keydown',function(e){
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();mkOpenJump();}
-   if(e.key==='Escape'){mkCloseJump();var p=document.getElementById('notifPanel');if(p)p.classList.remove('open');document.querySelectorAll('.modal-overlay.open').forEach(function(m){m.classList.remove('open');});}
+   if(e.key==='Escape'){mkCloseJump();if(window.mkCloseNotifPanel)mkCloseNotifPanel();document.querySelectorAll('.modal-overlay.open').forEach(function(m){m.classList.remove('open');});}
  });
  var topBtn=document.getElementById('mkTopBtn');
  window.addEventListener('scroll',function(){if(topBtn)topBtn.classList.toggle('show',window.scrollY>500);},{passive:true});

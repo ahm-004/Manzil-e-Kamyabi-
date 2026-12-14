@@ -1345,6 +1345,58 @@ body :where(.mcq-opt.correct,.opt.correct,.option.correct,.qe-opt.correct){color
 body :where(.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong){color:#FEE2E2!important}
 body :where(.uc-open){background:#064E3B!important;color:#A7F3D0!important}
 body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
+
+/* Opportunities: clean professional category chips */
+#results-board .ra-filter-bar{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:.55rem!important;max-width:760px;margin:0 auto 1.6rem!important;padding:.55rem!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(8,20,38,.46);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.28)}
+#results-board .ra-filter-bar::-webkit-scrollbar{display:none}
+#results-board .ra-filter{flex:0 0 auto!important;min-height:42px;padding:.62rem 1.05rem!important;border-radius:999px!important;border:1px solid transparent!important;background:transparent!important;color:#DCE8FA!important;font-size:.88rem!important;font-weight:750!important;letter-spacing:.01em;box-shadow:none!important;white-space:nowrap}
+#results-board .ra-filter:hover{transform:none!important;background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:none!important}
+#results-board .ra-filter.active{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;border-color:rgba(255,226,122,.9)!important;color:#081426!important;box-shadow:0 8px 22px rgba(245,184,0,.32),inset 0 1px 0 rgba(255,255,255,.65)!important}
+#results-board .ra-filter:focus-visible{outline:3px solid rgba(255,211,77,.75);outline-offset:2px}
+@media(max-width:640px){#results-board .ra-filter-bar{margin-left:-.35rem!important;margin-right:-.35rem!important;border-radius:22px}#results-board .ra-filter{font-size:.84rem!important;padding:.6rem .95rem!important}}
+@media(prefers-reduced-motion:reduce){#results-board .ra-filter{transition:none!important}}
+</style>
+
+<style id="mk-clean-chips">
+/* Clean pass: one heading per section, compact horizontal chip rails, navy/gold */
+body .sec-head,body .mk-head{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0 auto 1.15rem!important;overflow:visible!important}
+body .sec-head:before,body .sec-head:after,body .mk-head:before,body .mk-head:after{display:none!important}
+body .sec-head h2,body .mk-head h2{font-size:clamp(1.45rem,3vw,1.95rem)!important;margin:0!important;color:#fff!important}
+body .mk-head p{margin:.45rem auto 0!important;color:#C7D5EC!important;font-size:.9rem!important;max-width:640px}
+#results-board,#resources,#mcqbank,#tests,#progress{padding:2.4rem 0!important}
+body .mk-sec{padding:2.4rem 1rem!important}
+body .sec-white,body .sec-off{padding:2.4rem 0!important}
+#announcements{padding:2.2rem 0!important}
+body .feat-bar{display:none!important}
+body .mm-txt small,body .mm-foot{display:none!important}
+body .mob-menu a.mm-item{padding:9px 12px!important;margin-bottom:6px!important}
+body .mm-ic{width:38px!important;height:38px!important;flex-basis:38px!important}
+/* chip rails: single row, swipe/scroll on mobile, centred when they fit */
+body .ra-filter-bar,body .res-tabs,body .test-subtabs,body .lb-tabs,body .dash-top,body .mcq-mode-tabs{
+ display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:center!important;
+ gap:.45rem!important;width:fit-content!important;max-width:100%!important;margin:0 auto 1.15rem!important;
+ padding:.35rem!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+ -webkit-overflow-scrolling:touch;border:1px solid rgba(245,184,0,.30)!important;border-radius:999px!important;
+ background:rgba(8,20,38,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+body .ra-filter-bar::-webkit-scrollbar,body .res-tabs::-webkit-scrollbar,body .test-subtabs::-webkit-scrollbar,
+body .lb-tabs::-webkit-scrollbar,body .dash-top::-webkit-scrollbar,body .mcq-mode-tabs::-webkit-scrollbar{display:none}
+body .mcq-mode-tabs{margin:0!important}
+body .dash-top{margin-bottom:1rem!important}
+body .ra-filter,body .rtab,body .tstab,body .lb-tab,body .dt-item,body .mcq-mode-btn{
+ flex:0 0 auto!important;min-height:40px!important;padding:.42rem .95rem!important;white-space:nowrap!important;
+ font-size:.86rem!important;font-weight:750!important;gap:.45rem!important;border-radius:999px!important}
+body .ra-filter:has(svg),body .rtab:has(svg),body .tstab:has(svg),body .mcq-mode-btn:has(svg){padding-left:.5rem!important}
+body .ra-filter svg.ic,body .rtab svg.ic,body .tstab svg.ic,body .lb-tab svg.ic,body .dt-item svg.ic,body .mcq-mode-btn svg.ic{
+ width:25px!important;height:25px!important;padding:4px!important}
+body .lb-tab,body .dt-item{flex:0 0 auto!important}
+@media(max-width:640px){
+ body .sec-head h2,body .mk-head h2{font-size:1.38rem!important}
+ #results-board,#resources,#mcqbank,#tests,#progress{padding:1.8rem 0!important}
+ body .mk-sec{padding:1.8rem .85rem!important}
+ body .ra-filter,body .rtab,body .tstab,body .lb-tab,body .dt-item,body .mcq-mode-btn{font-size:.84rem!important;min-height:40px!important}
+ body .hero-btns .btn{min-height:52px!important}
+}
+@media(prefers-reduced-motion:reduce){body .ra-filter,body .rtab,body .tstab,body .lb-tab,body .dt-item,body .mcq-mode-btn{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1490,9 +1542,6 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="announcements" style="display:none;background:#0B1829;padding:3rem 1.5rem;border-bottom:1px solid rgba(245,184,0,.1);">
   <div class="container">
     <div class="sec-head light fade" style="margin-bottom:1.75rem;">
-      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.22);color:var(--gold);padding:.3rem .85rem;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.85rem;">
-        <span style="width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 1.5s infinite;display:inline-block;"></span> Live Updates
-      </div>
       <h2 style="font-family:var(--font-d);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#fff;margin-bottom:.5rem;">Announcements <span style="color:var(--gold);">& Notices</span></h2>
     </div>
     <div id="ann-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;"></div>
@@ -1500,36 +1549,22 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 </section>
 
 <!-- ════ FEAT BAR ════ -->
-<div class="feat-bar" id="featBar"><div class="feat-bar-inner">
-  <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span> Past Papers</div>
-  <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span> MCQs & Quizzes</div>
-  <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span> Mock Tests</div>
-  <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></svg></span> Track Progress</div>
-  <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span> Competitions</div>
-  <div class="fb-item"><span class="icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span> Opportunities</div>
-</div></div>
+<div class="feat-bar" id="featBar" hidden></div>
 
 <!-- ══════════ SECTION 1: UPDATES ══════════ -->
 <!-- ══════════════ RESULTS & ANNOUNCEMENTS ══════════════ -->
 <section id="results-board" style="background:linear-gradient(135deg,#0B1829,#122240);padding:4rem 1.5rem;">
   <div class="container">
     <div class="sec-head light fade">
-      <div class="eyebrow eyebrow-blue">Updates</div>
       <h2>Opportunities & Updates</h2>
-      <p>Admissions, internships, courses, scholarships, results, merit lists aur exam dates — sab ek jagah.</p>
-      <div class="gold-bar"></div>
     </div>
-    <div class="mk-group-head fade"><h3>Choose Update Type</h3><p>Neeche button dabayein — sirf usi qisam ki updates nazar aayengi.</p></div>
-    <div class="ra-filter-bar fade">
-      <button class="ra-filter active" onclick="filterRA('all',this)">All Updates</button>
-      <button class="ra-filter" onclick="filterRA('admission',this)">Admissions</button>
-      <button class="ra-filter" onclick="filterRA('internship',this)">Internships</button>
-      <button class="ra-filter" onclick="filterRA('course',this)">Courses</button>
-      <button class="ra-filter" onclick="filterRA('scholarship',this)">Scholarships</button>
-      <button class="ra-filter" onclick="filterRA('result',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></svg> Result Updates</button>
-      <button class="ra-filter" onclick="filterRA('exam',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> Exam Dates</button>
-      <button class="ra-filter" onclick="filterRA('merit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Merit Lists</button>
-      <button class="ra-filter" onclick="filterRA('announce',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg> General Announcements</button>
+    <div class="ra-filter-bar fade" role="group" aria-label="Update categories">
+      <button type="button" class="ra-filter active" aria-pressed="true" data-filter="all" onclick="filterRA('all',this)">All</button>
+      <button type="button" class="ra-filter" aria-pressed="false" data-filter="admission" onclick="filterRA('admission',this)">Admissions</button>
+      <button type="button" class="ra-filter" aria-pressed="false" data-filter="internship" onclick="filterRA('internship',this)">Internships</button>
+      <button type="button" class="ra-filter" aria-pressed="false" data-filter="course" onclick="filterRA('course',this)">Courses</button>
+      <button type="button" class="ra-filter" aria-pressed="false" data-filter="scholarship" onclick="filterRA('scholarship',this)">Scholarships</button>
+      <button type="button" class="ra-filter" aria-pressed="false" data-filter="result" onclick="filterRA('result',this)">Results</button>
     </div>
     <div class="ra-grid fade" id="raGrid">
       <div class="ra-empty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> No announcements yet. Stay tuned!</div>
@@ -1542,12 +1577,8 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="resources" class="sec-off" style="padding:4rem 1.5rem;">
   <div class="container">
     <div class="sec-head fade">
-      <div class="eyebrow eyebrow-blue">Resources</div>
       <h2>Study Resources</h2>
-      <p>Past Papers aur Opportunities — admissions, internships, courses aur scholarships ek hi jagah.</p>
-      <div class="gold-bar"></div>
     </div>
-    <div class="mk-group-head fade"><h3>Choose Study Resource</h3><p>Past papers chahiye ya opportunities ki maloomat — ek button chunein.</p></div>
     <div class="res-tabs fade">
       <button class="rtab active" onclick="switchRes('papers',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg> Past Papers</button>
       <button class="rtab" onclick="switchRes('uni',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg> Opportunities</button>
@@ -1584,18 +1615,14 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 
     <!-- Section Header -->
     <div class="sec-head light fade">
-      <div class="eyebrow eyebrow-white">MCQ Bank</div>
       <h2 style="color:#fff;">MCQ Bank & Daily Quiz</h2>
-      <p style="color:rgba(255,255,255,.5);">Browse subject-wise MCQs, take quizzes and earn your place in the rankings.</p>
-      <div class="gold-bar"></div>
     </div>
 
     <!-- Main MCQ Tabs -->
-    <div class="mk-group-head fade"><h3>MCQ Bank — Kya Karna Hai?</h3><p>MCQs practice karein, ranking dekhein, ya apna MCQ bhejein.</p></div>
     <div class="test-subtabs mcq-main-tabs fade" style="margin-bottom:1.5rem;">
-      <button class="tstab" onclick="switchMCQ('browse',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Browse MCQs</button>
+      <button class="tstab" onclick="switchMCQ('browse',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Browse</button>
       <button class="tstab" onclick="switchMCQ('ranking',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> MCQ Ranking</button>
-      <button class="tstab" onclick="switchMCQ('submit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Submit Your MCQ</button>
+      <button class="tstab" onclick="switchMCQ('submit',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> Submit MCQ</button>
     </div>
 
     <!-- BROWSE PANE -->
@@ -1603,7 +1630,6 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 
       <!-- Subject not selected -->
       <div id="mcq-subject-select">
-        <div class="mk-group-head"><h3>Choose a Subject</h3><p>Subject choose karein aur MCQs practice shuru karein.</p></div>
         <div class="subject-grid" id="subjectGrid"></div>
       </div>
 
@@ -1695,11 +1721,10 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 
     <!-- RANKING PANE -->
     <div id="mcq-ranking" class="mcq-pane" style="display:none;">
-      <div class="mk-group-head"><h3>MCQ Ranking — Time Chunein</h3><p>Daily quiz ke points par top students ki ranking.</p></div>
       <div class="test-subtabs" style="margin-bottom:1.25rem;">
-        <button class="tstab active" onclick="switchMCQRank('daily',this)">Today's MCQ Ranking</button>
-        <button class="tstab" onclick="switchMCQRank('weekly',this)">This Week MCQ Ranking</button>
-        <button class="tstab" onclick="switchMCQRank('alltime',this)">All Time MCQ Ranking</button>
+        <button class="tstab active" onclick="switchMCQRank('daily',this)">Today</button>
+        <button class="tstab" onclick="switchMCQRank('weekly',this)">This Week</button>
+        <button class="tstab" onclick="switchMCQRank('alltime',this)">All Time</button>
       </div>
       <div class="mcq-rank-wrap">
         <div class="rank-row header">
@@ -1734,7 +1759,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 
         <!-- ONE shared calculator button -->
         <div style="margin-bottom:.65rem;">
-          <button class="calc-trigger" onclick="openCalcModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> Math Symbols — Insert into focused field</button>
+          <button class="calc-trigger" onclick="openCalcModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg> Math Symbols</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.85rem;">
@@ -1770,12 +1795,8 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="tests" style="background:linear-gradient(135deg,#060E1C,#0B1829,#122240);padding:4rem 1.5rem;">
   <div class="container">
     <div class="sec-head light fade">
-      <div class="eyebrow eyebrow-white">Tests & Challenges</div>
       <h2 style="color:#fff;">Tests, Quizzes & Competitions</h2>
-      <p style="color:rgba(255,255,255,.5);">MCQ Practice, Mock Tests, Live Tests and Competitions — all in one place.</p>
-      <div class="gold-bar"></div>
     </div>
-    <div class="mk-group-head fade"><h3>Choose Test Type</h3><p>Practice mock test, live test, ya competition — ek chunein.</p></div>
     <div class="test-subtabs fade">
       <button class="tstab active" onclick="switchTest('mock',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> Mock Tests</button>
       <button class="tstab" onclick="switchTest('live',this)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#EF4444" stroke="none"/></svg> Live Tests</button>
@@ -1831,26 +1852,21 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="progress" style="background:linear-gradient(135deg,#060E1C,#0B1829,#122240);padding:4rem 1.5rem;">
   <div class="container">
     <div class="sec-head light fade">
-      <div class="eyebrow eyebrow-white">Progress</div>
       <h2 style="color:#fff;">Rankings & Dashboard</h2><div id="mkStreak" style="max-width:560px;margin:1rem auto;background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.35);color:#fff;border-radius:14px;padding:1rem;text-align:center;font-weight:700;"></div>
-      <p style="color:rgba(255,255,255,.5);">Leaderboard and your personal progress — all in one place.</p>
-      <div class="gold-bar"></div>
     </div>
     <div class="lb-wrap fade" style="margin-bottom:2.5rem;">
-      <div class="mk-group-head"><h3>Top Students Ranking</h3><p>Test aur competition ke results par top students. Time chunein:</p></div>
       <div class="lb-tabs">
-        <button class="lb-tab active" onclick="switchLB('weekly',this)">This Week Ranking</button>
-        <button class="lb-tab" onclick="switchLB('monthly',this)">This Month Ranking</button>
-        <button class="lb-tab" onclick="switchLB('all',this)">All Time Ranking</button>
+        <button class="lb-tab active" onclick="switchLB('weekly',this)">This Week</button>
+        <button class="lb-tab" onclick="switchLB('monthly',this)">This Month</button>
+        <button class="lb-tab" onclick="switchLB('all',this)">All Time</button>
       </div>
       <div class="lb-head"><span>#</span><span>Student</span><span style="text-align:center;">Score</span><span style="text-align:center;">Badge</span></div>
       <div id="lbBody"></div>
     </div>
     <div class="dash-wrapper fade" style="background:#0F1E35;border:1px solid rgba(255,255,255,.08);border-radius:16px;">
-      <div class="mk-group-head" style="padding-top:1.1rem;"><h3>My Progress</h3><p>Ye aap ki apni progress hai — test dene ke baad yahan result aayega.</p></div>
       <div class="dash-top">
-        <button class="dt-item active" onclick="document.querySelectorAll('.dt-item').forEach(b=>b.classList.remove('active'));this.classList.add('active')">My Overview</button>
-        <button class="dt-item" onclick="location.hash='#tests'">My Tests — Start Test</button>
+        <button class="dt-item active" onclick="document.querySelectorAll('.dt-item').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Overview</button>
+        <button class="dt-item" onclick="location.hash='#tests'">Start Test</button>
         <button class="dt-item" onclick="document.querySelectorAll('.dt-item').forEach(b=>b.classList.remove('active'));this.classList.add('active');document.querySelector('.prog-section').scrollIntoView({behavior:'smooth',block:'center'})">Subject Performance</button>
       </div>
       <div class="dash-body">
@@ -1859,7 +1875,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
           <div class="ds-box"><div class="ds-num" style="color:var(--gold);">0%</div><div class="ds-lbl">Average Score</div></div>
           <div class="ds-box"><div class="ds-num" style="color:var(--green);">0</div><div class="ds-lbl">National Rank</div></div>
         </div>
-        <div class="mk-empty-note">Abhi aap ne koi test nahi diya, is liye numbers 0 hain.<br><a href="#tests" class="btn btn-gold">Start Test — Pehla Test Dein</a></div>
+        <div class="mk-empty-note">Abhi aap ne koi test nahi diya, is liye numbers 0 hain.<br><a href="#tests" class="btn btn-gold">Start Test</a></div>
         <div class="prog-section">
           <h4>Subject-wise Progress</h4>
           <div class="prog-bar" style="--subj:#38BDF8"><div class="pb-label"><span>Physics</span><span>0%</span></div><div class="pb-track"><div class="pb-fill" style="width:0%"></div></div></div>
@@ -1872,7 +1888,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
         </div>
     </div>
     <div style="text-align:center;margin-top:1.75rem;">
-      <a href="#tests" class="btn btn-blue btn-lg" style="color:#fff;">Take a Test and Track Your Progress →</a>
+      <a href="#tests" class="btn btn-blue btn-lg" style="color:#fff;">Take a Test →</a>
     </div>
   </div>
 </section>
@@ -1882,15 +1898,10 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="create-quiz" class="sec-white">
   <div class="container">
     <div class="sec-head fade">
-      <div class="eyebrow eyebrow-blue">Service</div>
       <h2>Create Your Own Quiz</h2>
-      <p>Custom quiz service for academies, teachers, groups & organizations.</p>
-      <div class="gold-bar"></div>
     </div>
     <div class="service-grid fade" style="background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:20px;padding:2.5rem;">
       <div>
-        <h3 style="font-family:var(--font-d);font-size:1.125rem;font-weight:800;color:#fff;margin-bottom:.5rem;">Professional Quiz Creation Service</h3>
-        <p style="font-size:0.875rem;color:rgba(255,255,255,.5);margin-bottom:1.5rem;line-height:1.75;">Get a professional online quiz created for your academy, class, or WhatsApp group.</p>
         <div class="service-steps">
           <div class="sstep"><div class="ss-num">1</div><div><h4>Send Rs. 200 via EasyPaisa</h4><p>03043207186</p></div></div>
           <div class="sstep"><div class="ss-num">2</div><div><h4>Send Screenshot on WhatsApp</h4><p>03043207186</p></div></div>
@@ -1909,9 +1920,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="about" class="sec-off" style="display:none;">
   <div class="container">
     <div class="sec-head fade">
-      <div class="eyebrow eyebrow-blue">About Us</div>
       <h2 id="aboutHeading">Our Story</h2>
-      <div class="gold-bar"></div>
     </div>
     <p class="about-body fade" id="aboutBodyText"></p>
   </div>
@@ -1921,9 +1930,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <section id="faq" class="sec-off" style="display:none;">
   <div class="container">
     <div class="sec-head fade">
-      <div class="eyebrow eyebrow-blue">FAQ</div>
       <h2>Frequently Asked Questions</h2>
-      <div class="gold-bar"></div>
     </div>
     <div class="faq-list fade" id="faqListPublic"></div>
   </div>
@@ -1933,10 +1940,6 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 <!-- ═══ TRUST / PREMIUM / EARNINGS (added) ═══ -->
 <section id="trust" class="mk-sec"><div class="mk-head"><h2 data-i18n="trust">Why Students Trust <span style="color:var(--gold)">Manzil-e-Kamyabi</span></h2><p>Past papers, MCQs, mock tests, live competitions aur university guidance — sab ek hi jagah.</p></div>
 <div class="mk-grid">
-<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Entry-Test Focused</h3><p>QUEST, MUET, MDCAT, IBA aur doosri universities ke pattern ke mutabiq tayyari.</p></div>
-<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><h3>Instant Results</h3><p>Mock test dete hi score, ranking aur weak topics ka pata chal jata hai.</p></div>
-<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Weekly Competitions</h3><p>Doosre students ke saath compete karein aur leaderboard par apna naam dekhein.</p></div>
-<div class="mk-card"><span class="mk-card-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span><h3>Students ke liye faiday</h3><p><span class="chk">✓</span> Subject-wise MCQ practice<br><span class="chk">✓</span> Past papers ek hi jagah<br><span class="chk">✓</span> Instant result aur ranking<br><span class="chk">✓</span> Weekly competitions<br><span class="chk">✓</span> University guidance</p></div>
 </div><!-- AdSense slot hidden until approval: add ad code here --></section>
 
 <section id="premium" class="mk-sec alt"><div class="mk-head"><h2 data-i18n="premiumH">Premium Membership</h2><p>Free features hamesha free rahenge. Premium se extra mock tests, solved past papers aur detailed results milenge.</p></div>
@@ -1972,8 +1975,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 #books .book-badge.alt{background:rgba(245,184,0,.14);color:#FFD040;border:1px solid rgba(245,184,0,.55)}
 #books .book-sub{color:#FFD040!important;font-weight:800}
 </style>
-<div class="mk-head"><h2>Recommended Books</h2><p class="books-intro">The best books for ECAT and MDCAT preparation in Pakistan — starting with your own provincial textbooks.</p>
-<p class="books-note">Give the highest priority to your provincial textbook. Most entry test questions come from there.</p>
+<div class="mk-head"><h2>Recommended Books</h2><p class="books-note">Give the highest priority to your provincial textbook. Most entry test questions come from there.</p>
 <p class="books-boards">Sindh Textbook Board &nbsp;•&nbsp; Punjab Textbook Board &nbsp;•&nbsp; Khyber Pakhtunkhwa Textbook Board &nbsp;•&nbsp; Balochistan Textbook Board &nbsp;•&nbsp; Federal Board</p>
 <div class="books-toggle-wrap"><button type="button" class="btn btn-gold books-toggle" id="booksToggle" aria-expanded="false" aria-controls="booksPanel" onclick="toggleRecommendedBooks()"><span class="book-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span id="booksToggleText">Recommended Books</span><span aria-hidden="true">▾</span></button></div></div>
 <div id="booksPanel" hidden><div class="mk-grid">
@@ -2002,9 +2004,7 @@ function toggleRecommendedBooks(){
 <section id="contact" class="sec-white">
   <div class="container">
     <div class="sec-head fade">
-      <div class="eyebrow eyebrow-blue">Get in Touch</div>
       <h2>Contact Us</h2>
-      <div class="gold-bar"></div>
     </div>
     <div class="contact-grid fade">
       <div class="ci-wrap">
@@ -2570,7 +2570,13 @@ function observeFade(){ document.querySelectorAll('.fade').forEach(el=>obs.obser
 let _mkNotifications=[];
 let _mkReadCache=null;function _mkReadIds(){if(_mkReadCache)return _mkReadCache.slice();try{_mkReadCache=JSON.parse(localStorage.getItem('mk_notif_read')||'[]')}catch(e){_mkReadCache=[]}return _mkReadCache.slice()}
 function _mkSaveRead(ids){_mkReadCache=[...new Set(ids.map(String))].slice(-20000);try{localStorage.setItem('mk_notif_read',JSON.stringify(_mkReadCache))}catch(e){}}
+// Badge stays while user is viewing notifications/Updates; seen items are marked read only after leaving both.
+let _mkViewSources=new Set(),_mkSeenWhileViewing=new Set();
+function _mkCollectSeen(){if(_mkViewSources.size)_mkNotifications.forEach(a=>_mkSeenWhileViewing.add(String(a._id)));}
+function mkNotifViewEnter(source){_mkViewSources.add(source);_mkCollectSeen();}
+function mkNotifViewLeave(source){if(!_mkViewSources.delete(source))return;if(_mkViewSources.size)return;const seen=[..._mkSeenWhileViewing];_mkSeenWhileViewing.clear();if(seen.length)markAllNotificationsRead(seen);else renderNotifications();}
 function renderNotifications(){
+  _mkCollectSeen();
   const list=document.getElementById('mkNotifList'); const badge=document.getElementById('mkBellBadge');
   if(!list) return;
   const read=new Set(_mkReadIds());
@@ -2583,7 +2589,7 @@ function renderNotifications(){
     const date=a.deadline?('Last date: '+a.deadline):(a.date||(a.createdAt?new Date(a.createdAt).toLocaleDateString('en-PK'):''));
     const inner=`<div class="mk-notif-meta"><span class="mk-notif-tag">${safeHTML(labels[tag]||'Update')}</span><span class="mk-notif-date">${safeHTML(date)}</span></div><div class="mk-notif-title">${safeHTML(a.title||'')}</div>${a.detail?`<div class="mk-notif-detail">${safeHTML(a.detail)}</div>`:''}`;
     const cls='mk-notif-item'+(read.has(a._id)?'':' unread');
-    return a.link?`<a class="${cls}" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer" onclick="markNotificationRead(decodeURIComponent('${encodeURIComponent(a._id)}'))">${inner}</a>`:`<div class="${cls}" onclick="markNotificationRead(decodeURIComponent('${encodeURIComponent(a._id)}'))">${inner}</div>`;
+    return a.link?`<a class="${cls}" href="${safeUrl(a.link)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<div class="${cls}">${inner}</div>`;
   }).join('');
 }
 function markNotificationRead(id){const ids=_mkReadIds();ids.push(id);_mkSaveRead(ids);renderNotifications();}
@@ -2594,11 +2600,11 @@ function toggleNotifications(ev){
   if(!panel) return;
   const open=panel.classList.toggle('open');
   if(bell) bell.setAttribute('aria-expanded',open?'true':'false');
-  if(open){renderNotifications();const seenIds=_mkNotifications.map(a=>a._id);setTimeout(()=>markAllNotificationsRead(seenIds),700);}
+  if(open){mkNotifViewEnter('panel');renderNotifications();}else{mkNotifViewLeave('panel');}
 }
 document.addEventListener('click',e=>{
   const panel=document.getElementById('mkNotifPanel');
-  if(panel&&panel.classList.contains('open')&&!panel.contains(e.target)&&!e.target.closest('#mkBell')){panel.classList.remove('open');const b=document.getElementById('mkBell');if(b)b.setAttribute('aria-expanded','false');}
+  if(panel&&panel.classList.contains('open')&&!panel.contains(e.target)&&!e.target.closest('#mkBell')){panel.classList.remove('open');const b=document.getElementById('mkBell');if(b)b.setAttribute('aria-expanded','false');mkNotifViewLeave('panel');}
 });
 function setNotifications(entries){_mkNotifications=entries;renderNotifications();}
 
@@ -2650,15 +2656,17 @@ function loadResultsBoard() {
     _raAllData = Object.values(data)
       .map(a=>({...a, type: a.type || a.tag || 'announce'}))
       .sort((a,b)=>(b.createdAt||b.date||0)-(a.createdAt||a.date||0));
-    filterRA('all', document.querySelector('.ra-filter.active'));
+    const activeFilter=document.querySelector('.ra-filter.active'); filterRA(activeFilter?.dataset.filter||'all', activeFilter);
   },()=>{});
 }
 function mkNotExpired(a){if(!a.deadline)return true;const d=new Date(a.deadline+'T23:59:59');return isNaN(d)||d>=new Date();}
 function filterRA(type, btn) {
-  if(btn) { document.querySelectorAll('.ra-filter').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  if(btn) { document.querySelectorAll('.ra-filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');}); btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); }
   const grid = document.getElementById('raGrid');
   if(!grid) return;
-  const live=_raAllData.filter(mkNotExpired); const filtered = type==='all' ? live : live.filter(a=> type==='announce' ? ['announce','notice','event'].includes(a.type) : (type==='admission' ? ['admission','deadline'].includes(a.type) : a.type===type));
+  const live=_raAllData.filter(mkNotExpired);
+  const categoryGroups={admission:['admission','deadline'],result:['result','exam','merit','announce','notice','event']};
+  const filtered = type==='all' ? live : live.filter(a=> (categoryGroups[type]||[type]).includes(a.type));
   if(!filtered.length) { grid.innerHTML='<div class="ra-empty">⏳ No announcements yet. Stay tuned!</div>'; return; }
   const typeLabels = {admission:' Admission',deadline:' Deadline',internship:' Internship',course:' Course',scholarship:' Scholarship',result:' Result',exam:' Exam',merit:' Merit List',announce:' Announcement',notice:' Notice',event:' Event'};
   const typeClasses = {admission:'ra-type-exam',deadline:'ra-type-exam',internship:'ra-type-result',course:'ra-type-announce',scholarship:'ra-type-merit',result:'ra-type-result',exam:'ra-type-exam',merit:'ra-type-merit',announce:'ra-type-announce',notice:'ra-type-announce',event:'ra-type-exam'};
@@ -2666,7 +2674,7 @@ function filterRA(type, btn) {
     const dateStr = typeof a.date === 'string' && a.date ? a.date : (a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-PK') : (a.date ? new Date(a.date).toLocaleDateString('en-PK') : ''));
     return `
     <div class="ra-card fade">
-      ${a.image?`<img src="${safeUrl(a.image)}" alt="Advertisement" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:1rem;border:1px solid rgba(245,184,0,.35)">`:''}
+      ${a.image?`<img src="${safeImageUrl(a.image)}" alt="Advertisement" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:1rem;border:1px solid rgba(245,184,0,.35)">`:''}
       <div class="ra-card-top">
         <span class="ra-type ${typeClasses[a.type]||'ra-type-announce'}">${typeLabels[a.type]||' Notice'}</span>
         <div class="ra-title">${safeHTML(a.title||'')}</div>
@@ -3466,6 +3474,11 @@ function safeUrl(url){
   if(/^https:\/\//i.test(u)||/^\/(?!\/)/.test(u)||/^[a-z0-9._-]+\.html(\?|#|$)/i.test(u)) return safeHTML(u);
   return '#';
 }
+function safeImageUrl(url){
+  const u=String(url||'').trim();
+  if(/^data:image\/(?:jpeg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(u)&&u.length<=340000) return safeHTML(u);
+  return safeUrl(u);
+}
 
 function checkLiveTests() {
   if(!db) return;
@@ -3615,8 +3628,10 @@ function renderUnis(){
   function viewOfEl(el){var sec=el&&el.closest?el.closest('section[id]'):null;return sec?OF[sec.id]:null;}
   function show(view){
     if(!VIEWS[view]) view='home';
+    if(cur==='updates'&&view!=='updates'&&window.mkNotifViewLeave)mkNotifViewLeave('updates');
     Object.keys(OF).forEach(function(id){var el=document.getElementById(id); if(el) el.classList.toggle('vh',OF[id]!==view);});
     cur=view;
+    if(view==='updates'&&window.mkNotifViewEnter)mkNotifViewEnter('updates');
     document.querySelectorAll('.bn-item').forEach(function(b){b.classList.remove('active');});
     var bn=document.getElementById(BN[view]); if(bn){bn.classList.add('active'); if(window.scrollBottomNavToActive) scrollBottomNavToActive(bn);}
     var m=document.getElementById('mobMenu'); if(m&&m.classList.contains('open')&&window.toggleMob) toggleMob();
@@ -3666,7 +3681,7 @@ const MK_EN_PHRASES=[
 ["Test aur competition ke results par top students. Time chunein:","Top students based on test and competition results. Choose a time period:"],
 ["Ye aap ki apni progress hai — test dene ke baad yahan result aayega.","This is your personal progress — your result will appear here after you take a test."],
 ["Abhi aap ne koi test nahi diya, is liye numbers 0 hain.","You have not taken a test yet, so the numbers are 0."],
-["Start Test — Pehla Test Dein","Start Test — Take Your First Test"],
+["Start Test","Start Test — Take Your First Test"],
 ["Past papers, MCQs, mock tests, live competitions aur university guidance — sab ek hi jagah.","Past papers, MCQs, mock tests, live competitions and university guidance — all in one place."],
 ["QUEST, MUET, MDCAT, IBA aur doosri universities ke pattern ke mutabiq tayyari.","Preparation matched to the patterns of QUEST, MUET, MDCAT, IBA and other universities."],
 ["Mock test dete hi score, ranking aur weak topics ka pata chal jata hai.","See your score, ranking and weak topics as soon as you finish a mock test."],

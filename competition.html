@@ -517,6 +517,34 @@ body :where(.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong){color:#FEE2E2
 body :where(.uc-open){background:#064E3B!important;color:#A7F3D0!important}
 body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 </style>
+<style id="mk-clean-compact-v1">
+/* Clean compact pass: fewer duplicates, same IDs/functions/data. Navy/gold kept. */
+.bg-glow-3,.bg-glow-4,.gap-icon,.rs-trophy{display:none!important}
+.wrap{padding-top:78px!important;padding-bottom:28px!important}
+.card{padding:1.5rem 1.35rem!important;border-radius:18px!important}
+.card h1{font-size:clamp(1.3rem,5vw,1.65rem)!important;line-height:1.25!important;margin-bottom:.45rem!important}
+.badge-pill{margin-bottom:.75rem!important;padding:.28rem .7rem!important;font-size:.72rem!important}
+.cover-img{max-height:150px!important;margin-bottom:.85rem!important;border-radius:14px!important}
+.sub{margin-bottom:.9rem!important;line-height:1.55!important}
+.card input{min-height:48px;font-size:16px!important;margin-bottom:.65rem!important}
+.card .btn{min-height:50px}
+.wr-players{margin-top:.7rem}
+.q-card{padding:1.25rem!important;border-radius:18px!important}
+.q-text{margin:.8rem 0 1rem!important;line-height:1.5!important}
+.opt{min-height:52px;padding:.72rem .85rem!important}
+.progress-dots{margin-top:.85rem!important}
+.live-scoreboard{padding:.85rem .95rem!important;margin-top:.8rem!important;border-radius:16px!important}
+.gap-count{margin:.4rem 0!important}
+.lb-heading{margin:.9rem 0 .55rem!important}
+#tieBanner{margin-top:.9rem!important;padding:.95rem!important}
+.rs-score{margin:.35rem 0!important}.rs-sub{margin-bottom:.4rem!important}
+@media(max-width:640px){
+ .wrap{padding:72px 12px 22px!important}
+ .card,.q-card{padding:1.1rem .95rem!important;border-radius:16px!important}
+ .opt{min-height:54px!important}
+ .th-qcount{display:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -552,8 +580,8 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
     <div class="badge-pill"> Live Competition</div>
     <h1 id="compTitleName"></h1>
     <p class="sub" id="compDescName"></p>
-    <input id="inName" placeholder="Enter your full name" maxlength="60">
-    <input id="inPhone" placeholder="Phone number (optional)" maxlength="20">
+    <input id="inName" placeholder="Enter your full name" maxlength="60" autocomplete="name" aria-label="Your full name">
+    <input id="inPhone" placeholder="Phone number (optional)" maxlength="20" autocomplete="tel" inputmode="tel" aria-label="Phone number (optional)">
     <button class="btn btn-gold" onclick="joinCompetition()">Join Competition →</button>
   </div>
 
@@ -580,7 +608,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
       </div>
       <div class="q-text" id="qText"></div>
       <div class="opts" id="qOpts"></div>
-      <div class="answered-tag hidden" id="answeredTag">✅ Answer locked in — waiting for the next question</div>
+      <div class="answered-tag hidden" id="answeredTag">Answer locked in</div>
       <div class="progress-dots" id="progressDots"></div>
     </div>
     <div class="live-scoreboard hidden" id="liveScoreboard"></div>
@@ -601,7 +629,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
     <div class="badge-pill">Competition Ended</div>
     <h1 id="compTitleLate"></h1>
     <p class="sub" id="lateMsg" style="margin-top:.5rem;"></p>
-    <button id="lateRound2Btn" class="btn btn-gold hidden" style="margin-top:1.3rem;"> Join Round 2 — Tiebreaker</button>
+    <button id="lateRound2Btn" class="btn btn-gold hidden" style="margin-top:1.3rem;">Join Round 2 — Tiebreaker</button>
   </div>
 
   <!-- RESULT SCREEN -->
@@ -616,12 +644,12 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
       <div class="r2-winner-name" id="r2WinnerName"></div>
       <div class="r2-winner-circle"><div class="r2wc-num" id="r2WinnerNum">0</div><div class="r2wc-den" id="r2WinnerDen">/0</div></div>
     </div>
-    <div class="lb-heading">Competition Top Scorers Ranking</div>
+    <div class="lb-heading">Top Scorers</div>
     <div id="rsLeaderboard" style="text-align:left;"></div>
     <div id="tieBanner" class="hidden" style="margin-top:1.3rem;padding:1.1rem;border-radius:12px;background:linear-gradient(135deg,rgba(245,184,0,.14),rgba(245,184,0,.04));border:1.5px solid rgba(245,184,0,.35);text-align:left;">
       <div style="font-weight:800;color:var(--gold);font-size:0.875rem;margin-bottom:.4rem;" id="tieBannerTitle"> Tiebreaker Round</div>
       <p style="font-size:0.78rem;color:rgba(255,255,255,.8);line-height:1.55;margin:0 0 .9rem;" id="tieBannerMsg"></p>
-      <button id="joinRound2Btn" class="btn btn-gold" style="width:100%;"> Join Round 2 — Tiebreaker</button>
+      <button id="joinRound2Btn" class="btn btn-gold" style="width:100%;">Join Round 2 — Tiebreaker</button>
     </div>
   </div>
 

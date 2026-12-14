@@ -733,6 +733,39 @@ body :where(.mcq-opt.wrong,.opt.wrong,.option.wrong,.qe-opt.wrong){color:#FEE2E2
 body :where(.uc-open){background:#064E3B!important;color:#A7F3D0!important}
 body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
 </style>
+<style id="mk-clean-compact-v1">
+/* Clean compact pass: fewer duplicates, same IDs/functions/data. Navy/gold kept. */
+.name-box,.cover-card,.result-card,.error-screen{padding:1.5rem 1.35rem!important;border-radius:18px!important}
+.name-box h1,.cover-title{font-size:clamp(1.3rem,5vw,1.65rem)!important;line-height:1.25!important;margin-bottom:.3rem!important}
+.test-name:empty,.test-meta:empty,.rc-emoji:empty{display:none!important}
+.test-meta{margin:.55rem 0 0!important}.waiting-stats{margin:.85rem 0 .2rem!important}
+.instructions{padding:.7rem .85rem!important;margin:.85rem 0 0!important;font-size:.85rem!important;line-height:1.55!important}
+.fi{margin-top:.85rem!important;margin-bottom:0!important}.fi input{min-height:48px;font-size:16px!important}
+#startTestBtn{min-height:50px;margin-top:1rem!important}
+.cover-icon,.e-icon{width:46px!important;height:46px!important;font-size:1.35rem!important;margin:0 auto .7rem!important}
+.cover-subtitle{margin-bottom:.8rem!important}.cover-msg{margin-bottom:.8rem!important}
+.mk-loading-dots{display:none!important}.mk-loading-card{padding:1.4rem 1.2rem!important}
+.mk-progress-head{justify-content:flex-end!important;margin-bottom:.35rem!important}
+.nav-panel,.timer-panel{padding:.85rem!important;border-radius:16px!important}
+.nav-legend{display:grid!important;grid-template-columns:1fr 1fr;gap:.35rem .6rem!important;margin-bottom:.7rem!important}
+.nav-jump{min-height:40px;padding:.45rem .5rem!important;font-size:.76rem!important}
+.q-card{padding:1.25rem!important;border-radius:18px!important}
+.q-header{margin-bottom:.75rem!important}.q-text{margin-bottom:.95rem!important;line-height:1.55!important}
+.q-opt{min-height:52px;padding:.72rem .85rem!important}
+.q-foot{margin-top:.95rem!important}.q-nav-btns button,.prev-btn{min-height:44px}
+.tp-divider{margin:.7rem 0!important}.tp-stat{padding:.32rem 0!important}
+.submit-btn-panel{min-height:46px;margin-top:.8rem!important}
+.result-breakdown{gap:.5rem!important}.review-toggle-btn{min-height:46px}
+@media(max-width:768px){
+ .name-screen{padding:1rem .75rem!important;align-items:flex-start!important}
+ .name-box,.cover-card,.result-card{padding:1.15rem 1rem!important}
+ .h-qcount{display:none!important} /* mob-bar already shows Q x/y + timer */
+ .quiz-layout{padding:.7rem .65rem 1.6rem!important;gap:.8rem!important}
+ .q-card{padding:1rem .85rem!important;border-radius:16px!important}
+ .q-opt{min-height:54px!important}
+ .result-btns{flex-direction:row!important}.result-btns .btn{flex:1;min-width:0}
+}
+</style>
 </head>
 <body>
 
@@ -784,7 +817,7 @@ body :where(.uc-upcoming){background:#78350F!important;color:#FDE68A!important}
       </div>
       <div class="cover-icon">✅</div>
       <div class="cover-title">Already Submitted!</div>
-      <div class="cover-subtitle">✅ SUBMITTED SUCCESSFULLY!<br>Your response has been recorded.</div>
+      <div class="cover-subtitle">Your response has been recorded.</div>
       <div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div>
@@ -842,24 +875,21 @@ Do not close this page.</div>
         <div class="img-glow"></div>
         <div id="testCoverImg" class="cover-image-box"></div>
       </div>
-      <div class="waiting-hero"><img class="waiting-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><span class="waiting-eyebrow">Test Waiting Area</span></div>
       <h1 id="testTitle">Test</h1>
       <div class="test-name" id="testSubject"></div>
       <div class="waiting-stats" aria-label="Test summary"><div class="waiting-stat"><b id="waitQuestions">—</b><span>Questions</span></div><div class="waiting-stat"><b id="waitTime">—</b><span>Minutes</span></div><div class="waiting-stat"><b id="waitPass">—</b><span>Pass Mark</span></div></div>
       <div class="test-meta" id="testMeta"></div>
       <div class="resume-banner" id="resumeBanner" style="display:none;"></div>
       <div class="instructions" id="testInstr" style="display:none;"></div>
-      <div class="waiting-checklist" aria-label="Before you start"><div><i>1</i><span>Apna sahi naam likhein — result isi naam se save hoga.</span></div><div><i>2</i><span>Start dabate hi timer chal parega, page band na karein.</span></div><div><i>3</i><span>Mushkil sawal ko Flag kar ke baad mein wapas aa sakte hain.</span></div></div>
       <div class="fi">
-        <label>Your Name *</label>
+        <label for="studentName">Your Name *</label>
         <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off">
       </div>
       <div class="fi">
-        <label>WhatsApp Number (optional)</label>
-        <input type="tel" id="studentPhone" placeholder="03XX-XXXXXXX">
+        <label for="studentPhone">WhatsApp Number (optional)</label>
+        <input type="tel" id="studentPhone" placeholder="03XX-XXXXXXX" autocomplete="tel" inputmode="tel">
       </div>
       <button class="btn btn-gold" id="startTestBtn" onclick="startTest()">Start Test →</button>
-      <div class="waiting-note">Timer Start Test dabane ke baad shuru hoga.</div>
     </div>
   </div>
 </div>
@@ -888,7 +918,7 @@ Do not close this page.</div>
       <div class="leg-item"><div class="leg-dot" style="background:rgba(249,115,22,.1);border:1.5px solid var(--orange);"></div>Flagged</div>
       <div class="leg-item"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--border);"></div>Not Visited</div>
     </div>
-    <button class="nav-jump unanswered" style="margin-top:.65rem;" onclick="jumpToFirstUnanswered()">◯ Jump to First Unanswered</button>
+    <button class="nav-jump unanswered" style="margin-top:.65rem;" onclick="jumpToFirstUnanswered()">First Unanswered</button>
   </div>
 
   <div class="quiz-layout">
@@ -906,13 +936,13 @@ Do not close this page.</div>
         <div class="leg-item"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--border);"></div>Not Visited</div>
         <div class="leg-item"><div class="leg-dot" style="background:var(--blue);border:1.5px solid var(--blue);"></div>Current</div>
       </div>
-      <button class="nav-jump" id="jumpFlaggedBtn" onclick="jumpToFirstFlagged()">⚑ Jump to First Flagged</button>
-      <button class="nav-jump unanswered" id="jumpUnansweredBtn" onclick="jumpToFirstUnanswered()">◯ Jump to First Unanswered</button>
+      <button class="nav-jump" id="jumpFlaggedBtn" onclick="jumpToFirstFlagged()">First Flagged</button>
+      <button class="nav-jump unanswered" id="jumpUnansweredBtn" onclick="jumpToFirstUnanswered()">First Unanswered</button>
     </div>
 
     <!-- CENTER: Question -->
     <div>
-      <div class="mk-progress-wrap"><div class="mk-progress-head"><span>Test Progress</span><b id="qProgressText">0%</b></div><div class="q-progress-bar" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgressBar"><div class="q-progress-fill" id="qProgressFill" style="width:0%"></div></div></div>
+      <div class="mk-progress-wrap"><div class="mk-progress-head"><b id="qProgressText">0%</b></div><div class="q-progress-bar" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgressBar"><div class="q-progress-fill" id="qProgressFill" style="width:0%"></div></div></div>
       <div class="q-card">
         <div class="q-header">
           <span class="q-num-badge" id="qNum">Question 1</span>
@@ -925,8 +955,8 @@ Do not close this page.</div>
         <div class="q-foot">
           <span class="neg-warn" id="negWarn" style="display:none;">⚠ Negative marking active</span>
           <div class="q-nav-btns">
-            <button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous Question</button>
-            <button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next Question →</button>
+            <button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous</button>
+            <button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next →</button>
           </div>
         </div>
       </div>
@@ -934,14 +964,13 @@ Do not close this page.</div>
 
     <!-- RIGHT: Timer -->
     <div class="timer-panel">
-      <div class="tp-title">⏱ Timer</div>
+      <div class="tp-title">Timer</div>
       <div class="timer-ring" id="timerRing"><div class="tp-clock" id="timerDesktop">00:30:00</div></div>
-      <div class="tp-label">Hours : Minutes : Seconds</div>
       <div class="tp-divider"></div>
       <div class="tp-stat"><span class="tp-stat-lbl">Answered</span><span class="tp-stat-val" id="tpAnswered">0</span></div>
       <div class="tp-stat"><span class="tp-stat-lbl">Skipped</span><span class="tp-stat-val" id="tpSkipped">0</span></div>
       <div class="tp-stat"><span class="tp-stat-lbl">Flagged</span><span class="tp-stat-val" id="tpFlagged" style="color:var(--orange)">0</span></div>
-      <button class="submit-btn-panel" onclick="confirmSubmit()">Submit Test ✓</button>
+      <button class="submit-btn-panel" onclick="confirmSubmit()">Submit Test</button>
     </div>
 
   </div>
@@ -971,11 +1000,11 @@ Do not close this page.</div>
         <div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div>
       </div>
       <div id="rcCustomMsg" style="display:none;background:rgba(245,184,0,.08);border:1.5px solid rgba(245,184,0,.38);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:#EAF1FF;line-height:1.7;text-align:left;white-space:pre-wrap;"></div>
-      <button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()"> Show Answer Review</button>
+      <button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()">Answer Review</button>
       <div class="review-section" id="reviewSection"></div>
       <div class="result-btns">
         <button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button>
-        <button class="btn btn-wa btn-sm" onclick="shareWA()"> Share Result</button>
+        <button class="btn btn-wa btn-sm" onclick="shareWA()">Share Result</button>
       </div>
     </div>
   </div>
@@ -1212,11 +1241,8 @@ function showNameScreen() {
   document.getElementById('testTitle').textContent = testData.title;
   document.getElementById('testSubject').textContent = testData.subject || '';
   const meta = [
-    `❓ ${testData.questions.length} Questions`,
-    `⏱ ${testData.timeLimit || 30} min`,
-    `✅ Pass: ${testData.passPercent || 50}%`,
-    ...(testData.negMarking > 0 ? [`➖ -${testData.negMarking} Negative`] : []),
-    ...(testData.deadline ? [` Deadline: ${new Date(testData.deadline).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}`] : [])
+    ...(testData.negMarking > 0 ? [`-${testData.negMarking} Negative marking`] : []),
+    ...(testData.deadline ? [`Deadline: ${new Date(testData.deadline).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}`] : [])
   ];
   document.getElementById('testMeta').innerHTML = meta.map(m => `<span class="tm-tag">${m}</span>`).join('');
   document.getElementById('waitQuestions').textContent = testData.questions.length;
