@@ -1402,7 +1402,7 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
 <body>
 
 <!-- NOTIF BAR -->
-<div class="notif-bar" id="nb" style="display:none;">
+<div class="notif-bar" id="nb" style="display:none!important;" aria-hidden="true">
   <span class="nb-badge" id="nb-badge">NEW</span>
   <span id="nb-text"></span>
   <button class="nb-close" onclick="document.getElementById('nb').style.display='none';document.getElementById('navbar').style.top='0';">✕</button>
@@ -1538,15 +1538,7 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
   </div>
 </div>
 
-<!-- ════ ANNOUNCEMENTS ════ -->
-<section id="announcements" style="display:none;background:#0B1829;padding:3rem 1.5rem;border-bottom:1px solid rgba(245,184,0,.1);">
-  <div class="container">
-    <div class="sec-head light fade" style="margin-bottom:1.75rem;">
-      <h2 style="font-family:var(--font-d);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;color:#fff;margin-bottom:.5rem;">Announcements <span style="color:var(--gold);">& Notices</span></h2>
-    </div>
-    <div id="ann-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;"></div>
-  </div>
-</section>
+<!-- Announcements show once, in Opportunities & Updates below. -->
 
 <!-- ════ FEAT BAR ════ -->
 <div class="feat-bar" id="featBar" hidden></div>
@@ -2582,6 +2574,7 @@ function renderNotifications(){
   const read=new Set(_mkReadIds());
   const unread=_mkNotifications.filter(a=>!read.has(a._id)).length;
   if(badge){badge.textContent=unread>99?'99+':String(unread);badge.style.display=unread?'block':'none';}
+  const _bell=document.getElementById('mkBell'); if(_bell)_bell.classList.toggle('mk-new-glow',unread>0); const _upd=document.getElementById('bn-updates'); if(_upd)_upd.classList.toggle('mk-new-glow',unread>0); if(window.filterRA&&window._raAllData&&window._raAllData.length){const _af=document.querySelector('.ra-filter.active'); filterRA(_af?_af.dataset.filter:'all',null);}
   if(!_mkNotifications.length){list.innerHTML='<div class="mk-notif-empty">No new updates yet.<br>Latest deadlines and educational updates will appear here.</div>';return;}
   const labels={deadline:'Deadline',result:'Result',exam:'Exam',merit:'Merit List',announce:'Update',notice:'Notice',event:'Event'};
   list.innerHTML=_mkNotifications.slice(0,20).map(a=>{
@@ -2614,36 +2607,6 @@ function loadAnnouncements(){
     const anns=snap.val()||{};
     const entries=Object.entries(anns).map(([id,a])=>({...a,_id:id})).filter(a=>!a.deadline||isNaN(new Date(a.deadline+'T23:59:59'))||new Date(a.deadline+'T23:59:59')>=new Date()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
     setNotifications(entries);
-    if(!entries.length){setNotifications([]);return;}
-    const latest=entries[0];
-    const nb=document.getElementById('nb');
-    const nbBadge=document.getElementById('nb-badge');
-    const nbText=document.getElementById('nb-text');
-    if(nb && latest){
-      const tagMap={exam:'EXAM',event:'EVENT',notice:'NOTICE',result:'RESULT'};
-      nbBadge.textContent=tagMap[latest.tag]||'NEW';
-      nbText.textContent=' '+latest.title+(latest.detail?' — '+latest.detail:'');
-      nb.style.display='flex';
-    }
-    const sec=document.getElementById('announcements');
-    const grid=document.getElementById('ann-grid');
-    if(sec && grid){
-      const tagColor={exam:'rgba(245,184,0,.12)',event:'rgba(16,185,129,.1)',notice:'rgba(139,92,246,.12)',result:'rgba(21,101,216,.12)'};
-      const tagText={exam:'var(--gold)',event:'#10B981',notice:'#A78BFA',result:'#60A5FA'};
-      const tagIcon={exam:'',event:'',notice:'',result:''};
-      grid.innerHTML=entries.map(a=>`
-        <div class="fade" style="background:#0F1E35;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1.25rem 1.35rem;transition:border-color .2s;" onmouseover="this.style.borderColor='rgba(245,184,0,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,.07)'">
-          <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;">
-            <span style="font-size:1.125rem;">${tagIcon[a.tag]||''}</span>
-            <span style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.2rem .6rem;border-radius:20px;background:${tagColor[a.tag]||'rgba(255,255,255,.07)'};color:${tagText[a.tag]||'rgba(255,255,255,.5)'};">${a.tag?.toUpperCase()||'NOTICE'}</span>
-            <span style="font-size:.65rem;color:rgba(255,255,255,.25);margin-left:auto;">${safeHTML(a.date||'')}</span>
-          </div>
-          <h4 style="font-family:'Poppins',sans-serif;font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:.4rem;line-height:1.4;">${safeHTML(a.title||'')}</h4>
-          ${a.detail?`<p style="font-size:0.78rem;color:rgba(255,255,255,.45);line-height:1.6;">${safeHTML(a.detail)}</p>`:''}
-        </div>`).join('');
-      sec.style.display='block';
-      setTimeout(observeFade,100);
-    }
   },e=>console.error('Ann error:',e));
 }
 
@@ -2653,15 +2616,15 @@ function loadResultsBoard() {
   if(!db) return;
   db.ref('announcements').orderByChild('createdAt').limitToLast(60).on('value',snap=>{
     const data = snap.val()||{};
-    _raAllData = Object.values(data)
-      .map(a=>({...a, type: a.type || a.tag || 'announce'}))
+    _raAllData = window._raAllData = Object.entries(data)
+      .map(([id,a])=>({...a,_id:id,type: a.type || a.tag || 'announce'}))
       .sort((a,b)=>(b.createdAt||b.date||0)-(a.createdAt||a.date||0));
     const activeFilter=document.querySelector('.ra-filter.active'); filterRA(activeFilter?.dataset.filter||'all', activeFilter);
   },()=>{});
 }
 function mkNotExpired(a){if(!a.deadline)return true;const d=new Date(a.deadline+'T23:59:59');return isNaN(d)||d>=new Date();}
 function filterRA(type, btn) {
-  if(btn) { document.querySelectorAll('.ra-filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');}); btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); btn.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); }
+  if(btn) { document.querySelectorAll('.ra-filter').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');}); btn.classList.add('active'); btn.setAttribute('aria-pressed','true'); }
   const grid = document.getElementById('raGrid');
   if(!grid) return;
   const live=_raAllData.filter(mkNotExpired);
@@ -2670,10 +2633,11 @@ function filterRA(type, btn) {
   if(!filtered.length) { grid.innerHTML='<div class="ra-empty">⏳ No announcements yet. Stay tuned!</div>'; return; }
   const typeLabels = {admission:' Admission',deadline:' Deadline',internship:' Internship',course:' Course',scholarship:' Scholarship',result:' Result',exam:' Exam',merit:' Merit List',announce:' Announcement',notice:' Notice',event:' Event'};
   const typeClasses = {admission:'ra-type-exam',deadline:'ra-type-exam',internship:'ra-type-result',course:'ra-type-announce',scholarship:'ra-type-merit',result:'ra-type-result',exam:'ra-type-exam',merit:'ra-type-merit',announce:'ra-type-announce',notice:'ra-type-announce',event:'ra-type-exam'};
+  const _readIds=new Set(typeof _mkReadIds==='function'?_mkReadIds():[]);
   grid.innerHTML = filtered.map(a=>{
     const dateStr = typeof a.date === 'string' && a.date ? a.date : (a.createdAt ? new Date(a.createdAt).toLocaleDateString('en-PK') : (a.date ? new Date(a.date).toLocaleDateString('en-PK') : ''));
     return `
-    <div class="ra-card fade">
+    <div class="ra-card fade${a._id&&!_readIds.has(String(a._id))?' mk-new-card':''}">
       ${a.image?`<img src="${safeImageUrl(a.image)}" alt="Advertisement" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:1rem;border:1px solid rgba(245,184,0,.35)">`:''}
       <div class="ra-card-top">
         <span class="ra-type ${typeClasses[a.type]||'ra-type-announce'}">${typeLabels[a.type]||' Notice'}</span>
@@ -3621,7 +3585,7 @@ function renderUnis(){
 
 <script>
 (function(){
-  var VIEWS={home:['home','featBar','about','trust','premium','services','books','siteFooter'],updates:['announcements','results-board'],resources:['resources'],mcq:['mcqbank'],tests:['tests'],progress:['progress'],service:['create-quiz'],contact:['faq','contact']};
+  var VIEWS={home:['home','featBar','about','trust','premium','services','books','siteFooter'],updates:['results-board'],resources:['resources'],mcq:['mcqbank'],tests:['tests'],progress:['progress'],service:['create-quiz'],contact:['faq','contact']};
   var BN={home:'bn-home',updates:'bn-updates',mcq:'bn-mcq',tests:'bn-tests',progress:'bn-progress',service:'bn-service',contact:'bn-contact'};
   var OF={}; Object.keys(VIEWS).forEach(function(v){VIEWS[v].forEach(function(id){OF[id]=v;});});
   var cur=null;
@@ -3639,6 +3603,7 @@ function renderUnis(){
     setTimeout(function(){if(window.observeFade) observeFade();},100);
   }
   function go(id,push){
+    if(id==='announcements')id='results-board';
     var el=document.getElementById(id); if(!el) return false;
     var view=viewOfEl(el)||OF[id]; if(!view) return false;
     if(view!==cur) show(view);
@@ -3816,5 +3781,17 @@ function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!
 })();
 </script>
 <script id="mk-bottom-badge-sync">(function(){function sync(){var b=document.getElementById('mkBellBadge'),u=document.getElementById('bn-updates');if(!b||!u)return;var n=parseInt(b.textContent,10)||0;var old=u.querySelector('.bn-badge');if(old)old.remove();u.classList.toggle('has-badge',n>0);if(n>0){var x=document.createElement('span');x.className='bn-badge';x.textContent=n>99?'99+':n;u.appendChild(x);}}var b=document.getElementById('mkBellBadge');if(b)new MutationObserver(sync).observe(b,{childList:true,characterData:true,subtree:true,attributes:true});sync();})();</script>
+<style id="mk-updates-polish">
+/* Highlighted circular category bar + gentle hint glow (no popup) */
+#results-board .ra-filter-bar{position:relative;border:1.5px solid rgba(245,184,0,.65)!important;box-shadow:0 0 0 1px rgba(255,226,122,.18),0 0 18px rgba(245,184,0,.22),inset 0 1px 0 rgba(255,255,255,.18),0 14px 34px rgba(0,0,0,.30)!important}
+#results-board .ra-filter-bar:before,#results-board .ra-filter-bar:after{content:"";position:absolute;top:50%;width:34px;height:34px;transform:translateY(-50%);border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,226,122,.55),rgba(245,184,0,.12) 55%,transparent 72%)}
+#results-board .ra-filter-bar:before{left:-8px}#results-board .ra-filter-bar:after{right:-8px}
+@keyframes mkHintGlow{0%,100%{box-shadow:0 0 0 0 rgba(245,184,0,0)}50%{box-shadow:0 0 14px 2px rgba(245,184,0,.38)}}
+.mk-new-glow{animation:mkHintGlow 2.6s ease-in-out infinite}
+#bn-updates.mk-new-glow .bn-icon{color:#FFD34D}
+#results-board .ra-card.mk-new-card{border-color:rgba(245,184,0,.55)!important;animation:mkHintGlow 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.mk-new-glow,#results-board .ra-card.mk-new-card{animation:none!important}}
+</style>
+<script id="mk-category-autoscroll">(function(){var bar=document.querySelector('#results-board .ra-filter-bar');if(!bar)return;var dir=1,paused=false,resumeTimer=null;function pause(){paused=true;clearTimeout(resumeTimer);resumeTimer=setTimeout(function(){paused=false;},3500);}['pointerdown','touchstart','wheel','focusin'].forEach(function(ev){bar.addEventListener(ev,pause,{passive:true});});bar.addEventListener('mouseenter',function(){paused=true;});bar.addEventListener('mouseleave',function(){paused=false;});if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){if(paused||document.hidden)return;var max=bar.scrollWidth-bar.clientWidth;if(max<=4)return;bar.scrollLeft+=dir*0.55;if(bar.scrollLeft>=max-1)dir=-1;if(bar.scrollLeft<=1)dir=1;},30);})();</script>
 </body>
 </html>
