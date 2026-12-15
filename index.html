@@ -1429,7 +1429,117 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
 .mk-tax-mcqmeta span{background:rgba(245,184,0,.1);border:1px solid rgba(245,184,0,.3);color:#FFD98A;font-size:.64rem;font-weight:700;padding:.14rem .5rem;border-radius:999px}
 @media(max-width:560px){.mk-tax-wrap{padding:.9rem}.mk-tax-grid,.mk-tax-grid.chapters{grid-template-columns:1fr 1fr;gap:.6rem}.mk-tax-grid.chapters{grid-template-columns:1fr}.mk-tax-card{padding:.8rem}.mk-tax-total{margin-left:0}}
 </style>
-<style>.mcq-credit{margin-top:.85rem;padding-top:.65rem;border-top:1px solid rgba(245,184,0,.18);font-size:.72rem;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.mcq-credit b{color:#FFD040;font-weight:700}.mcq-admin-badge{display:inline-flex;align-items:center;gap:.25rem;background:linear-gradient(135deg,#F5B800,#FFD040);color:#111827;font-size:.58rem;font-weight:900;letter-spacing:.08em;padding:.14rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem;box-shadow:0 0 10px rgba(245,184,0,.45);text-transform:uppercase}.mcq-admin-name{color:#FFD040;font-weight:800}.mcq-student-name{color:rgba(255,255,255,.85);font-weight:600}.mcq-credit .mcq-date b{color:rgba(255,255,255,.78)}</style></head>
+<style>.mcq-credit{margin-top:.85rem;padding-top:.65rem;border-top:1px solid rgba(245,184,0,.18);font-size:.72rem;color:rgba(255,255,255,.55);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.mcq-credit b{color:#FFD040;font-weight:700}.mcq-admin-badge{display:inline-flex;align-items:center;gap:.25rem;background:linear-gradient(135deg,#F5B800,#FFD040);color:#111827;font-size:.58rem;font-weight:900;letter-spacing:.08em;padding:.14rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.35rem;box-shadow:0 0 10px rgba(245,184,0,.45);text-transform:uppercase}.mcq-admin-name{color:#FFD040;font-weight:800}.mcq-student-name{color:rgba(255,255,255,.85);font-weight:600}.mcq-credit .mcq-date b{color:rgba(255,255,255,.78)}</style>
+<style id="mk-option1-premium-glass">
+/* Option 1 Premium Glass — MCQ Bank section + MCQ cards + top option buttons only. Bottom nav untouched. */
+#mcqbank{background:radial-gradient(700px 380px at 8% 0%,rgba(245,184,0,.14),transparent 60%),radial-gradient(760px 460px at 100% 22%,rgba(41,121,245,.18),transparent 62%),linear-gradient(160deg,#050D1A,#081426 48%,#0D2142)!important}
+#mcqbank .mcq-main-tabs{gap:.65rem!important;padding:.55rem!important;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(245,184,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 16px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12);width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#mcqbank .mcq-main-tabs::-webkit-scrollbar{display:none}
+#mcqbank .mcq-main-tabs .tstab{flex:0 0 auto;min-height:48px;padding:.5rem 1.25rem .5rem .55rem!important;background:linear-gradient(160deg,rgba(22,48,86,.88),rgba(10,27,52,.92))!important;border:1.5px solid rgba(245,184,0,.55)!important;color:#fff!important;font-size:.92rem!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.3)!important}
+#mcqbank .mcq-main-tabs .tstab.active{background:linear-gradient(135deg,#FFE27A,#FFD040 48%,#F5B800)!important;color:#081426!important;border-color:#FFE27A!important;box-shadow:0 0 22px rgba(245,184,0,.5),0 10px 24px rgba(0,0,0,.35)!important}
+#mcqbank .mcq-main-tabs .tstab svg.ic{width:34px!important;height:34px!important}
+#mcqbank .mk-tax-wrap{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%,rgba(41,121,245,.08))!important;border:1.5px solid rgba(245,184,0,.42)!important;border-radius:26px!important;padding:1.35rem!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 54px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#mcqbank .mk-tax-crumb{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(245,184,0,.38)!important;color:#EAF1FF!important;font-size:.78rem!important;padding:.42rem .85rem!important;backdrop-filter:blur(10px)}
+#mcqbank .mk-tax-crumb.todo{color:rgba(234,241,255,.72)!important;border-color:rgba(255,255,255,.18)!important}
+#mcqbank .mk-tax-title{font-size:1.45rem!important;line-height:1.25!important;letter-spacing:.01em}
+#mcqbank .mk-tax-sub{font-size:.88rem!important;color:#B9CBE6!important;line-height:1.6!important}
+#mcqbank .mk-tax-total{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#081426!important;border-color:#FFE27A!important;font-size:.84rem!important;padding:.5rem .95rem!important;box-shadow:0 8px 20px rgba(245,184,0,.35)}
+#mcqbank .mk-tax-card{background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 52%,rgba(41,121,245,.10))!important;border:1.5px solid rgba(245,184,0,.48)!important;border-radius:22px!important;padding:1.15rem!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#mcqbank .mk-tax-card:hover,#mcqbank .mk-tax-card:focus-visible{transform:translateY(-4px);border-color:#FFD040!important;box-shadow:0 22px 48px rgba(0,0,0,.48),0 0 24px rgba(245,184,0,.28),inset 0 1px 0 rgba(255,255,255,.16)!important;outline:none}
+#mcqbank .mk-tax-card .t-ic{display:flex!important;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFE27A,#FFD040 50%,#F5B800);color:#081426!important;font-size:1.15rem!important;box-shadow:0 8px 20px rgba(245,184,0,.42),inset 0 1px 0 rgba(255,255,255,.7);margin-bottom:.7rem!important}
+#mcqbank .mk-tax-card .t-name{font-size:1.08rem!important}
+#mcqbank .mk-tax-card .t-desc{font-size:.82rem!important;color:#B9CBE6!important;line-height:1.55!important}
+#mcqbank .mk-tax-count{background:rgba(245,184,0,.16)!important;color:#FFD040!important;border-color:rgba(245,184,0,.55)!important;font-size:.74rem!important;padding:.28rem .7rem!important}
+#mcqbank .mk-tax-note{font-size:.82rem!important;color:#AFC3DF!important;background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(245,184,0,.28);border-radius:18px;padding:.9rem 1rem;backdrop-filter:blur(12px)}
+#mcqbank .mcq-card{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.032) 52%,rgba(41,121,245,.09))!important;border:1.5px solid rgba(245,184,0,.46)!important;border-radius:24px!important;padding:1.45rem 1.35rem 1.3rem 1.6rem!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 22px 50px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.13)!important}
+#mcqbank .mcq-num{font-size:.78rem!important;padding:.4rem .9rem!important}
+#mcqbank .mk-tax-mcqmeta span{font-size:.7rem!important;padding:.3rem .68rem!important;background:rgba(245,184,0,.13)!important}
+#mcqbank .mcq-q{font-size:1.08rem!important;line-height:1.65!important}
+#mcqbank .mcq-options{gap:.65rem!important}
+#mcqbank .mcq-opt{min-height:54px;padding:.75rem 1rem!important;border-radius:999px!important;font-size:.98rem!important;line-height:1.5!important;background:linear-gradient(160deg,rgba(13,34,66,.92),rgba(8,22,44,.94))!important;border:1.5px solid rgba(245,184,0,.42)!important;backdrop-filter:blur(10px)}
+#mcqbank .mcq-opt:hover{border-color:#FFD040!important;background:linear-gradient(160deg,rgba(245,184,0,.14),rgba(13,34,66,.94))!important}
+#mcqbank .mcq-opt.correct{background:linear-gradient(135deg,#FFE27A,#FFD040 55%,#F5B800)!important;color:#081426!important;border-color:#FFE27A!important;font-weight:800;box-shadow:0 10px 24px rgba(245,184,0,.35)!important}
+#mcqbank .mcq-opt.correct .mcq-opt-letter{background:#081426!important;color:#FFD040!important;border-color:#081426!important}
+#mcqbank .mcq-ans-area{border-radius:18px!important;padding:1rem 1.1rem!important;backdrop-filter:blur(12px)}
+#mcqbank .mcq-exp{font-size:.9rem!important;line-height:1.7!important}
+#mcqbank .mcq-credit{font-size:.82rem!important;color:#B9CBE6!important;line-height:1.7}
+#mcqbank .mcq-mode-btn{min-height:44px;padding:.5rem 1.05rem .5rem .55rem!important;background:linear-gradient(160deg,rgba(22,48,86,.9),rgba(10,27,52,.94))!important;border:1.5px solid rgba(245,184,0,.5)!important;color:#fff!important;backdrop-filter:blur(12px)}
+#mcqbank .mcq-mode-btn.active{background:linear-gradient(135deg,#FFE27A,#F5B800)!important;color:#081426!important}
+@media(max-width:560px){#mcqbank .mk-tax-wrap{padding:1rem!important;border-radius:22px!important}#mcqbank .mk-tax-title{font-size:1.28rem!important}#mcqbank .mcq-main-tabs{justify-content:flex-start}#mcqbank .mcq-card{padding:1.2rem 1rem 1.1rem 1.25rem!important}#mcqbank .mcq-q{font-size:1.02rem!important}#mcqbank .mcq-opt{font-size:.94rem!important;border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){#mcqbank .mk-tax-card,#mcqbank .mcq-main-tabs .tstab{transition:none!important}#mcqbank .mk-tax-card:hover{transform:none}}
+</style>
+<style id="mk-compact-lists">
+/* Compact professional lists: less scrolling, aligned rows, truncated long titles. Bottom nav untouched. */
+.lb-wrap,.mcq-rank-wrap{padding:.65rem!important}
+.lb-tabs{padding:.45rem!important;gap:.45rem!important;margin-bottom:.6rem!important;border-radius:16px!important}
+.lb-tab{min-height:38px!important;padding:.35rem .6rem!important;font-size:.85rem!important}
+.lb-search{width:100%;box-sizing:border-box;margin:0 0 .55rem;padding:.55rem .9rem;border-radius:999px;border:1.5px solid rgba(245,184,0,.55);background:#0B1B31;color:#fff;font-size:.9rem;outline:none}
+.lb-search::placeholder{color:#93A9C7}
+.lb-search:focus{border-color:#FFD040;box-shadow:0 0 0 3px rgba(245,184,0,.18)}
+.lb-head,.rank-row.header{padding:.42rem .65rem!important;margin-bottom:.4rem!important;border-radius:10px!important;font-size:.68rem!important;letter-spacing:.06em!important}
+.lb-row,.rank-row{padding:.45rem .65rem!important;margin-bottom:.38rem!important;border-radius:12px!important;align-items:center!important}
+.lb-head,.lb-row,.rank-row.header,.rank-row{grid-template-columns:38px minmax(0,1fr) 64px 92px!important;gap:.55rem!important}
+.lb-rank,.rank-pos{width:32px!important;height:32px!important;font-size:.85rem!important;border-width:1.5px!important}
+.lb-name,.rank-name{font-size:.88rem!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-sub,.rank-name div{font-size:.72rem!important;font-weight:600!important;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.lb-score-col{text-align:center;line-height:1.15}
+.lb-score-num,.rank-pts{font-size:.88rem!important;white-space:nowrap}
+.lb-score-pct{font-size:.68rem!important}
+.lb-badge-col{justify-content:center}
+.lb-row .badge,.rank-row .rank-badge{padding:.22rem .55rem!important;font-size:.7rem!important;white-space:nowrap}
+#mkStreak{padding:.65rem .9rem .65rem 3.6rem!important;margin:.7rem auto!important;font-size:.92rem!important;border-radius:14px!important}
+#mkStreak:before{width:36px;height:36px;left:10px;font-size:1.05rem}
+/* Tests / papers / updates / competitions / universities list cards */
+.qt-card,.paper-card,.comp-card,.live-test-card,.uni-card,.sub-card{padding:.8rem .9rem!important;border-radius:14px!important}
+.qt-card h3,.paper-card h3,.comp-card h3,.live-test-card h3,.uni-card h3,.sub-card h3,.ra-title{font-size:.95rem!important;line-height:1.3!important;margin:.25rem 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt-card p,.paper-card p,.comp-card p,.live-test-card p,.uni-card p,.sub-card p,.ra-desc{font-size:.8rem!important;line-height:1.4!important;margin:.2rem 0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ra-card{border-radius:14px!important}
+.ra-card-top,.ra-card-bottom{padding:.6rem .8rem!important}
+.qt-meta{gap:.35rem!important;margin-top:.45rem!important}
+.qt-tag,.ptag,.mcq-badge,.sc-count{padding:.18rem .55rem!important;font-size:.7rem!important}
+.empty-state,.ra-empty{padding:1.2rem 1rem!important}
+@media(max-width:640px){
+ .lb-wrap,.mcq-rank-wrap{padding:.5rem!important}
+ .lb-head,.lb-row,.rank-row.header,.rank-row{grid-template-columns:34px minmax(0,1fr) 52px 78px!important;gap:.42rem!important}
+ .lb-row,.rank-row{padding:.42rem .5rem!important}
+ .lb-rank,.rank-pos{width:30px!important;height:30px!important}
+ .lb-name,.rank-name{font-size:.84rem!important}
+ .lb-sub{font-size:.68rem!important}
+ .lb-row .badge,.rank-row .rank-badge{font-size:.64rem!important;padding:.18rem .42rem!important}
+ .lb-score-num,.rank-pts{font-size:.82rem!important}
+}
+</style>
+
+<style id="mk-compact-all-lists">
+/* Compact professional lists everywhere; bottom nav untouched */
+table{font-size:.82rem!important}th,td{padding:.42rem .55rem!important;line-height:1.3!important;vertical-align:middle!important}
+th{font-size:.68rem!important;letter-spacing:.05em!important;white-space:nowrap}
+td{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.test-item,.paper-row,.ann-row,.q-item,.rtc-card,.np-item,.mk-jump-item,.mk-help-item,.setup-step,.link-row,.lb-row,.rank-row,.live-player-row,.rev-item,.ci-item,.dt-item,.hs-item,.mm-item,.faq-item{padding:.55rem .7rem!important;margin-bottom:.42rem!important;border-radius:12px!important;gap:.55rem!important;line-height:1.35!important}
+.test-item h3,.test-item h4,.paper-row h3,.ann-row h3,.ann-row h4,.q-item h3,.q-item h4,.rtc-card h3,.rtc-card h4{font-size:.92rem!important;line-height:1.3!important;margin:.1rem 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.test-item p,.paper-row p,.ann-row p,.q-item p,.rtc-card p,.np-item p,.ci-item p,.dt-item p{font-size:.78rem!important;line-height:1.35!important;margin:.15rem 0!important}
+.card{padding:.95rem 1rem!important;margin-bottom:.75rem!important;border-radius:16px!important}
+.card-title{font-size:1rem!important;margin-bottom:.55rem!important}
+.stat-box,.ds-box{padding:.7rem .75rem!important;border-radius:14px!important}
+.paper-card,.subj-card,.sub-card,.uni-card,.test-card,.comp-card,.live-test-card,.book-card,.py-card,.mk-card{padding:.85rem .8rem!important;border-radius:16px!important}
+.paper-card h3,.subj-card h3,.sub-card h3,.uni-card h3,.test-card h3,.comp-card h3,.live-test-card h3,.book-card h3,.mk-card h3{font-size:.95rem!important;line-height:1.3!important;margin:.25rem 0!important}
+.paper-card p,.subj-card p,.sub-card p,.uni-card p,.test-card p,.comp-card p,.live-test-card p,.book-card p,.mk-card p{font-size:.8rem!important;line-height:1.4!important;margin:.2rem 0!important}
+.mcq-card,.mcq-quiz-card,.quiz-q-box{padding:.8rem .85rem!important;margin-bottom:.55rem!important;border-radius:14px!important}
+.mcq-opt,.quiz-opt{padding:.5rem .7rem!important;min-height:42px!important;font-size:.86rem!important}
+.q-card{padding:1rem!important;border-radius:16px!important}
+.opt{min-height:46px!important;padding:.62rem .8rem!important}
+.empty-state,.ra-empty,.np-empty,.mk-notif-empty{padding:1rem .8rem!important}
+.btn-sm{padding:.34rem .65rem!important;font-size:.74rem!important}
+.mk-list-search{width:100%;max-width:420px;display:block;margin:.35rem 0 .55rem;padding:.52rem .8rem;border-radius:999px;border:1.5px solid rgba(245,184,0,.45);background:rgba(8,20,38,.92);color:#fff;font:600 .84rem inherit;outline:none}
+.mk-list-search::placeholder{color:rgba(255,255,255,.55)}
+@media(max-width:640px){
+ .card{padding:.8rem .75rem!important}
+ .test-item,.paper-row,.ann-row,.q-item,.rtc-card,.np-item,.lb-row,.rank-row,.rev-item{padding:.5rem .6rem!important}
+ th,td{padding:.38rem .45rem!important;font-size:.76rem!important}
+ .paper-card,.subj-card,.sub-card,.uni-card,.test-card,.comp-card,.live-test-card,.book-card,.mk-card{padding:.72rem .65rem!important}
+}
+</style>
+</head>
 <body>
 
 <!-- NOTIF BAR -->
@@ -1893,6 +2003,7 @@ body .lb-tab,body .dt-item{flex:0 0 auto!important}
         <button class="lb-tab" onclick="switchLB('monthly',this)">This Month</button>
         <button class="lb-tab" onclick="switchLB('all',this)">All Time</button>
       </div>
+      <input class="lb-search" id="lbSearch" type="search" placeholder="Search student name…" aria-label="Search student name in ranking" oninput="_lbSearch=this.value.trim().toLowerCase();_lbPaint()">
       <div class="lb-head"><span>#</span><span>Student</span><span style="text-align:center;">Score</span><span style="text-align:center;">Badge</span></div>
       <div id="lbBody"></div>
     </div>
@@ -2292,7 +2403,7 @@ async function loadLiveTests(){
   }
 }
 
-let _lbKey='weekly', _lbStarted=false, _lbData={results:{},tests:{},compResults:{},competitions:{}}, _lbLoaded=false;
+let _lbSearch='', _lbKey='weekly', _lbStarted=false, _lbData={results:{},tests:{},compResults:{},competitions:{}}, _lbLoaded=false;
 function _lbTime(r){
   let t=r.submittedAt||r.createdAt||r.completedAt||r.timestamp||r.time||r.date||0;
   if(typeof t==='string'){const n=Number(t); t=isNaN(n)?Date.parse(t):n;}
@@ -2330,13 +2441,14 @@ function _lbRows(key){
 function _lbPaint(){
   const el=document.getElementById('lbBody'); if(!el)return;
   if(!_lbLoaded){el.innerHTML=Array(4).fill('<div class="skel-row"><div class="skel skel-circle"></div><div><div class="skel skel-line w85" style="height:11px;margin-bottom:.4rem;"></div><div class="skel skel-line w40" style="height:9px;margin-bottom:0;"></div></div><div class="skel skel-line w60" style="margin-bottom:0;"></div><div class="skel skel-line w60" style="margin-bottom:0;"></div></div>').join('');return;}
-  const rows=_lbRows(_lbKey);
-  if(!rows.length){el.innerHTML='<div class="empty-state" style="grid-column:unset;"><div class="es-title">No results for this period yet</div><div class="es-sub">Take a test or join a competition and be first on the leaderboard!</div></div>';return;}
-  el.innerHTML=rows.map((r,i)=>{
-    const rank=i+1, cls=rank===1?'g':rank===2?'s':rank===3?'b':'';
+  const allRows=_lbRows(_lbKey).map((r,i)=>({...r,rank:i+1}));
+  const rows=_lbSearch?allRows.filter(r=>(r.name+' '+r.sub).toLowerCase().includes(_lbSearch)):allRows;
+  if(!rows.length){el.innerHTML='<div class="empty-state" style="grid-column:unset;"><div class="es-title">'+(_lbSearch?'No student found':'No results for this period yet')+'</div><div class="es-sub">'+(_lbSearch?'Try another name.':'Take a test or join a competition and be first on the leaderboard!')+'</div></div>';return;}
+  el.innerHTML=rows.map((r)=>{
+    const rank=r.rank, cls=rank===1?'g':rank===2?'s':rank===3?'b':'';
     const badge=rank===1?'Champion':rank===2?'Top Scorer':rank===3?'Rising':'Active';
     const bc=rank===1?'b-gold':rank===2?'b-blue':rank===3?'b-green':'b-blue';
-    return `<div class="lb-row"><div class="lb-rank ${cls}">${rank}</div><div><div class="lb-name">${safeHTML(r.name)}</div><div class="lb-name lb-sub">${safeHTML(r.sub)}</div></div><div class="lb-score-col"><div class="lb-score-num">${r.score}/${r.total}</div><div class="lb-score-pct">${r.pct}%</div></div><div class="lb-badge-col"><span class="badge ${bc}">${badge}</span></div></div>`;
+    return `<div class="lb-row"><div class="lb-rank ${cls}">${rank}</div><div><div class="lb-name" title="${safeHTML(r.name)}">${safeHTML(r.name)}</div><div class="lb-name lb-sub" title="${safeHTML(r.sub)}">${safeHTML(r.sub)}</div></div><div class="lb-score-col"><div class="lb-score-num">${r.score}/${r.total}</div><div class="lb-score-pct">${r.pct}%</div></div><div class="lb-badge-col"><span class="badge ${bc}">${badge}</span></div></div>`;
   }).join('');
 }
 function renderLB(key){
@@ -3914,7 +4026,7 @@ function renderUnis(){
     var id=h.slice(1);
     if(document.getElementById(id)&&go(id,true)) e.preventDefault();
   });
-  function route(){var id=(location.hash||'#home').slice(1); if(!go(id,false)) show('home');}
+  function route(){var id=(location.hash||'#home').slice(1); if(id.indexOf('/')>-1) return; if(!go(id,false)) show('home');}
   window.addEventListener('popstate',route);
   try{route();}catch(err){console.error(err);}finally{document.documentElement.classList.remove('vw-pending');}
 })();
@@ -4087,5 +4199,205 @@ function openPolicy(k){let p=(MK_LANG==='en'?MK_POLICIES_EN:MK_POLICIES)[k];if(!
 @media(prefers-reduced-motion:reduce){.mk-new-glow,#results-board .ra-card.mk-new-card{animation:none!important}}
 </style>
 <script id="mk-category-autoscroll">(function(){var bar=document.querySelector('#results-board .ra-filter-bar');if(!bar)return;var dir=1,paused=false,resumeTimer=null;function pause(){paused=true;clearTimeout(resumeTimer);resumeTimer=setTimeout(function(){paused=false;},3500);}['pointerdown','touchstart','wheel','focusin'].forEach(function(ev){bar.addEventListener(ev,pause,{passive:true});});bar.addEventListener('mouseenter',function(){paused=true;});bar.addEventListener('mouseleave',function(){paused=false;});if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){if(paused||document.hidden)return;var max=bar.scrollWidth-bar.clientWidth;if(max<=4)return;bar.scrollLeft+=dir*0.55;if(bar.scrollLeft>=max-1)dir=-1;if(bar.scrollLeft<=1)dir=1;},30);})();</script>
+
+<style id="mk-page-nav-css">
+.mk-backbar{display:none;align-items:center;gap:.6rem;margin:0 auto 1rem;max-width:1240px}
+.mk-backbar.show{display:flex}
+.mk-back-btn{display:inline-flex;align-items:center;gap:.45rem;background:linear-gradient(135deg,rgba(245,184,0,.18),rgba(245,184,0,.06));border:1px solid rgba(245,184,0,.55);color:#F5B800;font-weight:800;font-size:.85rem;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.mk-back-btn:hover{transform:translateX(-2px);box-shadow:0 4px 18px rgba(245,184,0,.25)}
+.mk-crumb-trail{color:rgba(255,255,255,.55);font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes mkPageIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes mkPageBack{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.mk-page-in{animation:mkPageIn .32s ease both}
+.mk-page-back{animation:mkPageBack .32s ease both}
+@media(prefers-reduced-motion:reduce){.mk-page-in,.mk-page-back{animation:none}}
+</style>
+<script id="mk-page-nav">
+(function(){
+  var suppress=false, depth=0, lastSnap=null;
+  var SECTIONS=['home','results-board','resources','mcqbank','tests','progress','create-quiz','contact'];
+  function visibleBase(){
+    for(var i=0;i<SECTIONS.length;i++){var el=document.getElementById(SECTIONS[i]);
+      if(el&&!el.classList.contains('vh')&&getComputedStyle(el).display!=='none')return SECTIONS[i];}
+    return 'home';
+  }
+  function visPane(prefix,ids){for(var i=0;i<ids.length;i++){var el=document.getElementById(prefix+ids[i]);
+    if(el&&el.style.display!=='none')return ids[i];}return null;}
+  function activeTab(sel){var b=document.querySelector(sel);return b?b.textContent.trim():null;}
+  function snap(){
+    var m=(typeof mcqState!=='undefined')?mcqState:{};
+    return {base:visibleBase(),
+      mcqTab:visPane('mcq-',['browse','ranking','submit']),
+      mcq:{section:m.section||null,province:m.province||null,subject:m.subject||null,subjectName:m.subjectName||'',
+           classLevel:m.classLevel||null,chapter:m.chapter||null,step:m.step||'section',
+           page:m.currentPage||1,mode:m.mode||'browse',
+           contentOpen:!!(document.getElementById('mcq-content')&&document.getElementById('mcq-content').style.display!=='none')},
+      testTab:visPane('test-',['mock','live','comp']),
+      resTab:visPane('res-',['papers','uni']),
+      lb:activeTab('.lb-tab.active'), rank:activeTab('#mcq-ranking .tstab.active'),
+      scrollY:window.scrollY||0, depth:depth};
+  }
+  function label(st){
+    var parts=[st.base];
+    if(st.base==='mcqbank'){parts.push(st.mcqTab||'browse');
+      if(st.mcqTab==='browse'){var q=st.mcq;
+        if(q.contentOpen)parts.push([q.section,q.province,q.subject,q.classLevel,encodeURIComponent(q.chapter||''),'p'+q.page,q.mode].filter(Boolean).join('-'));
+        else parts.push(q.step+(q.section?'-'+q.section:'')+(q.subject?'-'+q.subject:''));}}
+    if(st.base==='tests')parts.push(st.testTab||'mock');
+    if(st.base==='resources')parts.push(st.resTab||'papers');
+    return parts.join('/');
+  }
+  function trail(st){
+    if(st.base==='mcqbank'){var q=st.mcq;
+      if(st.mcqTab==='ranking')return 'MCQ Bank › MCQ Ranking';
+      if(st.mcqTab==='submit')return 'MCQ Bank › Submit MCQ';
+      var t=['MCQ Bank','Browse'];
+      if(q.section&&window.mkTaxLabel)t.push(mkTaxLabel('section',q.section));
+      if(q.section==='mdcat'&&q.province&&window.mkTaxLabel)t.push(mkTaxLabel('province',q.province));
+      if(q.subject&&window.mkTaxLabel)t.push(mkTaxLabel('subject',q.subject));
+      if(q.classLevel&&window.mkTaxLabel)t.push(mkTaxLabel('class',q.classLevel));
+      if(q.contentOpen&&q.chapter)t.push(q.chapter);
+      return t.join(' › ');}
+    var names={home:'Home','results-board':'Updates',resources:'Past Papers & Opportunities',tests:'Tests',progress:'Progress','create-quiz':'Services',contact:'Contact'};
+    var t2=names[st.base]||st.base;
+    if(st.base==='tests'&&st.testTab)t2+=' › '+({mock:'Mock Tests',live:'Live Tests',comp:'Competitions'}[st.testTab]||'');
+    if(st.base==='resources'&&st.resTab)t2+=' › '+(st.resTab==='uni'?'Opportunities':'Past Papers');
+    return t2;
+  }
+  // back bars injected at top of each main section (bottom nav untouched)
+  SECTIONS.forEach(function(id){var sec=document.getElementById(id);if(!sec)return;
+    var bar=document.createElement('div');bar.className='mk-backbar';bar.id='mkBack-'+id;
+    bar.innerHTML='<button type="button" class="mk-back-btn" aria-label="Back to previous page">← Back</button><span class="mk-crumb-trail"></span>';
+    bar.querySelector('button').addEventListener('click',function(){if(depth>0)history.back();});
+    var cont=sec.querySelector('.container')||sec;cont.insertBefore(bar,cont.firstChild);});
+  function refreshBar(st){
+    document.querySelectorAll('.mk-backbar').forEach(function(b){b.classList.remove('show');});
+    if(depth<=0)return;
+    var bar=document.getElementById('mkBack-'+st.base);if(!bar)return;
+    bar.querySelector('.mk-crumb-trail').textContent=trail(st);
+    bar.classList.add('show');
+  }
+  function animate(base,back){
+    var el=document.getElementById(base);if(!el)return;
+    el.classList.remove('mk-page-in','mk-page-back');void el.offsetWidth;
+    el.classList.add(back?'mk-page-back':'mk-page-in');
+  }
+  function scrollTopOf(base){
+    var el=document.getElementById(base);if(!el)return;
+    window.scrollTo({top:base==='home'?0:Math.max(0,el.getBoundingClientRect().top+window.scrollY-64),behavior:'instant'});
+  }
+  function pushPage(){
+    if(suppress)return;
+    var st=snap();
+    if(lastSnap&&JSON.stringify(Object.assign({},st,{scrollY:0,depth:0}))===JSON.stringify(Object.assign({},lastSnap,{scrollY:0,depth:0})))return;
+    // remember scroll of the page we are leaving
+    try{var cur=history.state&&history.state.mkNav;
+      if(cur){cur.scrollY=window.scrollY||0;history.replaceState({mkNav:cur},'',location.href);}}catch(e){}
+    depth++;st.depth=depth;lastSnap=st;
+    try{history.pushState({mkNav:st},'','#'+label(st));}catch(e){}
+    refreshBar(st);animate(st.base,false);scrollTopOf(st.base);
+  }
+  function btnFor(fn,arg){var bs=document.querySelectorAll('[onclick]');for(var i=0;i<bs.length;i++){var oc=bs[i].getAttribute('onclick')||'';if(oc.indexOf(fn+"('"+arg+"'")===0)return bs[i];}return null;}
+  function restore(st){
+    suppress=true;
+    try{
+      if(window.goSection)goSection(st.base);
+      if(st.base==='mcqbank'&&st.mcqTab&&window.switchMCQ)switchMCQ(st.mcqTab,btnFor('switchMCQ',st.mcqTab));
+      if(st.base==='tests'&&st.testTab&&window.switchTest)switchTest(st.testTab,btnFor('switchTest',st.testTab));
+      if(st.base==='resources'&&st.resTab&&window.switchRes)switchRes(st.resTab,btnFor('switchRes',st.resTab));
+      if(st.base==='mcqbank'&&st.mcqTab==='browse'&&typeof mcqState!=='undefined'){
+        var q=st.mcq;
+        mcqState.section=q.section;mcqState.province=q.province;mcqState.subject=q.subject;
+        mcqState.subjectName=q.subjectName;mcqState.classLevel=q.classLevel;mcqState.chapter=q.chapter;
+        mcqState.step=q.step||'section';
+        if(q.contentOpen&&q.chapter&&window.openMCQChapter){
+          openMCQChapter();
+          if(q.page&&q.page>1&&window.goToPage)goToPage(q.page);
+          if(q.mode&&window.setMCQMode)setMCQMode(q.mode);
+        }else{
+          document.getElementById('mcq-subject-select').style.display='block';
+          document.getElementById('mcq-content').style.display='none';
+          if(window.setMCQMode)setMCQMode('browse');
+          if(window.renderMCQExplorer)renderMCQExplorer(mcqState.step);
+        }
+      }
+    }catch(e){console.error(e);}
+    suppress=false;lastSnap=st;refreshBar(st);animate(st.base,true);
+    window.scrollTo({top:st.scrollY||0,behavior:'instant'});
+  }
+  window.addEventListener('popstate',function(e){
+    var st=e.state&&e.state.mkNav;
+    if(st){depth=st.depth||0;restore(st);}
+    else{ // plain-hash entry (bottom nav / menu links)
+      var id=(location.hash||'#home').slice(1).split('/')[0];
+      depth=Math.max(0,depth-1);
+      var base=SECTIONS.indexOf(id)>-1?id:'home';
+      var s=snap();s.base=base;s.depth=depth;
+      if(window.goSection)goSection(base);
+      lastSnap=s;refreshBar(s);animate(base,true);scrollTopOf(base);
+    }
+  });
+  // wrap forward-navigation actions: each becomes a new page in history
+  function wrap(name,after){
+    var orig=window[name];if(typeof orig!=='function')return;
+    window[name]=function(){var r=orig.apply(this,arguments);
+      if(!suppress){if(after)after.apply(this,arguments);pushPage();}return r;};
+  }
+  wrap('switchMCQ');wrap('switchTest');wrap('switchRes');wrap('switchLB');wrap('switchMCQRank');
+  wrap('mcqTaxSelect');wrap('mcqTaxGoTo');wrap('goToPage');
+  // Quiz/Browse mode inside a chapter = its own page (but not during chapter open)
+  var origMode=window.setMCQMode;
+  if(typeof origMode==='function')window.setMCQMode=function(mode){
+    var was=(typeof mcqState!=='undefined')?mcqState.mode:null;
+    var r=origMode.apply(this,arguments);
+    if(!suppress&&was&&was!==mode&&document.getElementById('mcq-content').style.display!=='none')pushPage();
+    return r;};
+  // Back buttons inside MCQ explorer use real history when available
+  var origTaxBack=window.mcqTaxBack;
+  if(typeof origTaxBack==='function')window.mcqTaxBack=function(){
+    if(depth>0){history.back();}else{origTaxBack.apply(this,arguments);}};
+  var origBackSubj=window.backToSubjects;
+  if(typeof origBackSubj==='function')window.backToSubjects=function(){
+    if(depth>0){history.back();}else{origBackSubj.apply(this,arguments);}};
+  // main section links (bottom nav, menu, hero buttons): new page + back bar
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href');if(!h||h.length<2||h.indexOf('/')>-1)return;
+    var id=h.slice(1);if(SECTIONS.indexOf(id)<0)return;
+    setTimeout(function(){if(suppress)return;
+      var st=snap();if(lastSnap&&st.base===lastSnap.base&&depth>0){refreshBar(st);return;}
+      depth++;st.depth=depth;lastSnap=st;
+      try{history.replaceState({mkNav:st},'','#'+label(st));}catch(err){}
+      refreshBar(st);animate(st.base,false);},60);
+  });
+  // seed current entry so first Back returns here
+  setTimeout(function(){var st=snap();st.depth=0;depth=0;lastSnap=st;
+    try{history.replaceState({mkNav:st},'',location.href);}catch(e){}
+    refreshBar(st);},300);
+  window.mkPageBack=function(){if(depth>0)history.back();};
+})();
+</script>
+
+<script id="mk-compact-list-search">
+(function(){
+ var SEL='table,.ann-list,.test-list,.papers-list,.q-list,.mcq-list,.lb-wrap,.mcq-rank-wrap,[id$="List"],[id$="-list"],[id*="resultsBody"],[id*="visitorsBody"]';
+ function items(c){return c.tagName==='TABLE'?Array.from(c.querySelectorAll('tbody tr')):Array.from(c.children).filter(function(x){return x.nodeType===1&&!x.classList.contains('mk-list-search')&&!x.classList.contains('lb-head')&&!x.classList.contains('rank-row')||x.classList.contains('rank-row')&&!x.classList.contains('header')});}
+ function apply(c,q){items(c).forEach(function(x){x.style.display=(!q||x.textContent.toLowerCase().includes(q))?'':'none';});}
+ function enhance(c){
+  if(c.dataset.mkSearchDone)return;
+  var n=items(c).length; if(n<8)return;
+  c.dataset.mkSearchDone='1';
+  var inp=document.createElement('input');inp.type='search';inp.className='mk-list-search';inp.placeholder='Search name / title…';inp.setAttribute('aria-label','Search this list');
+  c.parentNode.insertBefore(inp,c);
+  inp.addEventListener('input',function(){apply(c,inp.value.trim().toLowerCase());});
+  c._mkSearchInput=inp;
+ }
+ function scan(){document.querySelectorAll(SEL).forEach(function(c){enhance(c);if(c._mkSearchInput&&c._mkSearchInput.value)apply(c,c._mkSearchInput.value.trim().toLowerCase());});}
+ var t;function later(){clearTimeout(t);t=setTimeout(scan,250);}
+ document.addEventListener('DOMContentLoaded',later);
+ new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+ later();
+})();
+</script>
 </body>
 </html>

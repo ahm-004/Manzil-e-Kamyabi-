@@ -896,6 +896,36 @@ tbody tr{transition:.25s}tbody tr:hover{background:rgba(245,184,0,.10)!important
 .mk-tax-badge{display:inline-block;font-size:.62rem;background:rgba(245,184,0,.1);color:#FFD98A;border:1px solid rgba(245,184,0,.3);font-weight:700;padding:.12rem .5rem;border-radius:999px}
 @media(max-width:560px){.mk-tax-form{grid-template-columns:1fr;padding:.8rem}}
 </style>
+
+<style id="mk-compact-all-lists">
+/* Compact professional lists everywhere; bottom nav untouched */
+table{font-size:.82rem!important}th,td{padding:.42rem .55rem!important;line-height:1.3!important;vertical-align:middle!important}
+th{font-size:.68rem!important;letter-spacing:.05em!important;white-space:nowrap}
+td{max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.test-item,.paper-row,.ann-row,.q-item,.rtc-card,.np-item,.mk-jump-item,.mk-help-item,.setup-step,.link-row,.lb-row,.rank-row,.live-player-row,.rev-item,.ci-item,.dt-item,.hs-item,.mm-item,.faq-item{padding:.55rem .7rem!important;margin-bottom:.42rem!important;border-radius:12px!important;gap:.55rem!important;line-height:1.35!important}
+.test-item h3,.test-item h4,.paper-row h3,.ann-row h3,.ann-row h4,.q-item h3,.q-item h4,.rtc-card h3,.rtc-card h4{font-size:.92rem!important;line-height:1.3!important;margin:.1rem 0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.test-item p,.paper-row p,.ann-row p,.q-item p,.rtc-card p,.np-item p,.ci-item p,.dt-item p{font-size:.78rem!important;line-height:1.35!important;margin:.15rem 0!important}
+.card{padding:.95rem 1rem!important;margin-bottom:.75rem!important;border-radius:16px!important}
+.card-title{font-size:1rem!important;margin-bottom:.55rem!important}
+.stat-box,.ds-box{padding:.7rem .75rem!important;border-radius:14px!important}
+.paper-card,.subj-card,.sub-card,.uni-card,.test-card,.comp-card,.live-test-card,.book-card,.py-card,.mk-card{padding:.85rem .8rem!important;border-radius:16px!important}
+.paper-card h3,.subj-card h3,.sub-card h3,.uni-card h3,.test-card h3,.comp-card h3,.live-test-card h3,.book-card h3,.mk-card h3{font-size:.95rem!important;line-height:1.3!important;margin:.25rem 0!important}
+.paper-card p,.subj-card p,.sub-card p,.uni-card p,.test-card p,.comp-card p,.live-test-card p,.book-card p,.mk-card p{font-size:.8rem!important;line-height:1.4!important;margin:.2rem 0!important}
+.mcq-card,.mcq-quiz-card,.quiz-q-box{padding:.8rem .85rem!important;margin-bottom:.55rem!important;border-radius:14px!important}
+.mcq-opt,.quiz-opt{padding:.5rem .7rem!important;min-height:42px!important;font-size:.86rem!important}
+.q-card{padding:1rem!important;border-radius:16px!important}
+.opt{min-height:46px!important;padding:.62rem .8rem!important}
+.empty-state,.ra-empty,.np-empty,.mk-notif-empty{padding:1rem .8rem!important}
+.btn-sm{padding:.34rem .65rem!important;font-size:.74rem!important}
+.mk-list-search{width:100%;max-width:420px;display:block;margin:.35rem 0 .55rem;padding:.52rem .8rem;border-radius:999px;border:1.5px solid rgba(245,184,0,.45);background:rgba(8,20,38,.92);color:#fff;font:600 .84rem inherit;outline:none}
+.mk-list-search::placeholder{color:rgba(255,255,255,.55)}
+@media(max-width:640px){
+ .card{padding:.8rem .75rem!important}
+ .test-item,.paper-row,.ann-row,.q-item,.rtc-card,.np-item,.lb-row,.rank-row,.rev-item{padding:.5rem .6rem!important}
+ th,td{padding:.38rem .45rem!important;font-size:.76rem!important}
+ .paper-card,.subj-card,.sub-card,.uni-card,.test-card,.comp-card,.live-test-card,.book-card,.mk-card{padding:.72rem .65rem!important}
+}
+</style>
 </head>
 <body>
 
@@ -5311,6 +5341,28 @@ window.mkDownloadStudentPDF=async function(data){
  window.addEventListener('scroll',function(){if(topBtn)topBtn.classList.toggle('show',window.scrollY>500);},{passive:true});
  // Global error safety: toast instead of silent break
  window.addEventListener('error',function(e){console.error(e.message);});
+})();
+</script>
+
+<script id="mk-compact-list-search">
+(function(){
+ var SEL='table,.ann-list,.test-list,.papers-list,.q-list,.mcq-list,.lb-wrap,.mcq-rank-wrap,[id$="List"],[id$="-list"],[id*="resultsBody"],[id*="visitorsBody"]';
+ function items(c){return c.tagName==='TABLE'?Array.from(c.querySelectorAll('tbody tr')):Array.from(c.children).filter(function(x){return x.nodeType===1&&!x.classList.contains('mk-list-search')&&!x.classList.contains('lb-head')&&!x.classList.contains('rank-row')||x.classList.contains('rank-row')&&!x.classList.contains('header')});}
+ function apply(c,q){items(c).forEach(function(x){x.style.display=(!q||x.textContent.toLowerCase().includes(q))?'':'none';});}
+ function enhance(c){
+  if(c.dataset.mkSearchDone)return;
+  var n=items(c).length; if(n<8)return;
+  c.dataset.mkSearchDone='1';
+  var inp=document.createElement('input');inp.type='search';inp.className='mk-list-search';inp.placeholder='Search name / title…';inp.setAttribute('aria-label','Search this list');
+  c.parentNode.insertBefore(inp,c);
+  inp.addEventListener('input',function(){apply(c,inp.value.trim().toLowerCase());});
+  c._mkSearchInput=inp;
+ }
+ function scan(){document.querySelectorAll(SEL).forEach(function(c){enhance(c);if(c._mkSearchInput&&c._mkSearchInput.value)apply(c,c._mkSearchInput.value.trim().toLowerCase());});}
+ var t;function later(){clearTimeout(t);t=setTimeout(scan,250);}
+ document.addEventListener('DOMContentLoaded',later);
+ new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+ later();
 })();
 </script>
 </body>
