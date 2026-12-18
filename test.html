@@ -1569,14 +1569,6 @@ body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
 @keyframes mkWaveBorder{to{background-position:300% 0}}
 @keyframes mkSpringIn{0%{transform:scale(.96) translateY(12px);opacity:.35}65%{transform:scale(1.008) translateY(-2px);opacity:1}100%{transform:none;opacity:1}}
 @keyframes mkBreathe{0%,100%{box-shadow:0 12px 34px rgba(18,36,92,.12)}50%{box-shadow:0 16px 42px rgba(18,36,92,.20),0 0 0 4px rgba(245,184,0,.10)}}
-.mk3d-ring{position:absolute;top:10px;right:12px;width:42px;height:42px;border:2px dashed rgba(18,36,92,.35);border-radius:50%;animation:mkRingSpin 10s linear infinite;z-index:3;pointer-events:none}
-.mk3d-ring::after{content:"MK";position:absolute;inset:8px;display:grid;place-items:center;background:#12245C;color:#F5B800;border-radius:50%;font-size:10px;font-weight:900;animation:mkRingSpinRev 10s linear infinite}
-.mk3d-ring i{position:absolute;width:9px;height:9px;border-radius:50%}
-.mk3d-ring i:nth-child(1){top:-5px;left:50%;margin-left:-4.5px;background:#F5B301;box-shadow:0 0 8px #F5B301}
-.mk3d-ring i:nth-child(2){right:-5px;top:50%;margin-top:-4.5px;background:#3B82F6;box-shadow:0 0 8px #3B82F6}
-.mk3d-ring i:nth-child(3){bottom:-5px;left:50%;margin-left:-4.5px;background:#14B8A6;box-shadow:0 0 8px #14B8A6}
-.mk3d-ring i:nth-child(4){left:-5px;top:50%;margin-top:-4.5px;background:#22C55E;box-shadow:0 0 8px #22C55E}
-@keyframes mkRingSpin{to{transform:rotate(360deg)}}@keyframes mkRingSpinRev{to{transform:rotate(-360deg)}}
 .q-opt.selected:not(.correct):not(.wrong){border-color:var(--mk-stage)!important;box-shadow:inset 7px 0 0 var(--mk-stage),0 6px 16px rgba(18,36,92,.14)!important}
 .q-opt.selected:not(.correct):not(.wrong)::after{background:var(--mk-stage)!important;color:var(--mk-stage-ink)!important;transition:background-color .45s ease,color .45s ease}
 .q-opt.selected:not(.correct):not(.wrong) .opt-letter{background:var(--mk-stage)!important;border-color:var(--mk-stage)!important;color:var(--mk-stage-ink)!important;transition:background-color .45s ease,color .45s ease}
@@ -1620,8 +1612,7 @@ body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
 .mk-cert-photo-capture{animation:none!important;box-shadow:none!important;margin:0!important}
 .result-btns .btn-wa{background:#fff!important;color:#12245C!important}
 @media(max-width:640px){.result-card{padding:18px 15px 15px!important}.score-circle{width:92px!important;height:92px!important}.rc-breakdown{gap:6px!important}.mk-cert-seal{width:66px;height:66px}.result-btns{grid-template-columns:1fr!important}#downloadResultPdfBtn{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){.q-card,.result-card,.mk-welcome-card,.mk3d-bubbles i,.mk3d-ring,.mk3d-ring::after,.q-progress-fill::after{animation:none!important}}
-@media print{#mkWelcomeOverlay,.result-btns,.review-toggle-btn,.review-section{display:none!important}.result-card{box-shadow:none!important}}
+@media(prefers-reduced-motion:reduce){.q-card,.result-card,.mk-welcome-card,.mk3d-bubbles i,@media print{#mkWelcomeOverlay,.result-btns,.review-toggle-btn,.review-section{display:none!important}.result-card{box-shadow:none!important}}
 
 /* ===== Pro PDF popup + clear zoomable Answer Review (2026-12-19) ===== */
 .mk-pro-badge{display:inline-block;background:#12245C;color:#F5B800;border:1.5px solid #F5B800;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:950;letter-spacing:.06em;vertical-align:2px;margin-left:6px}
@@ -1711,15 +1702,12 @@ body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
 #quizScreen .mk-progress-wrap{margin:2px 2px 14px!important}
 #quizScreen .q-progress-bar{height:11px!important;border-radius:999px}
 #quizScreen .q-card{margin-top:4px;overflow:visible}
-#quizScreen .q-header{padding-right:58px;min-height:44px;align-content:center}
+#quizScreen .q-header{min-height:44px;align-content:center}
 #quizScreen .q-flag-btn{position:relative;z-index:4;margin-left:auto}
-#quizScreen .mk3d-ring{top:12px;right:12px;width:38px;height:38px;z-index:3}
-@media(max-width:760px){
+#quizScreen @media(max-width:760px){
   body:has(#quizScreen.active) #timerMob{display:none!important}
   #quizScreen .quiz-layout{padding-top:12px!important}
-  #quizScreen .q-header{padding-right:54px}
-  #quizScreen .mk3d-ring{width:36px;height:36px;top:11px;right:11px}
-}
+  #quizScreen }
 
 /* ===== Live Ahmed54 bugfix (2026-12-19) ===== */
 /* Global .show/.open{display:block!important} was pinning flex overlays left */
@@ -1771,6 +1759,42 @@ body:has(#quizScreen.active) #hQcount{display:none!important}
 #quizScreen .mob-nav-toggle{background:#fff!important;color:#12245C!important;border:0!important;border-radius:8px!important;padding:7px 14px!important;font-weight:850!important;font-size:15px!important}
 #quizScreen .mk-progress-head{justify-content:flex-start!important}
 #qProgressText{font-size:15px!important;font-weight:850!important}
+
+/* ===== PRO shocked popup: fit fully on phone screen, no scrolling (2026-12-19) ===== */
+#mkProPdfLock{padding:10px!important}
+#mkProPdfLock .mk-pro-box{max-height:calc(100dvh - 20px)!important;overflow:hidden!important;border-radius:22px}
+#mkProPdfLock .mk-pro-hazard{height:10px}
+#mkProPdfLock .mk-pro-body{padding:10px 16px 11px}
+#mkProPdfLock .mk-pro-warnbar{font-size:11px;margin-bottom:5px}
+#mkProPdfLock .mk-pro-seal{width:60px;height:60px;margin:0 auto 5px}
+#mkProPdfLock .mk-pro-seal .core{inset:9px}
+#mkProPdfLock .mk-pro-seal .core .bang{font-size:24px}
+#mkProPdfLock .mk-pro-seal .core .pr{font-size:10.5px}
+#mkProPdfLock .mk-pro-kicker{font-size:9.5px}
+#mkProPdfLock .mk-pro-box h2{font-size:clamp(23px,6vw,30px);margin:4px 0 4px;line-height:1.08}
+#mkProPdfLock .mk-pro-sub{font-size:13.5px;line-height:1.42;margin:0 auto 9px}
+#mkProPdfLock .mk-pro-benefits{padding:9px 12px;margin:0 0 9px;gap:5px;font-size:12.5px;line-height:1.38;border-radius:13px}
+#mkProPdfLock .mk-pro-prices{gap:8px;margin-bottom:9px}
+#mkProPdfLock .mk-pro-price{padding:7px 6px;border-radius:13px}
+#mkProPdfLock .mk-pro-price small{font-size:9.5px}
+#mkProPdfLock .mk-pro-price b{font-size:19px;line-height:1.15}
+#mkProPdfLock .mk-pro-cta{min-height:45px;font-size:15px;border-radius:12px}
+#mkProPdfLock .mk-pro-close{margin-top:7px;min-height:40px;font-size:13.5px;border-radius:11px}
+#mkProPdfLock .mk-pro-note{margin-top:7px;font-size:10.5px;line-height:1.38}
+@media(max-height:640px){
+  #mkProPdfLock .mk-pro-seal{width:46px;height:46px;margin-bottom:3px}
+  #mkProPdfLock .mk-pro-seal .core{inset:7px}
+  #mkProPdfLock .mk-pro-seal .core .bang{font-size:18px}
+  #mkProPdfLock .mk-pro-seal .core .pr{font-size:8.5px}
+  #mkProPdfLock .mk-pro-box h2{font-size:21px}
+  #mkProPdfLock .mk-pro-sub{font-size:12px;margin-bottom:7px}
+  #mkProPdfLock .mk-pro-benefits{font-size:11.5px;padding:7px 10px;margin-bottom:7px}
+  #mkProPdfLock .mk-pro-prices{margin-bottom:7px}
+  #mkProPdfLock .mk-pro-price b{font-size:16px}
+  #mkProPdfLock .mk-pro-cta{min-height:40px;font-size:14px}
+  #mkProPdfLock .mk-pro-close{min-height:36px}
+  #mkProPdfLock .mk-pro-note{display:none}
+}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><span class="mk-hide-mobile">Examination Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="header"><div class="h-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="h-logo" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'h-logo\'>M</div>'"><div class="h-title"><span>Manzil-e-</span>Kamyabi</div></div><div class="h-right"><span class="h-qcount" id="hQcount"></span><div class="h-timer" id="timerMob">30:00</div></div></div><div class="net-status" id="netStatus"> Connection lost — reconnecting...</div><div class="mk-detail-backbar"><span aria-hidden="true">←</span><span class="mk-detail-crumb">Manzil-e-Kamyabi › Tests</span></div><div class="screen active" id="loadingScreen"><div class="loading-screen" role="status" aria-live="polite" aria-label="Loading test"><div class="mk-loading-card"><div class="mk-loader-logo"><img src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"></div><h2>Preparing Your Test</h2><p>Your questions are loading — just a few seconds.</p><div class="mk-skeleton" aria-hidden="true"><div class="mk-skel w45"></div><div class="mk-skel w88"></div><div class="mk-skel w72"></div><div class="mk-skel opt"></div><div class="mk-skel opt"></div></div><div class="mk-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div><div class="screen" id="errorScreen"><div class="error-screen"><div class="e-icon">✕</div><h2>Test Not Found</h2><p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p><a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a></div></div><div class="screen" id="alreadyScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccAlready"><div class="cover-image-wrap" id="wrapAlready"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgAlready"></div></div><div class="cover-icon">✓</div><div class="cover-title">Already Submitted!</div><div class="cover-subtitle">Your response has been recorded.</div><div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="deadlineScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccDeadline"><div class="cover-image-wrap" id="wrapDeadline"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgDeadline"></div></div><div class="cover-icon">◷</div><div class="cover-title">Deadline Has Passed</div><div class="cover-subtitle">This test is no longer accepting submissions.</div><div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
@@ -3060,7 +3084,7 @@ async function shareCertificatePhoto(){
     if(e&&e.name!=='AbortError'){ console.error(e); showToast('Could not share the photo. Please try Save Certificate Photo.'); }
   }finally{ if(btn){btn.disabled=false;btn.textContent='Share Certificate Photo';} }
 }
-// 3D decorations: big bubbles + stage-color MK ring
+// 3D decorations: big bubbles
 (function(){
   function decorate(){
     const quiz=document.getElementById('quizScreen'); if(!quiz||quiz.querySelector('.mk3d-bubbles'))return;
@@ -3069,11 +3093,6 @@ async function shareCertificatePhoto(){
       const i=document.createElement('i'); i.style.left=x[0]+'%'; i.style.width=i.style.height=x[1]+'px';
       i.style.animationDuration=x[2]+'s'; i.style.animationDelay=(-x[3])+'s'; b.appendChild(i);
     }); quiz.prepend(b);
-    const card=quiz.querySelector('.q-card');
-    if(card&&!card.querySelector('.mk3d-ring')){
-      const r=document.createElement('div'); r.className='mk3d-ring'; r.setAttribute('aria-hidden','true');
-      r.innerHTML='<i></i><i></i><i></i><i></i>'; card.appendChild(r);
-    }
     document.body.dataset.mkStage='1';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate); else decorate();
@@ -3267,10 +3286,6 @@ applyDir();setInterval(applyDir,1200);
 // lazy images + dimensions for logo
 function fixImgs(){document.querySelectorAll('img').forEach(function(im){if(!im.hasAttribute('loading'))im.loading='lazy';im.decoding='async';if(!im.getAttribute('alt'))im.alt='Manzil-e-Kamyabi';if(!im.width&&/logo/i.test(im.src||'')){im.width=44;im.height=44;}});}
 fixImgs();
-// PWA manifest (blob) + install prompt hook
-try{var man={name:'Manzil-e-Kamyabi',short_name:'Manzil',start_url:'./index.html',display:'standalone',background_color:'#071633',theme_color:'#071633',icons:[{src:'https://manzil-e-kamyabi.vercel.app/images/logo.png',sizes:'512x512',type:'image/png',purpose:'any'}]};var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l);}catch(e){}
-var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('mkInstallBtn');if(b)b.style.display='block';mkTrack('install_available');});
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='mkInstallBtn';b.textContent='Install App';b.onclick=function(){if(deferred){deferred.prompt();deferred=null;b.style.display='none';mkTrack('install_clicked');}};document.body.appendChild(b);});
 mkTrack('page_view');
 })();
 </script>
