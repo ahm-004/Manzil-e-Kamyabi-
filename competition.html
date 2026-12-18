@@ -1302,6 +1302,53 @@ tbody tr:hover{background:rgba(245,184,0,.12)}
 #nameScreen label{color:#F1F5F9!important}
 .modal,.modal-card,.sw-card{background:linear-gradient(180deg,#16295F,#12245C)!important;
  color:#F1F5F9!important;border:1px solid rgba(245,184,0,.5)!important}
+/* P3-3D shocked Pro popup (same as test result PDF) */
+#mkProPdfLock{display:none;position:fixed;inset:0;z-index:5000;background:rgba(7,17,45,.78);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:16px}
+#mkProPdfLock.open{display:flex}
+/* P3-3D Royal Warning SHOCK: blackout -> red flash + shake -> slam (no animal, professional warning) */
+#mkProPdfLock.blackout{background:#000;backdrop-filter:none}
+#mkProPdfLock.blackout .mk-pro-box{opacity:0}
+#mkProPdfLock.shocking{background:rgba(20,2,8,.82);animation:mkStageShake .55s ease both}
+.mk-pro-flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(90% 75% at 50% 45%,rgba(255,70,50,.12) 30%,rgba(217,45,32,.88) 100%)}
+#mkProPdfLock.shocking .mk-pro-flash{animation:mkRedFlash .65s ease-out both}
+@keyframes mkRedFlash{0%{opacity:0}12%{opacity:.9}30%{opacity:.18}48%{opacity:.62}100%{opacity:0}}
+@keyframes mkStageShake{0%,100%{transform:scale(1.04)}15%{transform:scale(1.04) translate(-8px,4px) rotate(-.7deg)}30%{transform:scale(1.04) translate(7px,-5px) rotate(.6deg)}45%{transform:scale(1.04) translate(-6px,-3px) rotate(-.4deg)}60%{transform:scale(1.04) translate(5px,4px) rotate(.3deg)}78%{transform:scale(1.04) translate(-3px,1px)}}
+.mk-pro-box{width:min(520px,100%);max-height:92dvh;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#1C3576,#12245C 55%,#0B173D);color:#fff;border:2px solid rgba(255,90,70,.8);border-radius:26px;padding:0;text-align:center;box-shadow:0 35px 90px rgba(0,0,0,.6),0 0 0 3px rgba(245,184,0,.35),0 0 46px rgba(217,45,32,.55);position:relative}
+#mkProPdfLock.shocking .mk-pro-box{animation:mkShockIn .62s cubic-bezier(.16,1.2,.3,1) both}
+@keyframes mkShockIn{0%{opacity:0;transform:scale(2.35) rotate(-5deg)}38%{opacity:1;transform:scale(.93) rotate(1.3deg)}52%{transform:scale(1.045) rotate(-1deg)}66%{transform:scale(.985) rotate(.6deg)}80%{transform:translateX(-5px)}90%{transform:translateX(4px)}100%{transform:none}}
+.mk-pro-hazard{height:14px;flex:none;background:repeating-linear-gradient(45deg,#F5B800 0 16px,#0B173D 16px 32px);background-size:45px 100%;animation:mkHazardMove .45s linear infinite}
+@keyframes mkHazardMove{to{background-position:45px 0}}
+.mk-pro-body{padding:16px 24px 20px;position:relative}
+.mk-pro-warnbar{font-size:13px;font-weight:900;letter-spacing:.34em;padding-left:.34em;color:#FF7A6B;text-shadow:0 0 16px rgba(255,60,40,.9);animation:mkWarnBlink .55s steps(1) infinite;margin-bottom:10px}
+@keyframes mkWarnBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.mk-pro-seal{position:relative;width:84px;height:84px;margin:0 auto 8px}
+.mk-pro-seal .wave{position:absolute;inset:0;border-radius:50%;pointer-events:none;border:3px solid rgba(255,90,70,.85);animation:mkWaveOut 1.4s ease-out infinite}
+.mk-pro-seal .wave.w2{animation-delay:.7s;border-color:rgba(245,184,0,.8)}
+@keyframes mkWaveOut{0%{transform:scale(.72);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+.mk-pro-seal .ringspin{position:absolute;inset:0;border-radius:50%;border:3px dashed #F5B800;animation:mkSpinSlow 14s linear infinite}
+@keyframes mkSpinSlow{to{transform:rotate(360deg)}}
+.mk-pro-seal .core{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F5B800 60%,#D9930D);color:#0B173D;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 -6px 14px rgba(120,72,0,.35),0 10px 24px rgba(0,0,0,.35);animation:mkPulseGold 2s ease-out infinite}
+@keyframes mkPulseGold{0%{box-shadow:0 0 0 0 rgba(245,184,29,.5)}70%{box-shadow:0 0 0 18px rgba(245,184,29,0)}100%{box-shadow:0 0 0 0 rgba(245,184,29,0)}}
+.mk-pro-seal .core .bang{font-size:34px;font-weight:900;line-height:1;color:#B42318}
+.mk-pro-seal .core .pr{font-weight:900;letter-spacing:.22em;font-size:14px;padding-left:.22em}
+.mk-pro-kicker{letter-spacing:.2em;font-size:11px;font-weight:950;color:#F5C542;text-transform:uppercase}
+.mk-pro-box h2{font-family:Georgia,serif;font-size:clamp(26px,6.5vw,36px);line-height:1.12;margin:8px 0 6px;color:#fff}
+.mk-pro-box h2 .gold{color:#F5B800}
+.mk-pro-sub{color:#DCE6FF;font-size:15.5px;line-height:1.65;margin:0 auto 14px;max-width:430px}
+.mk-pro-sub b{color:#F5C542}
+.mk-pro-benefits{text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(245,184,0,.45);border-radius:15px;padding:13px 16px;margin:0 0 14px;display:grid;gap:8px;font-size:14.5px;color:#F1F5FF}
+.mk-pro-benefits span b{color:#F5C542}
+.mk-pro-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mk-pro-price{background:#fff;color:#12245C;border-radius:15px;padding:12px 8px;border:2px solid #F5B800}
+.mk-pro-price small{display:block;font-weight:850;color:#64748B;letter-spacing:.05em;text-transform:uppercase;font-size:11px}
+.mk-pro-price b{font-size:24px}
+.mk-pro-price.hot{background:#F5B800;color:#111827}
+.mk-pro-price.hot small{color:#3F3000}
+.mk-pro-cta{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#128C4B;color:#fff!important;font-weight:950;font-size:17px;text-decoration:none;box-shadow:0 14px 30px rgba(18,140,75,.35);animation:mkPulseGold 2s ease-out infinite}
+.mk-pro-close{margin-top:10px;width:100%;min-height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:850;font-size:15px;cursor:pointer}
+.mk-pro-note{margin-top:11px;font-size:12.5px;color:#B9C8EE;line-height:1.55}
+@media(max-width:640px){.mk-pro-body{padding:14px 16px 16px}}
+@media(prefers-reduced-motion:reduce){#mkProPdfLock,#mkProPdfLock .mk-pro-box,#mkProPdfLock .mk-pro-flash,.mk-pro-hazard,.mk-pro-warnbar,.mk-pro-seal .wave,.mk-pro-seal .ringspin,.mk-pro-seal .core,.mk-pro-cta{animation:none!important}#mkProPdfLock.blackout{background:rgba(7,17,45,.78)}#mkProPdfLock.blackout .mk-pro-box{opacity:1}}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><span class="mk-hide-mobile">Competition Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="bg-grid"></div><div class="bg-glow-1"></div><div class="bg-glow-2"></div><div class="bg-glow-3"></div><div class="bg-glow-4"></div><div class="top-header"><div class="th-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="th-logo" onerror="this.outerHTML='<div class=&quot;th-logo&quot; style=&quot;background:linear-gradient(135deg,#F5B800,#F5B800);display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:900;color:#12245C;&quot;>M</div>'"><div class="th-title">Manzil-e-<span>Kamyabi</span></div></div><div class="th-qcount" id="thQcount"></div></div><div class="mk-detail-backbar"><span aria-hidden="true">←</span><span class="mk-detail-crumb">Manzil-e-Kamyabi › Competitions</span></div><div class="wrap"><div id="loadingScreen"><div class="spinner"></div><p style="color:var(--muted);font-size:0.875rem;">Loading competition…</p></div><div id="errorScreen" class="card hidden"><div class="err-icon">•</div><h2 id="errTitle">Competition Not Found</h2><p class="sub" id="errMsg">This link is invalid or the competition has been removed.</p></div><div id="nameScreen" class="card hidden"><div class="cover-img hidden"></div><div class="badge-pill"> Live Competition</div><h1 id="compTitleName"></h1><p class="sub" id="compDescName"></p><input id="inName" placeholder="Enter your full name" maxlength="60" autocomplete="name" aria-label="Your full name"><input id="inPhone" placeholder="Phone number (optional)" maxlength="20" autocomplete="tel" inputmode="tel" aria-label="Phone number (optional)"><button class="btn btn-gold" onclick="joinCompetition()">Join Competition →</button></div><div id="waitingScreen" class="card hidden"><div class="cover-img hidden"></div><div class="badge-pill"> Live Competition</div><h2 id="compTitleWait"></h2><p class="sub">Sit tight — the first question will appear automatically for everyone at the same moment.</p><div class="wr-ring" id="wrRing"><div class="wr-count" id="wrCountdown">--:--</div></div><div class="wr-players">✓ You're in — get ready!</div></div><div id="questionScreen" class="q-wrap hidden"><div class="q-card" id="qCard"><div id="qRoundBadge"></div><div class="q-top"><div class="q-num" id="qNumLabel">Question 1 of 30</div><div class="timer-ring"><svg width="60" height="60"><circle class="bg" cx="30" cy="30" r="25"></circle><circle class="fg" id="ringFg" cx="30" cy="30" r="25"></circle></svg><div class="timer-num" id="ringNum">10</div></div></div><div class="q-text" id="qText"></div><div class="opts" id="qOpts"></div><div class="answered-tag hidden" id="answeredTag">Answer locked in</div><div class="progress-dots" id="progressDots"></div></div><div class="live-scoreboard hidden" id="liveScoreboard"></div></div><div id="gapScreen" class="card hidden"><div class="gap-icon">⏭</div><h2 id="gapTitle">Next Question Coming Up</h2><div class="gap-count" id="gapCountdown">5</div><p class="sub" id="gapProgress"></p></div><div id="lateScreen" class="card hidden"><div class="cover-img hidden"></div><div class="rs-trophy">◷</div><div class="badge-pill">Competition Ended</div><h2 id="compTitleLate"></h2><p class="sub" id="lateMsg" style="margin-top:.5rem;"></p><button id="lateRound2Btn" class="btn btn-gold hidden" style="margin-top:1.3rem;">Join Round 2 — Tiebreaker</button></div><div id="resultScreen" class="card hidden"><div class="cover-img hidden"></div><div class="rs-trophy"></div><div class="badge-pill">Competition Finished</div><h2 id="compTitleResult"></h2><div class="rs-score" id="rsScore">0/30</div><div class="rs-sub" id="rsRank">Calculating your result…</div><div id="r2WinnerBlock" class="hidden"><div class="r2-winner-name" id="r2WinnerName"></div><div class="r2-winner-circle"><div class="r2wc-num" id="r2WinnerNum">0</div><div class="r2wc-den" id="r2WinnerDen">/0</div></div></div><div class="lb-heading">Top Scorers</div><div id="rsLeaderboard" style="text-align:left;"></div><div id="tieBanner" class="hidden" style="margin-top:1.3rem;padding:1.1rem;border-radius:12px;background:linear-gradient(135deg,rgba(245,184,0,.14),rgba(245,184,0,.04));border:1.5px solid rgba(245,184,0,.35);text-align:left;"><div style="font-weight:800;color:var(--gold);font-size:0.875rem;margin-bottom:.4rem;" id="tieBannerTitle"> Tiebreaker Round</div><p style="font-size:0.78rem;color:#475467;line-height:1.55;margin:0 0 .9rem;" id="tieBannerMsg"></p><button id="joinRound2Btn" class="btn btn-gold" style="width:100%;">Join Round 2 — Tiebreaker</button></div></div><div id="round2WaitScreen" class="card hidden"><div class="cover-img hidden"></div><div class="badge-pill" id="r2WaitBadge"> Round 2 — Tiebreaker</div><h2 id="compTitleR2Wait"></h2><p class="sub" id="r2WaitMsg">Sit tight — Round 2 will begin shortly.</p><div class="wr-ring" id="r2WaitRing"><div class="wr-count" id="r2WaitCountdown">--:--</div></div></div></div>
 
 <script>
@@ -2131,17 +2178,12 @@ mkTrack('page_view');
   function isPremium(){try{var v=(localStorage.getItem('mk_premium')||'').toLowerCase();var until=parseInt(localStorage.getItem('mk_premium_until')||'0',10);return v==='1'||v==='true'||v==='active'||until>Date.now();}catch(e){return false;}}
   window.mkIsPremium=isPremium;
   function paint(){var p=isPremium();document.body.classList.toggle('mk-premium',p);var b=document.getElementById('mkPrintBtn');if(b){b.textContent=p?'Print / PDF':'🔒 Print / PDF — Premium';b.classList.toggle('mk-locked',!p);b.setAttribute('aria-label',p?'Print or save PDF':'Print is a Premium feature');}}
-  function lock(){var m=document.getElementById('mkPrintLock');if(m)m.style.display='flex';if(window.mkTrack)mkTrack('premium_print_locked');}
+  function lock(){if(window.mkShowProShockPopup)window.mkShowProShockPopup();else if(typeof showProPdfPopup==='function')showProPdfPopup();if(window.mkTrack)mkTrack('premium_print_locked');}
   function tryPrint(){paint();if(!isPremium()){lock();return;}window.print();}
   window.mkTryPrint=tryPrint;
   function init(){
     if(document.getElementById('mkPrintBtn')){paint();return;}
     var b=document.createElement('button');b.id='mkPrintBtn';b.type='button';b.onclick=tryPrint;document.body.appendChild(b);
-    var m=document.createElement('div');m.id='mkPrintLock';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-    m.innerHTML='<div class="box"><h3>🔒 Premium Feature</h3><p>Print aur PDF sirf <b>Premium members</b> ke liye hai.<br>Premium lein, phir MCQs aur notes print / PDF save karein.</p><a href="https://wa.me/923043207186?text=I+want+Premium+Membership" target="_blank" rel="noopener noreferrer">WhatsApp par Premium Lein</a><br><button type="button" id="mkPrintLockClose">Band Karein</button></div>';
-    document.body.appendChild(m);
-    document.getElementById('mkPrintLockClose').onclick=function(){m.style.display='none';};
-    m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
     paint();
   }
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='p'&&!isPremium()){e.preventDefault();e.stopPropagation();lock();}},true);
@@ -2227,6 +2269,53 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){clean();});
  else clean();
  try{new MutationObserver(function(){clean();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
+
+<script>
+/* ===== P3-3D Royal Warning shocked Pro popup — same everywhere PDF/Print is premium ===== */
+(function(){
+  function build(){
+    var m=document.getElementById('mkProPdfLock'); if(m) return m;
+    m=document.createElement('div'); m.id='mkProPdfLock'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Pro feature');
+    m.innerHTML='<div class="mk-pro-flash" aria-hidden="true"></div><div class="mk-pro-box">'
+      +'<div class="mk-pro-hazard" aria-hidden="true"></div><div class="mk-pro-body">'
+      +'<div class="mk-pro-warnbar" aria-hidden="true">⚠ WARNING ⚠</div>'
+      +'<div class="mk-pro-seal" aria-hidden="true"><span class="wave"></span><span class="wave w2"></span><div class="ringspin"></div><div class="core"><span class="bang">!</span><span class="pr">PRO</span></div></div>'
+      +'<div class="mk-pro-kicker">Manzil-e-Kamyabi · Pro</div>'
+      +'<h2>This is a <span class="gold">PRO Feature</span>!</h2>'
+      +'<p class="mk-pro-sub"><b>Print / PDF</b> is available only to <b>Pro / Premium Members</b>. Get Premium to print or save MCQs, notes and results as PDF.</p>'
+      +'<div class="mk-pro-benefits"><span>👑 <b>Print / PDF</b> — MCQs and notes without interruption</span><span>📄 <b>Result PDF</b> — download and share</span><span>🏆 <b>Premium tests</b> and exclusive member benefits</span></div>'
+      +'<div class="mk-pro-prices"><div class="mk-pro-price"><small>Monthly</small><b>Rs. 299</b></div><div class="mk-pro-price hot"><small>Full Season</small><b>Rs. 999</b></div></div>'
+      +'<a class="mk-pro-cta" href="https://wa.me/923043207186?text='+encodeURIComponent('Assalam-o-Alaikum! I would like Manzil-e-Kamyabi Pro / Premium Membership so I can use Print / PDF.')+'" target="_blank" rel="noopener noreferrer">💬 Get Pro on WhatsApp</a>'
+      +'<button type="button" class="mk-pro-close">Not Now — Close</button>'
+      +'<div class="mk-pro-note">Once you get Pro, this same Print / PDF button will work directly.</div>'
+      +'</div><div class="mk-pro-hazard" aria-hidden="true"></div></div>';
+    m.addEventListener('click',function(e){ if(e.target===m) close(); });
+    m.querySelector('.mk-pro-close').addEventListener('click',close);
+    document.body.appendChild(m); return m;
+  }
+  function close(){
+    var m=document.getElementById('mkProPdfLock');
+    clearTimeout(window._mkProShockTimer); clearTimeout(window._mkProShockTimer2);
+    if(m) m.classList.remove('open','blackout','shocking');
+  }
+  function show(){
+    var m=build();
+    clearTimeout(window._mkProShockTimer); clearTimeout(window._mkProShockTimer2);
+    m.classList.remove('open','blackout','shocking'); void m.offsetWidth; m.classList.add('open');
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!calm){
+      m.classList.add('blackout');
+      window._mkProShockTimer=setTimeout(function(){
+        m.classList.remove('blackout'); m.classList.add('shocking');
+        if(navigator.vibrate){try{navigator.vibrate([90,40,150]);}catch(e){}}
+        window._mkProShockTimer2=setTimeout(function(){m.classList.remove('shocking');},720);
+      },430);
+    }
+  }
+  window.mkShowProShockPopup=show; window.mkCloseProShockPopup=close;
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body></html>
