@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Manzil-e-Kamyabi online test — attempt MCQs and see your result instantly."><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#12245C"><meta property="og:type" content="website"><meta property="og:site_name" content="Manzil-e-Kamyabi"><meta property="og:title" content="Manzil-e-Kamyabi"><meta property="og:description" content="Manzil-e-Kamyabi online test — attempt MCQs and see your result instantly."><meta property="og:image" content="https://manzil-e-kamyabi.vercel.app/images/logo.png"><link rel="icon" type="image/png" href="images/logo.png"><meta property="og:url" content="https://manzil-e-kamyabi.vercel.app/test.html"><link rel="apple-touch-icon" href="https://manzil-e-kamyabi.vercel.app/images/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Manzil-e-Kamyabi"><meta name="twitter:image" content="https://manzil-e-kamyabi.vercel.app/images/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com"><title>Manzil-e-Kamyabi — Online Test</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Manzil-e-Kamyabi online test — attempt MCQs and see your result instantly."><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#12245C"><meta property="og:type" content="website"><meta property="og:site_name" content="Manzil-e-Kamyabi"><meta property="og:title" content="Manzil-e-Kamyabi"><meta property="og:description" content="Manzil-e-Kamyabi online test — attempt MCQs and see your result instantly."><meta property="og:image" content="https://manzil-e-kamyabi.vercel.app/images/logo.png"><link rel="icon" type="image/png" href="images/logo.png"><meta property="og:url" content="https://manzil-e-kamyabi.vercel.app/test.html"><link rel="apple-touch-icon" href="https://manzil-e-kamyabi.vercel.app/images/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Manzil-e-Kamyabi"><meta name="twitter:image" content="https://manzil-e-kamyabi.vercel.app/images/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com"><title>Manzil-e-Kamyabi — Online Test</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 
@@ -1612,7 +1612,8 @@ body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
 .mk-cert-photo-capture{animation:none!important;box-shadow:none!important;margin:0!important}
 .result-btns .btn-wa{background:#fff!important;color:#12245C!important}
 @media(max-width:640px){.result-card{padding:18px 15px 15px!important}.score-circle{width:92px!important;height:92px!important}.rc-breakdown{gap:6px!important}.mk-cert-seal{width:66px;height:66px}.result-btns{grid-template-columns:1fr!important}#downloadResultPdfBtn{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){.q-card,.result-card,.mk-welcome-card,.mk3d-bubbles i,@media print{#mkWelcomeOverlay,.result-btns,.review-toggle-btn,.review-section{display:none!important}.result-card{box-shadow:none!important}}
+@media(prefers-reduced-motion:reduce){.q-card,.result-card,.mk-welcome-card,.mk3d-bubbles i{animation:none!important}}
+@media print{#mkWelcomeOverlay,.result-btns,.review-toggle-btn,.review-section{display:none!important}.result-card{box-shadow:none!important}}
 
 /* ===== Pro PDF popup + clear zoomable Answer Review (2026-12-19) ===== */
 .mk-pro-badge{display:inline-block;background:#12245C;color:#F5B800;border:1.5px solid #F5B800;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:950;letter-spacing:.06em;vertical-align:2px;margin-left:6px}
@@ -1704,10 +1705,7 @@ body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
 #quizScreen .q-card{margin-top:4px;overflow:visible}
 #quizScreen .q-header{min-height:44px;align-content:center}
 #quizScreen .q-flag-btn{position:relative;z-index:4;margin-left:auto}
-#quizScreen @media(max-width:760px){
-  body:has(#quizScreen.active) #timerMob{display:none!important}
-  #quizScreen .quiz-layout{padding-top:12px!important}
-  #quizScreen }
+@media(max-width:760px){#quizScreen .quiz-layout{padding-top:12px!important}}
 
 /* ===== Live Ahmed54 bugfix (2026-12-19) ===== */
 /* Global .show/.open{display:block!important} was pinning flex overlays left */
@@ -1795,6 +1793,108 @@ body:has(#quizScreen.active) #hQcount{display:none!important}
   #mkProPdfLock .mk-pro-close{min-height:36px}
   #mkProPdfLock .mk-pro-note{display:none}
 }
+
+/* ===== Question page attached header block (2026-12-19): no gap, no overlap, no clipped bars ===== */
+/* Exact sticky stack while test is live: utility 38 + brand header 56 = Done bar sticks at 94 */
+body:has(#quizScreen.active) .mk-utility-bar{height:38px!important;min-height:38px!important;top:0!important;z-index:1100!important}
+body:has(#quizScreen.active) .mk-utility-inner{height:38px!important;min-height:38px!important;align-items:center!important}
+body:has(#quizScreen.active) .header{height:56px!important;min-height:56px!important;top:38px!important;z-index:1090!important;margin:0!important}
+body:has(#quizScreen.active) #timerMob{display:block!important;background:#F5B800!important;color:#111827!important;font-weight:850!important;border-radius:8px;padding:7px 12px;white-space:nowrap}
+body:has(#quizScreen.active) #hQcount{display:none!important}
+#quizScreen.active{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:0!important;position:relative!important;overflow-x:clip!important;overflow-y:visible!important;background:linear-gradient(180deg,#F4F7FF,#EEF3FF 320px,#F8FAFC)!important}
+/* Bubbles: decoration behind everything, never create height or cover bars/card */
+#quizScreen .mk3d-bubbles{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;margin:0!important;padding:0!important}
+#quizScreen .mob-bar{order:1!important;position:sticky!important;top:94px!important;z-index:1080!important;width:100%!important;flex:none!important;margin:0!important;padding:8px 12px!important;background:linear-gradient(150deg,#16295F,#12245C)!important;border-bottom:3px solid #F5B800!important;box-shadow:0 6px 16px rgba(18,36,92,.20)!important;justify-content:flex-start!important;align-items:center!important}
+#quizScreen .mob-timer,#quizScreen .mob-q-info{display:none!important}
+#quizScreen .mob-nav-toggle{background:#fff!important;color:#12245C!important;border:0!important;border-radius:8px!important;padding:7px 14px!important;font-weight:850!important;font-size:15px!important;white-space:nowrap}
+#quizScreen .quiz-layout{order:2!important;position:relative!important;z-index:1!important;margin:0 auto!important;padding-top:0!important}
+/* Progress sits directly under the navy Done bar, fully visible, then the card */
+#quizScreen .mk-progress-wrap{margin:0 0 12px!important;padding:10px 2px 0!important;position:relative!important;z-index:1!important}
+#quizScreen .mk-progress-head{justify-content:flex-start!important;margin:0 0 6px!important;line-height:1.2!important}
+#quizScreen .q-progress-bar{height:11px!important;border-radius:999px!important;overflow:hidden!important;background:#E2E8F0!important}
+#quizScreen .q-card{position:relative!important;z-index:1!important;margin-top:0!important;background:#fff!important;overflow:visible!important}
+#quizScreen .q-card::before{inset:0!important;border-radius:inherit!important;z-index:2!important;pointer-events:none!important}
+#quizScreen .q-header{position:relative!important;z-index:3!important}
+#quizScreen .mob-nav-grid{z-index:1200!important}
+@media(max-width:1020px){#quizScreen .mob-bar{display:flex!important}}
+@media(max-width:860px){
+  #quizScreen .quiz-layout{width:100%!important;padding:0 10px 14px!important}
+  #quizScreen .mk-progress-wrap{margin:0 -10px 12px!important;padding:10px 12px 10px!important;background:rgba(255,255,255,.72)!important;border-bottom:1px solid #DFE5F0!important}
+  #quizScreen .q-card{margin-top:2px!important}
+}
+@media(prefers-reduced-motion:reduce){#quizScreen .q-card,#quizScreen .q-card::before,#quizScreen .mk3d-bubbles i,#quizScreen .q-progress-fill::after{animation:none!important}}
+
+/* ===== S1 Gateway Arch Rise — Start Test page only (Ahmed final, as dummy) =====
+   Scoped to #nameScreen: question/result/header design untouched. */
+body:has(#nameScreen.active){background:#F6F8FD!important}
+#nameScreen .name-screen{padding:12px 14px 18px!important}
+#nameScreen .name-box{width:min(430px,100%)!important;margin-inline:auto!important;background:#fff!important;
+ border:1px solid #DBE3F2!important;border-top:1px solid #DBE3F2!important;border-radius:22px!important;
+ padding:22px 18px 18px!important;position:relative!important;overflow:hidden!important;
+ box-shadow:0 10px 28px rgba(18,36,92,.08)!important;text-align:center}
+#nameScreen .name-box::before{content:"";position:absolute;left:50%;top:8px;right:auto;inset:auto;
+ transform:translateX(-50%);width:270px;max-width:82%;height:120px;border:3px solid #F5B301;border-bottom:0;
+ border-radius:150px 150px 0 0;opacity:.85;pointer-events:none}
+#nameScreen .name-box::after{content:"";position:absolute;left:50%;top:1px;width:11px;height:11px;
+ background:#F5B301;transform:translateX(-50%) rotate(45deg);box-shadow:none;pointer-events:none}
+#nameScreen #wrapName{position:relative;z-index:1}
+#nameScreen .name-box h1{font:900 25px/1.22 Archivo,Inter,sans-serif!important;color:#16295F!important;
+ text-align:center;position:relative;padding-top:16px;margin:0!important;overflow-wrap:anywhere}
+#nameScreen .test-name{text-align:center;color:#5B6B8C!important;font-size:14.5px;line-height:1.5;
+ margin:9px 6px 16px;position:relative;overflow-wrap:anywhere}
+#nameScreen .waiting-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+ margin:0!important;position:relative}
+#nameScreen .waiting-stat{background:#F7F9FE!important;border:1px solid #DBE3F2!important;
+ border-top:4px solid #2563EB!important;border-left:1px solid #DBE3F2!important;border-radius:14px!important;
+ text-align:center;padding:12px 4px 10px!important;box-shadow:none!important;min-width:0}
+#nameScreen .waiting-stat:nth-child(2){border-top-color:#16A34A!important}
+#nameScreen .waiting-stat:nth-child(3){border-top-color:#F5B301!important}
+#nameScreen .waiting-stat b{display:block;font:900 24px Archivo,Inter,sans-serif!important;color:#16295F!important;line-height:1.15}
+#nameScreen .waiting-stat span{display:block;font:700 10.5px Inter,sans-serif;letter-spacing:.09em;
+ color:#5B6B8C!important;text-transform:uppercase;margin-top:2px}
+#nameScreen .test-meta{margin-top:10px;position:relative}
+#nameScreen .instructions,#nameScreen .resume-banner{margin-top:14px!important;background:#F7F9FE!important;
+ border:1px solid #DBE3F2!important;border-left:1px solid #DBE3F2!important;border-radius:14px!important;
+ padding:14px 15px!important;font-size:14px;line-height:1.65;color:#3C4C72!important;text-align:left;position:relative}
+#nameScreen .instructions b{color:#16295F}
+#nameScreen .name-box .fi{margin:15px 0 0!important;position:relative;text-align:left}
+#nameScreen .name-box .fi label{display:block;font-weight:800!important;font-size:14px!important;
+ color:#16295F!important;margin-bottom:7px}
+#nameScreen .name-box .fi input{width:100%;min-height:50px!important;border:1.5px solid #C3CFE6!important;
+ border-radius:12px!important;padding:0 14px!important;font-size:15px!important;color:#17264D!important;
+ background:#fff!important;outline:none;transition:border-color .18s,box-shadow .18s}
+#nameScreen .name-box .fi input:focus{border-color:#16295F!important;box-shadow:0 0 0 4px rgba(245,179,1,.28)!important}
+#nameScreen #startTestBtn{width:100%;margin-top:18px!important;border:0!important;border-radius:14px!important;
+ min-height:56px!important;position:relative;overflow:hidden;
+ background:linear-gradient(180deg,#FFCF3D,#F5B301)!important;color:#0C1A45!important;
+ font:900 17px Archivo,Inter,sans-serif!important;box-shadow:0 10px 22px rgba(245,179,1,.4)!important;transition:transform .18s}
+#nameScreen #startTestBtn:hover{background:linear-gradient(180deg,#FFCF3D,#F5B301)!important;color:#0C1A45!important}
+#nameScreen #startTestBtn:active{transform:scale(.98)}
+#nameScreen #startTestBtn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);pointer-events:none}
+#nameScreen.active #startTestBtn::after{animation:mkS1Shine 2.6s ease 1.2s infinite}
+@keyframes mkS1Shine{0%{left:-80px}45%,100%{left:110%}}
+/* S1 entrance: arch draws, then soft-spring rise (dummy delays) */
+#nameScreen.active .name-box::before{animation:mkS1Arch 1s ease .15s both}
+@keyframes mkS1Arch{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+#nameScreen.active .name-box>*{animation:mkS1Rise .65s cubic-bezier(.2,1.35,.35,1) both}
+#nameScreen.active .name-box>h1{animation-delay:.09s}
+#nameScreen.active .name-box>.test-name{animation-delay:.18s}
+#nameScreen.active .name-box>.waiting-stats{animation-delay:.27s}
+#nameScreen.active .name-box>.test-meta{animation-delay:.31s}
+#nameScreen.active .name-box>.resume-banner{animation-delay:.34s}
+#nameScreen.active .name-box>.instructions{animation-delay:.36s}
+#nameScreen.active .name-box>.fi:has(#studentName){animation-delay:.45s}
+#nameScreen.active .name-box>.fi:has(#studentPhone){animation-delay:.54s}
+#nameScreen.active .name-box>#startTestBtn{animation-delay:.63s}
+@keyframes mkS1Rise{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ #nameScreen.active .name-box>*,#nameScreen.active .name-box::before,
+ #nameScreen.active #startTestBtn::after{animation:none!important}
+}
+/* Print/PDF Premium box removed (Ahmed): no visible button anywhere on test page.
+   Ctrl+P shocked PRO popup + mkTryPrint logic stay exactly as before. */
+#mkPrintBtn{display:none!important}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><span class="mk-hide-mobile">Examination Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="header"><div class="h-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="h-logo" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'h-logo\'>M</div>'"><div class="h-title"><span>Manzil-e-</span>Kamyabi</div></div><div class="h-right"><span class="h-qcount" id="hQcount"></span><div class="h-timer" id="timerMob">30:00</div></div></div><div class="net-status" id="netStatus"> Connection lost — reconnecting...</div><div class="mk-detail-backbar"><span aria-hidden="true">←</span><span class="mk-detail-crumb">Manzil-e-Kamyabi › Tests</span></div><div class="screen active" id="loadingScreen"><div class="loading-screen" role="status" aria-live="polite" aria-label="Loading test"><div class="mk-loading-card"><div class="mk-loader-logo"><img src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"></div><h2>Preparing Your Test</h2><p>Your questions are loading — just a few seconds.</p><div class="mk-skeleton" aria-hidden="true"><div class="mk-skel w45"></div><div class="mk-skel w88"></div><div class="mk-skel w72"></div><div class="mk-skel opt"></div><div class="mk-skel opt"></div></div><div class="mk-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div><div class="screen" id="errorScreen"><div class="error-screen"><div class="e-icon">✕</div><h2>Test Not Found</h2><p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p><a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a></div></div><div class="screen" id="alreadyScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccAlready"><div class="cover-image-wrap" id="wrapAlready"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgAlready"></div></div><div class="cover-icon">✓</div><div class="cover-title">Already Submitted!</div><div class="cover-subtitle">Your response has been recorded.</div><div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="deadlineScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccDeadline"><div class="cover-image-wrap" id="wrapDeadline"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgDeadline"></div></div><div class="cover-icon">◷</div><div class="cover-title">Deadline Has Passed</div><div class="cover-subtitle">This test is no longer accepting submissions.</div><div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
@@ -3299,11 +3399,7 @@ mkTrack('page_view');
   function lock(){if(typeof showProPdfPopup==='function')showProPdfPopup('print');if(window.mkTrack)mkTrack('premium_print_locked');}
   function tryPrint(){paint();if(!isPremium()){lock();return;}window.print();}
   window.mkTryPrint=tryPrint;
-  function init(){
-    if(document.getElementById('mkPrintBtn')){paint();return;}
-    var b=document.createElement('button');b.id='mkPrintBtn';b.type='button';b.onclick=tryPrint;document.body.appendChild(b);
-    paint();
-  }
+  function init(){paint();} /* Print/PDF Premium box removed; Ctrl+P popup kept */
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='p'&&!isPremium()){e.preventDefault();e.stopPropagation();lock();}},true);
   window.addEventListener('beforeprint',paint);
   window.addEventListener('storage',paint);
@@ -3387,6 +3483,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){clean();});
  else clean();
  try{new MutationObserver(function(){clean();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
+<script>
+/* S1 Gateway Arch Rise: stats count-up on Start page only */
+(function(){
+  var screen=document.getElementById('nameScreen');if(!screen)return;
+  var done=false;
+  function count(el){
+    var raw=(el.textContent||'').trim(),m=raw.match(/^(\d+)(\D*)$/);if(!m)return;
+    var target=+m[1],suffix=m[2]||'',t0=null;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/900,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+suffix;
+      if(p<1)requestAnimationFrame(step);else el.textContent=raw;}
+    requestAnimationFrame(step);
+  }
+  function run(){
+    if(done||!screen.classList.contains('active'))return;done=true;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    ['waitQuestions','waitTime','waitPass'].forEach(function(id){
+      var el=document.getElementById(id);if(el)count(el);});
+  }
+  new MutationObserver(run).observe(screen,{attributes:true,attributeFilter:['class']});
+  run();
 })();
 </script>
 </body></html>
