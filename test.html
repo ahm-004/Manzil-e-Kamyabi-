@@ -1720,6 +1720,57 @@ body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
   #quizScreen .q-header{padding-right:54px}
   #quizScreen .mk3d-ring{width:36px;height:36px;top:11px;right:11px}
 }
+
+/* ===== Live Ahmed54 bugfix (2026-12-19) ===== */
+/* Global .show/.open{display:block!important} was pinning flex overlays left */
+#mkWelcomeOverlay.show,#mkProPdfLock.open{display:flex!important;align-items:center!important;justify-content:center!important}
+.mk-welcome-card{margin:auto!important;width:min(430px,calc(100vw - 36px))!important;max-height:calc(100dvh - 36px);overflow-y:auto}
+#mkProPdfLock .mk-pro-box{margin:auto!important;width:min(520px,calc(100vw - 32px))!important;max-height:calc(100dvh - 32px)!important}
+/* Certificate stat contrast on navy */
+.result-card .rcb{background:rgba(255,255,255,.13)!important}
+.result-card .rcb-num{color:#fff!important;font-weight:900!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.result-card .rcb:nth-child(1) .rcb-num{color:#6EE7A8!important}
+.result-card .rcb:nth-child(2) .rcb-num{color:#FCA5A5!important}
+.result-card .rcb:nth-child(3) .rcb-num{color:#FDE68A!important}
+.result-card .rcb:nth-child(4) .rcb-num{color:#93C5FD!important}
+.result-card .rcb:nth-child(5) .rcb-num{color:#F5C542!important}
+.result-card .rcb-lbl{color:#E2E8F0!important;font-weight:800!important}
+.result-card .sc-num{color:#fff!important}.result-card .sc-den{color:#E2E8F0!important}
+.result-card .rc-status{color:#F5C542!important}.result-card .rc-pct{color:#F1F5FF!important}
+.rc-breakdown{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))!important}
+/* Sticky chrome: no overlap with mob bar / review toolbar */
+html{scroll-padding-top:104px!important}
+.mk-utility-bar{z-index:1100!important}.header{z-index:1090!important}
+#quizScreen .mob-bar{position:sticky!important;top:92px!important;z-index:800!important}
+.rev-toolbar{top:100px!important;z-index:700!important}
+@media(max-width:760px){.rev-toolbar{top:98px!important}}
+/* Answer Review spacing / wrapping */
+.review-section{margin-top:14px!important;padding-bottom:4px}
+.rev-item{margin-bottom:14px!important;overflow-wrap:anywhere}
+.rev-opt>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.rev-opt .rev-tag{white-space:normal;text-align:right;line-height:1.3}
+.rev-a,.rev-exp{overflow-wrap:anywhere}
+.result-btns{margin-top:14px!important}
+.review-toggle-btn{margin-top:16px!important;width:100%}
+
+/* Header gap fix: timer/progress attached directly under Manzil header */
+body:has(#quizScreen.active) .net-status,body:has(#quizScreen.active) .mk-detail-backbar{display:none!important}
+#quizScreen.active{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:0!important}
+#quizScreen .mk3d-bubbles{position:absolute!important;inset:0!important;height:auto!important;margin:0!important;padding:0!important;pointer-events:none!important}
+#quizScreen .mob-bar{order:1!important;position:sticky!important;top:92px!important;margin:0!important;width:100%!important;flex:none!important}
+#quizScreen .mob-nav-grid{position:fixed!important}
+#quizScreen .quiz-layout{order:2!important;margin-top:0!important;padding-top:10px!important}
+#quizScreen .mk-progress-wrap{margin:0 2px 10px!important}
+@media(max-width:760px){#quizScreen .quiz-layout{padding-top:8px!important}}
+
+/* Header clean like screenshot: one timer in Manzil header, navy Done bar attached */
+body:has(#quizScreen.active) #timerMob{display:block!important;background:#F5B800!important;color:#111827!important;font-weight:850!important;border-radius:8px;padding:7px 12px}
+body:has(#quizScreen.active) #hQcount{display:none!important}
+#quizScreen .mob-timer,#quizScreen .mob-q-info{display:none!important}
+#quizScreen .mob-bar{background:linear-gradient(150deg,#16295F,#12245C)!important;border-bottom:3px solid #F5B800!important;padding:8px 12px!important;justify-content:flex-start!important}
+#quizScreen .mob-nav-toggle{background:#fff!important;color:#12245C!important;border:0!important;border-radius:8px!important;padding:7px 14px!important;font-weight:850!important;font-size:15px!important}
+#quizScreen .mk-progress-head{justify-content:flex-start!important}
+#qProgressText{font-size:15px!important;font-weight:850!important}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><span class="mk-hide-mobile">Examination Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="header"><div class="h-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="h-logo" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'h-logo\'>M</div>'"><div class="h-title"><span>Manzil-e-</span>Kamyabi</div></div><div class="h-right"><span class="h-qcount" id="hQcount"></span><div class="h-timer" id="timerMob">30:00</div></div></div><div class="net-status" id="netStatus"> Connection lost — reconnecting...</div><div class="mk-detail-backbar"><span aria-hidden="true">←</span><span class="mk-detail-crumb">Manzil-e-Kamyabi › Tests</span></div><div class="screen active" id="loadingScreen"><div class="loading-screen" role="status" aria-live="polite" aria-label="Loading test"><div class="mk-loading-card"><div class="mk-loader-logo"><img src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"></div><h2>Preparing Your Test</h2><p>Your questions are loading — just a few seconds.</p><div class="mk-skeleton" aria-hidden="true"><div class="mk-skel w45"></div><div class="mk-skel w88"></div><div class="mk-skel w72"></div><div class="mk-skel opt"></div><div class="mk-skel opt"></div></div><div class="mk-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div><div class="screen" id="errorScreen"><div class="error-screen"><div class="e-icon">✕</div><h2>Test Not Found</h2><p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p><a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a></div></div><div class="screen" id="alreadyScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccAlready"><div class="cover-image-wrap" id="wrapAlready"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgAlready"></div></div><div class="cover-icon">✓</div><div class="cover-title">Already Submitted!</div><div class="cover-subtitle">Your response has been recorded.</div><div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="deadlineScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccDeadline"><div class="cover-image-wrap" id="wrapDeadline"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgDeadline"></div></div><div class="cover-icon">◷</div><div class="cover-title">Deadline Has Passed</div><div class="cover-subtitle">This test is no longer accepting submissions.</div><div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
@@ -1729,7 +1780,7 @@ Check the WhatsApp group for the next test announcement.</div><div class="cover-
 Do not close this page.</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="nameScreen"><div class="name-screen"><div class="name-box"><div class="cover-image-wrap" id="wrapName" style="margin-bottom:1.1rem;"><div class="img-ring"></div><div class="img-glow"></div><div id="testCoverImg" class="cover-image-box"></div></div><h1 id="testTitle">Test</h1><div class="test-name" id="testSubject"></div><div class="waiting-stats" aria-label="Test summary"><div class="waiting-stat"><b id="waitQuestions">—</b><span>Questions</span></div><div class="waiting-stat"><b id="waitTime">—</b><span>Minutes</span></div><div class="waiting-stat"><b id="waitPass">—</b><span>Pass Mark</span></div></div><div class="test-meta" id="testMeta"></div><div class="resume-banner" id="resumeBanner" style="display:none;"></div><div class="instructions" id="testInstr" style="display:none;"></div><div class="fi"><label for="studentName">Your Name *</label><input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off"></div><div class="fi"><label for="studentPhone">WhatsApp Number (optional)</label><input type="tel" id="studentPhone" placeholder="03XX-XXXXXXX" autocomplete="tel" inputmode="tel"></div><button class="btn btn-gold" id="startTestBtn" onclick="startTest()">Start Test →</button></div></div></div><div class="screen" id="quizScreen"><div class="mob-bar"><div style="display:flex;align-items:center;gap:.65rem;"><button class="mob-nav-toggle" onclick="toggleMobNav()"><span id="mobNavLabel">Questions</span></button><span class="mob-q-info" id="mobQInfo">Q 1 / 10</span></div><div class="mob-timer" id="mobTimerBar">30:00</div></div><div class="mob-nav-grid" id="mobNavGrid"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;"><span style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Jump to Question</span><button onclick="toggleMobNav()" style="background:none;border:none;cursor:pointer;font-size:0.78rem;color:var(--muted);">✕ Close</button></div><div class="q-grid" id="mobQGrid"></div><div class="nav-legend" style="flex-direction:row;flex-wrap:wrap;gap:.65rem;margin-top:.5rem;"><div class="leg-item"><div class="leg-dot" style="background:#EBF2FF;border:1.5px solid var(--blue);"></div>Answered</div><div class="leg-item"><div class="leg-dot" style="background:rgba(249,115,22,.1);border:1.5px solid var(--orange);"></div>Flagged</div><div class="leg-item"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--border);"></div>Not Visited</div></div><button class="nav-jump unanswered" style="margin-top:.65rem;" onclick="jumpToFirstUnanswered()">First Unanswered</button></div><div class="quiz-layout"><div class="nav-panel"><div class="nav-panel-title">
         Questions
         <span id="flagCount">0 Flagged</span></div><div class="q-grid" id="qNavGrid"></div><div class="nav-legend"><div class="leg-item"><div class="leg-dot" style="background:#EBF2FF;border:1.5px solid var(--blue);"></div>Answered</div><div class="leg-item"><div class="leg-dot" style="background:rgba(249,115,22,.1);border:1.5px solid var(--orange);"></div>Flagged</div><div class="leg-item"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--border);"></div>Not Visited</div><div class="leg-item"><div class="leg-dot" style="background:var(--blue);border:1.5px solid var(--blue);"></div>Current</div></div><button class="nav-jump" id="jumpFlaggedBtn" onclick="jumpToFirstFlagged()">First Flagged</button><button class="nav-jump unanswered" id="jumpUnansweredBtn" onclick="jumpToFirstUnanswered()">First Unanswered</button></div><div><div class="mk-progress-wrap"><div class="mk-progress-head"><b id="qProgressText">0%</b></div><div class="q-progress-bar" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgressBar"><div class="q-progress-fill" id="qProgressFill" style="width:0%"></div></div></div><div class="q-card"><div class="q-header"><span class="q-num-badge" id="qNum">Question 1</span><button class="q-flag-btn" id="flagBtn" onclick="toggleFlag()"><span class="flag-icon">•</span> Flag
-          </button></div><div class="q-text" id="qText"></div><div id="qBody"></div><div class="q-foot"><span class="neg-warn" id="negWarn" style="display:none;">• Negative marking active</span><div class="q-nav-btns"><button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous</button><button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next →</button></div></div></div></div><div class="timer-panel"><div class="tp-title">Timer</div><div class="timer-ring" id="timerRing"><div class="tp-clock" id="timerDesktop">00:30:00</div></div><div class="tp-divider"></div><div class="tp-stat"><span class="tp-stat-lbl">Answered</span><span class="tp-stat-val" id="tpAnswered">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Skipped</span><span class="tp-stat-val" id="tpSkipped">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Flagged</span><span class="tp-stat-val" id="tpFlagged" style="color:var(--orange)">0</span></div><button class="submit-btn-panel" onclick="confirmSubmit()">Submit Test</button></div></div></div><div class="screen" id="resultScreen"><div class="result-wrap"><div class="result-card" id="mkCertificate"><div class="mk-cert-kicker">Manzil-e-Kamyabi · Test Result</div><div class="mk-cert-title">Certificate of Completion</div><div class="mk-cert-rule"></div><div class="cover-image-wrap" id="wrapResult" style="margin-bottom:1.1rem;"><div class="img-ring"></div><div class="img-glow"></div><div id="resultCoverImg" class="cover-image-box"></div></div><div class="rc-emoji" id="rcEmoji"></div><div class="rc-name" id="rcName"></div><div class="score-circle" id="scoreCircle"><div class="sc-num" id="scNum"></div><div class="sc-den" id="scDen"></div></div><div class="rc-status" id="rcStatus"></div><div class="rc-pct" id="rcPct"></div><div class="rc-breakdown"><div class="rcb"><div class="rcb-num" id="rcCorrect" style="color:var(--green)">0</div><div class="rcb-lbl">Correct</div></div><div class="rcb"><div class="rcb-num" id="rcWrong" style="color:var(--red)">0</div><div class="rcb-lbl">Wrong</div></div><div class="rcb"><div class="rcb-num" id="rcSkip" style="color:var(--muted)">0</div><div class="rcb-lbl">Skipped</div></div><div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div></div><div id="rcCustomMsg" style="display:none;background:rgba(245,184,0,.08);border:1.5px solid rgba(245,184,0,.38);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:#334155;line-height:1.7;text-align:left;white-space:pre-wrap;"></div><div class="mk-cert-foot"><div class="mk-cert-seal" id="mkCertSeal">—<br><small>SCORE</small></div><div class="mk-cert-sign">Manzil-e-Kamyabi<br><b>Ahmed Jamali</b><br><small>0304 3207186</small></div></div><button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()">Answer Review</button><div class="review-section" id="reviewSection"></div><div class="result-btns"><button class="btn btn-sm" id="downloadResultPdfBtn" type="button" onclick="downloadResultPDF()">⬇ Download Result PDF<span class="mk-pro-badge">👑 PRO</span></button><button class="btn btn-sm" id="shareResultPdfBtn" type="button" onclick="shareResultPDF()">Share Result PDF<span class="mk-pro-badge">👑 PRO</span></button><button class="btn btn-sm" id="saveCertificatePhotoBtn" type="button" onclick="saveCertificatePhoto()">📷 Save Certificate Photo</button><button class="btn btn-sm" id="shareCertificatePhotoBtn" type="button" onclick="shareCertificatePhoto()">Share Certificate Photo</button><button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button><button class="btn btn-wa btn-sm" onclick="shareWA()">Share Result</button></div></div></div></div><div id="mkWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="mkWelcomeTitle"><div class="mk-welcome-card"><div class="mk-welcome-check">✓</div><h2 id="mkWelcomeTitle">Welcome, <span id="mkWelcomeName">Student</span>!</h2><p id="mkWelcomeText">Welcome to Manzil-e-Kamyabi. May Allah grant you success — best of luck!</p><div class="mk-welcome-chips"><span id="mkWelcomeQuestions">— MCQs</span><span id="mkWelcomeTime">— Minutes</span><span id="mkWelcomePass">Pass —</span></div><button id="mkWelcomeStart" type="button" onclick="beginQuizAfterWelcome()">Start Test →</button></div></div><div class="toast" id="toast"></div>
+          </button></div><div class="q-text" id="qText"></div><div id="qBody"></div><div class="q-foot"><span class="neg-warn" id="negWarn" style="display:none;">• Negative marking active</span><div class="q-nav-btns"><button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous</button><button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next →</button></div></div></div></div><div class="timer-panel"><div class="tp-title">Timer</div><div class="timer-ring" id="timerRing"><div class="tp-clock" id="timerDesktop">00:30:00</div></div><div class="tp-divider"></div><div class="tp-stat"><span class="tp-stat-lbl">Answered</span><span class="tp-stat-val" id="tpAnswered">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Unanswered</span><span class="tp-stat-val" id="tpSkipped">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Flagged</span><span class="tp-stat-val" id="tpFlagged" style="color:var(--orange)">0</span></div><button class="submit-btn-panel" onclick="confirmSubmit()">Submit Test</button></div></div></div><div class="screen" id="resultScreen"><div class="result-wrap"><div class="result-card" id="mkCertificate"><div class="mk-cert-kicker">Manzil-e-Kamyabi · Test Result</div><div class="mk-cert-title">Certificate of Completion</div><div class="mk-cert-rule"></div><div class="cover-image-wrap" id="wrapResult" style="margin-bottom:1.1rem;"><div class="img-ring"></div><div class="img-glow"></div><div id="resultCoverImg" class="cover-image-box"></div></div><div class="rc-emoji" id="rcEmoji"></div><div class="rc-name" id="rcName"></div><div class="score-circle" id="scoreCircle"><div class="sc-num" id="scNum"></div><div class="sc-den" id="scDen"></div></div><div class="rc-status" id="rcStatus"></div><div class="rc-pct" id="rcPct"></div><div class="rc-breakdown"><div class="rcb"><div class="rcb-num" id="rcCorrect" style="color:var(--green)">0</div><div class="rcb-lbl">Correct</div></div><div class="rcb"><div class="rcb-num" id="rcWrong" style="color:var(--red)">0</div><div class="rcb-lbl">Wrong</div></div><div class="rcb"><div class="rcb-num" id="rcSkip" style="color:var(--muted)">0</div><div class="rcb-lbl">Skipped</div></div><div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div></div><div id="rcCustomMsg" style="display:none;background:rgba(245,184,0,.08);border:1.5px solid rgba(245,184,0,.38);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:#334155;line-height:1.7;text-align:left;white-space:pre-wrap;"></div><div class="mk-cert-foot"><div class="mk-cert-seal" id="mkCertSeal">—<br><small>SCORE</small></div><div class="mk-cert-sign">Manzil-e-Kamyabi<br><b>Ahmed Jamali</b><br><small>0304 3207186</small></div></div><button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()">Answer Review</button><div class="review-section" id="reviewSection"></div><div class="result-btns"><button class="btn btn-sm" id="downloadResultPdfBtn" type="button" onclick="downloadResultPDF()">⬇ Download Result PDF<span class="mk-pro-badge">👑 PRO</span></button><button class="btn btn-sm" id="shareResultPdfBtn" type="button" onclick="shareResultPDF()">Share Result PDF<span class="mk-pro-badge">👑 PRO</span></button><button class="btn btn-sm" id="saveCertificatePhotoBtn" type="button" onclick="saveCertificatePhoto()">📷 Save Certificate Photo</button><button class="btn btn-sm" id="shareCertificatePhotoBtn" type="button" onclick="shareCertificatePhoto()">Share Certificate Photo</button><button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button><button class="btn btn-wa btn-sm" onclick="shareWA()">Share Result</button></div></div></div></div><div id="mkWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="mkWelcomeTitle"><div class="mk-welcome-card"><div class="mk-welcome-check">✓</div><h2 id="mkWelcomeTitle">Welcome, <span id="mkWelcomeName">Student</span>!</h2><p id="mkWelcomeText">Welcome to Manzil-e-Kamyabi. May Allah grant you success — best of luck!</p><div class="mk-welcome-chips"><span id="mkWelcomeQuestions">— MCQs</span><span id="mkWelcomeTime">— Minutes</span><span id="mkWelcomePass">Pass —</span></div><button id="mkWelcomeStart" type="button" onclick="beginQuizAfterWelcome()">Start Test →</button></div></div><div class="toast" id="toast"></div>
 
 <script>
 // ════════════════════════════════════════
@@ -2209,19 +2260,23 @@ function toggleMobNav() {
 // ════════════════════════════════════════
 // QUIZ ENGINE
 // ════════════════════════════════════════
+function mkUpdateProgress(){
+  if(!testData||!testData.questions)return;
+  const total=testData.questions.length;
+  const answered=answers.filter(a=>a!==null&&a!==undefined&&a!=='').length;
+  const fillPct=total?answered/total*100:0;
+  const fillEl=document.getElementById('qProgressFill'); if(!fillEl)return;
+  fillEl.style.width=fillPct+'%';
+  fillEl.className='q-progress-fill '+(fillPct>=100?'p100':fillPct>75?'p75':fillPct>50?'p50':fillPct>25?'p25':'p0');
+  document.getElementById('qProgressText').textContent=Math.round(fillPct)+'%';var _ml=document.getElementById('mobNavLabel');if(_ml)_ml.textContent=answered+'/'+total+' Done';
+  document.body.dataset.mkStage=fillPct<=25?'1':fillPct<=50?'2':fillPct<=75?'3':'4';
+  document.getElementById('qProgressBar').setAttribute('aria-valuenow',Math.round(fillPct));
+}
 function renderQ() {
   if(!testData||!testData.questions||!testData.questions[currentQ])return;
   const q = testData.questions[currentQ];
   const total = testData.questions.length;
-  const pct = Math.round(((currentQ) / total) * 100);
-
-  const fillPct = ((currentQ+1)/total*100);
-  const fillEl = document.getElementById('qProgressFill');
-  fillEl.style.width = fillPct + '%';
-  fillEl.className = 'q-progress-fill ' + (fillPct>=100?'p100':fillPct>75?'p75':fillPct>50?'p50':fillPct>25?'p25':'p0');
-  document.getElementById('qProgressText').textContent = Math.round(fillPct) + '%';
-  document.body.dataset.mkStage = fillPct<=25?'1':fillPct<=50?'2':fillPct<=75?'3':'4';
-  document.getElementById('qProgressBar').setAttribute('aria-valuenow', Math.round(fillPct));
+  mkUpdateProgress();
   document.getElementById('qNum').textContent = `Question ${currentQ + 1} of ${total}`;
 
   // Flag button
@@ -2291,7 +2346,7 @@ function renderQ() {
       <div class="q-opt ${answers[currentQ]===false?'selected':''}" role="button" tabindex="0" data-tf="false" onclick="selectTF(false)"><span class="opt-letter">B</span>False ✗</div>
     </div>`;
   } else if (q.type === 'short') {
-    body.innerHTML = `<div class="q-short"><input type="text" placeholder="Write your answer here..." value="${(answers[currentQ]||'').toString().replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" oninput="answers[${currentQ}]=this.value;saveProgress()" id="shortInput"></div>`;
+    body.innerHTML = `<div class="q-short"><input type="text" placeholder="Write your answer here..." value="${(answers[currentQ]||'').toString().replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" oninput="answers[${currentQ}]=this.value;saveProgress();mkUpdateProgress();updateNavGrid()" id="shortInput"></div>`;
   } else {
     body.innerHTML = `<div class="q-opts">${q.options.map((opt,i)=>`
       <div class="q-opt ${answers[currentQ]===i?'selected':''}" role="button" tabindex="0" data-opt-index="${i}" onclick="selectAns(${i})">
@@ -2482,7 +2537,7 @@ async function submitTest() {
   const em = Math.floor(elapsed/60).toString().padStart(2,'0');
   const es = (elapsed%60).toString().padStart(2,'0');
 
-  let correct=0, wrong=0, skipped=0;
+  let correct=0, wrong=0, skipped=0, manual=0;
   testData.questions.forEach((q,i)=>{
     if(answers[i]===null||answers[i]===undefined||answers[i]==='') skipped++;
     else if(q.type==='mcq'&&answers[i]===q.correct) correct++;
@@ -2491,7 +2546,7 @@ async function submitTest() {
       if(q.answer){
         if(String(answers[i]).trim().toLowerCase()===String(q.answer).trim().toLowerCase()) correct++;
         else wrong++;
-      }
+      } else manual++;
     }
     else wrong++;
   });
@@ -2507,7 +2562,7 @@ async function submitTest() {
   // read in Firebase rules) so it never appears in public ranking data.
   const resultPayload = {
     name:studentName,
-    score, total, pct, correct, wrong, skipped,
+    score, total, pct, correct, wrong, skipped, manual,
     timeTaken:`${em}:${es}`,
     passPercent:testData.passPercent||50,
     answers, submittedAt:Date.now(),
@@ -2576,7 +2631,7 @@ async function submitTest() {
     return;
   }
 
-  showResult(score,total,pct,pass,correct,wrong,skipped,`${em}:${es}`);
+  showResult(score,total,pct,pass,correct,wrong,skipped,`${em}:${es}`,manual);
 }
 
 // ════════════════════════════════════════
@@ -2584,24 +2639,31 @@ async function submitTest() {
 // ════════════════════════════════════════
 let lastResultData = null; // saved for PDF download
 
-function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
-  lastResultData = { score,total,pct,pass,correct,wrong,skipped,time };
+function showResult(score,total,pct,pass,correct,wrong,skipped,time,manual) {
+  manual=manual||0;
+  lastResultData = { score,total,pct,pass,correct,wrong,skipped,time,manual };
   reviewShown = false;
   document.getElementById('reviewSection').innerHTML = '';
   document.getElementById('rcEmoji').textContent = pct>=80?'':pct>=50?'':'';
   document.getElementById('rcName').textContent = studentName + "'s Result";
-  const color = pct>=70?'var(--green)':pct>=40?'var(--gold)':'var(--red)';
+  const color = manual?'#F5C542':pass?'#6EE7A8':'#FCA5A5';
   document.getElementById('scoreCircle').style.borderColor = color;
   document.getElementById('scNum').textContent = score;
-  document.getElementById('scNum').style.color = color;
+  document.getElementById('scNum').style.color = '#fff';
   document.getElementById('scDen').textContent = `/ ${total}`;
-  document.getElementById('rcStatus').textContent = pass?' Passed!':' Failed';
-  document.getElementById('rcStatus').style.color = pass?'var(--green)':'var(--red)';
-  document.getElementById('rcPct').textContent = `${pct}% — ${pct>=80?'Excellent!':pct>=60?'Good work!':pct>=50?'Just passed!':'Better luck next time!'}`;
+  const certTitle=document.querySelector('.mk-cert-title');
+  if(certTitle) certTitle.textContent = manual?'Result — Manual Check Pending':pass?'Certificate of Completion':'Test Result — Keep Practising';
+  document.getElementById('rcStatus').textContent = manual?'⏳ Manual check pending':pass?'✓ Passed!':'Keep practising — not passed yet';
+  document.getElementById('rcStatus').style.color = color;
+  document.getElementById('rcPct').textContent = manual?`${pct}% so far — ${manual} answer${manual>1?'s':''} awaiting manual check. Your final score may change.`:`${pct}% — ${pass?(pct>=80?'Excellent!':pct>=60?'Good work!':'You passed!'):'Review your answers below and try the next test.'}`;
   document.getElementById('rcCorrect').textContent = correct;
   document.getElementById('rcWrong').textContent = wrong;
   document.getElementById('rcSkip').textContent = skipped;
   document.getElementById('rcTime').textContent = time;
+  const oldManual=document.getElementById('rcManualWrap'); if(oldManual) oldManual.remove();
+  if(manual){ const mw=document.createElement('div'); mw.className='rcb'; mw.id='rcManualWrap';
+    mw.innerHTML='<div class="rcb-num">'+manual+'</div><div class="rcb-lbl">Manual Check</div>';
+    document.querySelector('.rc-breakdown').appendChild(mw); }
 
   const customMsgEl = document.getElementById('rcCustomMsg');
   if (testData.msgSubmit) {
@@ -2622,6 +2684,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
       <button type="button" class="on" onclick="filterReview('all',this)">All</button>
       <button type="button" onclick="filterReview('wrong',this)">✗ Wrong</button>
       <button type="button" onclick="filterReview('skip',this)">Skipped</button>
+      <button type="button" onclick="filterReview('manual',this)">Manual Check</button>
       <span class="rev-zoom"><span>Zoom</span><button type="button" onclick="zoomReview(-1)" aria-label="Make review text smaller">A−</button><button type="button" onclick="zoomReview(0)" aria-label="Reset review text size">A</button><button type="button" onclick="zoomReview(1)" aria-label="Make review text larger">A+</button></span>
     </div>` +
     testData.questions.map((q,i)=>{
@@ -2661,7 +2724,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
           q.answer?(isCorrect?'✓ <b>Absolutely correct!</b>':'Your answer: '+safeQHTML(ans)+'<br><b>Correct answer:</b> '+safeQHTML(q.answer)):
           'Your answer: '+safeQHTML(ans)+' <span style="color:#64748B">(Manual check)</span>';
       }
-      return `<div class="rev-item ${cls}" data-rev="${isSkipped?'skip':isCorrect?'correct':'wrong'}">
+      return `<div class="rev-item ${cls}" data-rev="${isSkipped?'skip':isManual?'manual':isCorrect?'correct':'wrong'}">
         <div class="rev-head"><span class="rev-qno">Q${i+1} / ${testData.questions.length}</span>${chip}</div>
         <div class="rev-q">${safeQHTML(q.text)}</div>
         ${optsHTML}
@@ -2673,7 +2736,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
   var seal=document.getElementById('mkCertSeal'); if(seal) seal.innerHTML=pct+'%<br><small>SCORE</small>';
   showScreen('resultScreen');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(pass) setTimeout(launchSideCannons, 300);
+  if(pass&&!manual) setTimeout(launchSideCannons, 300);
 }
 
 let lastReviewHTML = '';
@@ -2702,7 +2765,7 @@ function zoomReview(dir){
 }
 function filterReview(kind,btn){
   const sec=document.getElementById('reviewSection'); if(!sec) return;
-  sec.querySelectorAll('.rev-toolbar button').forEach(b=>{ if(['All','✗ Wrong','Skipped'].includes(b.textContent.trim())) b.classList.remove('on'); });
+  sec.querySelectorAll('.rev-toolbar button').forEach(b=>{ if(['All','✗ Wrong','Skipped','Manual Check'].includes(b.textContent.trim())) b.classList.remove('on'); });
   if(btn) btn.classList.add('on');
   let visible=0;
   sec.querySelectorAll('.rev-item').forEach(el=>{
@@ -2819,7 +2882,7 @@ function showMkWelcome(){
   document.getElementById('mkWelcomeText').textContent='Welcome to Manzil-e-Kamyabi, '+(studentName||'Student')+'! Your '+(testData.title||'Test')+' test is about to begin. May Allah grant you success — best of luck!';
   document.getElementById('mkWelcomeQuestions').textContent=(testData.questions?testData.questions.length:0)+' MCQs';
   document.getElementById('mkWelcomeTime').textContent=(testData.timeLimit||30)+' Minutes';
-  document.getElementById('mkWelcomePass').textContent='Pass '+(testData.passMark||testData.passPercent||50)+'%';
+  document.getElementById('mkWelcomePass').textContent='Pass '+(testData.passPercent||50)+'%';
   document.getElementById('mkWelcomeOverlay').classList.add('show');
   launchConfetti();
   clearTimeout(mkWelcomeTimer); mkWelcomeTimer=setTimeout(beginQuizAfterWelcome,4200);
@@ -2865,12 +2928,12 @@ function buildResultPdfBlob(){
    '0.07 0.14 0.36 rg 0 0 595 842 re f',
    '0.96 0.72 0 rg 28 28 539 786 re S','0.96 0.72 0 rg 38 38 519 766 re S',
    'BT /F2 12 Tf 0.96 0.77 0.28 rg 1 0 0 1 178 748 Tm (MANZIL-E-KAMYABI - TEST RESULT) Tj ET',
-   'BT /F3 34 Tf 1 1 1 rg 1 0 0 1 105 700 Tm (Certificate of Completion) Tj ET',
+   `BT /F3 30 Tf 1 1 1 rg 1 0 0 1 92 700 Tm (${d.manual?'Result - Manual Check Pending':d.pass?'Certificate of Completion':'Test Result - Keep Practising'}) Tj ET`,
    '0.96 0.72 0 rg 232 676 130 3 re f',
-   `BT /F2 27 Tf 0.96 0.77 0.28 rg 1 0 0 1 92 628 Tm (Well done, ${name}!) Tj ET`,
+   `BT /F2 27 Tf 0.96 0.77 0.28 rg 1 0 0 1 92 628 Tm (${d.pass&&!d.manual?'Well done, ':'Keep practising, '}${name}!) Tj ET`,
    `BT /F1 15 Tf 0.89 0.93 1 rg 1 0 0 1 92 596 Tm (${title}) Tj ET`,
-   `BT /F2 17 Tf 1 1 1 rg 1 0 0 1 92 548 Tm (${d.pass?'PASSED':'COMPLETED'} - Score ${d.score}/${d.total} - ${d.pct}%) Tj ET`,
-   `BT /F1 14 Tf 0.89 0.93 1 rg 1 0 0 1 92 508 Tm (Correct: ${d.correct}    Wrong: ${d.wrong}    Skipped: ${d.skipped}    Time: ${mkPdfEsc(d.time)}) Tj ET`,
+   `BT /F2 17 Tf 1 1 1 rg 1 0 0 1 92 548 Tm (${d.manual?'MANUAL CHECK PENDING':d.pass?'PASSED':'NOT PASSED YET'} - Score ${d.score}/${d.total} - ${d.pct}%) Tj ET`,
+   `BT /F1 14 Tf 0.89 0.93 1 rg 1 0 0 1 92 508 Tm (Correct: ${d.correct}   Wrong: ${d.wrong}   Skipped: ${d.skipped}${d.manual?'   Manual: '+d.manual:''}   Time: ${mkPdfEsc(d.time)}) Tj ET`,
    '1 1 1 rg 72 356 451 118 re S',
    'BT /F2 11 Tf 0.96 0.77 0.28 rg 1 0 0 1 92 448 Tm (FROM MANZIL-E-KAMYABI) Tj ET',
    msgOps,
