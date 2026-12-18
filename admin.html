@@ -1402,6 +1402,122 @@ a.mk-path:active,a.mk-feat:active,.mk-card[onclick]:active,.card[onclick]:active
   .opt.selected::after,.q-opt.selected::after,.mcq-opt.selected::after,.qe-opt.selected::after{
     transform:translateY(-50%)!important}
 }
+
+/* ===== Admin = main site selections (2026-12-17) =====
+   Unified A6 navy (#16295F -> #12245C) + gold #F5B800 (black text on gold),
+   Gateway Arch accents, page-view, A1+B2 tap, A6+B6+C2+D6+E1 nav combo,
+   colored-edge cards with icons, professional forms/tables/modals.
+   Entrance animation below header only; helpline + topbar stay static. */
+.mk-utility-bar,.mk-utility-bar *,.topbar,.topbar *{animation:none!important}
+#dashboard{background:#F8FAFC}
+/* --- Gateway Arch login --- */
+.mk-login-overlay{background:linear-gradient(160deg,#16295F,#12245C)!important;overflow:hidden}
+.mk-login-overlay::before{content:"";position:absolute;inset:26px 34px auto;height:62%;
+ border:1.5px solid rgba(245,184,0,.75);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.mk-login-overlay::after{content:"";position:absolute;top:18px;left:50%;width:13px;height:13px;
+ background:#F5B800;transform:translateX(-50%) rotate(45deg);border-radius:2px;
+ box-shadow:0 0 14px rgba(245,184,0,.75);animation:mkAdminKeyPulse 3.2s ease-in-out infinite}
+@keyframes mkAdminKeyPulse{0%,100%{box-shadow:0 0 6px rgba(245,184,0,.45)}50%{box-shadow:0 0 18px rgba(245,184,0,.9)}}
+.mk-login-form{border-top:4px solid #F5B800!important}
+.mk-login-submit{background:#F5B800!important;color:#000!important;font-weight:800;
+ box-shadow:0 10px 24px -10px rgba(245,184,0,.8);animation:mkAdminGlow 3.2s ease-in-out infinite}
+@keyframes mkAdminGlow{0%,100%{box-shadow:0 8px 20px -10px rgba(245,184,0,.55)}50%{box-shadow:0 12px 28px -8px rgba(245,184,0,.95)}}
+.mk-help-icon{background:rgba(245,184,0,.16)!important;color:#8A6400!important;border:1px solid rgba(245,184,0,.5)}
+/* --- Sidebar: navy glass + arch brand + gold pill active --- */
+.sidebar{background:linear-gradient(175deg,#16295F,#12245C)!important;border-right:1px solid rgba(245,184,0,.35)}
+.sidebar .nav-btn{color:#B9C8EE!important;border-radius:12px;transition:background .2s,color .2s,transform .15s}
+.sidebar .nav-btn:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.sidebar .nav-btn.active{background:#F5B800!important;color:#000!important;font-weight:800;
+ box-shadow:0 8px 18px -8px rgba(245,184,0,.8)}
+.sidebar .nav-btn.active .ni{color:#000!important}
+.sb-section,.sb-label{color:#8FA5D8!important;letter-spacing:.08em}
+/* --- Page heads: gold edge + arch underline --- */
+.page-head{border-bottom:2px solid rgba(245,184,0,.55);padding-bottom:10px}
+.page-head h2{color:#12245C!important;border-left:5px solid #F5B800;padding-left:12px;
+ font-family:'Plus Jakarta Sans',Inter,sans-serif;letter-spacing:-.02em}
+/* --- Entrance once per opened page (page-view), below header --- */
+.tab-pane.active{animation:mkAdminRise .45s ease-out both}
+@keyframes mkAdminRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* --- Cards: white, tinted border, colored edge, hover lift --- */
+.card{background:#fff!important;border:1px solid #E2E8F0!important;border-left:4px solid #12245C!important;
+ border-radius:16px!important;box-shadow:0 8px 22px -14px rgba(18,36,92,.35)}
+.card-title{color:#12245C!important;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.stat-box{background:#fff!important;border:1px solid #E2E8F0;border-radius:16px!important;
+ box-shadow:0 8px 22px -14px rgba(18,36,92,.35);transition:transform .18s,box-shadow .18s}
+.stat-box:hover{transform:translateY(-3px);box-shadow:0 16px 28px -14px rgba(18,36,92,.45)}
+.stats-row .stat-box:nth-child(4n+1){border-left:5px solid #2563EB}
+.stats-row .stat-box:nth-child(4n+2){border-left:5px solid #059669}
+.stats-row .stat-box:nth-child(4n+3){border-left:5px solid #7C3AED}
+.stats-row .stat-box:nth-child(4n+4){border-left:5px solid #F5B800}
+.sb-val{color:#12245C!important;font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.sb-label2{color:#475569!important}
+.mk-qa{background:#fff!important;border:1px solid #E2E8F0!important;border-radius:16px!important;
+ box-shadow:0 8px 22px -14px rgba(18,36,92,.3);transition:transform .18s,box-shadow .18s}
+.mk-qa:hover{transform:translateY(-3px)}
+.mk-qa-grid .mk-qa:nth-child(5n+1){border-left:5px solid #2563EB}
+.mk-qa-grid .mk-qa:nth-child(5n+2){border-left:5px solid #059669}
+.mk-qa-grid .mk-qa:nth-child(5n+3){border-left:5px solid #7C3AED}
+.mk-qa-grid .mk-qa:nth-child(5n+4){border-left:5px solid #DC2626}
+.mk-qa-grid .mk-qa:nth-child(5n+5){border-left:5px solid #F59E0B}
+.mk-qa-ic{background:rgba(18,36,92,.07)!important;color:#12245C!important;border-radius:12px}
+.test-item,.rtc-card{background:#fff!important;border:1px solid #E2E8F0!important;
+ border-left:5px solid #F5B800!important;border-radius:16px!important;
+ box-shadow:0 8px 22px -14px rgba(18,36,92,.3);transition:transform .18s}
+.test-item:hover,.rtc-card:hover{transform:translateY(-2px)}
+/* --- Forms: navy labels, gold focus ring, 6px inputs --- */
+#dashboard label{color:#0F172A!important;font-weight:700}
+#dashboard input,#dashboard select,#dashboard textarea{background:#fff!important;color:#0F172A!important;
+ border:1px solid #CBD5E1!important;border-radius:6px!important;min-height:44px}
+#dashboard input:focus,#dashboard select:focus,#dashboard textarea:focus{border-color:#12245C!important;
+ outline:3px solid rgba(245,184,0,.45)!important;outline-offset:1px}
+#dashboard input::placeholder,#dashboard textarea::placeholder{color:#64748B}
+input[type=file]{border:1.5px dashed rgba(245,184,0,.8)!important;background:#FFFBEB!important;padding:10px}
+/* --- Tables: navy sticky head, zebra, hover, tabular numbers --- */
+#dashboard table{border-collapse:separate;border-spacing:0;width:100%;
+ font-variant-numeric:tabular-nums;background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden}
+#dashboard thead th{background:linear-gradient(150deg,#16295F,#12245C)!important;color:#fff!important;
+ position:sticky;top:0;z-index:2;text-align:left;padding:11px 12px;font-size:13px;letter-spacing:.02em}
+#dashboard tbody td{padding:10px 12px;border-top:1px solid #EEF2F7;color:#1E293B}
+#dashboard tbody tr:nth-child(even){background:#F8FAFC}
+#dashboard tbody tr:hover{background:#FFF7DB}
+/* --- Modals: glass backdrop, gold edge, navy head, pop-in --- */
+.modal-overlay{background:rgba(10,20,50,.55)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{border-radius:18px!important;border-top:5px solid #F5B800!important;overflow:hidden;
+ box-shadow:0 30px 60px -20px rgba(10,20,50,.6);animation:mkAdminPop .3s cubic-bezier(.34,1.4,.64,1) both}
+@keyframes mkAdminPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.modal-head{background:linear-gradient(150deg,#16295F,#12245C)!important;color:#fff!important}
+.modal-head h2,.modal-head h3{color:#fff!important}
+.modal-close{background:rgba(255,255,255,.14)!important;color:#fff!important;border-radius:10px}
+/* --- Badges/tags: gold = black bold --- */
+.ti-tag,.q-badge,.nb-badge{background:#F5B800!important;color:#000!important;font-weight:800}
+.notif-panel{border-top:4px solid #F5B800!important;border-radius:16px!important;
+ box-shadow:0 24px 48px -18px rgba(10,20,50,.5)}
+@media(max-width:640px){.card,.stat-box,.mk-qa{border-radius:14px!important}
+ #dashboard table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .mk-login-overlay::before{inset:18px 20px auto}}
+@media(prefers-reduced-motion:reduce){.tab-pane.active,.modal,.mk-login-submit,
+ .mk-login-overlay::after{animation:none!important}
+ .stat-box:hover,.mk-qa:hover,.test-item:hover{transform:none}}
+
+/* ADMIN COPY/SHARE + WINNER PDF PASS 2026-12-17 */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+.test-item,.ti-info,.ti-actions,.link-row,.results-top,.modal-head{min-width:0;max-width:100%}
+.test-item{overflow:hidden}
+.link-row{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
+.link-text{display:block;width:100%;min-width:0;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;word-break:break-all;user-select:text;-webkit-user-select:text;line-height:1.45}
+.mk-link-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.mk-link-actions .copy-btn,.mk-link-actions .mk-share-btn{flex:1 1 128px;min-width:0;min-height:42px;padding:9px 12px;border-radius:8px;font-weight:800;white-space:normal}
+.mk-share-btn{background:#065F46!important;color:#fff!important;border:1px solid #065F46!important;cursor:pointer}
+.ti-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px;width:100%}
+.ti-actions .btn,.results-top .btn,.modal-head .btn{min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;text-align:center}
+.results-top{display:flex;flex-wrap:wrap}
+.results-top>*{min-width:0}
+#mkInstallBtn{left:12px!important;right:auto!important;bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;z-index:850!important;max-width:min(220px,calc(100vw - 24px));padding:8px 34px 8px 12px!important;font-size:12.5px!important;border-radius:999px!important}
+#mkInstallClose{position:fixed;left:196px;bottom:calc(118px + env(safe-area-inset-bottom,0px));z-index:851;width:24px;height:24px;border:0;border-radius:50%;background:#fff;color:#12245C;font-weight:900;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+@media(max-width:720px){.ti-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ti-actions .btn{width:100%}.mk-link-actions .copy-btn,.mk-link-actions .mk-share-btn{flex-basis:calc(50% - 4px)}}
+@media(max-width:360px){.ti-actions{grid-template-columns:minmax(0,1fr)}}
+@media print{#mkInstallBtn,#mkInstallClose{display:none!important}}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><a class="mk-hide-mobile" href="index.html">Main website</a><span class="mk-hide-mobile" aria-hidden="true">|</span><span class="mk-hide-mobile">Admin Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div id="loginScreen" class="login-screen"><div class="mk-login-shell" id="mkLoginShell"><section class="mk-login-form" aria-label="Admin login"><div class="mk-login-brand mk-login-anim" style="--i:0"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="ll-mark" onerror="this.outerHTML='<div class=\'ll-mark\'>M</div>'"><div><h1>Manzil-e-Kamyabi</h1><span>Admin Control Panel</span></div></div><h2 class="mk-login-anim" style="--i:1">Admin Login</h2><p class="mk-login-sub mk-login-anim" style="--i:2">Platform manage karne ke liye login karein.</p><div class="setup-warn" id="setupWarn"><b>• Firebase Config Nahi Mila</b>
         Neeche JS mein apna Firebase config paste karein. Setup Guide tab mein step-by-step guide hai.
       </div><div class="mk-login-field mk-login-anim" style="--i:3"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="admin@example.com" onkeydown="if(event.key==='Enter')doLogin()"><svg class="mk-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div class="mk-login-field mk-login-anim" style="--i:4"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"><button class="mk-pass-toggle" type="button" aria-label="Show or hide password" onclick="toggleAdminPassword(this)">◉</button></div><p class="err" id="loginErr">✕ Galat email ya password.</p><button class="mk-login-submit mk-login-anim" style="--i:5" onclick="doLogin()">Login →</button></section><section class="mk-login-help" aria-label="Secure admin access information"><h2>Secure Admin Access</h2><p>Ye panel sirf Manzil-e-Kamyabi admin ke liye hai. Students ke liye yahan registration nahi hai.</p><div class="mk-help-list"><div class="mk-help-item"><div class="mk-help-icon">✓</div><div><b>Firebase Protected</b><span>Login Firebase Authentication se verify hota hai.</span></div></div><div class="mk-help-item"><div class="mk-help-icon">•</div><div><b>Full Platform Control</b><span>Tests, MCQs, results, notifications aur visitors manage karein.</span></div></div><div class="mk-help-item"><div class="mk-help-icon">!</div><div><b>Password Safe Rakhein</b><span>Admin email aur password kisi student ke saath share na karein.</span></div></div></div></section><aside class="mk-login-overlay" aria-label="Welcome panel"><div class="mk-overlay-copy mk-overlay-welcome"><img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><h2>Welcome Back!</h2><p>Your Journey to Success Starts Here. Admin panel mein dobara khush aamdeed.</p><button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(true)">Secure Access →</button></div><div class="mk-overlay-copy mk-overlay-secure"><img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><h2>Admin Only</h2><p>Platform ki hifazat ke liye sirf authorized admin login kar sakta hai.</p><button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(false)">← Back to Login</button></div></aside></div></div>
@@ -1440,7 +1556,7 @@ function toggleAdminPassword(btn){
               C. Diribonucleic Acid<br>
               D. None<br><br><span style="color:rgba(16,185,129,.8);">✓ Har question ke baad ek blank line zaroor honi chahiye</span></div><div class="fi"><label>Apne MCQs yahan paste karein</label>
               <textarea id="bulkText" rows="10" placeholder="Q: Question text?&#10;A. Option A*&#10;B. Option B&#10;C. Option C&#10;D. Option D&#10;&#10;Q: Next question?&#10;A. Option A&#10;B. Option B*&#10;..."></textarea>
-            </div><div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.75rem;"><button class="btn btn-gold" onclick="parseBulk()">◆ Add All Questions</button><button class="btn btn-outline btn-sm" onclick="document.getElementById('bulkText').value='';document.getElementById('bulkCount').textContent=''">Clear</button><span id="bulkCount" style="font-size:0.78rem;color:#475467;"></span></div><div id="bulkError" style="font-size:0.78rem;color:var(--red);margin-top:.5rem;display:none;"></div></div><div class="q-list" id="qList"><p id="qEmpty" style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se manually add karein ya Bulk Paste use karein.</p></div><div id="qCount" style="font-size:0.78rem;color:rgba(255,255,255,.35);text-align:right;margin-top:.5rem;"></div></div><button class="btn btn-gold btn-full" onclick="saveTest()" style="padding:.88rem;font-size:1rem;"> Test Save Karein & Link Generate Karein</button></div><div class="tab-pane" id="tab-tests"><div class="page-head"><h2>My Tests</h2><p>Banaye hue tests manage karein aur links share karein</p></div><div class="test-list" id="testsList"><p style="font-size:0.78rem;color:#475467;text-align:center;padding:2rem;">Abhi koi test nahi. Create Test se banayein.</p></div></div><div class="tab-pane" id="tab-results"><div class="page-head"><h2>Results</h2><p>Test choose karke student results dekhein</p></div><div id="resTestListView"><div class="res-list-head"><h2>Choose a Test</h2><p>Test par click karein — phir us test ke students ke results khulenge. Sab results ek saath dekhne ke liye All Results choose karein.</p></div><div class="rtc-grid" id="resTestCards"><p style="color:rgba(255,255,255,.45);">Tests load ho rahe hain...</p></div></div><div class="card" id="resDetailView" style="display:none;"><div class="res-detail-head"><button type="button" class="res-back-btn" onclick="backToResultTests()">← Back to Tests</button><div><h2 id="resDetailTitle">All Results</h2><p id="resDetailSub">Student results</p></div></div><div class="results-top"><select class="res-filter" id="resFilter" onchange="onResultFilterChange()"><option value="all">All Tests</option></select><input type="text" class="res-search" id="resSearch" placeholder="Student name search..." oninput="filterResults()"><button class="btn btn-outline btn-sm" id="exportAllBtn" onclick="exportAllResultsPDF()"> Export All (PDF)</button><button class="btn btn-outline btn-sm" id="exportSimpleBtn" onclick="exportSimpleResultsPDF()"> Simple List (PDF)</button></div><div style="overflow-x:auto;"><table><thead><tr><th>Student Name</th><th>Score</th><th>%</th><th>Status</th><th title="Student ne test ke doran kitni dafa screen/tab chhora">Tab Switches •</th><th>Time Taken</th><th>Submitted At</th><th>Actions</th><th class="mk-test-col">Test</th></tr></thead><tbody id="resBody"><tr><td colspan="9" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">No results yet.</td></tr></tbody></table></div></div></div><div class="tab-pane" id="tab-visitors"><div class="page-head"><h2>Visitors</h2><p>Website visits — naam/number sirf test ya competition par. IP save nahi hota.</p></div><div class="stats-row"><div class="stat-box"><div class="sb-label2">Total Visits</div><div class="sb-val" id="visTotal">0</div></div><div class="stat-box"><div class="sb-label2">Aaj Ke Visits</div><div class="sb-val" id="visToday">0</div></div><div class="stat-box"><div class="sb-label2">Unique Visitors</div><div class="sb-val" id="visUnique">0</div></div><div class="stat-box"><div class="sb-label2">Naam Walay Visitors</div><div class="sb-val" id="visNamed">0</div></div></div><div class="card"><div class="results-top"><input type="text" class="res-search" id="visSearch" placeholder="Naam, number ya page search..." oninput="filterVisitors()"><button class="btn btn-outline btn-sm" onclick="loadVisitors()">Refresh</button></div><div style="overflow-x:auto;"><table><thead><tr><th>Visitor</th><th>Page</th><th>Device</th><th>Kahan Se Aaya</th><th>Waqt</th></tr></thead><tbody id="visBody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">Visitors load ho rahe hain...</td></tr></tbody></table></div></div></div><div class="tab-pane" id="tab-papers"><div class="page-head"><h2>Past Papers</h2><p>Papers add karein jinhein students download kar saken</p></div><div class="card"><div class="card-title">Add Paper</div><div class="form-row"><div class="fi"><label>Paper Name *</label><input type="text" id="pName" placeholder="e.g. QUEST 2024 Entry Test"></div><div class="fi"><label>University / Category</label><input type="text" id="pUni" placeholder="e.g. QUEST Nawabshah"></div></div><div class="form-row"><div class="fi"><label>Year</label><input type="text" id="pYear" placeholder="2024"></div><div class="fi"><label>Type</label><select id="pType"><option>Past Paper (PDF)</option><option>Solved Paper</option><option>MCQ Bank</option><option>Sample Paper</option></select></div></div><div class="fi"><label>Download Link (Google Drive ya direct PDF URL)</label><input type="url" id="pLink" placeholder="https://drive.google.com/..."></div><button class="btn btn-gold" onclick="addPaper()">Add Paper</button></div><div class="card"><div class="card-title">All Past Papers</div><div class="papers-list" id="papersList"><p style="font-size:0.78rem;color:#475467;text-align:center;padding:1.5rem;">No papers added yet.</p></div></div></div><div class="tab-pane" id="tab-announce"><div class="page-head"><h2>Opportunities</h2><p>Updates publish karein — students ko notification bell mein nazar aayega.</p></div><div class="card" id="pendingInboxCard" style="border-color:rgba(245,184,0,.65)!important"><div class="card-title">Pending Updates Inbox <span class="nb-badge" id="pendingCountBadge" style="display:none">0</span></div><p style="color:#334155;line-height:1.7;margin-bottom:1rem">Muse jo updates bhejega woh yahan aayengi. Title, detail, category, last date, official link aur advertisement image check kar ke <b style="color:#8A6100">Publish</b> ya <b style="color:#FF8A8A">Reject</b> karein. Publish se pehle students ko kuch nazar nahi aayega.</p><div class="fi"><label>Muse ka bheja hua import code yahan paste karein</label><textarea id="pendingImportCode" rows="4" placeholder='[{"title":"...","category":"admission","detail":"...","deadline":"2026-12-31","link":"https://...","image":"https://..."}]'></textarea></div><button class="btn btn-gold" onclick="importPendingUpdates()">Import to Pending Inbox</button><p style="color:#475467;font-size:.82rem;line-height:1.6;margin:.8rem 0 1rem">Safe tareeqa: Muse WhatsApp par ek code bhejega, aap yahan paste kar dein ge. Password ya Firebase key kabhi share nahi karni. Import ke baad har update alag card mein aayegi.</p><div class="ann-list" id="pendingAnnList"><p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p></div></div><div class="card"><div class="card-title">Add Update</div><div class="form-row"><div class="fi"><label>Title *</label><input type="text" id="aTitle" placeholder="Announcement title"></div><div class="fi"><label>Category</label><select id="aTag"><option value="admission"> Admission / University Deadline</option><option value="internship"> Internship</option><option value="course"> Course</option><option value="scholarship"> Scholarship</option><option value="deadline"> Deadline / Last Date</option><option value="result"> Result (Test/Quiz Result)</option><option value="merit"> Merit List</option><option value="exam"> Exam Date/Schedule</option><option value="announce"> General Announcement</option><option value="notice"> Notice</option><option value="event"> Event</option></select></div></div><div class="fi"><label>Detail</label><textarea id="aDetail" rows="2" placeholder="Brief description..."></textarea></div><div class="form-row"><div class="fi"><label>Last Date / Deadline (optional)</label><input type="date" id="aDeadline"></div></div><div class="fi"><label>Link (optional — official apply/result link)</label><input type="url" id="aLink" placeholder="https://..."></div><div class="fi"><label>Advertisement Photo (optional)</label><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.55rem"><label class="btn btn-gold btn-sm" style="cursor:pointer;margin:0"> Photo Upload Karein
+            </div><div style="display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.75rem;"><button class="btn btn-gold" onclick="parseBulk()">◆ Add All Questions</button><button class="btn btn-outline btn-sm" onclick="document.getElementById('bulkText').value='';document.getElementById('bulkCount').textContent=''">Clear</button><span id="bulkCount" style="font-size:0.78rem;color:#475467;"></span></div><div id="bulkError" style="font-size:0.78rem;color:var(--red);margin-top:.5rem;display:none;"></div></div><div class="q-list" id="qList"><p id="qEmpty" style="font-size:0.78rem;color:rgba(255,255,255,.25);text-align:center;padding:1.5rem;">Koi question nahi. Upar se manually add karein ya Bulk Paste use karein.</p></div><div id="qCount" style="font-size:0.78rem;color:rgba(255,255,255,.35);text-align:right;margin-top:.5rem;"></div></div><button class="btn btn-gold btn-full" onclick="saveTest()" style="padding:.88rem;font-size:1rem;"> Test Save Karein & Link Generate Karein</button></div><div class="tab-pane" id="tab-tests"><div class="page-head"><h2>My Tests</h2><p>Banaye hue tests manage karein aur links share karein</p></div><div class="test-list" id="testsList"><p style="font-size:0.78rem;color:#475467;text-align:center;padding:2rem;">Abhi koi test nahi. Create Test se banayein.</p></div></div><div class="tab-pane" id="tab-results"><div class="page-head"><h2>Results</h2><p>Test choose karke student results dekhein</p></div><div id="resTestListView"><div class="res-list-head"><h2>Choose a Test</h2><p>Test par click karein — phir us test ke students ke results khulenge. Sab results ek saath dekhne ke liye All Results choose karein.</p></div><div class="rtc-grid" id="resTestCards"><p style="color:rgba(255,255,255,.45);">Tests load ho rahe hain...</p></div></div><div class="card" id="resDetailView" style="display:none;"><div class="res-detail-head"><button type="button" class="res-back-btn" onclick="backToResultTests()">← Back to Tests</button><div><h2 id="resDetailTitle">All Results</h2><p id="resDetailSub">Student results</p></div></div><div class="results-top"><select class="res-filter" id="resFilter" onchange="onResultFilterChange()"><option value="all">All Tests</option></select><input type="text" class="res-search" id="resSearch" placeholder="Student name search..." oninput="filterResults()"><button class="btn btn-outline btn-sm" id="exportAllBtn" onclick="exportAllResultsPDF()"> Export All (PDF)</button><button class="btn btn-outline btn-sm" id="exportSimpleBtn" onclick="exportSimpleResultsPDF()"> Simple List (PDF)</button><button class="btn btn-gold btn-sm" id="winnerPdfBtn" onclick="exportWinnerResultsPDF(false)">🏆 Winner PDF</button><button class="btn btn-sm mk-share-btn" id="winnerPdfShareBtn" onclick="exportWinnerResultsPDF(true)">Share Winner PDF</button></div><div style="overflow-x:auto;"><table><thead><tr><th>Student Name</th><th>Score</th><th>%</th><th>Status</th><th title="Student ne test ke doran kitni dafa screen/tab chhora">Tab Switches •</th><th>Time Taken</th><th>Submitted At</th><th>Actions</th><th class="mk-test-col">Test</th></tr></thead><tbody id="resBody"><tr><td colspan="9" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">No results yet.</td></tr></tbody></table></div></div></div><div class="tab-pane" id="tab-visitors"><div class="page-head"><h2>Visitors</h2><p>Website visits — naam/number sirf test ya competition par. IP save nahi hota.</p></div><div class="stats-row"><div class="stat-box"><div class="sb-label2">Total Visits</div><div class="sb-val" id="visTotal">0</div></div><div class="stat-box"><div class="sb-label2">Aaj Ke Visits</div><div class="sb-val" id="visToday">0</div></div><div class="stat-box"><div class="sb-label2">Unique Visitors</div><div class="sb-val" id="visUnique">0</div></div><div class="stat-box"><div class="sb-label2">Naam Walay Visitors</div><div class="sb-val" id="visNamed">0</div></div></div><div class="card"><div class="results-top"><input type="text" class="res-search" id="visSearch" placeholder="Naam, number ya page search..." oninput="filterVisitors()"><button class="btn btn-outline btn-sm" onclick="loadVisitors()">Refresh</button></div><div style="overflow-x:auto;"><table><thead><tr><th>Visitor</th><th>Page</th><th>Device</th><th>Kahan Se Aaya</th><th>Waqt</th></tr></thead><tbody id="visBody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:rgba(255,255,255,.25);">Visitors load ho rahe hain...</td></tr></tbody></table></div></div></div><div class="tab-pane" id="tab-papers"><div class="page-head"><h2>Past Papers</h2><p>Papers add karein jinhein students download kar saken</p></div><div class="card"><div class="card-title">Add Paper</div><div class="form-row"><div class="fi"><label>Paper Name *</label><input type="text" id="pName" placeholder="e.g. QUEST 2024 Entry Test"></div><div class="fi"><label>University / Category</label><input type="text" id="pUni" placeholder="e.g. QUEST Nawabshah"></div></div><div class="form-row"><div class="fi"><label>Year</label><input type="text" id="pYear" placeholder="2024"></div><div class="fi"><label>Type</label><select id="pType"><option>Past Paper (PDF)</option><option>Solved Paper</option><option>MCQ Bank</option><option>Sample Paper</option></select></div></div><div class="fi"><label>Download Link (Google Drive ya direct PDF URL)</label><input type="url" id="pLink" placeholder="https://drive.google.com/..."></div><button class="btn btn-gold" onclick="addPaper()">Add Paper</button></div><div class="card"><div class="card-title">All Past Papers</div><div class="papers-list" id="papersList"><p style="font-size:0.78rem;color:#475467;text-align:center;padding:1.5rem;">No papers added yet.</p></div></div></div><div class="tab-pane" id="tab-announce"><div class="page-head"><h2>Opportunities</h2><p>Updates publish karein — students ko notification bell mein nazar aayega.</p></div><div class="card" id="pendingInboxCard" style="border-color:rgba(245,184,0,.65)!important"><div class="card-title">Pending Updates Inbox <span class="nb-badge" id="pendingCountBadge" style="display:none">0</span></div><p style="color:#334155;line-height:1.7;margin-bottom:1rem">Muse jo updates bhejega woh yahan aayengi. Title, detail, category, last date, official link aur advertisement image check kar ke <b style="color:#8A6100">Publish</b> ya <b style="color:#FF8A8A">Reject</b> karein. Publish se pehle students ko kuch nazar nahi aayega.</p><div class="fi"><label>Muse ka bheja hua import code yahan paste karein</label><textarea id="pendingImportCode" rows="4" placeholder='[{"title":"...","category":"admission","detail":"...","deadline":"2026-12-31","link":"https://...","image":"https://..."}]'></textarea></div><button class="btn btn-gold" onclick="importPendingUpdates()">Import to Pending Inbox</button><p style="color:#475467;font-size:.82rem;line-height:1.6;margin:.8rem 0 1rem">Safe tareeqa: Muse WhatsApp par ek code bhejega, aap yahan paste kar dein ge. Password ya Firebase key kabhi share nahi karni. Import ke baad har update alag card mein aayegi.</p><div class="ann-list" id="pendingAnnList"><p style="color:rgba(255,255,255,.55);text-align:center;padding:1.2rem">Koi pending update nahi hai.</p></div></div><div class="card"><div class="card-title">Add Update</div><div class="form-row"><div class="fi"><label>Title *</label><input type="text" id="aTitle" placeholder="Announcement title"></div><div class="fi"><label>Category</label><select id="aTag"><option value="admission"> Admission / University Deadline</option><option value="internship"> Internship</option><option value="course"> Course</option><option value="scholarship"> Scholarship</option><option value="deadline"> Deadline / Last Date</option><option value="result"> Result (Test/Quiz Result)</option><option value="merit"> Merit List</option><option value="exam"> Exam Date/Schedule</option><option value="announce"> General Announcement</option><option value="notice"> Notice</option><option value="event"> Event</option></select></div></div><div class="fi"><label>Detail</label><textarea id="aDetail" rows="2" placeholder="Brief description..."></textarea></div><div class="form-row"><div class="fi"><label>Last Date / Deadline (optional)</label><input type="date" id="aDeadline"></div></div><div class="fi"><label>Link (optional — official apply/result link)</label><input type="url" id="aLink" placeholder="https://..."></div><div class="fi"><label>Advertisement Photo (optional)</label><div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:.55rem"><label class="btn btn-gold btn-sm" style="cursor:pointer;margin:0"> Photo Upload Karein
                 <input type="file" id="aImageFile" accept="image/*" style="display:none" onchange="uploadAnnouncementPhoto(this)"></label><button type="button" class="btn btn-red btn-sm" id="aImageRemove" style="display:none" onclick="clearAnnouncementPhoto()">Photo Hatayein</button><span id="aImageStatus" style="color:#475467;font-size:.82rem">Phone se photo select karein — khud choti/compress ho jayegi.</span></div><img id="aImagePreview" alt="Advertisement preview" style="display:none;width:100%;max-width:520px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid rgba(245,184,0,.5);margin-bottom:.65rem"><label style="margin-top:.2rem">Ya Advertisement Image URL likhein (optional)</label><input type="url" id="aImage" placeholder="https://.../banner.jpg" oninput="announcementImageUrlChanged()"></div><button class="btn btn-gold" onclick="addAnnouncement()">Publish Notification</button></div><div class="card"><div class="card-title">Published Updates</div><div class="ann-list" id="annList"><p style="font-size:0.78rem;color:#475467;text-align:center;padding:1.5rem;">No announcements yet.</p></div></div></div><div class="tab-pane" id="tab-livetest"><div class="page-head"><h2>Live Tests</h2><p>Live test schedule karein — popup aur list dono mein show hoga</p></div><div class="card"><div class="card-title">Schedule Live Test</div><div class="form-row"><div class="fi"><label>Test Title *</label><input type="text" id="ltTitle" placeholder="e.g. Physics Grand Test"></div><div class="fi"><label>Time Info</label><input type="text" id="ltTime" placeholder="e.g. 8:00 PM Sharp — 24 Jun 2026"></div></div><div class="fi"><label>Detail / Description</label><textarea id="ltDetail" rows="2" placeholder="Brief info about the test..."></textarea></div><div class="fi"><label>Test Link (test.html?id=... ya koi aur link)</label><input type="url" id="ltLink" placeholder="https://..."></div><div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;"><button class="btn btn-gold" onclick="addLiveTest()"> Go Live</button><span style="font-size:0.78rem;color:rgba(255,255,255,.35);">Publish hote hi website par popup show hoga!</span></div></div><div class="card"><div class="card-title">Active Live Tests</div><div id="liveTestAdminList"><p style="font-size:0.78rem;color:#475467;text-align:center;padding:1.5rem;">Koi live test nahi abhi.</p></div></div></div><div class="tab-pane" id="tab-competitions"><div class="page-head"><h2>Competitions</h2><p>Live competition — sab ko ek waqt par sawal, limited seconds.</p></div><div class="card"><div class="card-title">Create Competition</div><div class="form-row"><div class="fi"><label>Competition Title *</label><input type="text" id="compTitle" placeholder="e.g. QUEST Speed Round"></div><div class="fi"><label>Start Date &amp; Time *</label><input type="datetime-local" id="compStart" aria-label="comp Start"></div></div><div class="fi"><label>Description (optional)</label><textarea id="compDesc" rows="2" placeholder="Students ke liye short description..."></textarea></div><div class="fi"><label>Message for Late Joiners (optional)</label><textarea id="compEndedMsg" rows="2" placeholder="e.g. This competition has already ended. Thanks for your interest!"></textarea></div><div class="form-row"><div class="fi"><label>Cover Image URL (optional)</label><input type="text" id="compCoverUrl" placeholder="https://... (image link)"><div style="display:flex;align-items:center;gap:.6rem;margin-top:.5rem;flex-wrap:wrap;"><label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0;"> Phone se Upload Karein
                   <input type="file" accept="image/*" style="display:none;" onchange="uploadCoverImage(this,'compCoverUrl','compCoverPreview','compCoverStatus')" aria-label="Input"></label><span id="compCoverStatus" style="font-size:0.78rem;color:#475467;"></span></div><img id="compCoverPreview" style="display:none;width:100%;height:110px;object-fit:cover;border-radius:8px;margin-top:.5rem;" alt="" loading="lazy" decoding="async"></div><div class="fi"><label>Theme</label><select id="compTheme" style="width:100%;padding:.65rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#FFFFFF;color:#fff;font-size:0.875rem;font-family:var(--font-b);"><option value="default">Default (Navy &amp; Gold)</option><option value="eid">Special — White &amp; Green (Eid etc.)</option></select></div></div><div class="form-row"><div class="fi"><label>Time Per Question (seconds)</label><input type="number" id="compPerQ" min="3" max="120" value="10" aria-label="comp Per Q"></div><div class="fi"><label>Gap Between Questions (seconds)</label><input type="number" id="compGap" min="1" max="60" value="5" aria-label="comp Gap"></div></div><div class="card-title" style="margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;">
             Questions (MCQ only)
@@ -1574,7 +1690,7 @@ const firebaseConfig = {
               4. Aapko milega: <b>https://your-name.netlify.app</b><br>
               5. Student test link banega: <b>https://your-name.netlify.app/test.html?id=TEST_ID</b></p></div></div><div class="step-success">
             ✓ <b>Total Cost: ZERO</b> — Firebase free tier + Netlify free tier = bilkul free!<br>
-            Koi bhi masla ho to WhatsApp karein: <b>03043207186</b></div></div></div></div></div></div><div class="modal-overlay" id="resModal"><div class="modal"><div class="modal-head"><h2>Submission Detail</h2><div style="display:flex;gap:.5rem;align-items:center;"><button class="btn btn-gold btn-sm" onclick="exportSingleResultPDF(currentDetailTid,currentDetailSid)"> Export PDF</button><button class="btn btn-sm" style="background:#25D366;color:#fff;" onclick="exportAndSendWhatsApp(currentDetailTid,currentDetailSid)"> Export PDF via WhatsApp</button><button class="modal-close" onclick="closeModal()">✕</button></div></div><div id="resDetail"></div></div></div><div class="modal-overlay" id="linkModal"><div class="modal"><div class="modal-head"><h2> Test Successfully Created!</h2><button class="modal-close" onclick="document.getElementById('linkModal').classList.remove('open')">✕</button></div><p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;">Yeh link students ko share karein. Woh seedha is link se test de saken ge.</p><div class="fi"><label>Student Test Link</label><div class="link-row"><span class="link-text" id="genLink"></span><button class="copy-btn" onclick="copyLink()">Copy Link</button></div></div><p style="font-size:0.78rem;color:rgba(255,255,255,.25);margin-top:.65rem;">• Pehle Netlify par deploy karein, phir yeh link kaam karega. Setup Guide dekhein.</p><div style="display:flex;gap:.65rem;margin-top:1.25rem;"><button class="btn btn-gold btn-sm" onclick="copyLink()">Copy Link</button><button class="btn btn-outline btn-sm" onclick="shareWA()"> WhatsApp Share</button><button class="btn btn-outline btn-sm" onclick="document.getElementById('linkModal').classList.remove('open')">Close</button></div></div></div><div class="toast" id="toast"></div>
+            Koi bhi masla ho to WhatsApp karein: <b>03043207186</b></div></div></div></div></div></div><div class="modal-overlay" id="resModal"><div class="modal"><div class="modal-head"><h2>Submission Detail</h2><div style="display:flex;gap:.5rem;align-items:center;"><button class="btn btn-gold btn-sm" onclick="exportSingleResultPDF(currentDetailTid,currentDetailSid)"> Export PDF</button><button class="btn btn-sm" style="background:#25D366;color:#fff;" onclick="exportAndSendWhatsApp(currentDetailTid,currentDetailSid)"> Export PDF via WhatsApp</button><button class="modal-close" onclick="closeModal()">✕</button></div></div><div id="resDetail"></div></div></div><div class="modal-overlay" id="linkModal"><div class="modal"><div class="modal-head"><h2> Test Successfully Created!</h2><button class="modal-close" onclick="document.getElementById('linkModal').classList.remove('open')">✕</button></div><p style="font-size:0.78rem;color:rgba(255,255,255,.45);margin-bottom:1.25rem;">Yeh link students ko share karein. Woh seedha is link se test de saken ge.</p><div class="fi"><label>Student Test Link</label><div class="link-row"><span class="link-text" id="genLink"></span><button class="copy-btn" onclick="copyLink()">Copy Link</button></div></div><p style="font-size:0.78rem;color:rgba(255,255,255,.25);margin-top:.65rem;">• Pehle Netlify par deploy karein, phir yeh link kaam karega. Setup Guide dekhein.</p><div style="display:flex;gap:.65rem;margin-top:1.25rem;"><button class="btn btn-gold btn-sm" onclick="copyLink()">Copy Link</button><button class="btn btn-outline btn-sm" onclick="shareWA()"> WhatsApp Share</button><button class="btn btn-sm mk-share-btn" onclick="mkShareLink(this)">↗ Share</button><button class="btn btn-outline btn-sm" onclick="document.getElementById('linkModal').classList.remove('open')">Close</button></div></div></div><div class="toast" id="toast"></div>
 
 <script>
 // ════════════════════════════════════════
@@ -1965,11 +2081,13 @@ async function loadTests() {
           </div>
           <div class="link-row" style="margin-top:.65rem;">
             <span class="link-text">${link}</span>
-            <button class="copy-btn" onclick="mkCopyText('${link}').then(()=>showToast('✓ Link copied!'))">Copy</button>
+            <span class="mk-link-actions"><button type="button" class="copy-btn" onclick="mkCopyText('${link}').then(()=>showToast('✓ Link copied!','success'))">⧉ Copy Link</button><button type="button" class="mk-share-btn" data-link="${link}" data-title="${encodeURIComponent(t.title||'Manzil-e-Kamyabi Test')}" onclick="mkShareLink(this)">↗ Share</button></span>
           </div>
         </div>
         <div class="ti-actions">
           <button class="btn btn-green btn-sm" onclick="viewTestResults('${id}')">View Results</button>
+          <button class="btn btn-gold btn-sm" onclick="exportWinnerForTest('${id}',false)">🏆 Winner PDF</button>
+          <button class="btn btn-sm mk-share-btn" onclick="exportWinnerForTest('${id}',true)">Share Winner PDF</button>
           <button class="btn btn-sm" style="background:${isPaused?'rgba(16,185,129,.15);color:#10B981':'rgba(239,68,68,.15);color:#EF4444'};border:1px solid ${isPaused?'rgba(16,185,129,.3)':'rgba(239,68,68,.3)'};" id="pause-btn-${id}" onclick="togglePauseTest('${id}',${isPaused})">${isPaused?' Resume':'⏸ Pause'}</button>
           <button class="btn btn-outline btn-sm" onclick="setDeadlinePrompt('${id}')"> Deadline</button>
           <button class="btn btn-sm" style="background:${(t.allowRetake===true||t.oneTimeOnly===false)?'rgba(239,68,68,.15);color:#EF4444':'rgba(16,185,129,.15);color:#10B981'};border:1px solid ${(t.allowRetake===true||t.oneTimeOnly===false)?'rgba(239,68,68,.3)':'rgba(16,185,129,.3)'};" onclick="toggleAllowRetake('${id}',${(t.allowRetake===true||t.oneTimeOnly===false)})">${(t.allowRetake===true||t.oneTimeOnly===false)?'↻ Retake OFF Karein':'↻ Allow Retake ON Karein'}</button>
@@ -2280,11 +2398,13 @@ async function loadCompetitions() {
           </div>
           <div class="link-row" style="margin-top:.65rem;">
             <span class="link-text">${link}</span>
-            <button class="copy-btn" onclick="mkCopyText('${link}').then(()=>showToast('✓ Link copied!'))">Copy</button>
+            <span class="mk-link-actions"><button type="button" class="copy-btn" onclick="mkCopyText('${link}').then(()=>showToast('✓ Link copied!','success'))">⧉ Copy Link</button><button type="button" class="mk-share-btn" data-link="${link}" data-title="${encodeURIComponent(c.title||'Manzil-e-Kamyabi Competition')}" onclick="mkShareLink(this)">↗ Share</button></span>
           </div>
         </div>
         <div class="ti-actions">
           <button class="btn btn-green btn-sm" onclick="viewCompResults('${id}','${(c.title||'').replace(/'/g,"\\'")}')">Results</button>
+          <button class="btn btn-gold btn-sm" onclick="exportWinnerForCompetition('${id}',false)">🏆 Winner PDF</button>
+          <button class="btn btn-sm mk-share-btn" onclick="exportWinnerForCompetition('${id}',true)">Share Winner PDF</button>
           <button class="btn btn-sm" style="background:rgba(21,101,216,.15);color:#60A5FA;border:1px solid rgba(21,101,216,.3);" onclick="editCompPrompt('${id}')">✎ Edit</button>
           <button class="btn btn-red btn-sm" onclick="deleteCompetition('${id}')">Delete</button>
         </div>
@@ -2459,6 +2579,7 @@ async function viewCompResults(id, title) {
           <div style="font-weight:700;color:var(--gold);font-size:0.875rem;">${r.score}/${r.total}</div>
         </div>`).join('');
     }
+    html = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><button type="button" class="btn btn-gold btn-sm" style="flex:1 1 140px" onclick="exportWinnerForCompetition('${id}',false)">🏆 Winner PDF</button><button type="button" class="btn btn-sm mk-share-btn" style="flex:1 1 140px" onclick="exportWinnerForCompetition('${id}',true)">Share Winner PDF</button></div>` + html;
     body.innerHTML = html;
   } catch(e){
     document.getElementById('_compResultsBody').innerHTML = '<p style="color:#EF4444;font-size:0.78rem;text-align:center;padding:1.5rem;">Load error.</p>';
@@ -3653,9 +3774,8 @@ async function loadLiveTests() {
             ${t.detail?`<span class="ti-tag"> ${t.detail}</span>`:''}
           </div>
         </div>
+        ${t.link?`<div class="link-row" style="margin-top:.65rem"><span class="link-text">${t.link}</span><span class="mk-link-actions"><button type="button" class="copy-btn" onclick="mkCopyText('${t.link}').then(()=>showToast('✓ Link copy ho gaya!','success'))">⧉ Copy Link</button><button type="button" class="mk-share-btn" data-link="${t.link}" data-title="${encodeURIComponent(t.title||'Live Test')}" onclick="mkShareLink(this)">↗ Share</button></span></div>`:''}
         <div class="ti-actions">
-          ${t.link?`<button class="btn btn-outline btn-sm" onclick="mkCopyText('${t.link}').then(()=>showToast('✓ Link copy ho gaya!','success'))"> Copy Link</button>
-          <button class="btn btn-sm" style="background:#25D366;color:#fff;" onclick="window.open('https://wa.me/?text='+encodeURIComponent(' Live Test: ${t.title}\\n'+'${t.link}'),'_blank')"> Share</button>`:''}
           ${t.active
             ? `<button class="btn btn-outline btn-sm" onclick="toggleLiveTest('${id}',false)">⏹ End</button>`
             : `<button class="btn btn-green btn-sm" onclick="toggleLiveTest('${id}',true)"> Restart</button>`}
@@ -4865,8 +4985,8 @@ function fixImgs(){document.querySelectorAll('img').forEach(function(im){if(!im.
 fixImgs();
 // PWA manifest (blob) + install prompt hook
 try{var man={name:'Manzil-e-Kamyabi',short_name:'Manzil',start_url:'./index.html',display:'standalone',background_color:'#071633',theme_color:'#071633',icons:[{src:'https://manzil-e-kamyabi.vercel.app/images/logo.png',sizes:'512x512',type:'image/png',purpose:'any'}]};var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l);}catch(e){}
-var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('mkInstallBtn');if(b)b.style.display='block';mkTrack('install_available');});
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='mkInstallBtn';b.textContent='App Install Karein';b.onclick=function(){if(deferred){deferred.prompt();deferred=null;b.style.display='none';mkTrack('install_clicked');}};document.body.appendChild(b);});
+var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;var b=document.getElementById('mkInstallBtn');var dismissed=false;try{dismissed=sessionStorage.getItem('mkInstallDismissed')==='1'}catch(e){} if(b&&!dismissed){b.style.display='block';var x=document.getElementById('mkInstallClose');if(x)x.style.display='block';}mkTrack('install_available');});
+document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('button');b.id='mkInstallBtn';b.textContent='App Install Karein';b.onclick=function(){if(deferred){deferred.prompt();deferred=null;b.style.display='none';var x=document.getElementById('mkInstallClose');if(x)x.style.display='none';mkTrack('install_clicked');}};document.body.appendChild(b);var x=document.createElement('button');x.id='mkInstallClose';x.type='button';x.textContent='×';x.setAttribute('aria-label','Install banner band karein');x.style.display='none';x.onclick=function(){b.style.display='none';x.style.display='none';try{sessionStorage.setItem('mkInstallDismissed','1')}catch(e){}};document.body.appendChild(x);setTimeout(function(){if(b.style.display!=='none'){b.style.display='none';x.style.display='none';}},20000);});
 // Bookmarks + mistakes review (index MCQ cards)
 function store(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
 function save(k,v){localStorage.setItem(k,JSON.stringify(v.slice(-300)))}
@@ -5025,4 +5145,94 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(e.target.closest('.bottom-nav,.mob-nav'))show();
   });
 })();
-</script></body></html>
+</script>
+<script>
+window.mkShareLink=async function(btn){
+  var link=(btn&&btn.dataset&&btn.dataset.link)||((document.getElementById('genLink')||{}).textContent||'').trim();
+  var title='Manzil-e-Kamyabi';
+  try{title=decodeURIComponent((btn&&btn.dataset&&btn.dataset.title)||title)}catch(e){}
+  if(!link){showToast('Link nahi mila!','error');return;}
+  var text=title+'\n'+link;
+  if(navigator.share){try{await navigator.share({title:title,text:title,url:link});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+};
+function mkWinnerRows(rows){
+  return (rows||[]).map(function(r){
+    var score=Number(r.score)||0,total=Number(r.total)||0;
+    var pct=total?Math.round(score/total*100):(Number(r.pct)||0);
+    return {name:String(r.name||'Anonymous').replace(/<[^>]+>/g,'').trim()||'Anonymous',score:score,total:total,pct:pct,time:r.timeTaken||r.time||'—',status:r.status||(r.passPercent!=null?(pct>=r.passPercent?'PASS':'FAIL'):'—'),submittedAt:r.submittedAt||0};
+  }).sort(function(a,b){return b.score-a.score||b.pct-a.pct||a.submittedAt-b.submittedAt;});
+}
+async function mkWinnerPDF(opts){
+  if(!window.jspdf||!window.jspdf.jsPDF){showToast('PDF library load ho rahi hai, thodi dair baad try karein.','error');return;}
+  var rows=mkWinnerRows(opts.rows);
+  if(!rows.length){showToast('Winner PDF ke liye koi result nahi hai!','error');return;}
+  var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  var navy=[18,36,92],navy2=[22,41,95],gold=[245,184,0],goldD=[138,97,0],ink=[15,23,42],muted=[71,85,105],light=[248,250,252];
+  function header(){
+    doc.setFillColor.apply(doc,navy);doc.rect(0,0,W,104,'F');
+    doc.setFillColor.apply(doc,navy2);doc.rect(0,72,W,32,'F');
+    doc.setDrawColor.apply(doc,gold);doc.setLineWidth(2.4);
+    doc.line(38,92,38,48);doc.curveTo(W/2,18,W/2,18,W-38,48);doc.line(W-38,48,W-38,92);
+    doc.setFillColor.apply(doc,gold);doc.circle(W/2,25,6,'F');
+    doc.setFillColor(255,255,255);doc.roundedRect(42,28,44,44,9,9,'F');
+    doc.setTextColor.apply(doc,navy);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('M',64,57,{align:'center'});
+    doc.setTextColor(255,255,255);doc.setFontSize(19);doc.text('Manzil-e-Kamyabi',98,45);
+    doc.setTextColor(255,209,102);doc.setFontSize(10.5);doc.text(opts.kind||'Official Result & Winners',98,63);
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+    doc.text(new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),W-42,42,{align:'right'});
+    doc.text(rows.length+' students',W-42,57,{align:'right'});
+  }
+  header();
+  doc.setTextColor.apply(doc,ink);doc.setFont('helvetica','bold');doc.setFontSize(17);
+  var titleLines=doc.splitTextToSize(String(opts.title||'Result'),W-84);doc.text(titleLines,42,132);
+  var y=132+titleLines.length*20;
+  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor.apply(doc,muted);
+  doc.text('Ranking score ke hisaab se hai. Barabar score par pehle submit karne wala oopar hai.',42,y);y+=18;
+  // Top 3 podium
+  var top=rows.slice(0,3),labels=['1st — Winner','2nd Position','3rd Position'],fills=[[245,184,0],[226,232,240],[254,215,170]],texts=[[0,0,0],[15,23,42],[67,20,7]];
+  var order=top.length===3?[1,0,2]:top.map(function(_,i){return i;});
+  var bw=(W-84-16)/3;
+  order.forEach(function(idx,pos){
+    var r=top[idx],x=42+pos*(bw+8),h=idx===0?92:76,yy=y+(92-h);
+    doc.setFillColor.apply(doc,fills[idx]);doc.roundedRect(x,yy,bw,h,10,10,'F');
+    doc.setTextColor.apply(doc,texts[idx]);doc.setFont('helvetica','bold');doc.setFontSize(idx===0?11:10);
+    doc.text(labels[idx],x+bw/2,yy+20,{align:'center'});
+    doc.setFontSize(11);var nm=doc.splitTextToSize(r.name,bw-14);doc.text(nm.slice(0,2),x+bw/2,yy+39,{align:'center'});
+    doc.setFontSize(13);doc.text(r.score+'/'+r.total+'  ('+r.pct+'%)',x+bw/2,yy+h-12,{align:'center'});
+  });
+  y+=108;
+  doc.autoTable({startY:y,head:[['Rank','Student Name','Score','%','Status','Time']],body:rows.map(function(r,i){return [i+1,r.name,r.score+'/'+r.total,r.pct+'%',r.status,r.time];}),theme:'grid',headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',fontSize:9.5},bodyStyles:{fontSize:9.2,textColor:ink,cellPadding:6},alternateRowStyles:{fillColor:light},columnStyles:{0:{cellWidth:42,halign:'center'},2:{cellWidth:72,halign:'center'},3:{cellWidth:48,halign:'center'},4:{cellWidth:64,halign:'center'},5:{cellWidth:72,halign:'center'}},didParseCell:function(d){if(d.section==='body'&&d.row.index<3){d.cell.styles.fillColor=d.row.index===0?[255,243,214]:[241,245,249];d.cell.styles.fontStyle='bold';}if(d.section==='body'&&d.column.index===4){d.cell.styles.textColor=d.cell.raw==='PASS'?[6,95,70]:d.cell.raw==='FAIL'?[185,28,28]:muted;d.cell.styles.fontStyle='bold';}},margin:{left:42,right:42,bottom:48},didDrawPage:function(){var pc=doc.internal.getCurrentPageInfo().pageNumber;doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.setTextColor.apply(doc,muted);doc.text('Manzil-e-Kamyabi  |  Conducted by Ahmed Jamali  |  Helpline: 0304 3207186',W/2,H-28,{align:'center'});doc.text('Page '+pc,W/2,H-16,{align:'center'});}});
+  var fname='Winner_Result_'+String(opts.title||'Manzil').replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'')+'_'+new Date().toISOString().slice(0,10)+'.pdf';
+  if(opts.share){
+    try{
+      var blob=doc.output('blob'),file=new File([blob],fname,{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:opts.title+' — Winner Result',text:'Manzil-e-Kamyabi Winner Result PDF',files:[file]});showToast('Winner PDF share ho gayi!','success');return;}
+    }catch(e){if(e&&e.name==='AbortError')return;}
+    doc.save(fname);showToast('Share available nahi, Winner PDF download ho gayi — attach kar ke share karein.','success');return;
+  }
+  doc.save(fname);showToast('Winner PDF download ho gayi!','success');
+}
+window.exportWinnerResultsPDF=async function(share){
+  var filter=document.getElementById('resFilter').value,search=(document.getElementById('resSearch').value||'').toLowerCase();
+  var data=(window.allResults||allResults||[]).filter(function(r){return (filter==='all'||r.tid===filter)&&(!search||String(r.name||'').toLowerCase().includes(search));});
+  var title=filter==='all'?'All Tests':((data[0]&&data[0].testTitle)||(resTests[filter]&&resTests[filter].title)||'Test Result');
+  await mkWinnerPDF({title:title,kind:'Official Test Result & Winners',rows:data,share:!!share});
+};
+window.exportWinnerForTest=async function(id,share){
+  try{
+    var vals=await Promise.all([db.ref('tests/'+id).once('value'),db.ref('results/'+id).once('value')]);
+    var test=vals[0].val()||{},data=vals[1].val()||{};
+    var rows=Object.values(data).map(function(r){return Object.assign({},r,{passPercent:test.passPercent||50});});
+    await mkWinnerPDF({title:test.title||'Test Result',kind:'Official Test Result & Winners',rows:rows,share:!!share});
+  }catch(e){console.error(e);showToast('Winner PDF banane mein masla hua!','error');}
+};
+window.exportWinnerForCompetition=async function(id,share){
+  try{
+    var vals=await Promise.all([db.ref('competitions/'+id).once('value'),db.ref('compResults/'+id).once('value')]);
+    var comp=vals[0].val()||{},data=vals[1].val()||{};
+    await mkWinnerPDF({title:comp.title||'Competition Result',kind:'Official Competition Result & Winners',rows:Object.values(data),share:!!share});
+  }catch(e){console.error(e);showToast('Winner PDF banane mein masla hua!','error');}
+};
+</script>
+</body></html>

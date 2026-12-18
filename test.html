@@ -1488,6 +1488,66 @@ a.mk-path:active,a.mk-feat:active,.mk-card[onclick]:active,.card[onclick]:active
   .opt.selected::after,.q-opt.selected::after,.mcq-opt.selected::after,.qe-opt.selected::after{
     transform:translateY(-50%)!important}
 }
+
+/* ===== Admin-list theme applied where suitable (2026-12-17) =====
+   Unified A6 navy/gold, gateway accents, colored-edge cards,
+   page-view screens, A1+B2 (already above), professional
+   forms/tables/modals. Header+helpline static; NO bottom nav
+   during exam (distraction-free). CSS only, logic untouched. */
+:root{--mk-navy:#12245C;--mk-navy-2:#16295F;--mk-gold:#F5B800}
+.mk-utility-bar,.mk-utility-bar *,.header,.header *,.top-header,.top-header *{
+ animation:none!important;transition:none!important}
+.bottom-nav,.mob-nav{display:none!important}
+.screen{display:none!important}.screen.active{display:block!important}
+body:has(#quizScreen.active) .mk-detail-backbar,
+body:has(#questionScreen.active) .mk-detail-backbar{display:none!important}
+/* professional forms */
+label{font-weight:700}
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+ min-height:44px;border-radius:6px!important;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{outline:none!important;
+ box-shadow:0 0 0 3px rgba(245,184,0,.4)!important}
+/* professional tables / list-rows */
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:linear-gradient(150deg,#16295F,#12245C)!important;
+ color:#fff!important;text-align:left;padding:10px 12px}
+tbody td{padding:9px 12px;border-bottom:1px solid rgba(148,163,184,.35)}
+tbody tr:nth-child(even){background:rgba(18,36,92,.05)}
+tbody tr:hover{background:rgba(245,184,0,.12)}
+/* professional modals */
+.modal-overlay,.sw-overlay{background:rgba(8,18,46,.66)!important;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal,.modal-card,.sw-card{border-top:5px solid #F5B800!important;border-radius:16px!important;
+ box-shadow:0 26px 60px -22px rgba(8,18,46,.65)!important;
+ animation:mkModalIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes mkModalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.modal,.modal-card,.sw-card{animation:none!important}}
+@media print{.bottom-nav,.mob-nav,.mk-detail-backbar{display:none!important}}
+
+/* Test: gateway arch + colored edges on light T1 stage */
+.name-box,.cover-card,.result-card{position:relative;overflow:hidden}
+.name-box::before,.cover-card::before,.result-card::before{content:"";position:absolute;
+ inset:10px 14px auto;height:74px;pointer-events:none;
+ border:2px solid rgba(245,184,0,.55);border-bottom:none;border-radius:90px 90px 0 0}
+.name-box::after,.cover-card::after,.result-card::after{content:"";position:absolute;
+ top:4px;left:50%;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);
+ background:#F5B800;box-shadow:0 2px 7px rgba(18,36,92,.3);pointer-events:none}
+.waiting-stat{border-left:5px solid #2E7CD6!important}
+.waiting-stat:nth-child(2){border-left-color:#2E9E6B!important}
+.waiting-stat:nth-child(3){border-left-color:#F5B800!important}
+.test-meta>*{border-left:4px solid #7C5CD6}
+.rcb{background:#F7F8FC;border:1px solid #DFE5F0;border-radius:12px;padding:10px 6px}
+.rcb:nth-child(1){border-left:5px solid #2E9E6B}.rcb:nth-child(2){border-left:5px solid #C0453A}
+.rcb:nth-child(3){border-left:5px solid #F5B800}.rcb:nth-child(4){border-left:5px solid #2E7CD6}
+.rcb-num{font-variant-numeric:tabular-nums}
+.tp-stat{border-left:4px solid #2E7CD6;padding-left:8px}
+.tp-stat:nth-of-type(3){border-left-color:#F5B800}
+.nav-panel{border-left:5px solid #16295F!important}
+.timer-panel{border-left:5px solid #F5B800!important}
+.review-section>*{border-left:5px solid #16295F;border-radius:10px}
+.name-box .fi label{color:#12245C!important}
+.sw-card{background:#fff!important;color:#1E293B!important}
+.sw-title{color:#12245C!important}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><a class="mk-hide-mobile" href="index.html#progress">Verify result</a><span class="mk-hide-mobile" aria-hidden="true">|</span><span class="mk-hide-mobile">Examination Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="header"><div class="h-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="h-logo" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'h-logo\'>M</div>'"><div class="h-title"><span>Manzil-e-</span>Kamyabi</div></div><div class="h-right"><span class="h-qcount" id="hQcount"></span><div class="h-timer" id="timerMob">30:00</div></div></div><div class="net-status" id="netStatus"> Connection lost — reconnecting...</div><div class="mk-detail-backbar"><a href="index.html#tests">← Back</a><span class="mk-detail-crumb">Manzil-e-Kamyabi › Tests</span></div><div class="screen active" id="loadingScreen"><div class="loading-screen" role="status" aria-live="polite" aria-label="Loading test"><div class="mk-loading-card"><div class="mk-loader-logo"><img src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"></div><h2>Preparing Your Test</h2><p>Questions load ho rahe hain — bas kuch seconds.</p><div class="mk-skeleton" aria-hidden="true"><div class="mk-skel w45"></div><div class="mk-skel w88"></div><div class="mk-skel w72"></div><div class="mk-skel opt"></div><div class="mk-skel opt"></div></div><div class="mk-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div><div class="screen" id="errorScreen"><div class="error-screen"><div class="e-icon">✕</div><h2>Test Not Found</h2><p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p><a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a></div></div><div class="screen" id="alreadyScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccAlready"><div class="cover-image-wrap" id="wrapAlready"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgAlready"></div></div><div class="cover-icon">✓</div><div class="cover-title">Already Submitted!</div><div class="cover-subtitle">Your response has been recorded.</div><div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="deadlineScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccDeadline"><div class="cover-image-wrap" id="wrapDeadline"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgDeadline"></div></div><div class="cover-icon">◷</div><div class="cover-title">Deadline Has Passed</div><div class="cover-subtitle">This test is no longer accepting submissions.</div><div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
