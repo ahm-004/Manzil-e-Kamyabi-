@@ -1518,6 +1518,77 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:720px){.ti-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ti-actions .btn{width:100%}.mk-link-actions .copy-btn,.mk-link-actions .mk-share-btn{flex-basis:calc(50% - 4px)}}
 @media(max-width:360px){.ti-actions{grid-template-columns:minmax(0,1fr)}}
 @media print{#mkInstallBtn,#mkInstallClose{display:none!important}}
+
+/* ===== Admin Compact + Excel Zoom 2026-12-19 =====
+   Smaller everything, dense lists/tables, flexible zoom.
+   No IDs/functions/features removed. Copy/Share/Winner PDF preserved. */
+:root{--mkZoom:1;--mkRowPad:6px;--mkCardPad:10px;--mkGap:8px;--mkBtnH:34px;--mkFont:13px}
+body{font-size:var(--mkFont);line-height:1.35}
+.main{padding:10px 12px 86px!important}
+.tab-pane{max-width:none!important}
+.page-head{margin:2px 0 10px!important}
+.page-head h2{font-size:20px!important;margin:0 0 2px!important;line-height:1.15}
+.page-head p{font-size:12px!important;margin:0!important}
+h1{font-size:24px!important}h2{font-size:19px!important}h3{font-size:15px!important}h4{font-size:13.5px!important}
+p{margin-bottom:6px}
+.card,.test-item,.rtc-card,.live-test-card,.mcq-quiz-card,.q-card,.result-card,.ann-row,.paper-row,.stat-box,.ds-box,.qr-box{
+ padding:var(--mkCardPad)!important;border-radius:10px!important;margin-bottom:var(--mkGap)!important;box-shadow:0 1px 4px rgba(18,36,92,.07)!important}
+.card-title{font-size:14.5px!important;margin-bottom:7px!important;gap:6px!important}
+.stats-row{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))!important;gap:8px!important;margin-bottom:10px!important}
+.sb-val,.stat-box .sb-val{font-size:20px!important}.sb-label,.sb-label2{font-size:10.5px!important}
+.btn,button.btn,.copy-btn,.mk-share-btn{min-height:var(--mkBtnH)!important;padding:6px 10px!important;font-size:12.5px!important;border-radius:8px!important;line-height:1.15!important}
+.btn-sm{min-height:30px!important;padding:5px 9px!important;font-size:12px!important}
+.btn-lg{min-height:40px!important;padding:8px 14px!important;font-size:14px!important}
+.ti-actions{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))!important;gap:6px!important;margin-top:7px!important}
+.ti-actions .btn{width:100%!important;white-space:normal!important}
+.mk-link-actions{display:flex!important;gap:6px!important;margin-top:6px!important}
+.mk-link-actions .copy-btn,.mk-link-actions .mk-share-btn{flex:1 1 0!important}
+.link-row,.mk-link-row{padding:6px 8px!important;gap:6px!important;border-radius:8px!important}
+.link-text{font-size:11.5px!important}
+.ti-tag,.qt-tag,.q-type-tag,.ann-tag,.badge-pill,.book-badge,.mk-tax-badge,.ra-type,.ptag,.tm-tag{
+ padding:2px 7px!important;font-size:10.5px!important;line-height:1.25!important}
+.ti-meta,.ra-desc,.t-desc,.t-meta,.muted,small,.sub{font-size:11.5px!important}
+.test-item h3,.ra-title,.qt-card h3{font-size:15px!important;margin:0 0 4px!important;line-height:1.25!important}
+input,select,textarea{min-height:36px!important;padding:7px 9px!important;font-size:13px!important;border-radius:7px!important}
+textarea{min-height:72px!important}
+label{font-size:12px!important;margin-bottom:3px!important}
+.form-row{gap:8px!important;margin-bottom:8px!important}
+/* Excel-like dense tables: horizontal scroll, sticky header + first column */
+.table-wrap,.mk-scroll{overflow:auto!important;max-height:68vh;border-radius:9px!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+table{font-size:12.5px!important;border-collapse:separate!important;border-spacing:0!important}
+.table-wrap table,.mk-scroll table{min-width:620px}
+th{position:sticky!important;top:0;z-index:5;padding:7px 8px!important;font-size:10.5px!important;background:linear-gradient(180deg,#16295F,#12245C)!important;color:#fff!important}
+td{padding:var(--mkRowPad) 8px!important;line-height:1.3!important;vertical-align:middle!important}
+tbody tr:nth-child(even) td{background:#F8FAFC}
+tbody tr:hover td{background:#FFF7DB!important}
+th:first-child,td:first-child{position:sticky;left:0;z-index:4;background:#fff;box-shadow:1px 0 0 #E2E8F0}
+th:first-child{z-index:6;background:#12245C!important}
+tbody tr:nth-child(even) td:first-child{background:#F8FAFC}
+tbody tr:hover td:first-child{background:#FFF7DB!important}
+/* zoom applies to admin content only, nav/header stay usable */
+.main{zoom:var(--mkZoom)}
+body.mk-density-compact{--mkRowPad:4px;--mkCardPad:8px;--mkGap:6px;--mkBtnH:31px;--mkFont:12.5px}
+body.mk-density-comfort{--mkRowPad:10px;--mkCardPad:14px;--mkGap:12px;--mkBtnH:40px;--mkFont:14px}
+/* floating Excel zoom toolbar */
+#mkZoomBar{position:fixed;right:10px;bottom:88px;z-index:1200;display:flex;align-items:center;gap:3px;
+ background:#12245C;color:#fff;border:1px solid #F5B800;border-radius:999px;padding:4px 6px;
+ box-shadow:0 8px 22px rgba(18,36,92,.32);font-size:12px;font-weight:800}
+#mkZoomBar button{width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#12245C;
+ font-size:16px;font-weight:900;line-height:1;cursor:pointer;padding:0!important;min-height:30px!important}
+#mkZoomBar button:active{background:#F5B800;color:#111}
+#mkZoomPct{min-width:44px;text-align:center;color:#FFD166;font-variant-numeric:tabular-nums}
+#mkDensityBtn{width:auto!important;border-radius:999px!important;padding:0 10px!important;font-size:11px!important;background:#F5B800!important;color:#111!important}
+@media(max-width:720px){
+ .main{padding:8px 8px 84px!important}
+ .ti-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .ti-actions .btn{font-size:11.5px!important;padding:5px 4px!important}
+ .stats-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .topbar{padding:6px 8px!important;gap:6px!important}
+ .tb-mark{width:34px!important;height:34px!important}
+ #mkZoomBar{bottom:82px;right:8px}
+}
+@media(max-width:430px){.ti-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media print{#mkZoomBar{display:none!important}.main{zoom:1!important}}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><a class="mk-hide-mobile" href="index.html">Main website</a><span class="mk-hide-mobile" aria-hidden="true">|</span><span class="mk-hide-mobile">Admin Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div id="loginScreen" class="login-screen"><div class="mk-login-shell" id="mkLoginShell"><section class="mk-login-form" aria-label="Admin login"><div class="mk-login-brand mk-login-anim" style="--i:0"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="ll-mark" onerror="this.outerHTML='<div class=\'ll-mark\'>M</div>'"><div><h1>Manzil-e-Kamyabi</h1><span>Admin Control Panel</span></div></div><h2 class="mk-login-anim" style="--i:1">Admin Login</h2><p class="mk-login-sub mk-login-anim" style="--i:2">Platform manage karne ke liye login karein.</p><div class="setup-warn" id="setupWarn"><b>• Firebase Config Nahi Mila</b>
         Neeche JS mein apna Firebase config paste karein. Setup Guide tab mein step-by-step guide hai.
       </div><div class="mk-login-field mk-login-anim" style="--i:3"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="admin@example.com" onkeydown="if(event.key==='Enter')doLogin()"><svg class="mk-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div class="mk-login-field mk-login-anim" style="--i:4"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"><button class="mk-pass-toggle" type="button" aria-label="Show or hide password" onclick="toggleAdminPassword(this)">◉</button></div><p class="err" id="loginErr">✕ Galat email ya password.</p><button class="mk-login-submit mk-login-anim" style="--i:5" onclick="doLogin()">Login →</button></section><section class="mk-login-help" aria-label="Secure admin access information"><h2>Secure Admin Access</h2><p>Ye panel sirf Manzil-e-Kamyabi admin ke liye hai. Students ke liye yahan registration nahi hai.</p><div class="mk-help-list"><div class="mk-help-item"><div class="mk-help-icon">✓</div><div><b>Firebase Protected</b><span>Login Firebase Authentication se verify hota hai.</span></div></div><div class="mk-help-item"><div class="mk-help-icon">•</div><div><b>Full Platform Control</b><span>Tests, MCQs, results, notifications aur visitors manage karein.</span></div></div><div class="mk-help-item"><div class="mk-help-icon">!</div><div><b>Password Safe Rakhein</b><span>Admin email aur password kisi student ke saath share na karein.</span></div></div></div></section><aside class="mk-login-overlay" aria-label="Welcome panel"><div class="mk-overlay-copy mk-overlay-welcome"><img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><h2>Welcome Back!</h2><p>Your Journey to Success Starts Here. Admin panel mein dobara khush aamdeed.</p><button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(true)">Secure Access →</button></div><div class="mk-overlay-copy mk-overlay-secure"><img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><h2>Admin Only</h2><p>Platform ki hifazat ke liye sirf authorized admin login kar sakta hai.</p><button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(false)">← Back to Login</button></div></aside></div></div>
@@ -5234,5 +5305,38 @@ window.exportWinnerForCompetition=async function(id,share){
     await mkWinnerPDF({title:comp.title||'Competition Result',kind:'Official Competition Result & Winners',rows:Object.values(data),share:!!share});
   }catch(e){console.error(e);showToast('Winner PDF banane mein masla hua!','error');}
 };
+</script>
+
+<script>
+/* Admin Excel zoom + density — saved on this device only */
+(function(){
+ var levels=[0.7,0.8,0.9,1,1.1,1.25,1.4], idx=3, dens=['compact','normal','comfort'], di=1;
+ try{var z=parseFloat(localStorage.getItem('mkAdminZoom')); if(z){var best=0;levels.forEach(function(v,i){if(Math.abs(v-z)<Math.abs(levels[best]-z))best=i});idx=best;}
+     var d=localStorage.getItem('mkAdminDensity'); if(dens.indexOf(d)>-1)di=dens.indexOf(d);}catch(e){}
+ var bar=document.createElement('div');bar.id='mkZoomBar';bar.setAttribute('aria-label','Admin zoom controls');
+ bar.innerHTML='<button type="button" id="mkZoomOut" aria-label="Zoom out">−</button><span id="mkZoomPct">100%</span>'+
+  '<button type="button" id="mkZoomIn" aria-label="Zoom in">+</button>'+
+  '<button type="button" id="mkDensityBtn" title="List density">Normal</button>';
+ document.body.appendChild(bar);
+ function apply(){
+   document.documentElement.style.setProperty('--mkZoom',levels[idx]);
+   document.getElementById('mkZoomPct').textContent=Math.round(levels[idx]*100)+'%';
+   document.body.classList.remove('mk-density-compact','mk-density-comfort');
+   if(dens[di]!=='normal')document.body.classList.add('mk-density-'+dens[di]);
+   document.getElementById('mkDensityBtn').textContent=dens[di]==='compact'?'Compact':dens[di]==='comfort'?'Comfort':'Normal';
+   try{localStorage.setItem('mkAdminZoom',levels[idx]);localStorage.setItem('mkAdminDensity',dens[di]);}catch(e){}
+ }
+ document.getElementById('mkZoomIn').onclick=function(){if(idx<levels.length-1)idx++;apply();};
+ document.getElementById('mkZoomOut').onclick=function(){if(idx>0)idx--;apply();};
+ document.getElementById('mkZoomPct').onclick=function(){idx=3;apply();};
+ document.getElementById('mkDensityBtn').onclick=function(){di=(di+1)%dens.length;apply();};
+ /* pinch on admin content adjusts same zoom (two-finger) */
+ var startDist=0,startIdx=idx;
+ document.addEventListener('touchstart',function(e){if(e.touches.length===2){startDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);startIdx=idx;}},{passive:true});
+ document.addEventListener('touchmove',function(e){if(e.touches.length===2&&startDist){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+   var ni=startIdx+(d/startDist>1.25?1:d/startDist<0.8?-1:0); ni=Math.max(0,Math.min(levels.length-1,ni));
+   if(ni!==idx){idx=ni;apply();}}},{passive:true});
+ apply();
+})();
 </script>
 </body></html>

@@ -1548,7 +1548,162 @@ tbody tr:hover{background:rgba(245,184,0,.12)}
 .name-box .fi label{color:#12245C!important}
 .sw-card{background:#fff!important;color:#1E293B!important}
 .sw-title{color:#12245C!important}
-</style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><a class="mk-hide-mobile" href="index.html#progress">Verify result</a><span class="mk-hide-mobile" aria-hidden="true">|</span><span class="mk-hide-mobile">Examination Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="header"><div class="h-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="h-logo" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'h-logo\'>M</div>'"><div class="h-title"><span>Manzil-e-</span>Kamyabi</div></div><div class="h-right"><span class="h-qcount" id="hQcount"></span><div class="h-timer" id="timerMob">30:00</div></div></div><div class="net-status" id="netStatus"> Connection lost — reconnecting...</div><div class="mk-detail-backbar"><a href="index.html#tests">← Back</a><span class="mk-detail-crumb">Manzil-e-Kamyabi › Tests</span></div><div class="screen active" id="loadingScreen"><div class="loading-screen" role="status" aria-live="polite" aria-label="Loading test"><div class="mk-loading-card"><div class="mk-loader-logo"><img src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"></div><h2>Preparing Your Test</h2><p>Questions load ho rahe hain — bas kuch seconds.</p><div class="mk-skeleton" aria-hidden="true"><div class="mk-skel w45"></div><div class="mk-skel w88"></div><div class="mk-skel w72"></div><div class="mk-skel opt"></div><div class="mk-skel opt"></div></div><div class="mk-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div><div class="screen" id="errorScreen"><div class="error-screen"><div class="e-icon">✕</div><h2>Test Not Found</h2><p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p><a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a></div></div><div class="screen" id="alreadyScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccAlready"><div class="cover-image-wrap" id="wrapAlready"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgAlready"></div></div><div class="cover-icon">✓</div><div class="cover-title">Already Submitted!</div><div class="cover-subtitle">Your response has been recorded.</div><div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
+
+/* ===== FINAL Ahmed selection: 3D + W2 + E5/5F (2026-12-19) ===== */
+:root{--mk-stage:#F5B301;--mk-stage-ink:#111827}
+body[data-mk-stage="2"]{--mk-stage:#3B82F6;--mk-stage-ink:#fff}
+body[data-mk-stage="3"]{--mk-stage:#14B8A6;--mk-stage-ink:#fff}
+body[data-mk-stage="4"]{--mk-stage:#22C55E;--mk-stage-ink:#fff}
+#quizScreen{position:relative;overflow:hidden}
+.mk3d-bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mk3d-bubbles i{position:absolute;bottom:-90px;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(245,184,0,.20) 42%,rgba(59,130,246,.16));border:1px solid rgba(18,36,92,.10);animation:mkBubbleRise linear infinite;opacity:0}
+@keyframes mkBubbleRise{0%{transform:translate3d(0,0,0);opacity:0}18%{opacity:.75}55%{transform:translate3d(14px,-52vh,0);opacity:.65}100%{transform:translate3d(-10px,-105vh,0);opacity:0}}
+#quizScreen .quiz-layout,#quizScreen .mob-bar,#quizScreen .mob-nav-grid{position:relative;z-index:1}
+.q-progress-bar{height:11px!important;overflow:hidden;background:#E2E8F0!important}
+.q-progress-fill{background:linear-gradient(90deg,var(--mk-stage),var(--mk-stage))!important;position:relative;overflow:hidden;transition:width .45s ease,background-color .45s ease!important}
+.q-progress-fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.38) 0 10px,transparent 10px 22px);animation:mkStripMove .8s linear infinite}
+@keyframes mkStripMove{to{transform:translateX(31px)}}
+#qProgressText{color:var(--mk-stage)!important;transition:color .45s ease}
+.q-card{position:relative;animation:mkSpringIn .5s cubic-bezier(.34,1.35,.64,1),mkBreathe 3.6s ease-in-out .55s infinite}
+.q-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(120deg,#F5B301,#3B82F6,#14B8A6,#22C55E,#F5B301);background-size:300% 100%;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mkWaveBorder 5s linear infinite;pointer-events:none;z-index:2}
+@keyframes mkWaveBorder{to{background-position:300% 0}}
+@keyframes mkSpringIn{0%{transform:scale(.96) translateY(12px);opacity:.35}65%{transform:scale(1.008) translateY(-2px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes mkBreathe{0%,100%{box-shadow:0 12px 34px rgba(18,36,92,.12)}50%{box-shadow:0 16px 42px rgba(18,36,92,.20),0 0 0 4px rgba(245,184,0,.10)}}
+.mk3d-ring{position:absolute;top:10px;right:12px;width:42px;height:42px;border:2px dashed rgba(18,36,92,.35);border-radius:50%;animation:mkRingSpin 10s linear infinite;z-index:3;pointer-events:none}
+.mk3d-ring::after{content:"MK";position:absolute;inset:8px;display:grid;place-items:center;background:#12245C;color:#F5B800;border-radius:50%;font-size:10px;font-weight:900;animation:mkRingSpinRev 10s linear infinite}
+.mk3d-ring i{position:absolute;width:9px;height:9px;border-radius:50%}
+.mk3d-ring i:nth-child(1){top:-5px;left:50%;margin-left:-4.5px;background:#F5B301;box-shadow:0 0 8px #F5B301}
+.mk3d-ring i:nth-child(2){right:-5px;top:50%;margin-top:-4.5px;background:#3B82F6;box-shadow:0 0 8px #3B82F6}
+.mk3d-ring i:nth-child(3){bottom:-5px;left:50%;margin-left:-4.5px;background:#14B8A6;box-shadow:0 0 8px #14B8A6}
+.mk3d-ring i:nth-child(4){left:-5px;top:50%;margin-top:-4.5px;background:#22C55E;box-shadow:0 0 8px #22C55E}
+@keyframes mkRingSpin{to{transform:rotate(360deg)}}@keyframes mkRingSpinRev{to{transform:rotate(-360deg)}}
+.q-opt.selected:not(.correct):not(.wrong){border-color:var(--mk-stage)!important;box-shadow:inset 7px 0 0 var(--mk-stage),0 6px 16px rgba(18,36,92,.14)!important}
+.q-opt.selected:not(.correct):not(.wrong)::after{background:var(--mk-stage)!important;color:var(--mk-stage-ink)!important;transition:background-color .45s ease,color .45s ease}
+.q-opt.selected:not(.correct):not(.wrong) .opt-letter{background:var(--mk-stage)!important;border-color:var(--mk-stage)!important;color:var(--mk-stage-ink)!important;transition:background-color .45s ease,color .45s ease}
+/* W2 Welcome */
+#mkWelcomeOverlay{display:none;position:fixed;inset:0;z-index:1400;background:rgba(8,18,46,.72);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+#mkWelcomeOverlay.show{display:flex}
+.mk-welcome-card{position:relative;width:min(430px,100%);background:#fff;border-radius:24px;padding:30px 24px 24px;text-align:center;overflow:hidden;border-top:6px solid #F5B800;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:mkSpringIn .55s cubic-bezier(.34,1.4,.64,1)}
+.mk-welcome-check{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#12245C;color:#F5B800;display:grid;place-items:center;font-size:36px;font-weight:900;box-shadow:0 12px 28px rgba(18,36,92,.28)}
+.mk-welcome-card h2{margin:0 0 8px;color:#12245C;font-size:27px;line-height:1.2}.mk-welcome-card h2 span{color:#B57E00}
+.mk-welcome-card p{margin:0 0 16px;color:#475569;line-height:1.65}
+.mk-welcome-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.mk-welcome-chips span{background:#EEF2FF;color:#12245C;border:1px solid #C7D2FE;border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px}
+#mkWelcomeStart{width:100%;min-height:50px;border:0;border-radius:12px;background:#F5B800;color:#111827;font-weight:900;font-size:16px;cursor:pointer}
+/* E5 professional certificate, fits phone screen */
+.result-wrap{width:min(620px,calc(100% - 22px))!important;margin:12px auto 30px!important}
+.result-card{background:linear-gradient(160deg,#16295F,#12245C 62%,#0D1C49)!important;color:#fff!important;border:2px solid #D9A400!important;outline:1px solid rgba(245,184,0,.65);outline-offset:-9px;border-radius:22px!important;padding:22px 20px 18px!important;box-shadow:0 28px 65px rgba(18,36,92,.35)!important;animation:mkSpringIn .6s cubic-bezier(.34,1.35,.64,1)}
+.result-card::before,.result-card::after{display:none!important}
+.mk-cert-kicker{letter-spacing:.16em;font-size:11px;font-weight:900;color:#F5C542;text-transform:uppercase}
+.mk-cert-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,7vw,42px);line-height:1.08;margin:7px 0 4px;color:#fff}
+.mk-cert-rule{width:130px;height:3px;margin:10px auto;background:linear-gradient(90deg,transparent,#F5B800,transparent);position:relative}.mk-cert-rule::after{content:"";position:absolute;left:50%;top:-4px;width:11px;height:11px;background:#F5B800;transform:translateX(-50%) rotate(45deg)}
+#wrapResult{display:none!important}.rc-emoji{display:none!important}
+.rc-name{color:#F5C542!important;font-size:clamp(22px,6vw,32px)!important;font-weight:900!important;line-height:1.2}
+.score-circle{width:104px!important;height:104px!important;margin:10px auto 6px!important;background:rgba(255,255,255,.08)!important;border:4px solid #F5B800!important;color:#fff!important}
+.sc-num{color:#fff!important}.sc-den{color:#CBD5E1!important}
+.rc-status{color:#F5C542!important;font-size:20px!important;font-weight:900!important}.rc-pct{color:#E2E8F0!important;font-weight:750!important}
+.rc-breakdown{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-top:13px!important}
+.rcb{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18)!important;border-left:4px solid #F5B800!important;color:#fff!important;padding:9px 3px!important}
+.rcb-num{color:#fff!important}.rcb-lbl{color:#CBD5E1!important}
+#rcCustomMsg{background:rgba(255,255,255,.08)!important;border:1px solid rgba(245,184,0,.55)!important;border-left:5px solid #F5B800!important;color:#F8FAFC!important;text-align:center!important;font-family:Georgia,serif;font-style:italic;font-size:16px!important;line-height:1.55!important;padding:13px!important;margin:14px 0 4px!important}
+.mk-cert-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:14px;text-align:left}
+.mk-cert-seal{width:76px;height:76px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE082,#F5B800 58%,#B57E00);color:#111827;display:grid;place-items:center;text-align:center;font-weight:950;line-height:1.05;border:3px dashed rgba(18,36,92,.55);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.mk-cert-sign{text-align:right;color:#E2E8F0;font-family:Georgia,serif;font-style:italic;line-height:1.35}.mk-cert-sign b{color:#fff;font-size:19px}
+.review-toggle-btn{background:#fff!important;color:#12245C!important;border:0!important;border-radius:11px!important;min-height:48px;font-weight:900}
+.review-section{text-align:left}.rev-item{background:#fff;color:#1E293B;border-radius:10px}
+.result-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+.result-btns .btn{min-height:50px!important;border-radius:11px!important;font-weight:900!important}
+#downloadResultPdfBtn{background:#F5B800!important;color:#111827!important;border:2px solid #F5B800!important;grid-column:1/-1;font-size:16px!important}
+#shareResultPdfBtn{background:#128C4B!important;color:#fff!important;border:2px solid #128C4B!important}
+#saveCertificatePhotoBtn{background:#fff!important;color:#12245C!important;border:2px solid #F5B800!important;grid-column:1/-1;font-size:16px!important}
+#shareCertificatePhotoBtn{background:#16295F!important;color:#fff!important;border:2px solid #F5B800!important}
+.mk-cert-photo-capture{animation:none!important;box-shadow:none!important;margin:0!important}
+.result-btns .btn-wa{background:#fff!important;color:#12245C!important}
+@media(max-width:640px){.result-card{padding:18px 15px 15px!important}.score-circle{width:92px!important;height:92px!important}.rc-breakdown{gap:6px!important}.mk-cert-seal{width:66px;height:66px}.result-btns{grid-template-columns:1fr!important}#downloadResultPdfBtn{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.q-card,.result-card,.mk-welcome-card,.mk3d-bubbles i,.mk3d-ring,.mk3d-ring::after,.q-progress-fill::after{animation:none!important}}
+@media print{#mkWelcomeOverlay,.result-btns,.review-toggle-btn,.review-section{display:none!important}.result-card{box-shadow:none!important}}
+
+/* ===== Pro PDF popup + clear zoomable Answer Review (2026-12-19) ===== */
+.mk-pro-badge{display:inline-block;background:#12245C;color:#F5B800;border:1.5px solid #F5B800;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:950;letter-spacing:.06em;vertical-align:2px;margin-left:6px}
+#shareResultPdfBtn .mk-pro-badge{background:#F5B800;color:#111827;border-color:#111827}
+#mkProPdfLock{display:none;position:fixed;inset:0;z-index:5000;background:rgba(7,17,45,.78);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:16px}
+#mkProPdfLock.open{display:flex}
+/* P3-3D Royal Warning SHOCK: blackout -> red flash + shake -> slam (no animal, professional warning) */
+#mkProPdfLock.blackout{background:#000;backdrop-filter:none}
+#mkProPdfLock.blackout .mk-pro-box{opacity:0}
+#mkProPdfLock.shocking{background:rgba(20,2,8,.82);animation:mkStageShake .55s ease both}
+.mk-pro-flash{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(90% 75% at 50% 45%,rgba(255,70,50,.12) 30%,rgba(217,45,32,.88) 100%)}
+#mkProPdfLock.shocking .mk-pro-flash{animation:mkRedFlash .65s ease-out both}
+@keyframes mkRedFlash{0%{opacity:0}12%{opacity:.9}30%{opacity:.18}48%{opacity:.62}100%{opacity:0}}
+@keyframes mkStageShake{0%,100%{transform:scale(1.04)}15%{transform:scale(1.04) translate(-8px,4px) rotate(-.7deg)}30%{transform:scale(1.04) translate(7px,-5px) rotate(.6deg)}45%{transform:scale(1.04) translate(-6px,-3px) rotate(-.4deg)}60%{transform:scale(1.04) translate(5px,4px) rotate(.3deg)}78%{transform:scale(1.04) translate(-3px,1px)}}
+.mk-pro-box{width:min(520px,100%);max-height:92dvh;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#1C3576,#12245C 55%,#0B173D);color:#fff;border:2px solid rgba(255,90,70,.8);border-radius:26px;padding:0;text-align:center;box-shadow:0 35px 90px rgba(0,0,0,.6),0 0 0 3px rgba(245,184,0,.35),0 0 46px rgba(217,45,32,.55);position:relative}
+#mkProPdfLock.shocking .mk-pro-box{animation:mkShockIn .62s cubic-bezier(.16,1.2,.3,1) both}
+@keyframes mkShockIn{0%{opacity:0;transform:scale(2.35) rotate(-5deg)}38%{opacity:1;transform:scale(.93) rotate(1.3deg)}52%{transform:scale(1.045) rotate(-1deg)}66%{transform:scale(.985) rotate(.6deg)}80%{transform:translateX(-5px)}90%{transform:translateX(4px)}100%{transform:none}}
+.mk-pro-hazard{height:14px;flex:none;background:repeating-linear-gradient(45deg,#F5B800 0 16px,#0B173D 16px 32px);background-size:45px 100%;animation:mkHazardMove .45s linear infinite}
+@keyframes mkHazardMove{to{background-position:45px 0}}
+.mk-pro-body{padding:16px 24px 20px;position:relative}
+.mk-pro-warnbar{font-size:13px;font-weight:900;letter-spacing:.34em;padding-left:.34em;color:#FF7A6B;text-shadow:0 0 16px rgba(255,60,40,.9);animation:mkWarnBlink .55s steps(1) infinite;margin-bottom:10px}
+@keyframes mkWarnBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.mk-pro-seal{position:relative;width:84px;height:84px;margin:0 auto 8px}
+.mk-pro-seal .wave{position:absolute;inset:0;border-radius:50%;pointer-events:none;border:3px solid rgba(255,90,70,.85);animation:mkWaveOut 1.4s ease-out infinite}
+.mk-pro-seal .wave.w2{animation-delay:.7s;border-color:rgba(245,184,0,.8)}
+@keyframes mkWaveOut{0%{transform:scale(.72);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+.mk-pro-seal .ringspin{position:absolute;inset:0;border-radius:50%;border:3px dashed #F5B800;animation:mkSpinSlow 14s linear infinite}
+@keyframes mkSpinSlow{to{transform:rotate(360deg)}}
+.mk-pro-seal .core{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F5B800 60%,#D9930D);color:#0B173D;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 -6px 14px rgba(120,72,0,.35),0 10px 24px rgba(0,0,0,.35);animation:mkPulseGold 2s ease-out infinite}
+@keyframes mkPulseGold{0%{box-shadow:0 0 0 0 rgba(245,184,29,.5)}70%{box-shadow:0 0 0 18px rgba(245,184,29,0)}100%{box-shadow:0 0 0 0 rgba(245,184,29,0)}}
+.mk-pro-seal .core .bang{font-size:34px;font-weight:900;line-height:1;color:#B42318}
+.mk-pro-seal .core .pr{font-weight:900;letter-spacing:.22em;font-size:14px;padding-left:.22em}
+.mk-pro-kicker{letter-spacing:.2em;font-size:11px;font-weight:950;color:#F5C542;text-transform:uppercase}
+.mk-pro-box h2{font-family:Georgia,serif;font-size:clamp(26px,6.5vw,36px);line-height:1.12;margin:8px 0 6px;color:#fff}
+.mk-pro-box h2 .gold{color:#F5B800}
+.mk-pro-sub{color:#DCE6FF;font-size:15.5px;line-height:1.65;margin:0 auto 14px;max-width:430px}
+.mk-pro-sub b{color:#F5C542}
+.mk-pro-benefits{text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(245,184,0,.45);border-radius:15px;padding:13px 16px;margin:0 0 14px;display:grid;gap:8px;font-size:14.5px;color:#F1F5FF}
+.mk-pro-benefits span b{color:#F5C542}
+.mk-pro-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.mk-pro-price{background:#fff;color:#12245C;border-radius:15px;padding:12px 8px;border:2px solid #F5B800}
+.mk-pro-price small{display:block;font-weight:850;color:#64748B;letter-spacing:.05em;text-transform:uppercase;font-size:11px}
+.mk-pro-price b{font-size:24px}
+.mk-pro-price.hot{background:#F5B800;color:#111827}
+.mk-pro-price.hot small{color:#3F3000}
+.mk-pro-cta{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#128C4B;color:#fff!important;font-weight:950;font-size:17px;text-decoration:none;box-shadow:0 14px 30px rgba(18,140,75,.35);animation:mkPulseGold 2s ease-out infinite}
+.mk-pro-close{margin-top:10px;width:100%;min-height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:850;font-size:15px;cursor:pointer}
+.mk-pro-note{margin-top:11px;font-size:12.5px;color:#B9C8EE;line-height:1.55}
+/* Answer Review: clear, helpful, zoomable */
+.review-toggle-btn{background:linear-gradient(180deg,#FFD54F,#F5B800)!important;color:#111827!important;border:2px solid #B57E00!important;font-size:16.5px!important;box-shadow:0 12px 26px rgba(245,184,0,.3)}
+.review-section{--rev-scale:1;text-align:left;margin-top:12px}
+.rev-toolbar{position:sticky;top:8px;z-index:60;background:#fff;border:1.5px solid #CBD5E1;border-radius:14px;padding:9px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;box-shadow:0 10px 26px rgba(18,36,92,.18);margin-bottom:11px}
+.rev-toolbar .rev-title{font-weight:950;color:#12245C;font-size:16px;margin-right:auto}
+.rev-toolbar button{min-height:40px;padding:7px 12px;border-radius:10px;border:1.5px solid #94A3B8;background:#fff;color:#12245C;font-weight:900;cursor:pointer;font-size:13.5px}
+.rev-toolbar button.on{background:#12245C;color:#F5B800;border-color:#12245C}
+.rev-toolbar .rev-zoom{display:flex;gap:5px;align-items:center}
+.rev-toolbar .rev-zoom span{font-size:12px;font-weight:850;color:#64748B}
+.rev-item{background:#fff!important;color:#1E293B;border:1.5px solid #E2E8F0!important;border-left:6px solid #94A3B8!important;border-radius:14px!important;padding:15px 15px 13px!important;margin-bottom:12px!important;box-shadow:0 8px 22px rgba(18,36,92,.10);font-size:calc(16px * var(--rev-scale));line-height:1.55}
+.rev-item.rev-correct{border-left-color:#128C4B!important}
+.rev-item.rev-wrong{border-left-color:#DC2626!important}
+.rev-item.rev-skip{border-left-color:#F5B800!important}
+.rev-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.rev-qno{background:#12245C;color:#fff;font-weight:950;border-radius:999px;padding:3px 12px;font-size:.82em}
+.rev-chip{font-weight:950;border-radius:999px;padding:3px 12px;font-size:.8em}
+.rev-chip.ok{background:#DCFCE7;color:#065F46}.rev-chip.no{background:#FEE2E2;color:#991B1B}.rev-chip.skip{background:#FEF3C7;color:#92400E}
+.rev-q{font-weight:850!important;color:#12245C!important;font-size:1.06em;line-height:1.5}
+.rev-opts{display:grid;gap:7px;margin-top:11px}
+.rev-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #E2E8F0;border-radius:11px;padding:9px 11px;background:#F8FAFC;color:#334155}
+.rev-opt .rev-letter{flex:none;width:1.9em;height:1.9em;border-radius:8px;display:grid;place-items:center;background:#E2E8F0;color:#12245C;font-weight:950}
+.rev-opt.is-correct{border-color:#128C4B;background:#ECFDF5;color:#065F46;font-weight:800}
+.rev-opt.is-correct .rev-letter{background:#128C4B;color:#fff}
+.rev-opt.is-yours-wrong{border-color:#DC2626;background:#FEF2F2;color:#991B1B;font-weight:800}
+.rev-opt.is-yours-wrong .rev-letter{background:#DC2626;color:#fff}
+.rev-opt .rev-tag{margin-left:auto;flex:none;font-size:.78em;font-weight:950}
+.rev-a{margin-top:11px!important;font-size:.96em;color:#12245C!important}
+.rev-a b{color:#065F46}
+.rev-exp{margin-top:10px!important;background:#EFF6FF;border:1px solid #BFDBFE;border-left:5px solid #2563EB;border-radius:10px;padding:10px 12px;color:#1E3A8A!important;font-size:.94em!important;line-height:1.6}
+.rev-exp b{color:#12245C}
+.rev-empty{background:#fff;color:#475569;border-radius:12px;padding:16px;text-align:center;font-weight:750}
+@media(max-width:640px){.mk-pro-body{padding:14px 16px 16px}.rev-toolbar{top:4px}.rev-item{padding:13px 12px!important}}
+@media(prefers-reduced-motion:reduce){#mkProPdfLock,#mkProPdfLock .mk-pro-box,#mkProPdfLock .mk-pro-flash,.mk-pro-hazard,.mk-pro-warnbar,.mk-pro-seal .wave,.mk-pro-seal .ringspin,.mk-pro-seal .core,.mk-pro-cta{animation:none!important}#mkProPdfLock.blackout{background:rgba(7,17,45,.78)}#mkProPdfLock.blackout .mk-pro-box{opacity:1}}
+</style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><span class="mk-hide-mobile">Examination Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div class="header"><div class="h-brand"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="h-logo" style="object-fit:cover;" onerror="this.outerHTML='<div class=\'h-logo\'>M</div>'"><div class="h-title"><span>Manzil-e-</span>Kamyabi</div></div><div class="h-right"><span class="h-qcount" id="hQcount"></span><div class="h-timer" id="timerMob">30:00</div></div></div><div class="net-status" id="netStatus"> Connection lost — reconnecting...</div><div class="mk-detail-backbar"><span aria-hidden="true">←</span><span class="mk-detail-crumb">Manzil-e-Kamyabi › Tests</span></div><div class="screen active" id="loadingScreen"><div class="loading-screen" role="status" aria-live="polite" aria-label="Loading test"><div class="mk-loading-card"><div class="mk-loader-logo"><img src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"></div><h2>Preparing Your Test</h2><p>Questions load ho rahe hain — bas kuch seconds.</p><div class="mk-skeleton" aria-hidden="true"><div class="mk-skel w45"></div><div class="mk-skel w88"></div><div class="mk-skel w72"></div><div class="mk-skel opt"></div><div class="mk-skel opt"></div></div><div class="mk-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div><div class="screen" id="errorScreen"><div class="error-screen"><div class="e-icon">✕</div><h2>Test Not Found</h2><p id="errorMsg">This test link is invalid or the test has been deleted. Contact admin.</p><a href="https://wa.me/923043207186" style="color:var(--blue);font-size:0.875rem;font-weight:600;"> WhatsApp: 03043207186</a></div></div><div class="screen" id="alreadyScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccAlready"><div class="cover-image-wrap" id="wrapAlready"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgAlready"></div></div><div class="cover-icon">✓</div><div class="cover-title">Already Submitted!</div><div class="cover-subtitle">Your response has been recorded.</div><div class="cover-msg" id="alreadyMsg">Keep preparing and improving.
 
  Best of luck!</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="deadlineScreen"><div class="cover-screen-wrap"><div class="cover-card" id="ccDeadline"><div class="cover-image-wrap" id="wrapDeadline"><div class="img-ring"></div><div class="img-glow"></div><div class="cover-image-box" id="coverImgDeadline"></div></div><div class="cover-icon">◷</div><div class="cover-title">Deadline Has Passed</div><div class="cover-subtitle">This test is no longer accepting submissions.</div><div class="cover-msg" id="deadlineMsg">The deadline for this test has passed.
 
@@ -1557,7 +1712,7 @@ Check the WhatsApp group for the next test announcement.</div><div class="cover-
 Do not close this page.</div><div class="cover-contact">— <b>Ahmed Jamali</b><br> 03043207186</div></div></div></div><div class="screen" id="nameScreen"><div class="name-screen"><div class="name-box"><div class="cover-image-wrap" id="wrapName" style="margin-bottom:1.1rem;"><div class="img-ring"></div><div class="img-glow"></div><div id="testCoverImg" class="cover-image-box"></div></div><h1 id="testTitle">Test</h1><div class="test-name" id="testSubject"></div><div class="waiting-stats" aria-label="Test summary"><div class="waiting-stat"><b id="waitQuestions">—</b><span>Questions</span></div><div class="waiting-stat"><b id="waitTime">—</b><span>Minutes</span></div><div class="waiting-stat"><b id="waitPass">—</b><span>Pass Mark</span></div></div><div class="test-meta" id="testMeta"></div><div class="resume-banner" id="resumeBanner" style="display:none;"></div><div class="instructions" id="testInstr" style="display:none;"></div><div class="fi"><label for="studentName">Your Name *</label><input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off"></div><div class="fi"><label for="studentPhone">WhatsApp Number (optional)</label><input type="tel" id="studentPhone" placeholder="03XX-XXXXXXX" autocomplete="tel" inputmode="tel"></div><button class="btn btn-gold" id="startTestBtn" onclick="startTest()">Start Test →</button></div></div></div><div class="screen" id="quizScreen"><div class="mob-bar"><div style="display:flex;align-items:center;gap:.65rem;"><button class="mob-nav-toggle" onclick="toggleMobNav()"><span id="mobNavLabel">Questions</span></button><span class="mob-q-info" id="mobQInfo">Q 1 / 10</span></div><div class="mob-timer" id="mobTimerBar">30:00</div></div><div class="mob-nav-grid" id="mobNavGrid"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;"><span style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Jump to Question</span><button onclick="toggleMobNav()" style="background:none;border:none;cursor:pointer;font-size:0.78rem;color:var(--muted);">✕ Close</button></div><div class="q-grid" id="mobQGrid"></div><div class="nav-legend" style="flex-direction:row;flex-wrap:wrap;gap:.65rem;margin-top:.5rem;"><div class="leg-item"><div class="leg-dot" style="background:#EBF2FF;border:1.5px solid var(--blue);"></div>Answered</div><div class="leg-item"><div class="leg-dot" style="background:rgba(249,115,22,.1);border:1.5px solid var(--orange);"></div>Flagged</div><div class="leg-item"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--border);"></div>Not Visited</div></div><button class="nav-jump unanswered" style="margin-top:.65rem;" onclick="jumpToFirstUnanswered()">First Unanswered</button></div><div class="quiz-layout"><div class="nav-panel"><div class="nav-panel-title">
         Questions
         <span id="flagCount">0 Flagged</span></div><div class="q-grid" id="qNavGrid"></div><div class="nav-legend"><div class="leg-item"><div class="leg-dot" style="background:#EBF2FF;border:1.5px solid var(--blue);"></div>Answered</div><div class="leg-item"><div class="leg-dot" style="background:rgba(249,115,22,.1);border:1.5px solid var(--orange);"></div>Flagged</div><div class="leg-item"><div class="leg-dot" style="background:var(--off);border:1.5px solid var(--border);"></div>Not Visited</div><div class="leg-item"><div class="leg-dot" style="background:var(--blue);border:1.5px solid var(--blue);"></div>Current</div></div><button class="nav-jump" id="jumpFlaggedBtn" onclick="jumpToFirstFlagged()">First Flagged</button><button class="nav-jump unanswered" id="jumpUnansweredBtn" onclick="jumpToFirstUnanswered()">First Unanswered</button></div><div><div class="mk-progress-wrap"><div class="mk-progress-head"><b id="qProgressText">0%</b></div><div class="q-progress-bar" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgressBar"><div class="q-progress-fill" id="qProgressFill" style="width:0%"></div></div></div><div class="q-card"><div class="q-header"><span class="q-num-badge" id="qNum">Question 1</span><button class="q-flag-btn" id="flagBtn" onclick="toggleFlag()"><span class="flag-icon">•</span> Flag
-          </button></div><div class="q-text" id="qText"></div><div id="qBody"></div><div class="q-foot"><span class="neg-warn" id="negWarn" style="display:none;">• Negative marking active</span><div class="q-nav-btns"><button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous</button><button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next →</button></div></div></div></div><div class="timer-panel"><div class="tp-title">Timer</div><div class="timer-ring" id="timerRing"><div class="tp-clock" id="timerDesktop">00:30:00</div></div><div class="tp-divider"></div><div class="tp-stat"><span class="tp-stat-lbl">Answered</span><span class="tp-stat-val" id="tpAnswered">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Skipped</span><span class="tp-stat-val" id="tpSkipped">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Flagged</span><span class="tp-stat-val" id="tpFlagged" style="color:var(--orange)">0</span></div><button class="submit-btn-panel" onclick="confirmSubmit()">Submit Test</button></div></div></div><div class="screen" id="resultScreen"><div class="result-wrap"><div class="result-card"><div class="cover-image-wrap" id="wrapResult" style="margin-bottom:1.1rem;"><div class="img-ring"></div><div class="img-glow"></div><div id="resultCoverImg" class="cover-image-box"></div></div><div class="rc-emoji" id="rcEmoji"></div><div class="rc-name" id="rcName"></div><div class="score-circle" id="scoreCircle"><div class="sc-num" id="scNum"></div><div class="sc-den" id="scDen"></div></div><div class="rc-status" id="rcStatus"></div><div class="rc-pct" id="rcPct"></div><div class="rc-breakdown"><div class="rcb"><div class="rcb-num" id="rcCorrect" style="color:var(--green)">0</div><div class="rcb-lbl">Correct</div></div><div class="rcb"><div class="rcb-num" id="rcWrong" style="color:var(--red)">0</div><div class="rcb-lbl">Wrong</div></div><div class="rcb"><div class="rcb-num" id="rcSkip" style="color:var(--muted)">0</div><div class="rcb-lbl">Skipped</div></div><div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div></div><div id="rcCustomMsg" style="display:none;background:rgba(245,184,0,.08);border:1.5px solid rgba(245,184,0,.38);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:#334155;line-height:1.7;text-align:left;white-space:pre-wrap;"></div><button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()">Answer Review</button><div class="review-section" id="reviewSection"></div><div class="result-btns"><button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button><button class="btn btn-wa btn-sm" onclick="shareWA()">Share Result</button></div></div></div></div><div class="toast" id="toast"></div>
+          </button></div><div class="q-text" id="qText"></div><div id="qBody"></div><div class="q-foot"><span class="neg-warn" id="negWarn" style="display:none;">• Negative marking active</span><div class="q-nav-btns"><button class="prev-btn" onclick="prevQ()" id="prevBtn">← Previous</button><button class="btn btn-blue btn-sm" id="nextBtn" onclick="nextQ()">Next →</button></div></div></div></div><div class="timer-panel"><div class="tp-title">Timer</div><div class="timer-ring" id="timerRing"><div class="tp-clock" id="timerDesktop">00:30:00</div></div><div class="tp-divider"></div><div class="tp-stat"><span class="tp-stat-lbl">Answered</span><span class="tp-stat-val" id="tpAnswered">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Skipped</span><span class="tp-stat-val" id="tpSkipped">0</span></div><div class="tp-stat"><span class="tp-stat-lbl">Flagged</span><span class="tp-stat-val" id="tpFlagged" style="color:var(--orange)">0</span></div><button class="submit-btn-panel" onclick="confirmSubmit()">Submit Test</button></div></div></div><div class="screen" id="resultScreen"><div class="result-wrap"><div class="result-card" id="mkCertificate"><div class="mk-cert-kicker">Manzil-e-Kamyabi · Test Result</div><div class="mk-cert-title">Certificate of Completion</div><div class="mk-cert-rule"></div><div class="cover-image-wrap" id="wrapResult" style="margin-bottom:1.1rem;"><div class="img-ring"></div><div class="img-glow"></div><div id="resultCoverImg" class="cover-image-box"></div></div><div class="rc-emoji" id="rcEmoji"></div><div class="rc-name" id="rcName"></div><div class="score-circle" id="scoreCircle"><div class="sc-num" id="scNum"></div><div class="sc-den" id="scDen"></div></div><div class="rc-status" id="rcStatus"></div><div class="rc-pct" id="rcPct"></div><div class="rc-breakdown"><div class="rcb"><div class="rcb-num" id="rcCorrect" style="color:var(--green)">0</div><div class="rcb-lbl">Correct</div></div><div class="rcb"><div class="rcb-num" id="rcWrong" style="color:var(--red)">0</div><div class="rcb-lbl">Wrong</div></div><div class="rcb"><div class="rcb-num" id="rcSkip" style="color:var(--muted)">0</div><div class="rcb-lbl">Skipped</div></div><div class="rcb"><div class="rcb-num" id="rcTime" style="color:var(--blue)">—</div><div class="rcb-lbl">Time</div></div></div><div id="rcCustomMsg" style="display:none;background:rgba(245,184,0,.08);border:1.5px solid rgba(245,184,0,.38);border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;font-size:0.875rem;color:#334155;line-height:1.7;text-align:left;white-space:pre-wrap;"></div><div class="mk-cert-foot"><div class="mk-cert-seal" id="mkCertSeal">—<br><small>SCORE</small></div><div class="mk-cert-sign">Manzil-e-Kamyabi<br><b>Ahmed Jamali</b><br><small>0304 3207186</small></div></div><button class="review-toggle-btn" id="reviewToggleBtn" onclick="toggleReview()">Answer Review</button><div class="review-section" id="reviewSection"></div><div class="result-btns"><button class="btn btn-sm" id="downloadResultPdfBtn" type="button" onclick="downloadResultPDF()">⬇ Download Result PDF<span class="mk-pro-badge">👑 PRO</span></button><button class="btn btn-sm" id="shareResultPdfBtn" type="button" onclick="shareResultPDF()">Share Result PDF<span class="mk-pro-badge">👑 PRO</span></button><button class="btn btn-sm" id="saveCertificatePhotoBtn" type="button" onclick="saveCertificatePhoto()">📷 Save Certificate Photo</button><button class="btn btn-sm" id="shareCertificatePhotoBtn" type="button" onclick="shareCertificatePhoto()">Share Certificate Photo</button><button class="btn btn-outline btn-sm" id="tryAgainBtn" onclick="location.reload()">Try Again</button><button class="btn btn-wa btn-sm" onclick="shareWA()">Share Result</button></div></div></div></div><div id="mkWelcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="mkWelcomeTitle"><div class="mk-welcome-card"><div class="mk-welcome-check">✓</div><h2 id="mkWelcomeTitle">Welcome, <span id="mkWelcomeName">Student</span>!</h2><p id="mkWelcomeText">Manzil-e-Kamyabi mein khush amdeed. Allah aap ko kamyabi de — best of luck!</p><div class="mk-welcome-chips"><span id="mkWelcomeQuestions">— MCQs</span><span id="mkWelcomeTime">— Minutes</span><span id="mkWelcomePass">Pass —</span></div><button id="mkWelcomeStart" type="button" onclick="beginQuizAfterWelcome()">Start Test →</button></div></div><div class="toast" id="toast"></div>
 
 <script>
 // ════════════════════════════════════════
@@ -1889,13 +2044,8 @@ async function startTest() {
   answers = new Array(total).fill(null);
   flagged = new Array(total).fill(false);
   currentQ = 0;
-  startTime = Date.now();
   timeLeft = (testData.timeLimit || 30) * 60;
-  showScreen('quizScreen');
-  startTimer();
-  buildNavGrid();
-  renderQ();
-  startTabWatch();
+  showMkWelcome();
 }
 
 // ════════════════════════════════════════
@@ -2053,6 +2203,7 @@ function renderQ() {
   fillEl.style.width = fillPct + '%';
   fillEl.className = 'q-progress-fill ' + (fillPct>=100?'p100':fillPct>75?'p75':fillPct>50?'p50':fillPct>25?'p25':'p0');
   document.getElementById('qProgressText').textContent = Math.round(fillPct) + '%';
+  document.body.dataset.mkStage = fillPct<=25?'1':fillPct<=50?'2':fillPct<=75?'3':'4';
   document.getElementById('qProgressBar').setAttribute('aria-valuenow', Math.round(fillPct));
   document.getElementById('qNum').textContent = `Question ${currentQ + 1} of ${total}`;
 
@@ -2447,51 +2598,65 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time) {
   if (tryAgainBtn) tryAgainBtn.style.display = (testData.allowRetake === true || testData.oneTimeOnly === false) ? '' : 'none'; // Try Again sirf Allow Retake ON ho to
 
   const reviewBtn = document.getElementById('reviewToggleBtn');
-  if(reviewBtn) reviewBtn.textContent = ' Show Answer Review';
-  if(testData.showAnswer){
-    lastReviewHTML = `<div class="rev-title">Answer Review</div>` +
-      testData.questions.map((q,i)=>{
-        const ans = answers[i];
-        const isSkipped = ans===null||ans===undefined||ans==='';
-        let isCorrect = false;
-        let isManual = false;
-        if(!isSkipped){
-          if(q.type==='mcq') isCorrect=ans===q.correct;
-          else if(q.type==='tf') isCorrect=ans===q.correct;
-          else if(q.type==='short'){
-            if(q.answer) isCorrect = String(ans).trim().toLowerCase()===String(q.answer).trim().toLowerCase();
-            else isManual = true;
-          }
+  if(reviewBtn) reviewBtn.textContent = '📋 Show Results — Answer Review';
+  // Show Results: har MCQ, saaray options, sahi jawab aur explanation
+  // student ko hamesha saaf nazar aaye taake us ki help ho.
+  lastReviewHTML = `<div class="rev-toolbar"><span class="rev-title">📋 Answer Review (${testData.questions.length})</span>
+      <button type="button" class="on" onclick="filterReview('all',this)">All</button>
+      <button type="button" onclick="filterReview('wrong',this)">✗ Wrong</button>
+      <button type="button" onclick="filterReview('skip',this)">Skipped</button>
+      <span class="rev-zoom"><span>Zoom</span><button type="button" onclick="zoomReview(-1)" aria-label="Review text chhota">A−</button><button type="button" onclick="zoomReview(0)" aria-label="Review text normal">A</button><button type="button" onclick="zoomReview(1)" aria-label="Review text bara">A+</button></span>
+    </div>` +
+    testData.questions.map((q,i)=>{
+      const ans = answers[i];
+      const isSkipped = ans===null||ans===undefined||ans==='';
+      let isCorrect = false, isManual = false;
+      if(!isSkipped){
+        if(q.type==='mcq'||q.type==='tf') isCorrect=ans===q.correct;
+        else if(q.type==='short'){
+          if(q.answer) isCorrect = String(ans).trim().toLowerCase()===String(q.answer).trim().toLowerCase();
+          else isManual = true;
         }
-        const cls = (isSkipped||isManual)?'rev-skip':isCorrect?'rev-correct':'rev-wrong';
-        let ansText='';
-        if(q.type==='mcq'){
-          const sa=isSkipped?'Skipped':q.options[ans];
-          const ca=q.options[q.correct];
-          ansText=isSkipped?`<span style="color:var(--muted)">Skipped</span>`:
-            isCorrect?`<span class="correct-ans">✓ ${safeQHTML(sa)}</span>`:
-            `<span class="wrong-ans">${safeQHTML(sa)}</span> → <span class="correct-ans">${safeQHTML(ca)}</span>`;
-        } else if(q.type==='tf'){
-          ansText=isSkipped?'<span style="color:var(--muted)">Skipped</span>':
-            isCorrect?`<span class="correct-ans">✓ ${ans}</span>`:
-            `<span class="wrong-ans">${ans}</span> → <span class="correct-ans">${q.correct}</span>`;
-        } else {
-          if(isSkipped) ansText=`<span style="color:var(--muted)">Skipped</span>`;
-          else if(q.answer) ansText=isCorrect?`<span class="correct-ans">✓ ${safeQHTML(ans)}</span>`:`<span class="wrong-ans">${safeQHTML(ans)}</span> → <span class="correct-ans">${safeQHTML(q.answer)}</span>`;
-          else ansText=`<span style="color:var(--blue);">${safeQHTML(ans)}</span> <span style="color:var(--muted)">(Manual check)</span>`;
-        }
-        return `<div class="rev-item ${cls}">
-          <div class="rev-q">Q${i+1}. ${safeQHTML(q.text)}</div>
-          <div class="rev-a">${ansText}</div>
-          ${q.exp?`<div class="rev-exp"> ${safeQHTML(q.exp)}</div>`:''}
-        </div>`;
-      }).join('');
-    if(reviewBtn) reviewBtn.style.display = 'block';
-  } else if(reviewBtn) {
-    reviewBtn.style.display = 'none';
-  }
+      }
+      const cls = (isSkipped||isManual)?'rev-skip':isCorrect?'rev-correct':'rev-wrong';
+      const chip = isSkipped?'<span class="rev-chip skip">Skipped</span>':isManual?'<span class="rev-chip skip">Manual check</span>':isCorrect?'<span class="rev-chip ok">✓ Correct</span>':'<span class="rev-chip no">✗ Wrong</span>';
+      let optsHTML='', ansText='';
+      if(q.type==='mcq' && Array.isArray(q.options)){
+        optsHTML='<div class="rev-opts">'+q.options.map((op,oi)=>{
+          const letter=String.fromCharCode(65+oi);
+          const isC=oi===q.correct, isY=!isSkipped&&oi===ans;
+          const oc=isC?' is-correct':(isY?' is-yours-wrong':'');
+          const tag=isC?'<span class="rev-tag">✓ Sahi Jawab</span>':(isY?'<span class="rev-tag">✗ Aap ka jawab</span>':'');
+          return `<div class="rev-opt${oc}"><span class="rev-letter">${letter}</span><span>${safeQHTML(op)}</span>${tag}</div>`;
+        }).join('')+'</div>';
+        ansText=isSkipped?'<b>Sahi jawab:</b> '+safeQHTML(q.options[q.correct]||''):
+          isCorrect?'✓ <b>Bilkul sahi!</b>':'<b>Sahi jawab:</b> '+safeQHTML(q.options[q.correct]||'');
+      } else if(q.type==='tf'){
+        optsHTML='<div class="rev-opts">'+['True','False'].map(op=>{
+          const isC=op===q.correct, isY=!isSkipped&&op===ans;
+          const oc=isC?' is-correct':(isY?' is-yours-wrong':'');
+          const tag=isC?'<span class="rev-tag">✓ Sahi Jawab</span>':(isY?'<span class="rev-tag">✗ Aap ka jawab</span>':'');
+          return `<div class="rev-opt${oc}"><span class="rev-letter">${op[0]}</span><span>${op}</span>${tag}</div>`;
+        }).join('')+'</div>';
+        ansText=isSkipped?'<b>Sahi jawab:</b> '+safeQHTML(q.correct):isCorrect?'✓ <b>Bilkul sahi!</b>':'<b>Sahi jawab:</b> '+safeQHTML(q.correct);
+      } else {
+        ansText=isSkipped?(q.answer?'<b>Sahi jawab:</b> '+safeQHTML(q.answer):'<span style="color:#92400E">Skipped</span>'):
+          q.answer?(isCorrect?'✓ <b>Bilkul sahi!</b>':'Aap ka jawab: '+safeQHTML(ans)+'<br><b>Sahi jawab:</b> '+safeQHTML(q.answer)):
+          'Aap ka jawab: '+safeQHTML(ans)+' <span style="color:#64748B">(Manual check)</span>';
+      }
+      return `<div class="rev-item ${cls}" data-rev="${isSkipped?'skip':isCorrect?'correct':'wrong'}">
+        <div class="rev-head"><span class="rev-qno">Q${i+1} / ${testData.questions.length}</span>${chip}</div>
+        <div class="rev-q">${safeQHTML(q.text)}</div>
+        ${optsHTML}
+        <div class="rev-a">${ansText}</div>
+        ${q.exp?`<div class="rev-exp"><b>💡 Explanation:</b> ${safeQHTML(q.exp)}</div>`:''}
+      </div>`;
+    }).join('') + '<div class="rev-empty" id="revEmpty" style="display:none">Is filter mein koi sawal nahi hai.</div>';
+  if(reviewBtn) reviewBtn.style.display = 'block';
+  var seal=document.getElementById('mkCertSeal'); if(seal) seal.innerHTML=pct+'%<br><small>SCORE</small>';
   showScreen('resultScreen');
-  if(pass) setTimeout(launchConfetti, 250);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(pass) setTimeout(launchSideCannons, 300);
 }
 
 let lastReviewHTML = '';
@@ -2502,13 +2667,100 @@ function toggleReview() {
   reviewShown = !reviewShown;
   if(reviewShown){
     sec.innerHTML = lastReviewHTML;
-    btn.textContent = ' Hide Answer Review';
+    btn.textContent = '📋 Hide Answer Review';
     sec.scrollIntoView({behavior:'smooth', block:'nearest'});
   } else {
     sec.innerHTML = '';
-    btn.textContent = ' Show Answer Review';
+    btn.textContent = '📋 Show Results — Answer Review';
   }
 }
+
+
+let mkRevScale=1;
+function zoomReview(dir){
+  mkRevScale = dir===0 ? 1 : Math.min(1.45, Math.max(0.85, +(mkRevScale + dir*0.15).toFixed(2)));
+  const sec=document.getElementById('reviewSection');
+  if(sec) sec.style.setProperty('--rev-scale', mkRevScale);
+  showToast('Answer Review zoom: '+Math.round(mkRevScale*100)+'%');
+}
+function filterReview(kind,btn){
+  const sec=document.getElementById('reviewSection'); if(!sec) return;
+  sec.querySelectorAll('.rev-toolbar button').forEach(b=>{ if(['All','✗ Wrong','Skipped'].includes(b.textContent.trim())) b.classList.remove('on'); });
+  if(btn) btn.classList.add('on');
+  let visible=0;
+  sec.querySelectorAll('.rev-item').forEach(el=>{
+    const show = kind==='all' || el.dataset.rev===kind;
+    el.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+  const empty=document.getElementById('revEmpty');
+  if(empty) empty.style.display = visible ? 'none' : 'block';
+}
+
+// ===== Result PDF is a PRO / Premium feature =====
+function mkIsProMember(){
+  try{
+    if(typeof window.mkIsPremium==='function') return !!window.mkIsPremium();
+    var v=(localStorage.getItem('mk_premium')||'').toLowerCase();
+    var until=parseInt(localStorage.getItem('mk_premium_until')||'0',10);
+    return v==='1'||v==='true'||v==='active'||until>Date.now();
+  }catch(e){ return false; }
+}
+function showProPdfPopup(){
+  let m=document.getElementById('mkProPdfLock');
+  if(!m){
+    m=document.createElement('div');
+    m.id='mkProPdfLock'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label','Pro feature');
+    m.innerHTML=`<div class="mk-pro-flash" aria-hidden="true"></div><div class="mk-pro-box">
+      <div class="mk-pro-hazard" aria-hidden="true"></div>
+      <div class="mk-pro-body">
+      <div class="mk-pro-warnbar" aria-hidden="true">⚠ WARNING ⚠</div>
+      <div class="mk-pro-seal" aria-hidden="true"><span class="wave"></span><span class="wave w2"></span><div class="ringspin"></div><div class="core"><span class="bang">!</span><span class="pr">PRO</span></div></div>
+      <div class="mk-pro-kicker">Manzil-e-Kamyabi · Pro</div>
+      <h2>Ye <span class="gold">PRO Feature</span> hai!</h2>
+      <p class="mk-pro-sub">Result ka <b>PDF Download / Share</b> sirf <b>Pro / Premium Members</b> ke liye hai. Free mein aap ko certificate photo aur poora Answer Review milta hai — PDF ke liye Pro lein.</p>
+      <div class="mk-pro-benefits">
+        <span>👑 <b>Result PDF</b> — download aur share, bina rukawat</span>
+        <span>📄 <b>Print / PDF</b> — MCQs aur notes print karein</span>
+        <span>🏆 <b>Premium tests</b> aur khaas member sahulatain</span>
+      </div>
+      <div class="mk-pro-prices">
+        <div class="mk-pro-price"><small>Monthly</small><b>Rs. 299</b></div>
+        <div class="mk-pro-price hot"><small>Full Season</small><b>Rs. 999</b></div>
+      </div>
+      <a class="mk-pro-cta" href="https://wa.me/923043207186?text=${encodeURIComponent('Assalam-o-Alaikum! Mujhe Manzil-e-Kamyabi Pro / Premium Membership chahiye taake main Result PDF download kar sakoon.')}" target="_blank" rel="noopener noreferrer">💬 WhatsApp par Pro Lein</a>
+      <button type="button" class="mk-pro-close" onclick="closeProPdfPopup()">Abhi Nahi — Band Karein</button>
+      <div class="mk-pro-note">Pro lete hi yehi button aap ko seedha PDF dega. Certificate Photo aur Answer Review free mein waisay hi miltay rahenge.</div>
+      </div>
+      <div class="mk-pro-hazard" aria-hidden="true"></div>
+    </div>`;
+    m.addEventListener('click',e=>{ if(e.target===m) closeProPdfPopup(); });
+    document.body.appendChild(m);
+  }
+  /* P3-3D shock sequence: blackout 430ms -> red flash + shake + slam + vibration.
+     Reduced-motion users get the popup calmly, no blackout/shake/vibration. */
+  clearTimeout(window._mkProShockTimer); clearTimeout(window._mkProShockTimer2);
+  m.classList.remove('open','blackout','shocking');
+  void m.offsetWidth; /* restart animations on every open */
+  m.classList.add('open');
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm){
+    m.classList.add('blackout');
+    window._mkProShockTimer=setTimeout(function(){
+      m.classList.remove('blackout');
+      m.classList.add('shocking');
+      if(navigator.vibrate){try{navigator.vibrate([90,40,150]);}catch(e){}}
+      window._mkProShockTimer2=setTimeout(function(){m.classList.remove('shocking');},720);
+    },430);
+  }
+  if(window.mkTrack) mkTrack('pro_result_pdf_locked');
+}
+function closeProPdfPopup(){
+  const m=document.getElementById('mkProPdfLock');
+  clearTimeout(window._mkProShockTimer); clearTimeout(window._mkProShockTimer2);
+  if(m) m.classList.remove('open','blackout','shocking');
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeProPdfPopup(); });
 
 function shareWA() {
   if(!testData)return;
@@ -2532,6 +2784,212 @@ function stripHtmlForPDF(str) {
     .trim();
 }
 
+
+
+// ===== FINAL W2 welcome + E5/5F certificate PDF =====
+let mkWelcomeTimer=null, mkQuizStarted=false;
+function showMkWelcome(){
+  mkQuizStarted=false;
+  document.getElementById('mkWelcomeName').textContent=studentName||'Student';
+  document.getElementById('mkWelcomeText').textContent='Manzil-e-Kamyabi mein khush amdeed, '+(studentName||'Student')+'! '+(testData.title||'Test')+' shuru honay wala hai. Allah aap ko kamyabi de — best of luck!';
+  document.getElementById('mkWelcomeQuestions').textContent=(testData.questions?testData.questions.length:0)+' MCQs';
+  document.getElementById('mkWelcomeTime').textContent=(testData.timeLimit||30)+' Minutes';
+  document.getElementById('mkWelcomePass').textContent='Pass '+(testData.passMark||testData.passPercent||50)+'%';
+  document.getElementById('mkWelcomeOverlay').classList.add('show');
+  launchConfetti();
+  clearTimeout(mkWelcomeTimer); mkWelcomeTimer=setTimeout(beginQuizAfterWelcome,4200);
+}
+function beginQuizAfterWelcome(){
+  if(mkQuizStarted) return; mkQuizStarted=true; clearTimeout(mkWelcomeTimer);
+  document.getElementById('mkWelcomeOverlay').classList.remove('show');
+  startTime=Date.now(); showScreen('quizScreen'); startTimer(); buildNavGrid(); renderQ(); startTabWatch();
+}
+function launchSideCannons(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors=['#F5B800','#3B82F6','#14B8A6','#22C55E','#ffffff'];
+  [0,1].forEach(side=>{
+    for(let i=0;i<70;i++){
+      const piece=document.createElement('div'); piece.className='confetti-piece';
+      const size=6+Math.random()*7; piece.style.width=size+'px'; piece.style.height=(size*.42)+'px';
+      piece.style.left=side?'calc(100vw - 8px)':'0px'; piece.style.top=(58+Math.random()*28)+'vh';
+      piece.style.background=colors[Math.floor(Math.random()*colors.length)]; document.body.appendChild(piece);
+      const dx=(side?-1:1)*(120+Math.random()*330), dy=-(180+Math.random()*330), fall=330+Math.random()*260;
+      piece.animate([
+        {transform:'translate(0,0) rotate(0deg)',opacity:1},
+        {transform:`translate(${dx*.72}px,${dy}px) rotate(${220+Math.random()*260}deg)`,opacity:1,offset:.48},
+        {transform:`translate(${dx}px,${dy+fall}px) rotate(${520+Math.random()*420}deg)`,opacity:0}
+      ],{duration:2300+Math.random()*1100,easing:'cubic-bezier(.18,.72,.32,1)',fill:'forwards'});
+      setTimeout(()=>piece.remove(),3700);
+    }
+  });
+}
+function mkPdfClean(v){return stripHtmlForPDF(String(v==null?'':v)).replace(/[^\x20-\x7E]/g,'').replace(/\s+/g,' ').trim();}
+function mkPdfEsc(v){return mkPdfClean(v).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+function mkWrapPdf(text,max){
+  const words=mkPdfClean(text).split(' ').filter(Boolean), lines=[]; let line='';
+  words.forEach(w=>{ if((line+' '+w).trim().length>max){if(line)lines.push(line); line=w;} else line=(line+' '+w).trim(); });
+  if(line)lines.push(line); return lines.slice(0,7);
+}
+function buildResultPdfBlob(){
+  if(!lastResultData) throw new Error('Result not ready');
+  const d=lastResultData, title=mkPdfEsc(testData&&testData.title||'Manzil-e-Kamyabi Test');
+  const name=mkPdfEsc(studentName||'Student'), date=new Date().toLocaleDateString('en-GB');
+  const msgLines=mkWrapPdf(testData&&testData.msgSubmit||'Shabash! Aap ne test mukammal kar liya hai. Apna result doston ke saath share karein aur Manzil-e-Kamyabi ke agle test ka intezar karein.',62);
+  let y=318; const msgOps=msgLines.map(l=>{const op=`BT /F3 13 Tf 0.96 0.98 1 rg 1 0 0 1 92 ${y} Tm (${mkPdfEsc(l)}) Tj ET`; y-=19; return op;}).join('\n');
+  const content=[
+   '0.07 0.14 0.36 rg 0 0 595 842 re f',
+   '0.96 0.72 0 rg 28 28 539 786 re S','0.96 0.72 0 rg 38 38 519 766 re S',
+   'BT /F2 12 Tf 0.96 0.77 0.28 rg 1 0 0 1 178 748 Tm (MANZIL-E-KAMYABI - TEST RESULT) Tj ET',
+   'BT /F3 34 Tf 1 1 1 rg 1 0 0 1 105 700 Tm (Certificate of Completion) Tj ET',
+   '0.96 0.72 0 rg 232 676 130 3 re f',
+   `BT /F2 27 Tf 0.96 0.77 0.28 rg 1 0 0 1 92 628 Tm (Shabash, ${name}!) Tj ET`,
+   `BT /F1 15 Tf 0.89 0.93 1 rg 1 0 0 1 92 596 Tm (${title}) Tj ET`,
+   `BT /F2 17 Tf 1 1 1 rg 1 0 0 1 92 548 Tm (${d.pass?'PASSED':'COMPLETED'} - Score ${d.score}/${d.total} - ${d.pct}%) Tj ET`,
+   `BT /F1 14 Tf 0.89 0.93 1 rg 1 0 0 1 92 508 Tm (Correct: ${d.correct}    Wrong: ${d.wrong}    Skipped: ${d.skipped}    Time: ${mkPdfEsc(d.time)}) Tj ET`,
+   '1 1 1 rg 72 356 451 118 re S',
+   'BT /F2 11 Tf 0.96 0.77 0.28 rg 1 0 0 1 92 448 Tm (MANZIL-E-KAMYABI KI TARAF SE) Tj ET',
+   msgOps,
+   '0.96 0.72 0 rg 92 178 86 86 re f',
+   `BT /F2 22 Tf 0.07 0.09 0.16 rg 1 0 0 1 112 218 Tm (${d.pct}%) Tj ET`,
+   'BT /F2 10 Tf 0.07 0.09 0.16 rg 1 0 0 1 112 198 Tm (SCORE) Tj ET',
+   'BT /F3 18 Tf 1 1 1 rg 1 0 0 1 382 238 Tm (Manzil-e-Kamyabi) Tj ET',
+   'BT /F2 15 Tf 1 1 1 rg 1 0 0 1 382 212 Tm (Ahmed Jamali) Tj ET',
+   `BT /F1 12 Tf 0.89 0.93 1 rg 1 0 0 1 382 188 Tm (Date: ${date} - 0304 3207186) Tj ET`
+  ].join('\n');
+  const objs=[
+   '<< /Type /Catalog /Pages 2 0 R >>',
+   '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+   '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>',
+   '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+   '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
+   '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>',
+   `<< /Length ${content.length} >>\nstream\n${content}\nendstream`
+  ];
+  let pdf='%PDF-1.4\n'; const offsets=[0];
+  objs.forEach((o,i)=>{offsets.push(pdf.length); pdf+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+  const xref=pdf.length; pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
+  for(let i=1;i<=objs.length;i++) pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  pdf+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  return new Blob([pdf],{type:'application/pdf'});
+}
+function resultPdfFile(){
+  const safe=(studentName||'Student').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'Student';
+  return new File([buildResultPdfBlob()],'Manzil-e-Kamyabi-Result-'+safe+'.pdf',{type:'application/pdf'});
+}
+function downloadResultPDF(){
+  if(!mkIsProMember()){ showProPdfPopup(); return; }
+  try{
+    const file=resultPdfFile(), url=URL.createObjectURL(file), a=document.createElement('a');
+    a.href=url; a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000); showToast('Result PDF download ho gaya');
+  }catch(e){ console.error(e); showToast('PDF nahi ban saka, dobara try karein'); }
+}
+async function shareResultPDF(){
+  if(!mkIsProMember()){ showProPdfPopup(); return; }
+  try{
+    const file=resultPdfFile();
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({title:'Manzil-e-Kamyabi Result',text:(studentName||'Student')+' ka test result',files:[file]});
+    }else downloadResultPDF();
+  }catch(e){ if(e&&e.name!=='AbortError'){console.error(e); downloadResultPDF();} }
+}
+
+// ===== Save / share ONLY the certificate as a clean PNG photo =====
+let mkHtml2CanvasPromise=null;
+function loadHtml2Canvas(){
+  if(window.html2canvas) return Promise.resolve(window.html2canvas);
+  if(mkHtml2CanvasPromise) return mkHtml2CanvasPromise;
+  mkHtml2CanvasPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+    sc.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('html2canvas unavailable'));
+    sc.onerror=()=>reject(new Error('html2canvas load failed'));
+    document.head.appendChild(sc);
+  });
+  return mkHtml2CanvasPromise;
+}
+async function certificatePhotoFile(){
+  const cert=document.getElementById('mkCertificate');
+  if(!cert||!lastResultData) throw new Error('Certificate not ready');
+  const html2canvas=await loadHtml2Canvas();
+  const rect=cert.getBoundingClientRect();
+  const clone=cert.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.classList.add('mk-cert-photo-capture');
+  // Clean crop: remove everything that is not part of the certificate itself
+  clone.querySelectorAll('.result-btns,.review-toggle-btn,.review-section,#wrapResult,.rc-emoji,button').forEach(el=>el.remove());
+  clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  const holder=document.createElement('div');
+  holder.setAttribute('aria-hidden','true');
+  holder.style.cssText='position:fixed;left:-10000px;top:0;width:'+Math.ceil(rect.width)+'px;pointer-events:none;z-index:-1;background:transparent;';
+  clone.style.width=Math.ceil(rect.width)+'px';
+  clone.style.maxWidth='none';
+  holder.appendChild(clone);
+  document.body.appendChild(holder);
+  try{
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const canvas=await html2canvas(clone,{
+      backgroundColor:null,
+      scale:Math.min(3,Math.max(2,window.devicePixelRatio||2)),
+      useCORS:true,
+      logging:false,
+      width:Math.ceil(rect.width),
+      height:Math.ceil(clone.getBoundingClientRect().height),
+      windowWidth:document.documentElement.clientWidth
+    });
+    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG failed')),'image/png'));
+    const safe=(studentName||'Student').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'Student';
+    return new File([blob],'Manzil-e-Kamyabi-Certificate-'+safe+'.png',{type:'image/png'});
+  }finally{ holder.remove(); }
+}
+function downloadCertificatePhotoFile(file){
+  const url=URL.createObjectURL(file), a=document.createElement('a');
+  a.href=url; a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+async function saveCertificatePhoto(){
+  const btn=document.getElementById('saveCertificatePhotoBtn');
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Photo ban rahi hai...';}
+    const file=await certificatePhotoFile();
+    downloadCertificatePhotoFile(file);
+    showToast('Certificate photo save ho gayi');
+  }catch(e){ console.error(e); showToast('Photo nahi ban saki, internet check karke dobara try karein'); }
+  finally{ if(btn){btn.disabled=false;btn.textContent='📷 Save Certificate Photo';} }
+}
+async function shareCertificatePhoto(){
+  const btn=document.getElementById('shareCertificatePhotoBtn');
+  try{
+    if(btn){btn.disabled=true;btn.textContent='Photo ban rahi hai...';}
+    const file=await certificatePhotoFile();
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({title:'Manzil-e-Kamyabi Certificate',text:(studentName||'Student')+' ka Manzil-e-Kamyabi certificate',files:[file]});
+    }else{
+      downloadCertificatePhotoFile(file);
+      showToast('Share available nahi, certificate photo download ho gayi');
+    }
+  }catch(e){
+    if(e&&e.name!=='AbortError'){ console.error(e); showToast('Photo share nahi ho saki, Save Certificate Photo try karein'); }
+  }finally{ if(btn){btn.disabled=false;btn.textContent='Share Certificate Photo';} }
+}
+// 3D decorations: big bubbles + stage-color MK ring
+(function(){
+  function decorate(){
+    const quiz=document.getElementById('quizScreen'); if(!quiz||quiz.querySelector('.mk3d-bubbles'))return;
+    const b=document.createElement('div'); b.className='mk3d-bubbles'; b.setAttribute('aria-hidden','true');
+    [[4,74,17,0],[14,46,13,3],[76,88,19,1.5],[88,54,15,5],[63,38,11,7],[28,62,21,9]].forEach(x=>{
+      const i=document.createElement('i'); i.style.left=x[0]+'%'; i.style.width=i.style.height=x[1]+'px';
+      i.style.animationDuration=x[2]+'s'; i.style.animationDelay=(-x[3])+'s'; b.appendChild(i);
+    }); quiz.prepend(b);
+    const card=quiz.querySelector('.q-card');
+    if(card&&!card.querySelector('.mk3d-ring')){
+      const r=document.createElement('div'); r.className='mk3d-ring'; r.setAttribute('aria-hidden','true');
+      r.innerHTML='<i></i><i></i><i></i><i></i>'; card.appendChild(r);
+    }
+    document.body.dataset.mkStage='1';
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate); else decorate();
+})();
 
 // ════════════════════════════════════════
 // HELPERS
@@ -2728,7 +3186,7 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.createEle
 mkTrack('page_view');
 })();
 </script>
-<div id="mk-privacy-links" style="text-align:center;padding:14px;font-size:12px"><a href="index.html" style="color:#8A6100">Home</a> · <a href="index.html#privacy" style="color:#8A6100">Privacy Policy</a> · <a href="index.html#terms" style="color:#8A6100">Terms</a></div>
+<div id="mk-privacy-links" style="text-align:center;padding:14px;font-size:12px;color:#64748B">Manzil-e-Kamyabi · Tests Panel</div>
 
 <script>
 (function(){
@@ -2742,7 +3200,7 @@ mkTrack('page_view');
     if(document.getElementById('mkPrintBtn')){paint();return;}
     var b=document.createElement('button');b.id='mkPrintBtn';b.type='button';b.onclick=tryPrint;document.body.appendChild(b);
     var m=document.createElement('div');m.id='mkPrintLock';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-    m.innerHTML='<div class="box"><h3>🔒 Premium Feature</h3><p>Print aur PDF sirf <b>Premium members</b> ke liye hai.<br>Premium lein, phir MCQs aur notes print / PDF save karein.</p><a href="index.html#premium">Premium Dekhein</a><a href="https://wa.me/923043207186?text=I+want+Premium+Membership" target="_blank" rel="noopener noreferrer">WhatsApp par Premium Lein</a><br><button type="button" id="mkPrintLockClose">Band Karein</button></div>';
+    m.innerHTML='<div class="box"><h3>🔒 Premium Feature</h3><p>Print aur PDF sirf <b>Premium members</b> ke liye hai.<br>Premium lein, phir MCQs aur notes print / PDF save karein.</p><a href="https://wa.me/923043207186?text=I+want+Premium+Membership" target="_blank" rel="noopener noreferrer">WhatsApp par Premium Lein</a><br><button type="button" id="mkPrintLockClose">Band Karein</button></div>';
     document.body.appendChild(m);
     document.getElementById('mkPrintLockClose').onclick=function(){m.style.display='none';};
     m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});
@@ -2817,4 +3275,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(e.target.closest('.bottom-nav,.mob-nav'))show();
   });
 })();
-</script></body></html>
+</script>
+<script>
+/* Students stay in this panel: block any route back to main website */
+(function(){
+ function isMain(h){if(!h)return false;h=(''+h).trim().toLowerCase();
+   return h==='/'||h==='/index.html'||h.indexOf('index.html')===0||h.indexOf('./index.html')===0||h.indexOf('/index.html')>-1;}
+ function clean(root){(root||document).querySelectorAll('a[href]').forEach(function(a){
+   if(isMain(a.getAttribute('href'))){a.removeAttribute('href');a.setAttribute('aria-disabled','true');
+     a.style.pointerEvents='none';a.style.opacity='.55';a.title='';}});}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
+   if(a&&isMain(a.getAttribute('href'))){e.preventDefault();e.stopPropagation();}},true);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){clean();});
+ else clean();
+ try{new MutationObserver(function(){clean();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();
+</script>
+</body></html>
