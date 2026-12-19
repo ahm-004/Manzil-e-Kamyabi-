@@ -1589,6 +1589,87 @@ body.mk-density-comfort{--mkRowPad:10px;--mkCardPad:14px;--mkGap:12px;--mkBtnH:4
 }
 @media(max-width:430px){.ti-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stats-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media print{#mkZoomBar{display:none!important}.main{zoom:1!important}}
+
+/* ===== RP3 Leaderboard lists (Tests + Results) ===== */
+.mk-rp3-sort{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.mk-rp3-sort .lbl{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#64748B}
+.mk-rp3-chip{border:1.5px solid #D9E2F0;background:#fff;color:#16295F;font-weight:800;font-size:12.5px;
+  border-radius:999px;padding:7px 13px;cursor:pointer;min-height:36px}
+.mk-rp3-chip.on{background:#16295F;color:#fff;border-color:#16295F}
+.mk-rp3-chip.on .arr{color:#F5B800}
+.mk-rp3-list{background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;max-width:100%}
+.mk-rp3-row{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto 22px;align-items:center;gap:9px;
+  background:#fff;border:0;border-bottom:1px solid #E8EEF6;text-align:left;padding:8px 13px;min-height:56px;cursor:pointer;box-sizing:border-box}
+.mk-rp3-row:last-of-type{border-bottom:0}
+.mk-rp3-row.top1{background:linear-gradient(90deg,#FFF6D6,#fff)}
+.mk-rp3-row.open-row{background:#FFF8DD}
+.mk-rp3-rank{width:37px;height:37px;border-radius:50%;background:#EEF2FA;color:#16295F;font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.mk-rp3-rank.g1{background:#F5B800;color:#16295F}.mk-rp3-rank.g2{background:#D9DEE8;color:#16295F}
+.mk-rp3-rank.g3{background:#F0C9A0;color:#6B3D10}
+.mk-rp3-main{min-width:0}
+.mk-rp3-name{font-weight:900;font-size:14.5px;line-height:1.2;display:block;color:#16295F;overflow-wrap:anywhere}
+.mk-rp3-sub{font-size:11px;color:#64748B;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.mk-rp3-sub .hl{background:#FFF3C4;color:#8A6100;font-weight:900;border-radius:5px;padding:0 4px}
+.mk-rp3-val{text-align:right;flex:none}
+.mk-rp3-val b{font-size:19px;font-weight:900;color:#16295F;display:block;line-height:1.1}
+.mk-rp3-val span{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#94A3B8}
+.mk-rp3-chev{color:#9DB0D0;font-size:19px;font-weight:900;text-align:center;transition:transform .18s}
+.mk-rp3-row.open-row .mk-rp3-chev{transform:rotate(90deg)}
+.mk-rp3-expand{display:none;padding:10px 13px 13px;background:#F7F9FD;border-bottom:1px solid #E8EEF6;max-width:100%;box-sizing:border-box}
+.mk-rp3-expand.open{display:block}
+.mk-rp3-actions{display:flex;flex-wrap:wrap;gap:7px}
+.mk-rp3-actions .btn{flex:1 1 130px;min-height:40px}
+.mk-rp3-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mk-rp3-empty{padding:2rem;text-align:center;color:#475467;font-size:.85rem}
+.rtc-grid.mk-rp3-wrap{display:block}
+.mk-rp3-paused{background:rgba(239,68,68,.15);color:#EF4444;font-size:.68rem;padding:.12rem .45rem;border-radius:8px;font-weight:800;vertical-align:middle}
+.mk-rp3-tab{background:rgba(239,68,68,.13);color:#D92D20;font-size:.68rem;font-weight:800;padding:.08rem .4rem;border-radius:7px}
+.mk-rp3-pass{color:#067647;font-weight:900}.mk-rp3-fail{color:#D92D20;font-weight:900}
+@media(max-width:480px){.mk-rp3-row{grid-template-columns:38px minmax(0,1fr) auto 18px;padding:8px 10px;gap:7px}
+ .mk-rp3-rank{width:33px;height:33px;font-size:13.5px}.mk-rp3-val b{font-size:16.5px}.mk-rp3-name{font-size:13.5px}}
+
+/* ===== TL1 Winner: Tests list (exact dummy) + RP3 results inside ===== */
+.mk-tl1{background:#fff;border:1px solid #DBE2EF;border-radius:16px;overflow:hidden;max-width:100%;box-sizing:border-box;color:#17233F;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.mk-tl1 *{box-sizing:border-box}
+.mk-tl1 .all-btn{display:flex;align-items:center;gap:11px;width:calc(100% - 24px);margin:12px 12px 0;background:linear-gradient(120deg,#0B1F4B,#16306E);color:#fff;border:0;border-radius:15px;padding:12px 14px;text-align:left;min-height:58px;cursor:pointer;font:inherit}
+.mk-tl1 .all-btn .ic{flex:none;width:38px;height:38px;border-radius:11px;background:#FFC400;color:#0B1F4B;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+.mk-tl1 .all-btn b{font-size:16.5px;display:block;line-height:1.15}
+.mk-tl1 .all-btn small{color:#C6D2EE;font-size:12px;font-weight:600}
+.mk-tl1 .all-btn .chev{margin-left:auto;font-size:22px;font-weight:900;color:#FFC400}
+.mk-tl1 .chips{display:flex;flex-wrap:wrap;gap:7px;padding:11px 12px 0}
+.mk-tl1 .chips button{min-height:38px;padding:6px 13px;border-radius:999px;border:1.5px solid #DBE2EF;background:#fff;color:#0B1F4B;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.mk-tl1 .chips button .n{color:#5B6A87;font-weight:700}
+.mk-tl1 .chips button.on{background:#0B1F4B;border-color:#0B1F4B;color:#fff}
+.mk-tl1 .chips button.on .n{color:#FFC400}
+.mk-tl1 .sort-bar{padding:11px 12px 0}
+.mk-tl1 .sort-bar .lbl{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#5B6A87;margin-bottom:7px}
+.mk-tl1 .sort-chips{display:flex;flex-wrap:wrap;gap:7px}
+.mk-tl1 .sort-chips button{min-height:40px;padding:7px 12px;border-radius:11px;border:1.5px solid #DBE2EF;background:#F7F9FD;color:#0B1F4B;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
+.mk-tl1 .sort-chips button.on{background:#FFC400;border-color:#F5B301;color:#0B1F4B}
+.mk-tl1 .sort-now{margin:9px 12px 0;background:#E8EEFB;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;color:#0B1F4B;line-height:1.4}
+.mk-tl1 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:1px;margin-right:4px}
+.mk-tl1 .dot.live{background:#18A058}.mk-tl1 .dot.paused{background:#F5B301}.mk-tl1 .dot.closed{background:#9AA7BD}.mk-tl1 .dot.draft{background:#4A6FC4}
+.mk-tl1 .hl{background:#FFF3C4;border-radius:8px;padding:1px 5px;color:#0B1F4B;font-weight:900;white-space:nowrap}
+.mk-tl1 .expand{display:none}.mk-tl1 .expand.open{display:block}
+.mk-tl1 .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 12px 12px;background:#F4F7FD}
+.mk-tl1 .actions .btn{min-height:40px;border-radius:10px;border:1.5px solid #DBE2EF;background:#fff;color:#0B1F4B;font-weight:800;font-size:12.5px;padding:5px 2px;white-space:normal;line-height:1.2}
+.mk-tl1 .empty{padding:22px 16px;text-align:center;color:#5B6A87;font-weight:700;font-size:14px}
+.mk-tl1 .t-head,.mk-tl1 .t-row{display:grid;grid-template-columns:24px minmax(0,1fr) 46px 52px 36px;align-items:center;gap:4px;padding:0 10px}
+.mk-tl1 .t-head{background:#0B1F4B;color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;padding-top:9px;padding-bottom:9px;margin-top:10px}
+.mk-tl1 .t-head .r,.mk-tl1 .t-row .r{text-align:right}.mk-tl1 .t-head .c,.mk-tl1 .t-row .c{text-align:center}
+.mk-tl1 .t-row{width:100%;background:#fff;border:0;border-bottom:1px solid #DBE2EF;text-align:left;padding-top:8px;padding-bottom:8px;min-height:54px;cursor:pointer;font-family:inherit;color:#17233F}
+.mk-tl1 .t-row:nth-child(even){background:#F7F9FD}
+.mk-tl1 .t-row .no{color:#5B6A87;font-weight:800;font-size:13px}
+.mk-tl1 .t-row .name{font-weight:800;font-size:14px;color:#17233F;line-height:1.2;display:block;overflow-wrap:anywhere}
+.mk-tl1 .t-row .sub{font-size:10.5px;color:#5B6A87;display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-tl1 .t-row .num{font-weight:900;color:#0B1F4B;font-size:15px}
+.mk-tl1 .dots{width:36px;height:36px;border-radius:10px;background:#E8EEFB;color:#0B1F4B;font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.mk-tl1 .t-row.open-row{background:#FFF8DD}
+.mk-tl1 .tl1-expand-inner{padding:10px 12px 0;background:#F4F7FD}
+.mk-tl1 .tl1-expand-inner .actions{padding-left:0;padding-right:0}
+.rtc-grid.mk-tl1-wrap{display:block}
+@media(max-width:380px){.mk-tl1 .actions{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="mk-utility-bar" id="mkUtilityBar" role="region" aria-label="Portal utility bar"><div class="mk-utility-inner"><a href="https://wa.me/923043207186" target="_blank" rel="noopener noreferrer">Helpline: 0304 3207186</a><span class="mk-session-badge">Session 2026–27</span><a class="mk-hide-mobile" href="index.html">Main website</a><span class="mk-hide-mobile" aria-hidden="true">|</span><span class="mk-hide-mobile">Admin Portal</span><div class="mk-font-controls" role="group" aria-label="Text size"><span>Text size</span><button type="button" data-mk-font="0.94" aria-label="Decrease text size">A−</button><button type="button" data-mk-font="1" aria-label="Default text size">A</button><button type="button" data-mk-font="1.08" aria-label="Increase text size">A+</button></div></div></div><div id="loginScreen" class="login-screen"><div class="mk-login-shell" id="mkLoginShell"><section class="mk-login-form" aria-label="Admin login"><div class="mk-login-brand mk-login-anim" style="--i:0"><img src="images/logo.png" alt="Manzil-e-Kamyabi" class="ll-mark" onerror="this.outerHTML='<div class=\'ll-mark\'>M</div>'"><div><h1>Manzil-e-Kamyabi</h1><span>Admin Control Panel</span></div></div><h2 class="mk-login-anim" style="--i:1">Admin Login</h2><p class="mk-login-sub mk-login-anim" style="--i:2">Platform manage karne ke liye login karein.</p><div class="setup-warn" id="setupWarn"><b>• Firebase Config Nahi Mila</b>
         Neeche JS mein apna Firebase config paste karein. Setup Guide tab mein step-by-step guide hai.
       </div><div class="mk-login-field mk-login-anim" style="--i:3"><label for="loginEmail">Email</label><input type="email" id="loginEmail" autocomplete="username" inputmode="email" placeholder="admin@example.com" onkeydown="if(event.key==='Enter')doLogin()"><svg class="mk-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><div class="mk-login-field mk-login-anim" style="--i:4"><label for="loginPass">Password</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"><button class="mk-pass-toggle" type="button" aria-label="Show or hide password" onclick="toggleAdminPassword(this)">◉</button></div><p class="err" id="loginErr">✕ Galat email ya password.</p><button class="mk-login-submit mk-login-anim" style="--i:5" onclick="doLogin()">Login →</button></section><section class="mk-login-help" aria-label="Secure admin access information"><h2>Secure Admin Access</h2><p>Ye panel sirf Manzil-e-Kamyabi admin ke liye hai. Students ke liye yahan registration nahi hai.</p><div class="mk-help-list"><div class="mk-help-item"><div class="mk-help-icon">✓</div><div><b>Firebase Protected</b><span>Login Firebase Authentication se verify hota hai.</span></div></div><div class="mk-help-item"><div class="mk-help-icon">•</div><div><b>Full Platform Control</b><span>Tests, MCQs, results, notifications aur visitors manage karein.</span></div></div><div class="mk-help-item"><div class="mk-help-icon">!</div><div><b>Password Safe Rakhein</b><span>Admin email aur password kisi student ke saath share na karein.</span></div></div></div></section><aside class="mk-login-overlay" aria-label="Welcome panel"><div class="mk-overlay-copy mk-overlay-welcome"><img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><h2>Welcome Back!</h2><p>Your Journey to Success Starts Here. Admin panel mein dobara khush aamdeed.</p><button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(true)">Secure Access →</button></div><div class="mk-overlay-copy mk-overlay-secure"><img class="mk-overlay-logo" src="images/logo.png" alt="Manzil-e-Kamyabi logo" onerror="this.style.display='none'"><h2>Admin Only</h2><p>Platform ki hifazat ke liye sirf authorized admin login kar sakta hai.</p><button class="mk-overlay-btn" type="button" onclick="toggleAdminLoginPanel(false)">← Back to Login</button></div></aside></div></div>
@@ -5403,6 +5484,218 @@ window.exportWinnerForCompetition=async function(id,share){
    var ni=startIdx+(d/startDist>1.25?1:d/startDist<0.8?-1:0); ni=Math.max(0,Math.min(levels.length-1,ni));
    if(ni!==idx){idx=ni;apply();}}},{passive:true});
  apply();
+})();
+</script>
+
+<script>
+/* ===== TL1 Winner Tests list + RP3 Results inside (sort + click test -> RP3 results) ===== */
+(function(){
+var sortState={tests:{key:'modified',dir:1,filter:'all'},res:{key:'modified',dir:1,filter:'all'}};
+var testsCache={},partCounts={},resTestsCache=null;
+function esc(v){return typeof escHTML==='function'?escHTML(v==null?'':v):String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function qCount(t){return (t&&t.questions&&t.questions.length)||0;}
+function modAt(t){return (t&&(t.updatedAt||t.modifiedAt||t.createdAt))||0;}
+function fmtDate(ts){if(!ts)return '—';try{return new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}catch(e){return '—';}}
+function fmtModified(ts){if(!ts)return '—';try{var d=new Date(ts);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}catch(e){return '—';}}
+var SORTS={modified:{label:'Date Modified',chip:'Date Modified',desc:'naya pehle',asc:'purana pehle'},questions:{label:'Number of Questions',chip:'Questions',desc:'zyada questions pehle',asc:'kam questions pehle'},participants:{label:'Number of Participants',chip:'Participants',desc:'zyada participants pehle',asc:'kam participants pehle'},name:{label:'Test Name',chip:'Name A–Z',desc:'Z se A',asc:'A se Z'}};
+var STATUS_LABEL={live:'Live',paused:'Paused',closed:'Closed',draft:'Draft'};
+function testStatus(t){
+  if(t&&STATUS_LABEL[t.status])return t.status;
+  if(t&&t.paused===true)return 'paused';
+  if(t&&t.deadline&&new Date(t.deadline).getTime()<Date.now())return 'closed';
+  if(!qCount(t))return 'draft';
+  return 'live';
+}
+function sortEntries(entries,counts,st){
+  var list=entries.filter(function(en){return st.filter==='all'||testStatus(en[1])===st.filter;}).slice();
+  var dir=st.dir; /* TL1 dummy: 1 = desc (zyada/naya pehle), -1 = asc */
+  list.sort(function(a,b){
+    var v=0;
+    if(st.key==='modified')v=modAt(b[1])-modAt(a[1]);
+    else if(st.key==='questions')v=qCount(b[1])-qCount(a[1]);
+    else if(st.key==='participants')v=(counts[b[0]]||0)-(counts[a[0]]||0);
+    else{var an=String(a[1].title||'').toLowerCase(),bn=String(b[1].title||'').toLowerCase();v=bn<an?-1:(bn>an?1:0);}
+    if(v===0)v=modAt(b[1])-modAt(a[1]);
+    return v*dir;
+  });
+  return list;
+}
+function sortNowText(st){var x=SORTS[st.key];return 'Abhi list: <b>'+x.label+'</b> — '+(st.dir===1?x.desc:x.asc)+' '+(st.dir===1?'↓':'↑');}
+function arrow(st,key){return st.key===key?(st.dir===1?' ↓':' ↑'):'';}
+function allBtnHTML(scope,entries,counts){
+  var totalP=entries.reduce(function(a,en){return a+(counts[en[0]]||0);},0);
+  var click=scope==='res'?"openResultTest('all')":"mkTl1Filter('tests','all')";
+  var title=scope==='res'?'All Results':'All Tests';
+  return '<button type="button" class="all-btn" onclick="'+click+'"><span class="ic">▦</span><span><b>All Tests</b><small>'+entries.length+' tests · '+totalP+' participants kul</small></span><span class="chev">›</span></button>';
+}
+function filterChipsHTML(scope,entries,st){
+  var counts={all:entries.length,live:0,paused:0,closed:0,draft:0};
+  entries.forEach(function(en){counts[testStatus(en[1])]++;});
+  return '<div class="chips">'+[['all','All'],['live','Live'],['paused','Paused'],['closed','Closed'],['draft','Draft']].map(function(x){
+    return '<button type="button" onclick="mkTl1Filter(\''+scope+'\',\''+x[0]+'\')" class="'+(st.filter===x[0]?'on':'')+'">'+x[1]+' <span class="n">'+counts[x[0]]+'</span></button>';
+  }).join('')+'</div>';
+}
+function sortBar(scope,st){
+  return '<div class="sort-bar"><div class="lbl">Sort by — tap karein, dobara tap = ulta order</div><div class="sort-chips">'+Object.keys(SORTS).map(function(k){
+    return '<button type="button" onclick="mkTl1Sort(\''+scope+'\',\''+k+'\')" class="'+(st.key===k?'on':'')+'">'+SORTS[k].chip+arrow(st,k)+'</button>';
+  }).join('')+'</div></div><div class="sort-now">'+sortNowText(st)+'</div>';
+}
+function tl1Head(){return '<div class="t-head"><span>#</span><span>Test</span><span class="r">Qs</span><span class="r">Students</span><span class="c">⋯</span></div>';}
+function tl1Row(en,i,counts,st,onclick){
+  var id=en[0],t=en[1],status=testStatus(t),mod=fmtModified(modAt(t));
+  var q=qCount(t),p=counts[id]||0;
+  return '<button type="button" class="t-row" onclick="'+onclick+'"><span class="no">'+(i+1)+'</span>'
+    +'<span><span class="name">'+esc(t.title||'Untitled Test')+'</span>'
+    +'<span class="sub"><span class="dot '+status+'"></span>'+STATUS_LABEL[status]+' · '+(st.key==='modified'?'<span class="hl">'+esc(mod)+'</span>':esc(mod))+'</span></span>'
+    +'<span class="r">'+(st.key==='questions'?'<span class="hl">'+q+'</span>':'<span class="num">'+q+'</span>')+'</span>'
+    +'<span class="r">'+(st.key==='participants'?'<span class="hl">'+p+'</span>':'<span class="num">'+p+'</span>')+'</span>'
+    +'<span class="c"><span class="dots">⋯</span></span></button>';
+}
+window.mkTl1Sort=function(scope,key){
+  var st=sortState[scope];
+  if(st.key===key)st.dir*=-1;else{st.key=key;st.dir=(key==='name'?-1:1);}
+  if(scope==='tests')renderTestsList();else renderResTestList();
+};
+window.mkRp3Sort=window.mkTl1Sort;
+window.mkTl1Filter=function(scope,filter){
+  sortState[scope].filter=filter;
+  if(scope==='tests')renderTestsList();else renderResTestList();
+};
+window.mkRp3Toggle=function(row){
+  var ex=row.nextElementSibling,open=ex&&ex.classList.contains('open');
+  var list=row.closest('.mk-tl1,.mk-rp3-list');
+  if(list){list.querySelectorAll('.mk-rp3-expand.open,.expand.open').forEach(function(e){e.classList.remove('open');});
+    list.querySelectorAll('.mk-rp3-row.open-row,.t-row.open-row').forEach(function(r){r.classList.remove('open-row');});}
+  if(!open&&ex){ex.classList.add('open');row.classList.add('open-row');}
+};
+function rankCls(i){return 'mk-rp3-rank'+(i===0?' g1':i===1?' g2':i===2?' g3':'');}
+function subLine(t,id,counts,st){
+  var parts=[esc(t.subject||'General'),
+    (st.key==='questions'?'<span class="hl">'+qCount(t)+' Qs</span>':qCount(t)+' Qs'),
+    (t.timeLimit||30)+' min',
+    (st.key==='participants'?'<span class="hl">'+(counts[id]||0)+' participants</span>':(counts[id]||0)+' participants'),
+    (st.key==='modified'?'<span class="hl">'+fmtDate(modAt(t))+'</span>':fmtDate(modAt(t)))];
+  return parts.join(' · ');
+}
+/* ---- My Tests: TL1 Winner exact list ---- */
+function renderTestsList(){
+  var el=document.getElementById('testsList');if(!el)return;
+  var entries=Object.entries(testsCache);
+  if(!entries.length){el.innerHTML='<div class="mk-tl1"><div class="empty">Koi test nahi. Create Test se banayein.</div></div>';return;}
+  var st=sortState.tests,sorted=sortEntries(entries,partCounts,st);
+  var rows=sorted.length?sorted.map(function(en,i){
+    var id=en[0],t=en[1],link=(typeof SITE_URL!=='undefined'?SITE_URL:location.origin)+'/test.html?id='+id;
+    var isPaused=t.paused===true,retake=(t.allowRetake===true||t.oneTimeOnly===false);
+    var deadlineStr=t.deadline?new Date(t.deadline).toLocaleString('en-GB'):'None';
+    return tl1Row(en,i,partCounts,st,'mkRp3Toggle(this)')
+      +'<div class="expand" id="titem-'+id+'"><div class="tl1-expand-inner">'
+      +'<div class="mk-rp3-meta"><span class="ti-tag">✓ Pass: '+(t.passPercent||50)+'%</span>'
+      +(t.negMarking?'<span class="ti-tag">− -'+t.negMarking+'/wrong</span>':'')
+      +'<span class="ti-tag" id="dl-tag-'+id+'">Deadline: '+deadlineStr+'</span>'
+      +'<span class="ti-tag">↻ Retake: '+(retake?'ON':'OFF (1 attempt)')+'</span></div>'
+      +'<div class="link-row" style="margin-bottom:.65rem;"><span class="link-text">'+esc(link)+'</span>'
+      +'<span class="mk-link-actions"><button type="button" class="copy-btn" onclick="mkCopyText(\''+link+'\').then(function(){showToast(\'✓ Link copied!\',\'success\')})">⧉ Copy Link</button>'
+      +'<button type="button" class="mk-share-btn" data-link="'+esc(link)+'" data-title="'+encodeURIComponent(t.title||'Manzil-e-Kamyabi Test')+'" onclick="mkShareLink(this)">↗ Share</button></span></div>'
+      +'<div class="actions">'
+      +'<button class="btn btn-green btn-sm" onclick="viewTestResults(\''+id+'\')">View Results</button>'
+      +'<button class="btn btn-gold btn-sm" onclick="exportWinnerForTest(\''+id+'\',false)">🏆 Winner PDF</button>'
+      +'<button class="btn btn-sm mk-share-btn" onclick="exportWinnerForTest(\''+id+'\',true)">Share Winner PDF</button>'
+      +'<button class="btn btn-sm" style="background:'+(isPaused?'rgba(16,185,129,.15);color:#067647':'rgba(239,68,68,.15);color:#D92D20')+';" id="pause-btn-'+id+'" onclick="togglePauseTest(\''+id+'\','+isPaused+')">'+(isPaused?'▶ Resume':'⏸ Pause')+'</button>'
+      +'<button class="btn btn-outline btn-sm" onclick="setDeadlinePrompt(\''+id+'\')">Deadline</button>'
+      +'<button class="btn btn-sm" style="background:'+(retake?'rgba(239,68,68,.15);color:#D92D20':'rgba(16,185,129,.15);color:#067647')+';" onclick="toggleAllowRetake(\''+id+'\','+retake+')">'+(retake?'↻ Retake OFF Karein':'↻ Allow Retake ON Karein')+'</button>'
+      +'<button class="btn btn-sm" style="background:rgba(59,130,246,.15);color:#175CD3;" onclick="editTestPrompt(\''+id+'\')">✎ Edit</button>'
+      +'<button class="btn btn-red btn-sm" onclick="deleteTest(\''+id+'\')">Delete</button>'
+      +'</div></div></div>';
+  }).join(''):'<div class="empty">Is status mein koi test nahi hai.</div>';
+  el.innerHTML='<div class="mk-tl1">'+allBtnHTML('tests',entries,partCounts)+filterChipsHTML('tests',entries,st)+sortBar('tests',st)+tl1Head()+rows+'</div>';
+}
+window.loadTests=async function(){
+  if(typeof db==='undefined'||!db)return;
+  try{
+    var vals=await Promise.all([
+      db.ref('tests').orderByChild('createdBy').equalTo((typeof currentUser!=='undefined'&&currentUser&&currentUser.email||'')).once('value'),
+      db.ref('results').once('value').catch(function(){return null;})
+    ]);
+    testsCache=vals[0].val()||{};partCounts={};
+    var results=vals[1]?(vals[1].val()||{}):{};
+    Object.keys(results).forEach(function(tid){partCounts[tid]=Object.keys(results[tid]||{}).length;});
+    renderTestsList();
+  }catch(e){console.error(e);}
+};
+/* ---- Results: TL1 Winner tests list; click test -> RP3 results inside ---- */
+function renderResTestList(){
+  var wrap=document.getElementById('resTestCards');if(!wrap)return;
+  var tests=resTestsCache||(typeof resTests!=='undefined'?resTests:{})||{};
+  var entries=Object.entries(tests),counts={};
+  (typeof allResults!=='undefined'?allResults:[]).forEach(function(r){counts[r.tid]=(counts[r.tid]||0)+1;});
+  var st=sortState.res,sorted=sortEntries(entries,counts,st);
+  wrap.classList.add('mk-tl1-wrap');wrap.classList.remove('mk-rp3-wrap');
+  var rows=sorted.length?sorted.map(function(en,i){
+    return tl1Row(en,i,counts,st,"openResultTest('"+en[0]+"')");
+  }).join(''):'<div class="empty">'+(entries.length?'Is status mein koi test nahi hai.':'Abhi koi test nahi hai. Create Test se pehla test banayein.')+'</div>';
+  wrap.innerHTML='<div class="mk-tl1">'+allBtnHTML('res',entries,counts)+filterChipsHTML('res',entries,st)+sortBar('res',st)+tl1Head()+rows+'</div>';
+}
+window.renderResultTestCards=function(tests){resTestsCache=tests||resTestsCache;renderResTestList();};
+/* ---- Results detail: RP3 leaderboard, vertical scroll only ---- */
+window.filterResults=function(){
+  var filter=document.getElementById('resFilter').value;
+  var search=document.getElementById('resSearch').value.toLowerCase();
+  var data=(typeof allResults!=='undefined'?allResults:[]).slice();
+  if(filter!=='all')data=data.filter(function(r){return r.tid===filter;});
+  if(search)data=data.filter(function(r){return (r.name||'').toLowerCase().indexOf(search)>-1;});
+  data.sort(function(a,b){return (b.score||0)-(a.score||0)||(b.pct||0)-(a.pct||0);});
+  var body=document.getElementById('resBody');
+  var tableWrap=body?body.closest('div'):null;
+  var host=document.getElementById('mkRp3ResList');
+  if(!host&&tableWrap){host=document.createElement('div');host.id='mkRp3ResList';
+    tableWrap.parentNode.insertBefore(host,tableWrap);}
+  if(tableWrap)tableWrap.style.display='none';
+  if(!host)return;
+  if(!data.length){host.innerHTML='<div class="mk-rp3-list"><div class="mk-rp3-empty">No results.</div></div>';return;}
+  var rank=0,prevKey=null;
+  host.innerHTML='<div class="mk-rp3-list">'+data.map(function(r,i){
+    var key=(r.score||0)+'|'+(r.pct||0);
+    if(key!==prevKey){rank=i+1;prevKey=key;}
+    var pass=(r.pct||0)>=(r.passPercent||50);
+    var sub=[];
+    if(filter==='all')sub.push(esc(r.testTitle||''));
+    sub.push((r.pct!=null?r.pct+'%':'—')+' · <span class="'+(pass?'mk-rp3-pass':'mk-rp3-fail')+'">'+(pass?'PASS':'FAIL')+'</span>');
+    if(r.timeTaken)sub.push('⏱ '+esc(r.timeTaken));
+    if(r.tabSwitchCount>0)sub.push('<span class="mk-rp3-tab">• '+r.tabSwitchCount+' tab switches</span>');
+    if(r.submittedAt)sub.push(fmtDate(r.submittedAt));
+    return '<button type="button" class="mk-rp3-row'+(rank===1?' top1':'')+'" data-tid="'+esc(r.tid)+'" data-sid="'+esc(r.sid)+'" onclick="mkRp3Toggle(this)">'
+      +'<span class="'+rankCls(rank-1)+'">'+rank+'</span>'
+      +'<span class="mk-rp3-main"><span class="mk-rp3-name">'+esc(r.name||'Anonymous')+(r.retakeGranted?' <span class="mk-rp3-tab" style="background:rgba(16,185,129,.15);color:#067647">↻ RETAKE</span>':'')+'</span>'
+      +'<span class="mk-rp3-sub">'+sub.join(' · ')+'</span></span>'
+      +'<span class="mk-rp3-val"><b>'+(r.score!=null?r.score:'—')+'<span style="font-size:12px;color:#94A3B8">/'+(r.total!=null?r.total:'—')+'</span></b><span>Score</span></span>'
+      +'<span class="mk-rp3-chev">›</span></button>'
+      +'<div class="mk-rp3-expand"><div class="mk-rp3-actions">'
+      +'<button class="btn btn-outline btn-sm" onclick="showResDetail(\''+r.tid+'\',\''+r.sid+'\')">View Result</button>'
+      +'<button class="btn btn-sm" style="background:rgba(59,130,246,.15);color:#175CD3;" onclick="editResult(\''+r.tid+'\',\''+r.sid+'\')">Edit</button>'
+      +'<button class="btn btn-gold btn-sm" onclick="exportSingleResultPDF(\''+r.tid+'\',\''+r.sid+'\')">Download PDF</button>'
+      +'<button class="btn btn-sm" style="background:#25D366;color:#fff;" onclick="exportAndSendWhatsApp(\''+r.tid+'\',\''+r.sid+'\')">WhatsApp</button>'
+      +'<button class="btn btn-sm" style="background:rgba(245,184,0,.18);color:#8A6100;" onclick="resetStudentAttempt(\''+r.tid+'\',\''+r.sid+'\')">'+(r.retakeGranted?'↻ Retake Ijazat Di Hui':'↻ Reset Attempt')+'</button>'
+      +'<button class="btn btn-red btn-sm" onclick="deleteResult(\''+r.tid+'\',\''+r.sid+'\')">Delete</button>'
+      +'</div></div>';
+  }).join('')+'</div>';
+  if(typeof window.mkApplyResultHighlight==='function')window.mkApplyResultHighlight();
+};
+/* notification highlight works on RP3 rows too */
+var _origHighlight=window.mkApplyResultHighlight;
+window.mkApplyResultHighlight=function(){
+  var raw=null;try{raw=sessionStorage.getItem('mk_highlight_result');}catch(e){}
+  if(!raw)return;
+  var h;try{h=JSON.parse(raw);}catch(e){return;}
+  var found=null;
+  document.querySelectorAll('.mk-rp3-row[data-tid]').forEach(function(row){
+    if(row.getAttribute('data-tid')===String(h.tid)&&row.getAttribute('data-sid')===String(h.sid))found=row;});
+  if(found){try{sessionStorage.removeItem('mk_highlight_result');}catch(e){}
+    found.classList.add('mk-highlight-row','open-row');
+    var ex=found.nextElementSibling;if(ex)ex.classList.add('open');
+    found.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){found.classList.remove('mk-highlight-row');},6000);}
+  else if(typeof _origHighlight==='function')_origHighlight();
+};
 })();
 </script>
 </body></html>
