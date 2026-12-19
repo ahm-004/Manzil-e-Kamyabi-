@@ -5238,42 +5238,108 @@ async function mkWinnerPDF(opts){
   if(!window.jspdf||!window.jspdf.jsPDF){showToast('PDF library load ho rahi hai, thodi dair baad try karein.','error');return;}
   var rows=mkWinnerRows(opts.rows);
   if(!rows.length){showToast('Winner PDF ke liye koi result nahi hai!','error');return;}
+  /* Dense positions like merit list: same marks share a position (80,80=1st, 78=2nd...) */
+  var pos=0,prevKey=null;
+  rows.forEach(function(r){var k=r.score+'/'+r.total+'|'+r.pct;if(k!==prevKey){pos++;prevKey=k;}r.position=pos;});
+  function ord(n){var sfx=(n%100>=11&&n%100<=13)?'th':(['th','st','nd','rd'][n%10]||'th');return n+sfx;}
+  /* Original Manzil logo load (M letter ki jagah) — fail ho to M fallback */
+  var mkLogoData=null;
+  try{
+    var logoUrls=['images/logo.png','https://manzil-e-kamyabi.vercel.app/images/logo.png'];
+    for(var li=0;li<logoUrls.length&&!mkLogoData;li++){
+      try{var lr=await fetch(logoUrls[li]);if(lr.ok){var lb=await lr.blob();mkLogoData=await new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=function(){res(null)};fr.readAsDataURL(lb);});}}catch(e){}
+    }
+  }catch(e){}
   var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
-  var navy=[18,36,92],navy2=[22,41,95],gold=[245,184,0],goldD=[138,97,0],ink=[15,23,42],muted=[71,85,105],light=[248,250,252];
-  function header(){
-    doc.setFillColor.apply(doc,navy);doc.rect(0,0,W,104,'F');
-    doc.setFillColor.apply(doc,navy2);doc.rect(0,72,W,32,'F');
-    doc.setDrawColor.apply(doc,gold);doc.setLineWidth(2.4);
-    doc.line(38,92,38,48);doc.curveTo(W/2,18,W/2,18,W-38,48);doc.line(W-38,48,W-38,92);
-    doc.setFillColor.apply(doc,gold);doc.circle(W/2,25,6,'F');
-    doc.setFillColor(255,255,255);doc.roundedRect(42,28,44,44,9,9,'F');
-    doc.setTextColor.apply(doc,navy);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('M',64,57,{align:'center'});
-    doc.setTextColor(255,255,255);doc.setFontSize(19);doc.text('Manzil-e-Kamyabi',98,45);
-    doc.setTextColor(255,209,102);doc.setFontSize(10.5);doc.text(opts.kind||'Official Result & Winners',98,63);
-    doc.setTextColor(255,255,255);doc.setFont('helvetica','normal');doc.setFontSize(8.5);
-    doc.text(new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),W-42,42,{align:'right'});
-    doc.text(rows.length+' students',W-42,57,{align:'right'});
+  var navy=[18,36,92],gold=[245,184,0],ink=[15,23,42],muted=[71,85,105],light=[248,250,252],line=[203,213,225];
+  var M=36; /* page margin like sample merit list */
+  /* ---- Transparent watermark: poori sheet ke peeche, table ke neeche ---- */
+  function mkWatermark(){
+    try{
+      doc.saveGraphicsState();
+      doc.setGState(new doc.GState({opacity:0.09}));
+      doc.setTextColor.apply(doc,navy);doc.setFont('helvetica','bold');doc.setFontSize(54);
+      doc.text('Manzil-e-Kamyabi',W/2,H/2-70,{align:'center',angle:32});
+      doc.setFontSize(54);
+      doc.text('Manzil-e-Kamyabi',W/2,H/2+150,{align:'center',angle:32});
+      doc.setFontSize(40);
+      doc.text('0304 3207186',W/2,H/2+40,{align:'center',angle:32});
+      doc.restoreGraphicsState();
+    }catch(e){}
   }
-  header();
-  doc.setTextColor.apply(doc,ink);doc.setFont('helvetica','bold');doc.setFontSize(17);
-  var titleLines=doc.splitTextToSize(String(opts.title||'Result'),W-84);doc.text(titleLines,42,132);
-  var y=132+titleLines.length*20;
-  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor.apply(doc,muted);
-  doc.text('Ranking score ke hisaab se hai. Barabar score par pehle submit karne wala oopar hai.',42,y);y+=18;
-  // Top 3 podium
-  var top=rows.slice(0,3),labels=['1st — Winner','2nd Position','3rd Position'],fills=[[245,184,0],[226,232,240],[254,215,170]],texts=[[0,0,0],[15,23,42],[67,20,7]];
-  var order=top.length===3?[1,0,2]:top.map(function(_,i){return i;});
-  var bw=(W-84-16)/3;
-  order.forEach(function(idx,pos){
-    var r=top[idx],x=42+pos*(bw+8),h=idx===0?92:76,yy=y+(92-h);
-    doc.setFillColor.apply(doc,fills[idx]);doc.roundedRect(x,yy,bw,h,10,10,'F');
-    doc.setTextColor.apply(doc,texts[idx]);doc.setFont('helvetica','bold');doc.setFontSize(idx===0?11:10);
-    doc.text(labels[idx],x+bw/2,yy+20,{align:'center'});
-    doc.setFontSize(11);var nm=doc.splitTextToSize(r.name,bw-14);doc.text(nm.slice(0,2),x+bw/2,yy+39,{align:'center'});
-    doc.setFontSize(13);doc.text(r.score+'/'+r.total+'  ('+r.pct+'%)',x+bw/2,yy+h-12,{align:'center'});
+  mkWatermark();
+  /* ---- Header: original logo left, ranking note + candidates badge right ---- */
+  if(mkLogoData){try{doc.addImage(mkLogoData,'PNG',M,30,34,34);}catch(e){mkLogoData=null;}}
+  if(!mkLogoData){doc.setFillColor.apply(doc,navy);doc.roundedRect(M,30,34,34,7,7,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('M',M+17,53,{align:'center'});}
+  doc.setTextColor.apply(doc,navy);doc.setFontSize(17.5);doc.text('Manzil-e-Kamyabi',M+44,46);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor.apply(doc,muted);
+  var kindLine=(opts.kind||'Official Result')+'  ·  '+new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  doc.text(kindLine,M+44,61);
+  doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor.apply(doc,navy);
+  doc.text('Helpline: ',M+44,75);
+  doc.setTextColor(180,83,9);doc.text('0304 3207186',M+44+doc.getTextWidth('Helpline: '),75);
+  doc.setFontSize(8);doc.setTextColor.apply(doc,muted);
+  doc.text('Ranked by test marks',W-M-92,40,{align:'right'});
+  doc.text('Same marks share a position',W-M-92,51,{align:'right'});
+  doc.setFillColor.apply(doc,gold);doc.roundedRect(W-M-84,30,84,34,6,6,'F');
+  doc.setTextColor(0,0,0);doc.setFont('helvetica','bold');doc.setFontSize(15);
+  doc.text(String(rows.length),W-M-42,47,{align:'center'});
+  doc.setFontSize(7);doc.text(rows.length===1?'CANDIDATE':'CANDIDATES',W-M-42,58,{align:'center'});
+  /* Title line */
+  doc.setTextColor.apply(doc,ink);doc.setFont('helvetica','bold');doc.setFontSize(13.5);
+  var titleLines=doc.splitTextToSize(String(opts.title||'Result'),W-M*2);
+  doc.text(titleLines,M,100);
+  var y=100+titleLines.length*16;
+  doc.setDrawColor.apply(doc,gold);doc.setLineWidth(2.2);doc.line(M,y-6,W-M,y-6);
+  /* ---- Ranking table (sample style) ---- */
+  doc.autoTable({
+    startY:y+2,
+    head:[['S.No','Position','Candidate Name','Score','%','Time','Status']],
+    body:rows.map(function(r,i){return [i+1,ord(r.position),r.name,r.score+'/'+r.total,r.pct+'%',String(r.time),r.status];}),
+    theme:'grid',
+    headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',fontSize:9,cellPadding:{top:5,bottom:5,left:6,right:6},lineColor:navy,lineWidth:.6},
+    bodyStyles:{fontSize:9.3,textColor:ink,fillColor:false,cellPadding:{top:3.6,bottom:3.6,left:6,right:6},lineColor:line,lineWidth:.5,valign:'middle'},
+    alternateRowStyles:{fillColor:false},
+    columnStyles:{0:{cellWidth:38,halign:'center'},1:{cellWidth:62,halign:'center'},3:{cellWidth:58,halign:'center',fontStyle:'bold'},4:{cellWidth:44,halign:'center'},5:{cellWidth:62,halign:'center'},6:{cellWidth:58,halign:'center'}},
+    didParseCell:function(d){
+      if(d.section!=='body')return;
+      var r=rows[d.row.index];
+      if(d.column.index===2)d.cell.styles.fontStyle='bold';
+      if(d.column.index===6){d.cell.styles.textColor=d.cell.raw==='PASS'?[6,95,70]:d.cell.raw==='FAIL'?[185,28,28]:muted;d.cell.styles.fontStyle='bold';}
+      if(r&&r.position===1)d.cell.styles.fillColor=[255,251,235];
+    },
+    didDrawCell:function(d){
+      /* Position badge pill: 1st gold, 2nd silver, 3rd bronze, 4th-10th light */
+      if(d.section!=='body'||d.column.index!==1)return;
+      var r=rows[d.row.index];if(!r||r.position>10)return;
+      var fills={1:[245,184,0],2:[226,232,240],3:[254,215,170]};
+      var fill=fills[r.position]||[241,245,249];
+      var cx=d.cell.x+d.cell.width/2,cy=d.cell.y+d.cell.height/2;
+      doc.setFillColor.apply(doc,fill);doc.roundedRect(cx-17,cy-7.5,34,15,7.5,7.5,'F');
+      doc.setTextColor.apply(doc,ink);doc.setFont('helvetica','bold');doc.setFontSize(8.6);
+      doc.text(ord(r.position),cx,cy+3,{align:'center'});
+    },
+    margin:{left:M,right:M,bottom:44},
+    willDrawPage:function(d){if(d.pageNumber>1)mkWatermark();},
+    didDrawPage:function(){
+      var pc=doc.internal.getCurrentPageInfo().pageNumber;
+      doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.setTextColor.apply(doc,muted);
+      doc.setFont('helvetica','bold');doc.setTextColor.apply(doc,navy);
+      doc.text('Manzil-e-Kamyabi  |  Helpline: 0304 3207186',M,H-24);
+      doc.text('Page '+pc,W-M,H-24,{align:'right'});
+    }
   });
-  y+=108;
-  doc.autoTable({startY:y,head:[['Rank','Student Name','Score','%','Status','Time']],body:rows.map(function(r,i){return [i+1,r.name,r.score+'/'+r.total,r.pct+'%',r.status,r.time];}),theme:'grid',headStyles:{fillColor:navy,textColor:255,fontStyle:'bold',fontSize:9.5},bodyStyles:{fontSize:9.2,textColor:ink,cellPadding:6},alternateRowStyles:{fillColor:light},columnStyles:{0:{cellWidth:42,halign:'center'},2:{cellWidth:72,halign:'center'},3:{cellWidth:48,halign:'center'},4:{cellWidth:64,halign:'center'},5:{cellWidth:72,halign:'center'}},didParseCell:function(d){if(d.section==='body'&&d.row.index<3){d.cell.styles.fillColor=d.row.index===0?[255,243,214]:[241,245,249];d.cell.styles.fontStyle='bold';}if(d.section==='body'&&d.column.index===4){d.cell.styles.textColor=d.cell.raw==='PASS'?[6,95,70]:d.cell.raw==='FAIL'?[185,28,28]:muted;d.cell.styles.fontStyle='bold';}},margin:{left:42,right:42,bottom:48},didDrawPage:function(){var pc=doc.internal.getCurrentPageInfo().pageNumber;doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.setTextColor.apply(doc,muted);doc.text('Manzil-e-Kamyabi  |  Conducted by Ahmed Jamali  |  Helpline: 0304 3207186',W/2,H-28,{align:'center'});doc.text('Page '+pc,W/2,H-16,{align:'center'});}});
+  /* ---- Important note footer box (sample style) ---- */
+  var fy=(doc.lastAutoTable&&doc.lastAutoTable.finalY)||y;
+  var note='Important Note: Ye result Manzil-e-Kamyabi ke official test record se banaya gaya hai. Kisi ghalti ya query ke liye WhatsApp par rabta karein. Conducted by Ahmed Jamali.';
+  doc.setFont('helvetica','normal');doc.setFontSize(8.6);
+  var noteLines=doc.splitTextToSize(note,W-M*2-20),noteH=noteLines.length*11+38;
+  if(fy+14+noteH>H-38){doc.addPage();mkWatermark();fy=36;}
+  doc.setFillColor(255,251,235);doc.setDrawColor.apply(doc,gold);doc.setLineWidth(.9);
+  doc.roundedRect(M,fy+12,W-M*2,noteH,6,6,'FD');
+  doc.setTextColor(120,83,9);doc.text(noteLines,M+10,fy+12+15);
+  doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor.apply(doc,navy);
+  doc.text('Helpline / WhatsApp: 0304 3207186',W/2,fy+12+15+noteLines.length*11+12,{align:'center'});
   var fname='Winner_Result_'+String(opts.title||'Manzil').replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'')+'_'+new Date().toISOString().slice(0,10)+'.pdf';
   if(opts.share){
     try{
