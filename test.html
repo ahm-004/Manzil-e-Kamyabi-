@@ -2856,7 +2856,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time,manual) {
   if(certTitle) certTitle.textContent = manual?'Result — Manual Check Pending':pass?'Certificate of Completion':'Test Result — Keep Practising';
   document.getElementById('rcStatus').textContent = manual?'⏳ Manual check pending':pass?'✓ Passed!':'Keep practising — not passed yet';
   document.getElementById('rcStatus').style.color = color;
-  document.getElementById('rcPct').textContent = manual?`${pct}% so far — ${manual} answer${manual>1?'s':''} awaiting manual check. Your final score may change.`:`${pct}% — ${pass?(pct>=80?'Excellent!':pct>=60?'Good work!':'You passed!'):'Review your answers below and try the next test.'}`;
+  document.getElementById('rcPct').textContent = manual?`${pct}% so far — ${manual} answer${manual>1?'s':''} awaiting manual check. Your final score may change.`:`${pct}% — ${pass?(pct>=80?'Excellent!':pct>=60?'Good work!':'You passed!'):'Keep practising — every attempt makes you stronger. Review your answers below and come back stronger in the next test.'}`;
   document.getElementById('rcCorrect').textContent = correct;
   document.getElementById('rcWrong').textContent = wrong;
   document.getElementById('rcSkip').textContent = skipped;
@@ -2879,7 +2879,10 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time,manual) {
     document.querySelector('.rc-breakdown').appendChild(mw); }
 
   const customMsgEl = document.getElementById('rcCustomMsg');
-  if (testData.msgSubmit) {
+  if (!pass && !manual) {
+    customMsgEl.textContent = 'Keep practising — this result does not define you. Learn from every mistake below, stay consistent, and your next attempt will be stronger. Best of luck!';
+    customMsgEl.style.display = 'block';
+  } else if (testData.msgSubmit) {
     customMsgEl.textContent = testData.msgSubmit;
     customMsgEl.style.display = 'block';
   } else {
@@ -2893,7 +2896,7 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time,manual) {
   if(reviewBtn) reviewBtn.textContent = '📋 Show Results — Answer Review';
   // Show Results: har MCQ, saaray options, sahi jawab aur explanation
   // student ko hamesha saaf nazar aaye taake us ki help ho.
-  lastReviewHTML = `<div class="rev-toolbar"><span class="rev-title">📋 Answer Review (${testData.questions.length})</span>
+  lastReviewHTML = `<div class="rev-toolbar"><span class="rev-title" id="revTitle">📋 Answer Review (${testData.questions.length})</span>
       <button type="button" class="on" onclick="filterReview('all',this)">All</button>
       <button type="button" onclick="filterReview('wrong',this)">✗ Wrong</button>
       <button type="button" onclick="filterReview('skip',this)">Skipped</button>
@@ -2947,20 +2950,26 @@ function showResult(score,total,pct,pass,correct,wrong,skipped,time,manual) {
     }).join('') + '<div class="rev-empty" id="revEmpty" style="display:none">There are no questions in this filter.</div>';
   if(reviewBtn) reviewBtn.style.display = 'block';
   var seal=document.getElementById('mkCertSeal'); if(seal) seal.innerHTML=pct+'%<br><small>SCORE</small>';
-  // CR2 + CH4: one progress drives every number and column height, always in sync
+  // CR2 + CH4: displayed number and column height always match exactly.
+  // The integer shown on screen drives the column height (no rounding gap),
+  // so a screenshot at any moment reads the same value from number and column.
+  window._mkResultAnim=(window._mkResultAnim||0)+1;
+  var mkAnimToken=window._mkResultAnim;
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var mkPairs=[['scNum',score],['rcCorrect',correct],['rcWrong',wrong],['rcSkip',skipped],['mkCh4CorrectCount',correct],['mkCh4WrongCount',wrong],['mkCh4SkipCount',skipped]];
+    var mkPairs=[['rcCorrect',correct],['rcWrong',wrong],['rcSkip',skipped],['mkCh4CorrectCount',correct],['mkCh4WrongCount',wrong],['mkCh4SkipCount',skipped]];
     var mkCols=[['mkCh4CorrectCol',correct],['mkCh4WrongCol',wrong],['mkCh4SkipCol',skipped]];
     mkPairs.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.textContent='0';});
     mkCols.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.style.height='0px';});
+    if(seal) seal.innerHTML='0%<br><small>SCORE</small>';
     var mkT0=null;
-    function mkStep(ts){ if(!mkT0)mkT0=ts; var raw=Math.min((ts-mkT0)/1900,1); var pr=1-Math.pow(1-raw,3);
-      mkPairs.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.textContent=Math.round(pair[1]*pr);});
-      mkCols.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.style.height=(total?pair[1]*pr/total*132:0)+'px';});
-      if(raw<1) requestAnimationFrame(mkStep);
-      else { mkPairs.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.textContent=pair[1];});
-             mkCols.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.style.height=(total?pair[1]/total*132:0)+'px';}); } }
-    requestAnimationFrame(mkStep);
+    function mkShown(value,pr,raw){ return raw>=1 ? value : Math.floor(value*pr); }
+    function mkStep(ts){ if(mkAnimToken!==window._mkResultAnim) return;
+      if(!mkT0)mkT0=ts; var raw=Math.min((ts-mkT0)/1900,1); var pr=1-Math.pow(1-raw,3);
+      mkPairs.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.textContent=mkShown(pair[1],pr,raw);});
+      mkCols.forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.style.height=(total?mkShown(pair[1],pr,raw)/total*132:0)+'px';});
+      if(seal) seal.innerHTML=mkShown(pct,pr,raw)+'%<br><small>SCORE</small>';
+      if(raw<1) requestAnimationFrame(mkStep); }
+    setTimeout(function(){ if(mkAnimToken===window._mkResultAnim) requestAnimationFrame(mkStep); },480);
   }
   showScreen('resultScreen');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -3001,6 +3010,8 @@ function filterReview(kind,btn){
     el.style.display = show ? '' : 'none';
     if(show) visible++;
   });
+  const revTitle=document.getElementById('revTitle');
+  if(revTitle) revTitle.textContent='📋 Answer Review ('+visible+')';
   const empty=document.getElementById('revEmpty');
   if(empty) empty.style.display = visible ? 'none' : 'block';
 }
