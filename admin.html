@@ -5698,4 +5698,273 @@ window.mkApplyResultHighlight=function(){
 };
 })();
 </script>
+<style>
+.t1-head{cursor:pointer}.t1-body{display:none}.t1-body.open{display:block}
+.t1-bar{display:none;gap:.45rem;flex-wrap:wrap;margin:.6rem 0;padding:.6rem;background:rgba(245,184,0,.06);border:1px solid rgba(245,184,0,.25);border-radius:12px}
+.t1-bar.open{display:flex}.t1-panel{display:none;margin:.6rem 0;padding:.8rem;background:#fff;border:1px solid #D9E0EA;border-radius:12px;color:#24344D}
+.t1-panel.open{display:block}.t1-panel label{font-size:.78rem;font-weight:700;color:#475467;display:block;margin:.45rem 0 .25rem}
+.t1-panel input,.t1-panel select{width:100%;padding:.55rem;border:1px solid #D9E0EA;border-radius:8px;font-size:.85rem;color:#24344D;background:#fff}
+.t1-row{display:flex;gap:.5rem;flex-wrap:wrap}.t1-row>*{flex:1;min-width:120px}
+.t1-note{font-size:.8rem;color:#475467;line-height:1.6}.t1-err{color:#B42318;font-size:.8rem;font-weight:700}
+#t1UpdatesPanel{display:none;margin:0 0 1rem;padding:.8rem;background:#fff;border:1px solid #D9E0EA;border-radius:12px;color:#24344D}
+#t1UpdatesPanel.open{display:block}
+</style>
+<script>
+/* ===== T1 collapsed chapter options (minimal admin addition) ===== */
+(function(){
+var SUBJ={physics:'Physics',chemistry:'Chemistry',mathematics:'Mathematics',biology:'Biology',english:'English',logical:'Logical Reasoning',general:'General Knowledge'};
+window._t1Groups={};
+function esc(s){return typeof escHTML==='function'?escHTML(s):String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function subjName(s){return SUBJ[s]||s||'—';}
+function notify(text){try{if(db)db.ref('adminUpdates').push({text:text,at:Date.now(),read:false});}catch(e){}}
+window.t1Notify=notify;
+function parseNums(str,max){
+  var out=[],seen={};
+  String(str||'').split(/[,\s]+/).filter(Boolean).forEach(function(p){
+    var n=parseInt(p,10);
+    if(!n||n<1||n>max)throw new Error('Question number ghalat hai: '+p+' (1 se '+max+' tak likhein)');
+    if(!seen[n]){seen[n]=1;out.push(n);}
+  });
+  if(!out.length)throw new Error('Question numbers likhein, maslan 6, 8, 11, 66');
+  return out.sort(function(a,b){return a-b;});
+}
+function parseRange(a,b,max){
+  a=parseInt(a,10);b=parseInt(b,10);
+  if(!a||!b||a<1||b>max||a>b)throw new Error('Range ghalat hai: From 1 se '+max+' ke andar aur From <= To hona chahiye');
+  var out=[];for(var i=a;i<=b;i++)out.push(i);return out;
+}
+window._t1ParseNums=parseNums;window._t1ParseRange=parseRange;
+function selected(gid,action){
+  var g=window._t1Groups[gid],mode=document.querySelector('input[name="t1mode-'+gid+'-'+action+'"]:checked');
+  mode=mode?mode.value:'individual';
+  var nums;
+  if(mode==='all')nums=g.items.map(function(_,i){return i+1;});
+  else if(mode==='range')nums=parseRange(document.getElementById('t1from-'+gid+'-'+action).value,document.getElementById('t1to-'+gid+'-'+action).value,g.items.length);
+  else nums=parseNums(document.getElementById('t1nums-'+gid+'-'+action).value,g.items.length);
+  return {g:g,nums:nums,items:nums.map(function(n){return g.items[n-1];})};
+}
+function selHTML(gid,action,allowAll){
+  return '<label>MCQs choose karein</label>'
+  +'<div class="t1-note"><label style="display:inline"><input type="radio" name="t1mode-'+gid+'-'+action+'" value="individual" checked style="width:auto"> Individual numbers</label> '
+  +'<label style="display:inline"><input type="radio" name="t1mode-'+gid+'-'+action+'" value="range" style="width:auto"> Range (more than one)</label>'
+  +(allowAll?' <label style="display:inline"><input type="radio" name="t1mode-'+gid+'-'+action+'" value="all" style="width:auto"> Poora chapter</label>':'')+'</div>'
+  +'<div class="t1-row"><div><label>Question numbers (maslan 6, 8, 11, 66)</label><input id="t1nums-'+gid+'-'+action+'" placeholder="6, 8, 11, 66"></div>'
+  +'<div><label>Range From</label><input id="t1from-'+gid+'-'+action+'" type="number" placeholder="33"></div>'
+  +'<div><label>Range To</label><input id="t1to-'+gid+'-'+action+'" type="number" placeholder="40"></div></div>';
+}
+function subjOptions(sel){return Object.keys(SUBJ).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+SUBJ[k]+'</option>';}).join('');}
+function panelHTML(gid,g){
+  var cur=subjName(g.subject)+' › Class '+(g.classLevel||'general')+' › '+g.chapter;
+  return '<div class="t1-panel" id="t1panel-'+gid+'"><div id="t1form-'+gid+'"></div><div class="t1-err" id="t1err-'+gid+'"></div></div>';
+}
+window.t1ToggleChapter=function(gid){var b=document.getElementById('t1body-'+gid);if(b)b.classList.toggle('open');};
+window.t1ToggleOptions=function(ev,gid){ev.stopPropagation();var b=document.getElementById('t1body-'+gid);if(b)b.classList.add('open');var bar=document.getElementById('t1bar-'+gid);if(bar)bar.classList.toggle('open');};
+window.t1Action=function(gid,action){
+  var g=window._t1Groups[gid],p=document.getElementById('t1panel-'+gid),f=document.getElementById('t1form-'+gid);
+  document.getElementById('t1err-'+gid).textContent='';p.classList.add('open');
+  var cur=subjName(g.subject)+' › Class '+(g.classLevel||'general')+' › '+g.chapter;
+  if(action==='add'){
+    switchMCQAdmin('add',document.getElementById('mcqAdminTab-add'));
+    setTimeout(function(){var s=document.getElementById('aSubject');if(s){s.value=g.subject;if(typeof mkAdmTaxSync==='function')mkAdmTaxSync('a');}
+      var c=document.getElementById('aClass');if(c){c.value=g.classLevel||'general';if(typeof mkAdmTaxSync==='function')mkAdmTaxSync('a');}
+      var ch=document.getElementById('aChapter');if(ch){for(var i=0;i<ch.options.length;i++)if(ch.options[i].value===g.chapter||ch.options[i].text===g.chapter)ch.selectedIndex=i;}
+      showToast('Chapter select kar diya: '+cur,'success');},150);
+    p.classList.remove('open');return;
+  }
+  if(action==='edit'){
+    f.innerHTML='<b>Edit MCQ</b><div class="t1-note">Current: '+esc(cur)+'</div><label>Question number</label><input id="t1editnum-'+gid+'" type="number" placeholder="Maslan 6">'
+    +'<div style="margin-top:.6rem"><button class="btn btn-gold btn-sm" onclick="t1DoEdit(\''+gid+'\')">Edit Open Karein</button></div>';
+  }else if(action==='move'){
+    f.innerHTML='<b>Move MCQs</b>'+selHTML(gid,'move',true)
+    +'<div class="t1-row"><div><label>Current (jahan hain)</label><input value="'+esc(cur)+'" disabled></div>'
+    +'<div><label>Destination Subject (jahan jayenge)</label><select id="t1destsubj-'+gid+'">'+subjOptions(g.subject)+'</select></div></div>'
+    +'<div class="t1-row"><div><label>Destination Class</label><select id="t1destclass-'+gid+'"><option value="11">Class 11</option><option value="12">Class 12</option><option value="general">General</option></select></div>'
+    +'<div><label>Destination Chapter (exact naam)</label><input id="t1destchap-'+gid+'" value="'+esc(g.chapter)+'"></div></div>'
+    +'<div style="margin-top:.6rem"><button class="btn btn-gold btn-sm" onclick="t1DoMove(\''+gid+'\')">Move Karein</button></div>';
+    document.getElementById('t1destclass-'+gid).value=g.classLevel||'general';
+  }else if(action==='shuffle'){
+    f.innerHTML='<b>Shuffle Options (sirf Admin)</b><div class="t1-note">Current: '+esc(cur)+'<br>Sahi jawab ka text wahi rahega, sirf A/B/C/D position random hogi.</div>'+selHTML(gid,'shuffle',true)
+    +'<div style="margin-top:.6rem"><button class="btn btn-gold btn-sm" onclick="t1DoShuffle(\''+gid+'\')">🔀 Shuffle Karein</button></div>';
+  }else if(action==='rename'){
+    f.innerHTML='<b>Rename Chapter / Section</b><div class="t1-note">Current: '+esc(cur)+' ('+g.items.length+' MCQs)</div>'
+    +'<label>Chapter ka naam (edit karke update karein)</label><input id="t1newname-'+gid+'" value="'+esc(g.chapter)+'">'
+    +'<label>Subject</label><select id="t1renamesubj-'+gid+'">'+subjOptions(g.subject)+'</select>'
+    +'<div style="margin-top:.6rem"><button class="btn btn-gold btn-sm" onclick="t1DoRename(\''+gid+'\')">Update Karein</button></div>';
+  }else if(action==='delete'){
+    f.innerHTML='<b>Delete MCQs</b><div class="t1-note">Current: '+esc(cur)+'</div>'+selHTML(gid,'delete',true)
+    +'<div style="margin-top:.6rem"><button class="btn btn-red btn-sm" onclick="t1DoDelete(\''+gid+'\')">Delete Karein</button></div>';
+  }
+};
+function err(gid,e){document.getElementById('t1err-'+gid).textContent=e.message||e;}
+window.t1DoEdit=function(gid){
+  try{var g=window._t1Groups[gid],n=parseNums(document.getElementById('t1editnum-'+gid).value,g.items.length)[0];
+  var m=g.items[n-1];editManagedMCQ(m.subjectKey,m.id);}catch(e){err(gid,e);}
+};
+function moveItems(items,destSubject,destClass,destChapter){
+  var updates={};
+  items.forEach(function(m){
+    var copy={};Object.keys(m).forEach(function(k){if(k!=='id'&&k!=='subjectKey')copy[k]=m[k];});
+    copy.subject=destSubject;copy.classLevel=destClass;copy.chapter=destChapter;copy.updatedAt=Date.now();
+    if(m.subjectKey===destSubject){updates['mcqBank/'+destSubject+'/'+m.id]=copy;}
+    else{var nk=db.ref('mcqBank/'+destSubject).push().key;updates['mcqBank/'+destSubject+'/'+nk]=copy;updates['mcqBank/'+m.subjectKey+'/'+m.id]=null;}
+  });
+  return db.ref().update(updates);
+}
+window.t1DoMove=async function(gid){
+  try{
+    var s=selected(gid,'move'),g=s.g;
+    var ds=document.getElementById('t1destsubj-'+gid).value,dc=document.getElementById('t1destclass-'+gid).value,dch=document.getElementById('t1destchap-'+gid).value.trim();
+    if(!dch)throw new Error('Destination chapter ka naam likhein');
+    var from=subjName(g.subject)+' › Class '+(g.classLevel||'general')+' › '+g.chapter;
+    var to=subjName(ds)+' › Class '+dc+' › '+dch;
+    var msg='Confirm karein:\n\n'+s.nums.length+' MCQs (Q'+s.nums.join(', Q')+')\n'+from+' se\n'+to+' mein shift ho rahe hain.\n\nMove kar dein?';
+    if(!(await uiConfirm(msg)))return;
+    await moveItems(s.items,ds,dc,dch);
+    notify(s.nums.length+' MCQs (Q'+s.nums.join(', Q')+') '+from+' se '+to+' mein move hue');
+    showToast('✓ '+s.nums.length+' MCQs move ho gaye!','success');loadManageMCQs();
+  }catch(e){err(gid,e);}
+};
+window.t1DoShuffle=async function(gid){
+  try{
+    var s=selected(gid,'shuffle'),g=s.g;
+    var msg='Confirm karein:\n\n'+s.nums.length+' MCQs (Q'+s.nums.join(', Q')+')\n'+subjName(g.subject)+' › '+g.chapter+' ke options shuffle ho jayenge.\nSahi jawab ka text wahi rahega, sirf position random hogi.\n\nShuffle kar dein?';
+    if(!(await uiConfirm(msg)))return;
+    var updates={};
+    s.items.forEach(function(m){
+      var opts=[m.optA,m.optB,m.optC,m.optD],correctText=opts['ABCD'.indexOf(m.correct)];
+      for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=opts[i];opts[i]=opts[j];opts[j]=t;}
+      updates['mcqBank/'+m.subjectKey+'/'+m.id+'/optA']=opts[0];
+      updates['mcqBank/'+m.subjectKey+'/'+m.id+'/optB']=opts[1];
+      updates['mcqBank/'+m.subjectKey+'/'+m.id+'/optC']=opts[2];
+      updates['mcqBank/'+m.subjectKey+'/'+m.id+'/optD']=opts[3];
+      updates['mcqBank/'+m.subjectKey+'/'+m.id+'/correct']='ABCD'[opts.indexOf(correctText)];
+      updates['mcqBank/'+m.subjectKey+'/'+m.id+'/updatedAt']=Date.now();
+    });
+    await db.ref().update(updates);
+    notify(s.nums.length+' MCQs ke options shuffle hue: '+subjName(g.subject)+' › '+g.chapter);
+    showToast('✓ '+s.nums.length+' MCQs shuffle ho gaye!','success');loadManageMCQs();
+  }catch(e){err(gid,e);}
+};
+window.t1DoRename=async function(gid){
+  try{
+    var g=window._t1Groups[gid],nn=document.getElementById('t1newname-'+gid).value.trim(),ds=document.getElementById('t1renamesubj-'+gid).value;
+    if(!nn)throw new Error('Chapter ka naam likhein');
+    var from=subjName(g.subject)+' › Class '+(g.classLevel||'general')+' › '+g.chapter;
+    var to=subjName(ds)+' › Class '+(g.classLevel||'general')+' › '+nn;
+    if(!(await uiConfirm('Confirm karein:\n\nPoora chapter ('+g.items.length+' MCQs)\n'+from+' se\n'+to+' ho jayega.\n\nUpdate kar dein?')))return;
+    await moveItems(g.items,ds,g.classLevel||'general',nn);
+    notify('Chapter rename: '+from+' → '+to+' ('+g.items.length+' MCQs)');
+    showToast('✓ '+g.items.length+' MCQs update ho gaye!','success');loadManageMCQs();
+  }catch(e){err(gid,e);}
+};
+window.t1DoDelete=async function(gid){
+  try{
+    var s=selected(gid,'delete'),g=s.g;
+    if(!(await uiConfirm('Confirm karein:\n\n'+s.nums.length+' MCQs (Q'+s.nums.join(', Q')+')\n'+subjName(g.subject)+' › '+g.chapter+' se permanently delete ho jayenge.\n\nDelete kar dein?')))return;
+    var updates={};s.items.forEach(function(m){updates['mcqBank/'+m.subjectKey+'/'+m.id]=null;});
+    await db.ref().update(updates);
+    notify(s.nums.length+' MCQs delete hue: '+subjName(g.subject)+' › '+g.chapter);
+    showToast('✓ '+s.nums.length+' MCQs delete ho gaye.','success');loadManageMCQs();
+  }catch(e){err(gid,e);}
+};
+/* grouped collapsed render — existing card style, no per-row buttons */
+var _origRender=window.renderManageMCQs;
+window.renderManageMCQs=function(entries){
+  var el=document.getElementById('manageMCQList');if(!el)return _origRender(entries);
+  if(!entries.length){el.innerHTML='<p style="font-size:0.78rem;color:#475467;text-align:center;padding:2rem;">Koi MCQ nahi mila.</p>';return;}
+  var groups={},order=[];
+  entries.forEach(function(m){
+    var key=(m.subjectKey||m.subject||'')+'|'+(m.classLevel||'general')+'|'+(m.chapter||'General');
+    if(!groups[key]){groups[key]={subject:m.subjectKey||m.subject,classLevel:m.classLevel||'general',chapter:m.chapter||'General',items:[]};order.push(key);}
+    groups[key].items.push(m);
+  });
+  window._t1Groups={};
+  el.innerHTML=order.map(function(key,gi){
+    var g=groups[key],gid='g'+gi;window._t1Groups[gid]=g;
+    var orphan=(typeof mkTaxChapters==='function'&&g.subject&&g.classLevel!=='general')?!mkTaxChapters(g.subject,g.classLevel).some(function(c){return (c.name||c)===g.chapter;}):false;
+    var rows=g.items.map(function(m,i){
+      return '<div class="test-item" style="margin-bottom:.5rem;flex-direction:column;align-items:flex-start;"><div style="width:100%">'
+      +'<div style="font-size:0.875rem;font-weight:600;color:#fff;line-height:1.5;"><span style="color:var(--gold)">Q'+(i+1)+'.</span> '+safeQHTML(m.question||'')+'</div>'
+      +'<div style="font-size:0.78rem;color:#475467;margin-top:.3rem;"><b style="color:'+(m.correct==='A'?'#10B981':'rgba(255,255,255,.5)')+'">A.</b> '+safeQHTML(m.optA||'')+' &nbsp;|&nbsp;<b style="color:'+(m.correct==='B'?'#10B981':'rgba(255,255,255,.5)')+'">B.</b> '+safeQHTML(m.optB||'')+' &nbsp;|&nbsp;<b style="color:'+(m.correct==='C'?'#10B981':'rgba(255,255,255,.5)')+'">C.</b> '+safeQHTML(m.optC||'')+' &nbsp;|&nbsp;<b style="color:'+(m.correct==='D'?'#10B981':'rgba(255,255,255,.5)')+'">D.</b> '+safeQHTML(m.optD||'')+'</div>'
+      +(m.description?'<div style="font-size:.75rem;color:#475467;margin-top:.25rem;">'+safeQHTML(m.description)+'</div>':'')
+      +'</div></div>';
+    }).join('');
+    return '<div class="card" style="margin-bottom:.8rem;padding:.8rem">'
+    +'<div class="t1-head" onclick="t1ToggleChapter(\''+gid+'\')" style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">'
+    +'<b style="color:#24344D">'+esc(subjName(g.subject))+' › Class '+esc(g.classLevel)+' › '+esc(g.chapter)+'</b>'
+    +'<span style="font-size:.75rem;background:rgba(245,184,0,.15);color:#8A6100;font-weight:700;padding:.12rem .5rem;border-radius:999px">'+g.items.length+' MCQs</span>'
+    +(orphan?'<span style="font-size:.75rem;background:#FEF3C7;color:#92400E;font-weight:700;padding:.12rem .5rem;border-radius:999px">⚠ Chapter naam website list se match nahi — Rename karein</span>':'')
+    +'<span style="flex:1"></span><button class="btn btn-gold btn-sm" onclick="t1ToggleOptions(event,\''+gid+'\')">⚙ Options</button></div>'
+    +'<div class="t1-body" id="t1body-'+gid+'">'
+    +'<div class="t1-bar" id="t1bar-'+gid+'">'
+    +'<button class="btn btn-outline btn-sm" onclick="t1Action(\''+gid+'\',\'add\')">＋ Add</button>'
+    +'<button class="btn btn-outline btn-sm" onclick="t1Action(\''+gid+'\',\'edit\')">✏ Edit</button>'
+    +'<button class="btn btn-outline btn-sm" onclick="t1Action(\''+gid+'\',\'move\')">⇄ Move</button>'
+    +'<button class="btn btn-outline btn-sm" onclick="t1Action(\''+gid+'\',\'shuffle\')">🔀 Shuffle</button>'
+    +'<button class="btn btn-outline btn-sm" onclick="t1Action(\''+gid+'\',\'rename\')">✏ Rename</button>'
+    +'<button class="btn btn-red btn-sm" onclick="t1Action(\''+gid+'\',\'delete\')">🗑 Delete</button></div>'
+    +panelHTML(gid,g)+rows+'</div></div>';
+  }).join('');
+};
+/* admin-only updates bell */
+function initUpdates(){
+  var bulkBtn=document.getElementById('mcqAdminTab-bulk');if(!bulkBtn||document.getElementById('t1UpdatesBtn'))return;
+  var btn=document.createElement('button');btn.id='t1UpdatesBtn';btn.className='btn btn-outline btn-sm';
+  btn.innerHTML='🔔 Updates <span id="t1UpdatesBadge" style="background:#B42318;color:#fff;padding:.1rem .4rem;border-radius:12px;font-size:.75rem;display:none">0</span>';
+  bulkBtn.parentNode.appendChild(btn);
+  var panel=document.createElement('div');panel.id='t1UpdatesPanel';
+  bulkBtn.parentNode.parentNode.insertBefore(panel,bulkBtn.parentNode.nextSibling);
+  btn.onclick=function(){panel.classList.toggle('open');};
+  function render(list){
+    var unread=list.filter(function(u){return !u.read;}).length;
+    var badge=document.getElementById('t1UpdatesBadge');
+    badge.textContent=unread;badge.style.display=unread?'inline':'none';
+    panel.innerHTML='<b>Admin Updates (sirf admin ko)</b>'+(list.length?list.slice().reverse().map(function(u){
+      return '<div style="padding:.45rem 0;border-bottom:1px solid #EEF2F7;font-size:.85rem">'+(u.read?'':'🔴 ')+esc(u.text)+'<br><small style="color:#667085">'+new Date(u.at).toLocaleString('en-GB')+'</small></div>';
+    }).join(''):'<p class="t1-note">Koi update nahi.</p>')
+    +'<button class="btn btn-gold btn-sm" style="margin-top:.6rem" onclick="t1MarkRead()">Mark all read</button>';
+  }
+  window._t1Updates=[];
+  if(db)db.ref('adminUpdates').limitToLast(50).on('value',function(snap){
+    var d=snap.val()||{};window._t1Updates=Object.keys(d).map(function(k){return Object.assign({id:k},d[k]);}).sort(function(a,b){return a.at-b.at;});
+    render(window._t1Updates);
+  });
+  render([]);
+}
+window.t1MarkRead=function(){
+  if(!db)return;var updates={};
+  (window._t1Updates||[]).forEach(function(u){if(!u.read)updates['adminUpdates/'+u.id+'/read']=true;});
+  if(Object.keys(updates).length)db.ref().update(updates);
+};
+document.addEventListener('DOMContentLoaded',function(){setTimeout(initUpdates,800);});
+setTimeout(initUpdates,1500);
+/* bulk 1000 chunked: wrap original import in 200-line chunks with progress */
+var _origBulk=window.bulkImportMCQs;
+window.bulkImportMCQs=async function(){
+  var ta=document.getElementById('bulkTextMCQ'),msg=document.getElementById('bulkMsg'),btn=document.getElementById('bulkImportBtn');
+  if(!ta||!ta.value.trim())return _origBulk();
+  var lines=ta.value.split('\n'),meta=lines.filter(function(l){return /^@meta\b/i.test(l.trim());});
+  var body=lines.filter(function(l){return l.trim()&&!/^@meta\b/i.test(l.trim());});
+  if(body.length<=200)return _origBulk();
+  var total=body.length,done=0;btn.disabled=true;
+  try{
+    for(var i=0;i<body.length;i+=200){
+      var chunk=body.slice(i,i+200);
+      ta.value=meta.concat(chunk).join('\n');
+      msg.innerHTML='<span style="color:#8A6100">⏳ Bulk progress: '+done+' / '+total+' MCQs ho gaye, agla hissa chal raha hai...</span>'
+        +'<div style="height:8px;background:#EEF2F7;border-radius:99px;margin-top:.4rem"><div style="height:8px;width:'+Math.round(done/total*100)+'%;background:#F5B800;border-radius:99px"></div></div>';
+      await _origBulk();
+      done+=chunk.length;
+    }
+    ta.value='';
+    msg.innerHTML='<span style="color:#10B981">✓ Bulk mukammal: '+total+' MCQs process ho gaye (200-200 chunks mein). Duplicate merge/skip report upar wale hisse ke mutabiq hai.</span>';
+    notify('Bulk import: '+total+' MCQs process hue (200 chunks)');
+  }catch(e){
+    ta.value=meta.concat(body.slice(done)).join('\n');
+    msg.innerHTML='<span style="color:#EF4444">✕ '+done+' / '+total+' par ruk gaya: '+esc(e.message)+' — baqi code box mein hai, Import All dobara dabayein to wahi se resume hoga.</span>';
+  }finally{btn.disabled=false;btn.textContent=' Import All';}
+};
+})();
+</script>
+
 </body></html>
